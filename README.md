@@ -158,6 +158,10 @@ If something breaks, please [open an issue](https://github.com/auseong325-design
 | With a PC | [Windows app](docs/DSi-Music/Desktop.en.md) · [Wi-Fi](docs/DSi-Music/WiFi.md#english-quick-start) · [USB audio](docs/DSi-Music/USB.md#english-quick-start) |
 | Source | [Build and test](BUILD.md) · [Changes](CHANGELOG.md#english) · [Credits](distribution/CREDITS.md) |
 
+## How I develop Fliptune
+
+I rely heavily on AI coding agents, including Claude and Codex, to write and debug code, research technical questions and draft documentation. I set the direction for Fliptune, design features, test on real hardware and refine the app based on test results and user feedback.
+
 ## Source and licenses
 
 The console players are written in C, ARM assembly and Rust, the Windows app in C#. The handheld code is offered under the [RPSL 1.0](LICENSE). The Windows app, fonts and third-party parts have [notices of their own](NOTICE.txt). `Source.zip` in the release holds the complete source with the modified components and build instructions.
