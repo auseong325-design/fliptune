@@ -160,6 +160,8 @@ If something breaks, please [open an issue](https://github.com/auseong325-design
 
 ## How I develop Fliptune
 
+I'm a high school student in South Korea, and Fliptune is a personal project I work on to learn more about software development.
+
 I rely heavily on AI coding agents, including Claude and Codex, to write and debug code, research technical questions and draft documentation. I set the direction for Fliptune, design features, test on real hardware and refine the app based on test results and user feedback.
 
 ## Source and licenses
