@@ -30,7 +30,8 @@ internal sealed partial class StudioForm : Form
     private float width, height;
     private RectangleF deck, work;
     private Skin skin => bank.Current;
-    private string T(string ko, string en) => prefs.English ? en : ko;
+    private string T(string ko, string en) => prefs.Ui.Text(ko, en);
+    private string TF(string ko, FormattableString en) => prefs.Ui.Format(ko, en);
     protected override bool ShowWithoutActivation => testing;
     private int Phase => prefs.Motion && !testing ? (int)(motionTime / 95) : 0;
     private bool USB => audio != null;
@@ -50,6 +51,7 @@ internal sealed partial class StudioForm : Form
         }
         if (remote.LastResult.Length > 0) Notify(remote.LastResult, 10000);
         fonts.Bank = bank;
+        fonts.Language = prefs.Ui;
         bank.Blur = prefs.Blur;
         bank.Set(prefs.Theme);
         prefs.Theme = skin.Id;
@@ -208,7 +210,7 @@ internal sealed partial class StudioForm : Form
 
     private void Notify(string message, int duration = 6000)
     {
-        status = prefs.English ? LinkMessages.English(message) : message;
+        status = prefs.English ? LinkMessages.English(message, prefs.Ui.Translate) : message;
         messageUntil = clock.ElapsedMilliseconds + duration;
         Invalidate();
     }

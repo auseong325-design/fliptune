@@ -34,6 +34,12 @@ THEMES = sorted((Path(__file__).resolve().parents[2] / "tools/themes.txt").read_
 STRESS_SECONDS = 112
 
 
+def legacy_korean(card):
+    """Old cards have an English flag but no separate language ID."""
+    body = b"english=0\n"
+    (card.root / "_dsimusic.cfg").write_bytes(b"#DSM1 %08X %08X\n" % (len(body), zlib.crc32(body)) + body)
+
+
 def once(path, make):
     """Shared input of cases that run together: the first one makes it."""
     with open(HERE / "inputs.lock", "w") as lock:
@@ -96,7 +102,7 @@ def receipt(file):
 
 
 class Card:
-    def __init__(self, mode, test, *, song=None):
+    def __init__(self, mode, test, *, song=None, first_use=False):
         self.mode = mode
         self.label = "fat" if mode == "slot" else "sd"
         self.path = HERE / f"{test}-{mode}"
@@ -105,6 +111,10 @@ class Card:
         self.data = self.root / "_dsimusic"
         self.out.mkdir()
         self.data.mkdir(parents=True)
+        if not first_use:
+            # Start ordinary playback scenarios with an existing English profile.
+            body = b"english=1\n"
+            (self.root / "_dsimusic.cfg").write_bytes(b"#DSM1 %08X %08X\n" % (len(body), zlib.crc32(body)) + body)
         shutil.copyfile(ROM, self.path / "dsi_music.nds")
         for name in THEMES:
             target = self.data / "themes" / name
@@ -122,7 +132,7 @@ class Card:
                 "[00:00.00]첫 번째 줄\n[00:01.00]DSi Music\n[00:02.20]가사와 재생 시각\n"
                 "[00:04.00]좌우 채널 확인\n[00:06.00]마지막 줄\n", encoding="utf8")
 
-    def run(self, label, sequence, shots, *, capture=(), limit=300):
+    def run(self, label, sequence, shots, *, capture=(), limit=300, env=None, expected_rom=None):
         with (self.path / "sequence.txt").open("w") as f:
             for i, row in enumerate(sequence.frames):
                 row[4] = int(i in shots or i in capture)
@@ -132,9 +142,14 @@ class Card:
         timeout = 900 if TEST_MODE == "teak-dma" and label == "stress" else limit
         with (self.out / f"{label}.log").open("wb") as log:
             subprocess.run([HERE / "run", self.mode], cwd=self.path, timeout=timeout, check=True,
-                           stdout=log, stderr=log)
+                           stdout=log, stderr=log, env=env)
+        # The interpreter can keep producing silent frames after an ARM abort.
+        # Report the first processor fault before looking at audio or screenshots.
+        for line in (self.out / f"{label}.log").read_bytes().splitlines():
+            if b"data abort (" in line or b"prefetch abort (" in line:
+                raise AssertionError(f"{self.path.name}/{label}: {line.decode(errors='replace')}")
         # Only the temporary copy in the emulated cartridge is DLDI-patched.
-        assert (self.path / "dsi_music.nds").read_bytes() == ROM.read_bytes()
+        assert (self.path / "dsi_music.nds").read_bytes() == (ROM.read_bytes() if expected_rom is None else expected_rom)
         self.frames = np.loadtxt(self.path / "frames.txt", dtype=np.int64)
         self.pcm = np.fromfile(self.path / "out.s16", "<i2").reshape(-1, 2)
         assert len(self.frames) == len(sequence.frames) and len(self.pcm) == self.frames[-1]
@@ -427,12 +442,12 @@ def restart(mode):
     shutil.copyfile(report, card.out / report.name)
     config = card.config()
     assert config["path"] == f"{card.label}:/A.mp3" and 3200 < int(config["pos_ms"]) < 4500
-    # Start another emulator process on the same saved card. Search with the
-    # touchscreen initial ㄷ (keycap 12, pressed on release), then choose the
-    # single result using A.
+    # A fresh card keeps the English UI across reboot. Switch the keyboard
+    # with X before typing the initial ㄷ, then choose the single result.
+    assert config["english"] == "1"
     s = Sequence(1070)
     for f, key in [(150, A), (316, B), (370, X), (400, DOWN), (426, DOWN),
-                   (453, DOWN), (480, A), (633, Y), (758, START), (822, A)]:
+                   (453, DOWN), (480, A), (633, Y), (665, X), (758, START), (822, A)]:
         s.press(f, key)
     s.touch(550, 100, 176)
     s.touch(699, 65, 89)
@@ -441,9 +456,9 @@ def restart(mode):
     card.silence(60, 149)
     card.signal(175, 790, [997, 1499])
     card.signal(895, 1050, [601, 1103])
-    assert receipt(card.data / "library.dat") and receipt(card.data / "queue.dat")
     config2 = card.config()
-    assert config2["path"] == f"{card.label}:/B.flac" and int(config2["queue_crc"])
+    assert config2["english"] == "1" and config2["path"] == f"{card.label}:/B.flac", config2
+    assert int(config2["queue_crc"]) and receipt(card.data / "library.dat") and receipt(card.data / "queue.dat")
     print(f"{mode} restart PASS: 4 CRC matches {card.crc}, saved at {config['pos_ms']} ms, "
           "paused, scan, Hangul search, one FLAC result")
 
@@ -572,6 +587,7 @@ def first_library(mode):
     s = Sequence(760)
     s.touch(90, 92, 10)         # the library tab
     s.press(240, Y)
+    s.press(270, X)            # the default search keyboard is now English
     s.touch(300, 65, 89)        # the initial of "두 번째 FLAC"
     s.press(370, START)
     s.press(430, A)
@@ -586,6 +602,7 @@ def first_library(mode):
     s.touch(90, 92, 10)         # from the player to the files, then the library
     s.touch(130, 92, 10)
     s.press(240, Y)
+    s.press(270, X)
     s.touch(300, 40, 116)       # the initial of "나중에 넣은 곡"
     s.press(370, START)
     s.press(430, A)
@@ -774,7 +791,13 @@ def check_theme_frames(path, ids):
             check_menu(name, np.asarray(Image.open(path / f"{name}-menu.png"))[192:] >> 3)
         gaps = np.array([y for y in range(47, 192) if y >= 186 or (y-49) % 28 in (0,1,2,25,26,27)])
         assert np.array_equal(settings[gaps], chrome[gaps]), ("settings rows", name)
-        assert np.array_equal(settings[47:, :3], chrome[47:, :3]), ("settings margin", name)
+        # The selected Theme row has a three-pixel focus stripe at x=1..3.
+        # The outer edge and the other rows must keep the pack's artwork.
+        assert np.array_equal(settings[47:, 0], chrome[47:, 0]), ("settings edge", name)
+        assert np.array_equal(settings[73:, :4], chrome[73:, :4]), ("settings margin", name)
+        stripe = settings[55:71, 1:4]
+        assert np.all(stripe == stripe[0, 0]) and not np.array_equal(
+            stripe, chrome[55:71, 1:4]), ("settings focus", name)
         motion = [np.asarray(Image.open(path / f"{name}-motion{j}.png")) for j in range(1,7)]
         # Studio follows measured stereo peaks, which can be constant on this tone.
         if name != "studio":
@@ -823,10 +846,11 @@ def themes(mode, english=False):
         encoding="utf8")
     s = Sequence(end+370)
     if english:
-        # Use the actual Korean-to-English shortcut. Keep the same tagged
-        # Korean track, lyrics and view order throughout the second pass.
-        for n, key in enumerate((START, X, X, A, START)):
-            s.press(100 + n*30, key)
+        # Fresh card. Open the picker and confirm the preselected language.
+        for n, key in enumerate((START, X, X, A, A, START)):
+            s.press(100 + n*25, key)
+    else:
+        legacy_korean(card)
     s.press(100+shift, Y)
     s.press(150+shift, A)
     shots = {}
@@ -1125,6 +1149,25 @@ def mix_test(mode):
           f"peaks {peak}/{mixed}, min correlation {min(scores):.4f}, {len(tail)} identical final frames")
 
 
+def idle_saver(mode):
+    """Both ways of starting a saver before any track has supplied a path."""
+    card = Card(mode, "idle-saver")
+    cfg = b"idle=1\nsaver=1\n"
+    (card.root / "_dsimusic.cfg").write_bytes(b"#DSM1 %08X %08X\n" % (len(cfg), zlib.crc32(cfg)) + cfg)
+    s = Sequence(1050)
+    s.press(100, START)
+    s.touch(140, 90, 34)
+    s.touch(180, 180, 175)
+    s.press(270, A)
+    s.press(330, START)
+    s.press(970, A)
+    card.run("idle", s, {240:"saver-preview", 308:"display", 880:"saver-auto", 1030:"awake"})
+    # Leave the settings button sounds out of the silence checks.
+    card.silence(215, 265)
+    card.silence(400, 960)
+    print(mode, "idle saver preview, automatic and wake PASS")
+
+
 def saver_styles(mode):
     card = Card(mode, "styles", song="stress.flac")
     s = Sequence(1790)
@@ -1169,7 +1212,11 @@ def preferences(mode, english=True):
     s = Sequence(3050)
     # Language, X -> shuffle, lid lock, clock preview, track saver, economy.
     s.press(120, START)
-    for f, x, y in [(150,160,33), (180,211 if english else 120,62), (210,131,90), (240,161,44), (270,96,120),
+    if not english:
+        legacy_korean(card)
+    s.touch(167, 163, 62)  # open the picker, then cancel without changing language
+    s.press(184, B)
+    for f, x, y in [(150,160,33), (210,131,90), (240,161,44), (270,96,120),
                     (330,212,118), (360,98,34), (390,230,176), (420,180,176),
                     (510,230,176), (540,102,146), (570,220,35), (600,126,90),
                     (630,211,60), (660,34,35), (690,100,106), (930,144,106),
@@ -1364,21 +1411,37 @@ def display_load(mode, lid_audio):
           f"{length} with lid cycle, control SHA256 {hashlib.sha256(ref.pcm).hexdigest()}")
 
 
+def fft_status_mask(font, label):
+    # Reference-rasterize the shipped UF12 glyphs at (9,175). The meter
+    # keeps an extra row above and below the text. Don't use a magic digest
+    # tied to a particular version of the fonts.
+    data = font.read_bytes()
+    magic, count, height, chars, widths, bits = struct.unpack_from("<4s5I", data)
+    assert magic == b"UF12" and height == 12
+    index = {c: i for i, c in enumerate(struct.unpack_from(f"<{count}H", data, chars))}
+    mask = np.zeros((16, 169), dtype=bool)
+    x = 0
+    for c in label:
+        i = index[ord(c)]
+        for y, line in enumerate(struct.unpack_from("<12H", data, bits + i * height * 2), 1):
+            for dx in range(16):
+                if line & (0x8000 >> dx):
+                    mask[y, x + dx] = True
+        x += data[widths + i]
+    return mask
+
+
 def check_fft_path(mode, adapted):
-    # Golden pixel masks of the built-in FONT_12 status, independent of the
-    # palette. A valid spectrum alone cannot tell ARM fallback from Teak.
-    if adapted:
-        label = "Teak FFT"
-        expected = "aba75700918ea7fd4003e9411da400503717488736f42ecbb48776272744ff72"
-    else:
-        label = "ARM9 fallback"
-        expected = "4d86c4e686e721c3e8e7a48d8e3c6cca037f6a4254803ad15253b1d16939f4ad"
+    # A valid spectrum alone cannot tell ARM fallback from Teak.
+    label = "Teak · FFT 1024" if adapted else "ARM9 · DSP 확인 실패"
+    font = Path(__file__).resolve().parents[2] / "arm9/data/font12.bin"
+    expected = fft_status_mask(font, label)
     files = [OUTPUT / f"themes-{mode}" / (name + "-spectrum.png") for name in THEMES]
     files.extend(OUTPUT / f"stress-{mode}" / (name + ".png") for name in ("spectrum", "reopened"))
     for path in files:
         area = np.asarray(Image.open(path))[174:190, 9:178]
         mask = (area != area[0, 0]).any(axis=-1)
-        assert hashlib.sha256(mask.tobytes()).hexdigest() == expected, (path, label)
+        assert np.array_equal(mask, expected), (path, label)
     print(f"{mode} {label} PASS: {len(files)} status labels, including after lid reopen")
 
 
@@ -1462,7 +1525,7 @@ if __name__ == "__main__":
         cases += [("preferences", device), ("sound_test", device),
                   ("transport", device), ("restart", device)]
         if TEST_MODE == "spu":
-            cases += [("click_wheel", device), ("first_library", device), ("m4a_music", device), ("saver_styles", device), ("playlist_names", device), ("context_menus", device),
+            cases += [("click_wheel", device), ("first_library", device), ("m4a_music", device), ("saver_styles", device), ("idle_saver", device), ("playlist_names", device), ("context_menus", device),
                       ("codec_songs", device), ("long_seek", device), ("empty_songs", device)]
     if sys.argv[3:]:                        # names of cases: only these
         cases = [case for case in cases if case[0] in sys.argv[3:]]

@@ -23,6 +23,9 @@ void snd_tick(void);                            // 240 times a second
 // group: an S_ number of the generated header. loud 0..1, pan -1..1.
 void snd(int group, float loud, float pitch, float pan);        // a different take every time, a little higher or lower
 void snd_exact(int group, int take, float loud, float pan);     // this take as it is: for notes
+// A single attack, then a ringing tail. Loop point in ADPCM words
+// including its header, decay per display frame with 1024 = unity.
+void snd_ring(int group, int take, float loud, float pan, int point, unsigned decay);
 int snd_take(int group, int take, float loud, float pitch, float pan);  // the channel, for sounds that are stopped
 void snd_in(int ticks, int group, float loud, float pitch, float pan);  // later: ticks of 1/240 s
 void snd_stop(int channel);

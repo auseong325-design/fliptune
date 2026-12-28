@@ -117,7 +117,7 @@ static const char *week_day(void)
     static const char *const ko[7] = {"일", "월", "화", "수", "목", "금", "토"}, *const en[7] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
     static const uint8_t add[12] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
     const int m = month < 1 || month > 12 ? 1 : month, y = m < 3 ? year - 1 : year, k = (int)((unsigned)(y + y / 4 - y / 100 + y / 400 + add[m - 1] + day) % 7);
-    return language_en ? en[k] : ko[k];
+    return TX(ko[k], en[k]);
 }
 
 static void bars(int x, int y, int n, uint16_t ink, uint16_t pale)
@@ -231,7 +231,7 @@ static void draw_call(void)
     else
     {
         static const char *const ko[4] = {"전화를 받지 않아", "소리샘으로 연결되며", "'삐' 소리 후 통화료가", "부과됩니다"}, *const en[4] = {"No answer.", "Leave a message", "after the tone.", "Charges apply."};
-        for (int i = 0; i < 4; i++) mid(64, 44 + i * 16, language_en ? en[i] : ko[i], DARK);
+        for (int i = 0; i < 4; i++) mid(64, 44 + i * 16, TX(ko[i], en[i]), DARK);
     }
     soft("", TX("끊기", "End"));
 }
@@ -255,7 +255,7 @@ static void draw_talk(void)
         mid(64, 17, TX("집", "Home"), DARK);
         snprintf(t, sizeof(t), "0:%02d", s);
         mid(64, 31, t, BLUE_);
-        for (int i = 0; i < 4; i++) if (s >= 1 + i * 2) say(8, 49 + i * 16, language_en ? en[i] : ko[i], DARK);
+        for (int i = 0; i < 4; i++) if (s >= 1 + i * 2) say(8, 49 + i * 16, TX(ko[i], en[i]), DARK);
     }
     soft("", TX("끊기", "End"));
 }
@@ -273,18 +273,32 @@ static void draw_ringing(void)
 
 static void draw_menu(void)
 {
-    char t[MENU_LINES][40];
-    snprintf(t[MENU_TONE], 40, TX("1 버튼음: %s", "1 Keys: %s"), phone_tone_word(phone_keep.tone));
-    snprintf(t[MENU_RING], 40, "2 %s", phone.song ? TX("벨소리 멈추기", "Stop the ringtone") : TX("벨소리 듣기", "Play the ringtone"));
-    snprintf(t[MENU_WRITE], 40, "3 %s", TX("쪽지 쓰기", "Write a memo"));
-    snprintf(t[MENU_MANNER], 40, "4 %s", phone_keep.manner ? TX("매너 모드 끄기", "Sound on") : TX("매너 모드 켜기", "Silent mode"));
-    snprintf(t[MENU_MUSIC], 40, "5 %s", TX("노래", "Music"));
-    snprintf(t[MENU_MAKE], 40, "6 %s", TX("벨소리 만들기", "Make a ringtone"));
+    char tone[sizeof(phone.line1)];
+    snprintf(tone, sizeof(tone), TX("1 버튼음: %s", "1 Keys: %s"), phone_tone_word(phone_keep.tone));
+    const char *const labels[MENU_LINES] = {
+        [MENU_TONE] = tone,
+        [MENU_RING] = phone.song ? TX("벨소리 멈추기", "Stop the ringtone") : TX("벨소리 듣기", "Play the ringtone"),
+        [MENU_WRITE] = TX("쪽지 쓰기", "Write a memo"),
+        [MENU_MANNER] = phone_keep.manner ? TX("매너 모드 끄기", "Sound on") : TX("매너 모드 켜기", "Silent mode"),
+        [MENU_MUSIC] = TX("노래", "Music"),
+        [MENU_MAKE] = TX("벨소리 만들기", "Make a ringtone")
+    };
     for (int i = 0; i < MENU_LINES; i++)
     {
         const bool on = i == phone.menu_at;
+        const int y = 18 + i * 16;
+        int x = 9;
         if (on) box_(3, 16 + i * 16, 122, 16, BLUE_);
-        say(9, 18 + i * 16, t[i], on ? WHITE_ : DARK);
+        // The shortcut stays visible as the selected label scrolls. The
+        // first shortcut is part of its localized format (including RTL).
+        if (i != MENU_TONE)
+        {
+            const char key[] = {(char)('1' + i), ' ', 0};
+            say(x, y, key, on ? WHITE_ : DARK);
+            x += wide(key);
+        }
+        if (on) roll(x, y, 124 - x, labels[i], WHITE_, BLUE_, false);
+        else utext_draw(UTEXT_OFFSCREEN, FONT_12, x, y, 124 - x, labels[i], DARK);
     }
     soft(TX("선택", "Select"), TX("이전", "Back"));
 }
@@ -406,7 +420,7 @@ static void draw_make(void)
     if (phone.caret)
     {
         const int v = k->tune[phone.caret - 1], n = v & 31;
-        snprintf(t, sizeof(t), "%s 1/%d", n == NOTE_REST ? TX("쉼표", "Rest") : language_en ? en[(n - 1) % 12] : ko[(n - 1) % 12], 16 >> (v >> 5 & 3));
+        snprintf(t, sizeof(t), "%s 1/%d", n == NOTE_REST ? TX("쉼표", "Rest") : TX(ko[(n - 1) % 12], en[(n - 1) % 12]), 16 >> (v >> 5 & 3));
         say(6, 99, t, DARK);
     }
     else say(6, 99, TX("1~7 도레미", "1-7 notes"), GREY);
@@ -428,8 +442,10 @@ static void draw_out(void)
     {
         if (phone.clock / 60 & 1) box_(X, 0, OUT_W, OUT_H, ink);
         const uint16_t c = phone.clock / 60 & 1 ? paper : ink;
-        mid(X + 24, 2, TX("집", "Home"), c);
-        mid(X + 24, 14, TX("전화", "calls"), c);
+        // Both screens share a row. Centre within the outer LCD so a
+        // translated caller name cannot start on the inner screen.
+        roll(X, 1, OUT_W, TX("집", "Home"), c, paper, true);
+        roll(X, 14, OUT_W, TX("전화", "calls"), c, paper, true);
         return;
     }
     const tune_t *s = tune();
@@ -470,7 +486,10 @@ void lcd_draw(void)
         case SENDING: draw_sending(); break;
         case MUSIC: draw_music(); break;
         case MAKE: draw_make(); break;
-        default: mid(64, 46, phone.line1, DARK); mid(64, 64, phone.line2, BLUE_); break;
+        default:
+            roll(4, 46, LCD_W - 8, phone.line1, DARK, PALE, true);
+            roll(4, 64, LCD_W - 8, phone.line2, BLUE_, PALE, true);
+            break;
         }
     }
     draw_out();
@@ -483,6 +502,37 @@ bool lcd_roll(void)
     roll_at++;
     return true;
 }
+
+#ifdef MUSIC_UI_TEST
+// Run against the actual locale pack and theme fonts, with no active toy.
+bool ui_test_phone_labels(void)
+{
+    if (block || !lcd_open()) return false;
+    uint16_t *saved = utext_fb(UTEXT_OFFSCREEN);
+    utext_offscreen(px);
+    const int state = phone.state, selection = phone.menu_at;
+    bool ok = strlen(TX("#을 길게 누르면 풀림", "Hold # to unlock")) < sizeof(phone.line2);
+    phone.state = MENU;
+    phone.menu_at = MENU_RING;
+    rolling = false;
+    draw_menu();
+    int need = wide("2 ") + wide(TX("벨소리 듣기", "Play the ringtone"));
+    if (lcd_roll() != (need > 124 - 9)) ok = false;
+    draw_menu();
+    // A wide label on the outside must never paint over the inside.
+    phone.state = RINGING;
+    box_(0, 0, LCD_W, OUT_H, PALE);
+    draw_out();
+    for (int y = 0; y < OUT_H; ++y)
+        for (int x = 0; x < LCD_W; ++x)
+            if (px[y * LCD_ROW + x] != PALE) ok = false;
+    phone.state = state;
+    phone.menu_at = selection;
+    utext_offscreen(saved);
+    lcd_close();
+    return ok;
+}
+#endif
 
 void lcd_shrink(void)
 {

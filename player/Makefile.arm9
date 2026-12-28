@@ -3,11 +3,14 @@ BLOCKSDS ?= /opt/wonderful/thirdparty/blocksds/core
 SOURCES_C := $(filter-out arm9/source/net.c arm9/source/sfx.c,$(wildcard arm9/source/*.c))
 SOURCEDIRS := engine codecs/helix codecs/helix_arm codecs/drflac codecs/tjpgd codecs/helix_aac codecs/h264bsd codecs/plmpeg codecs/kjmp2 codecs/vpx codecs/opus codecs/tremor formats.twl arm9/source/studio studio.twl toys.twl
 INCLUDEDIRS := codecs/vpx arm9/source common build engine codecs/helix codecs/drflac codecs/tjpgd
-BINDIRS := arm9/data
-# ARM (not Thumb) code everywhere: the decoders and resampler are multiply
-# heavy, and Helix's inline assembly (SMULL) needs ARM state.
+# Explicit inputs keep the original UF12 tables out of the DSi image.
+SOURCES_BIN := build/compact/font12.bin build/compact/font16.bin arm9/data/world.twl.bin arm9/data/teak_tlf.bin \
+               build/compact/curtain_twl.bin
+INCLUDEDIRS += build/arm9/build/compact build/arm9/arm9/data
+# Default to ARM for the decoders and resampler. Helix's inline assembly
+# (SMULL) needs ARM state. Size-optimized readers are selected below.
 # -DARM selects Helix's ARM/GCC paths.
-DEFINES := -DARM -DMUSIC_FORMATS_ALL
+DEFINES := -DARM -DMUSIC_FORMATS_ALL -DMUSIC_LANGUAGES
 ifneq ($(TOY_TIMES),)
 DEFINES += -DTOY_TIMES		# the toys write what they cost to the card (tests)
 endif
@@ -18,6 +21,9 @@ SOURCES_C += experiments/teak/board.c experiments/teak/scope.c
 endif
 # Short presses during long work (arm9/source/presses.c).
 LDFLAGS += -Wl,--wrap=scanKeys,--wrap=setTransferInputData
+# Match the NTR driver's 32 KiB reservation. Register optional volumes
+# without starting a second controller during a launch from SD.
+LDFLAGS += -Wl,--defsym=__dldi_size=32768,--wrap=libnds_f_mount
 ifeq ($(MUSIC_USB),1)
 DEFINES += -DMUSIC_USB
 INCLUDEDIRS += experiments/usb
@@ -27,17 +33,16 @@ endif
 CXXFLAGS := -marm -O2 -fstack-usage -std=gnu++17 -fwrapv -fno-strict-aliasing -fno-threadsafe-statics -Wextra -Wno-unused-parameter -Wno-sign-compare
 CFLAGS := -marm -O2 -fstack-usage -std=gnu11 -fwrapv -fno-strict-aliasing -Wextra -Wno-unused-parameter -Wno-sign-compare
 QUEUE_LIB := rust/queue/target/armv5te-none-eabi/release/libmusic_queue.a
-# The library is one object. ".twl" in the name of its copy places it in the
-# DSi-only area. The compiler's helpers of the library, used by all code, stay
-# in the main part, which also has to run in DS mode (ui_fatal).
-QUEUE_FAR := build/music_queue.twl.o
-LIBS := $(QUEUE_FAR) $(QUEUE_LIB) -lnds9
+# Keep the queue in the main image. crt0 copies argv to __twl_end__ before
+# moving ARM9i, so its load image needs to finish before both argv and the
+# boot parameter area. check_arm9_memory.py verifies the former.
+LIBS := $(QUEUE_LIB) -lnds9
 ifeq ($(MUSIC_WIFI),1)
 DEFINES += -DMUSIC_WIFI
 INCLUDEDIRS += experiments/wifi build/tls/include
 LIBDIRS += $(BLOCKSDS)/libs/dswifi
 SOURCES_C += $(wildcard experiments/wifi/*.c)
-LIBS := $(QUEUE_FAR) $(QUEUE_LIB) -lnds9 $(addprefix build/tls/library/lib,dswifi9-twl.a mbedtls-twl.a mbedx509-twl.a mbedcrypto-twl.a)
+LIBS := $(QUEUE_LIB) -lnds9 $(addprefix build/tls/library/lib,dswifi9-twl.a mbedtls-twl.a mbedx509-twl.a mbedcrypto-twl.a)
 endif
 include $(BLOCKSDS)/sys/default_makefiles/rom_arm9arm7teak/Makefile.arm9
 
@@ -45,12 +50,28 @@ include $(BLOCKSDS)/sys/default_makefiles/rom_arm9arm7teak/Makefile.arm9
 # WSL mounts and a fresh Git archive, shifting code and embedded font addresses.
 OBJS := $(sort $(OBJS_ASSETS)) $(sort $(OBJS_SOURCES))
 
-$(ELF): $(QUEUE_FAR)
-QUEUE_AR := $(WONDERFUL_TOOLCHAIN)/toolchain/gcc-arm-none-eabi/bin/arm-none-eabi-ar
-$(QUEUE_FAR): $(QUEUE_LIB) Makefile.arm9
-	mkdir -p $(@D)
-	$(QUEUE_AR) p $< `$(QUEUE_AR) t $< | grep ^music_queue` > $@
-$(QUEUE_LIB): rust/queue/Cargo.toml rust/queue/Cargo.lock $(wildcard rust/queue/src/*.rs)
+# BlocksDS selects the ARM9i section by object path. Compile the shared
+# tracker sources with their normal flags, then link them as main ARM9 code.
+XMP_MAIN := $(BUILDDIR)/main/xmp
+XMP_FAR := $(BUILDDIR)/formats.twl/xmp
+OBJS := $(patsubst $(XMP_FAR)/%,$(XMP_MAIN)/%,$(OBJS))
+$(ELF): $(filter $(XMP_MAIN)/%,$(OBJS))
+$(XMP_MAIN)/%.o: $(XMP_FAR)/%.o
+	@mkdir -p $(@D)
+	@cp $< $@
+
+build/compact/font12.bin build/compact/font16.bin: build/compact/font%.bin: arm9/data/font%.bin tools/pack_font.py
+	python3 tools/pack_font.py $< $@
+
+# Keep the same bin2c symbol, but link the stage with the main ARM9 image.
+# A .twl object here would spill the ARM9i load image into boot parameters
+# near 0x027ffe00 before crt0 moves it to its final address.
+build/compact/curtain_twl.bin: arm9/data/curtain.twl.bin
+	@mkdir -p $(@D)
+	cp $< $@
+
+$(ELF): $(QUEUE_LIB)
+$(QUEUE_LIB): rust/queue/Cargo.toml rust/queue/Cargo.lock rust/queue/src/han.bin $(wildcard rust/queue/src/*.rs)
 	cd rust/queue && cargo +nightly-2026-12-04 build --locked -Z build-std=core --release --target armv5te-none-eabi
 
 # Keep fixed-point decoder configuration local to the matching library.
@@ -71,6 +92,15 @@ FP :=
 SMALL := $(filter-out $(addprefix arm9/source/studio/,toys.twl.c snap.twl.c),$(wildcard arm9/source/studio/*.c)) \
 	$(filter-out toys.twl/phys%.c toys.twl/gx.c toys.twl/snd.c toys.twl/lie_lcd.c,$(wildcard toys.twl/*.c))
 $(patsubst %,build/arm9/%.o,$(SMALL)): CFLAGS += -mthumb -Os
+
+# Keep the 8 MiB USB song reservation. Match NTR's Wuffs configuration
+# for the image viewer. Cover art uses its own JPEG and PNG readers.
+# These score, document and QR readers are outside the audio loop.
+COLD := arm9/source/picture.c studio.twl/qr_read.c \
+    $(addprefix formats.twl/midi/,rcp.c smf.c sf2.c) \
+    $(addprefix formats.twl/vgm/,mdx.c zx.c asc.c psc.c adlib.c logs_lh5.c) formats.twl/xmp/mptm.c \
+    arm9/source/reader.c arm9/source/ebook.c arm9/source/catalog.c
+$(patsubst %,build/arm9/%.o,$(COLD)): CFLAGS += -mthumb -Os
 
 build/arm9/arm9/source/effects.c.o: build/chimes.h
 build/chimes.h: tools/chimes.py tools/themes.txt

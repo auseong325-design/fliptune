@@ -25,7 +25,7 @@ DLDI_STUB = b"Default (No interface)"  # libnds stub before a launcher patches i
 NOTICES = (b"Helix DNA Client technology included.", b"RPSL 1.0 source:")
 MAIN_RAM = (0x02000000, 0x02400000)
 # The decoders, and the two parts of the drawer (player/ntr/drawer.mk)
-CODECS = ("ape", "chip", "drawer", "gsf", "midi", "mp4", "mpa", "nds", "note", "ogg", "opus", "sid", "tta", "wma", "wv", "xmp")
+CODECS = ("ape", "chip", "drawer", "gsf", "hvl", "midi", "mp4", "mpa", "mpc", "nds", "note", "ogg", "opus", "sid", "speex", "tta", "wma", "wv", "xmp")
 CODEC_MAGIC = b"DSC1"
 ICON_SIZE = 0x23C0                     # still icon, eight titles, eight pictures and their order
 
@@ -142,6 +142,7 @@ def problems(data, version):
     found += icon_problems(data, version)
     need(f"DS Fliptune {version}".encode() in data, f"program version {version}")
     need(f"DSi Music {version} unified".encode() not in data, "DSi player instead of the DS edition")
+    need(rom_files(data).get("languages.bin", b"").startswith(b"FTDS\x01\0\0\0"), "missing DS languages")
     codecs = codec_files(data)
     need(sorted(codecs) == [name + ".bin" for name in CODECS], f"decoder files {sorted(codecs)}")
     need(all(body[:4] == CODEC_MAGIC and body[4:8] == next(iter(codecs.values()))[4:8] for body in codecs.values()),

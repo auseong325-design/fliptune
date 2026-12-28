@@ -19,7 +19,8 @@ typedef struct {
     bool song;                              // the melody sounds
     bool blink, open;
     float whip;                             // how far the antenna is out, cm
-    char number[24], line1[40], line2[48];
+    // Notices are transient. Some locales need over 90 UTF-8 bytes per line.
+    char number[24], line1[128], line2[128];
     sms_t sms;
 } phone_t;
 extern phone_t phone;

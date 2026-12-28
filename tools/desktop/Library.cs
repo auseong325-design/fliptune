@@ -123,7 +123,7 @@ internal sealed partial class StudioForm
         dialog.Changed += SetMusicFilter;
         if (dialog.ShowDialog(this) != DialogResult.OK) SetMusicFilter(before);
         if (musicFilter.Length > 0)
-            Notify(T($"검색 '{musicFilter}'  ·  {VisibleMusic.Count} / {music.Count}곡",
+            Notify(TF($"검색 '{musicFilter}'  ·  {VisibleMusic.Count} / {music.Count}곡",
                      $"Search '{musicFilter}'  ·  {VisibleMusic.Count} of {music.Count}"), 4000);
     }
 
@@ -375,7 +375,7 @@ internal sealed partial class StudioForm
         };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
         WritePlaylist(dialog.FileName, songs);
-        Notify(T($"재생목록 저장  ·  {songs.Length}곡  ·  ", $"Playlist saved  ·  {songs.Length} songs  ·  ") +
+        Notify(TF($"재생목록 저장  ·  {songs.Length}곡  ·  ", $"Playlist saved  ·  {songs.Length} songs  ·  ") +
                Path.GetFileName(dialog.FileName));
     }
 
@@ -409,7 +409,7 @@ internal sealed partial class StudioForm
         if (closing || IsDisposed) return;
         if (songs.Length == 0)
         {
-            Notify(T($"재생목록에서 열 수 있는 곡이 없습니다. 없는 파일 {missing}개", $"No playable songs in the playlist. {missing} missing"), 9000);
+            Notify(TF($"재생목록에서 열 수 있는 곡이 없습니다. 없는 파일 {missing}개", $"No playable songs in the playlist. {missing} missing"), 9000);
             return;
         }
         Try(() =>
@@ -426,8 +426,8 @@ internal sealed partial class StudioForm
                     if (fileList.Items[i] is Row row && wanted.Contains(row.Path)) fileList.SetSelected(i, true);
             }
             finally { fileList.EndUpdate(); }
-            Notify(T($"재생목록 {songs.Length}곡", $"Playlist  ·  {songs.Length} songs") +
-                   (missing > 0 ? T($"  ·  없는 파일 {missing}개", $"  ·  {missing} missing") : ""), 6000);
+            Notify(TF($"재생목록 {songs.Length}곡", $"Playlist  ·  {songs.Length} songs") +
+                   (missing > 0 ? TF($"  ·  없는 파일 {missing}개", $"  ·  {missing} missing") : ""), 6000);
         });
     }
 
@@ -534,12 +534,12 @@ internal sealed partial class StudioForm
         if (remote.Connected && Idle)
         {
             link.Send(paths, page == Sheet.Music ? "music" : destination, paths.Where(photoResults.Contains).ToArray());
-            Notify(T($"DSi로 보내기  ·  {paths.Length}개", $"Sending to DSi  ·  {paths.Length}"));
+            Notify(TF($"DSi로 보내기  ·  {paths.Length}개", $"Sending to DSi  ·  {paths.Length}"));
             return;
         }
         if (page != Sheet.Send) QueueForSend(paths);
         Notify(remote.Connected ? T("전송이 끝나면 보내기를 누르세요.", "Press Send when the transfer ends.") :
-            T($"보내기 목록에 {paths.Length}개  ·  Wi-Fi로 연결한 뒤 보내기를 누르세요.",
+            TF($"보내기 목록에 {paths.Length}개  ·  Wi-Fi로 연결한 뒤 보내기를 누르세요.",
               $"{paths.Length} waiting under Send  ·  Connect over Wi-Fi, then press Send."), 7000);
     }
 

@@ -2,6 +2,7 @@
 // The active skin lives in LCD VRAM. No frame allocations or card reads.
 // Every band can be refreshed in isolation, including during an audio refill.
 #include "ui.h"
+#include "../common/music_layout.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -9,7 +10,7 @@
 #include <nds.h>
 #include "arm9/pocket.h"
 #endif
-#if UI_API_VERSION != 3
+#if UI_API_VERSION != 4
 #error Check the NTR snapshot layout before rebuilding this skin.
 #endif
 
@@ -46,7 +47,9 @@ static const finish_t finishes[] = {
 #endif
 static const finish_t *f;
 static uint8_t last_press;
-#define TR(ko,en) (s->english ? (en) : (ko))
+#include "arm9/lang.h"
+#include "arm9/order.h"
+#define TR(ko,en) TX(ko,en)
 // Paint the DS's RGB555 surface two pixels per aligned store. A DS
 // framebuffer begins on a 32-byte boundary. All boxes here have native,
 // in-bounds coordinates; the storage and input code never supply geometry.
@@ -133,7 +136,8 @@ static void center(px *fb,int x,int y,int w,const char *name,px color)
 }
 
 // Original 15 x 13 pixel marks, aligned to the LCD pixel grid.
-enum { FOLDER, UP, STAR, MIX, LOOP, GEAR, NOTE, SPEAKER, TAG, ICON_COUNT };
+enum { FOLDER, UP, STAR, MIX, LOOP, GEAR, NOTE, SPEAKER, TAG, GLOBE, TICK,
+       PAUSED, MUTED, RESUME, LID, SCREEN, PALETTE, CLOCK, LEVELS, FIND, SONGS, LINES, HOME, ICON_COUNT };
 static const uint16_t icons[ICON_COUNT][13]={
     [FOLDER]={0,0x3e00,0x4100,0x40fe,0x4001,0x7fff,0x4001,0x4001,0x4001,0x4001,0x4001,0x7fff,0},
     [UP]={0,0x0200,0x0600,0x0e00,0x1ffc,0x3ffe,0x7fff,0x3e07,0x1e07,0x0e07,0x0607,0x0207,0},
@@ -144,6 +148,20 @@ static const uint16_t icons[ICON_COUNT][13]={
     [NOTE]={0x0006,0x003e,0x03fe,0x03f2,0x0202,0x0202,0x0202,0x023e,0x027e,0x1e7c,0x3e00,0x3e00,0x1c00},
     [SPEAKER]={0x0004,0x0102,0x0302,0x0711,0x3f09,0x3f09,0x3f09,0x3f09,0x3f09,0x0711,0x0302,0x0102,0x0004},
     [TAG]={0x01fc,0x0306,0x060a,0x0c12,0x1812,0x3006,0x600c,0x3018,0x1830,0x0c60,0x06c0,0x0380,0},
+    [GLOBE]={0x03e0,0x0c98,0x1144,0x1244,0x2222,0x2222,0x3ffe,0x2222,0x2222,0x1244,0x1144,0x0c98,0x03e0},
+    [TICK]={0,0,0x0006,0x000e,0x001c,0x0038,0x3870,0x1ce0,0x0fc0,0x0780,0x0300,0,0},
+    [PAUSED]={0,0,0x0e38,0x0e38,0x0e38,0x0e38,0x0e38,0x0e38,0x0e38,0x0e38,0x0e38,0,0},
+    [MUTED]={0,0x0080,0x0180,0x0380,0x1f91,0x1f8a,0x1f84,0x1f8a,0x1f91,0x0380,0x0180,0x0080,0},
+    [RESUME]={0x03e0,0x0c18,0x1004,0x2202,0x2382,0x23e2,0x23f2,0x03e2,0x0382,0x1202,0x1804,0x1c18,0x1de0},
+    [LID]={0x1ffc,0x1004,0x13e4,0x13e4,0x1004,0x1ffc,0,0x3ffe,0x21c2,0x2dda,0x21c2,0x3ffe,0},
+    [SCREEN]={0,0x7fff,0x4001,0x4009,0x4011,0x4001,0x4001,0x4001,0x7fff,0x01c0,0x0ff8,0,0},
+    [PALETTE]={0,0x3f7e,0x3f42,0x3f42,0x3f42,0x3f7e,0,0x3f7e,0x217e,0x217e,0x217e,0x3f7e,0},
+    [CLOCK]={0x03e0,0x0c18,0x1004,0x2082,0x2082,0x2082,0x20f2,0x2002,0x2002,0x2002,0x1004,0x0c18,0x03e0},
+    [LEVELS]={0,0x0030,0x0030,0x0330,0x0330,0x0333,0x3333,0x3333,0x3333,0x3333,0x3333,0,0},
+    [FIND]={0x07c0,0x1820,0x2010,0x2010,0x2010,0x2010,0x2010,0x1030,0x0fd8,0x001c,0x000e,0x0006,0},
+    [SONGS]={0,0x3e00,0x001e,0x0012,0x3e12,0x0012,0x0012,0x3e1e,0x007e,0x0078,0x3e60,0,0},
+    [LINES]={0,0x3ffe,0x2002,0x27fa,0x2002,0x27f2,0x2002,0x27fa,0x2002,0x3ffe,0x0800,0x1000,0},
+    [HOME]={0,0x0080,0x01c0,0x0360,0x0630,0x0c18,0x180c,0x3006,0x0c18,0x0d58,0x0d58,0x0ff8,0},
 };
 
 static void symbol(px *fb, int x,int y,int id,px color)
@@ -155,6 +173,16 @@ static void symbol(px *fb, int x,int y,int id,px color)
         for (int i=14;bits;i--,bits>>=1)
             if (bits&1u) line[i]=color;
     }
+}
+
+// Keep the end of a long filename visible without allocating a copy.
+static void file_label(px *fb,int x,int y,int width,const char *name,px ink)
+{
+    if (!name || !*name) return;
+    int head=width;
+    const char *tail=name[ui_text_fit(name,width)] ? music_list_tail(name,&head,ui_text_width) : NULL;
+    label(fb,x,y,head,name,ink);
+    if (tail) label(fb,x+head,y,width-head,tail,ink);
 }
 
 #include "deck.h"
@@ -177,41 +205,92 @@ static void folder_bar(px *fb,const ui_snapshot_t *s)
     box(fb,32,2,128,8,mix(f->body,f->shine,12));
     box(fb,0,23,256,1,f->rim);
     top_key(fb,0,UP,false,s->pressed==UI_CTL_BACK);
+    if (s->first_language)
+    {
+        label(fb,37,6,210,s->folder,f->ink);
+        return;
+    }
     top_key(fb,160,STAR,s->favorite,s->pressed==UI_CTL_FAVORITE);
     top_key(fb,192,MIX,s->shuffle,s->pressed==UI_CTL_SHUFFLE);
     top_key(fb,224,LOOP,s->repeat!=UI_REPEAT_OFF,s->pressed==UI_CTL_REPEAT);
     if (s->repeat==UI_REPEAT_ONE)
     {
         box(fb,243,9,9,11,f->focus);
-        box(fb,247,11,1,7,PAPER);
-        box(fb,246,12,1,1,PAPER);
-        box(fb,245,17,5,1,PAPER);
+        box(fb,247,11,1,7,on_accent());
+        box(fb,246,12,1,1,on_accent());
+        box(fb,245,17,5,1,on_accent());
     }
     const char *path=str_or(s->folder,TR("내 음악","Music"));
+    char name[96];
     // Prefer the last folder component over a repeated card prefix.
     if (s->list_kind==UI_LIST_FOLDER)
     {
         const char *leaf=path;
         for (const char *p=path;*p;++p) if (*p=='/' && p[1]) leaf=p+1;
-        if (leaf!=path) path=leaf;
+        if (leaf!=path)
+        {
+            size_t n=strlen(leaf);
+            if (n>1 && n<=sizeof(name) && leaf[n-1]=='/')
+            {
+                memcpy(name,leaf,n-1);
+                name[n-1]=0;
+                leaf=name;
+            }
+            path=ds_display(leaf);
+        }
         else if (!strcmp(path,"fat:/")) path=TR("메모리 카드","Memory card");
     }
-    // Do not print the path separator after a short folder name.
-    int width=s->list_truncated ? 79 : 119;
+    else if (s->list_kind==UI_LIST_PLAYLIST) path=ds_display(path);
+    int left=37;
+    if (ui_has_menu(s->list_kind) || s->list_kind==UI_LIST_QUEUE)
+    {
+        bool close=s->tools || s->list_kind==UI_LIST_QUEUE;
+        bool down=s->pressed==UI_CTL_MENU;
+        soft(fb,34,3,18,17,down || close ? f->focus : f->rim);
+        if (!down && !close) soft(fb,35,4,16,15,f->paper);
+        if (close)
+        {
+            for (int i=-4;i<=4;i++)
+            {
+                box(fb,42+i,11+i,2,1,on_accent());
+                box(fb,42-i,11+i,2,1,on_accent());
+            }
+        }
+        else for (int i=0;i<3;i++) box(fb,38,8+3*i,10,1,down ? on_accent() : f->ink);
+        left=55;
+    }
+    int width=(s->list_truncated ? 116 : 156)-left;
+    if (s->tools)
+    {
+        label(fb,left,6,156-left,TR("메뉴","Menu"),f->ink);
+        return;
+    }
     if (s->list_truncated)
     {
         soft(fb,119,4,39,16,P(0xf6c94e));
         center(fb,120,6,37,TR("일부","Partial"),BLACK);
     }
-    int fit=ui_text_fit(path,width);
-    if (fit>1 && path[fit-1]=='/' && !path[fit] && fit<96)
+    else if (s->list_count>UI_ROWS)
     {
-        char leaf[96];
-        memcpy(leaf,path,(size_t)fit-1);
-        leaf[fit-1]=0;
-        label(fb,37,6,width,leaf,f->ink);
+        // Total rows, independent of the cursor. Moving the highlight
+        // still only copies two rows to the LCD, even in a large folder.
+        char count[8];
+        snprintf(count,sizeof(count),"%u",s->list_count);
+        int w=ui_text_width(count);
+        int gap=left==37 ? 20 : 9;
+        if (ui_text_width(path)+w+gap<=width)
+        {
+            px muted=mix(f->ink,f->rim,9);
+            for (int i=0;left==37 && i<3;i++)
+            {
+                box(fb,143-w,8+3*i,2,2,muted);
+                box(fb,146-w,8+3*i,6,2,muted);
+            }
+            label(fb,156-w,6,w,count,muted);
+            width-=w+gap;
+        }
     }
-    else label(fb,37,6,width,path,f->ink);
+    file_label(fb,left,6,width,path,f->ink);
 }
 
 static void row_icon(px *fb,int y,int kind,bool lit)
@@ -226,7 +305,7 @@ static void row_icon(px *fb,int y,int kind,bool lit)
             symbol(fb,x,y,FOLDER,lit ? on_accent() : P(0x986120));
             break;
         case UI_ROW_FAVORITES: symbol(fb,x,y,STAR,lit ? on_accent() : P(0xd79713));break;
-        case UI_ROW_SETTING:
+        case UI_ROW_LANGUAGE: symbol(fb,x,y,GLOBE,c);break;
         case UI_ROW_SETTINGS: symbol(fb,x,y,GEAR,lit ? on_accent() : mix(f->ink,f->rim,12));break;
         case UI_ROW_DRAWER:
             box(fb,x,y+1,14,12,c);
@@ -277,6 +356,35 @@ static uint32_t row_key(const char *p, unsigned value)
     return hash;
 }
 
+static void setting_icon(px *fb,int y,unsigned row,bool lit)
+{
+    static const uint8_t marks[]={
+        [SET_LANGUAGE]=GLOBE, [SET_RESUME]=RESUME, [SET_LID]=LID, [SET_SOUND]=SPEAKER,
+        [SET_SCREEN]=SCREEN, [SET_PALETTE]=PALETTE, [SET_SHUFFLE]=MIX, [SET_REPEAT]=LOOP,
+        [SET_SAVER]=CLOCK, [SET_VISUAL]=LEVELS, [SET_START]=NOTE, [SET_FIND]=FIND, [SET_CREDITS]=NOTE
+    };
+    symbol(fb,7,y,row<sizeof(marks) ? marks[row] : GEAR,lit ? on_accent() : mix(f->key,f->ink,10));
+}
+
+static void entry_label(px *fb,int y,int end,const char *name,px ink,unsigned duration)
+{
+    int w=end-30;
+    if (duration)
+    {
+        char time[16];
+        snprintf(time,sizeof(time),"%u:%02u",duration/60,duration%60);
+        int tw=ui_text_width(time);
+        if (ui_text_width(name)+8+tw<=w)
+        {
+            label(fb,end-tw,y,tw,time,ink);
+            w-=tw+8;
+        }
+    }
+    file_label(fb,30,y,w,name,ink);
+}
+
+static void triangle(px *fb,int x,int y,int sign,int n,px color);
+
 static void file_list(px *fb,const ui_snapshot_t *s,ui_rows_t *dirty,bool full)
 {
     static uint32_t keys[UI_ROWS];
@@ -294,6 +402,10 @@ static void file_list(px *fb,const ui_snapshot_t *s,ui_rows_t *dirty,bool full)
         uint32_t key=row_key(valid ? r->name : NULL,
             (valid ? 1u | ((unsigned)r->flags<<1) | ((unsigned)r->kind<<9) : 0) |
             ((unsigned)scroll<<17) | ((unsigned)blank<<18) | ((unsigned)favorites<<19));
+        bool playing=valid && (r->flags&UI_ROWF_PLAYING);
+        unsigned duration=playing ? s->duration_ms/1000 : 0;
+        if (playing) key=key*16777619u ^ (duration*2u + (s->state==UI_STATE_PAUSED));
+        if (valid && r->kind==UI_ROW_SETTING) key=key*16777619u ^ (s->list_top+i);
         if (!full && key==keys[i]) continue;
         keys[i]=key;
         redraw_hint=blank;
@@ -307,6 +419,7 @@ static void file_list(px *fb,const ui_snapshot_t *s,ui_rows_t *dirty,bool full)
             box(fb,0,y+1,width,1,mix(f->key,PAPER,10));
             box(fb,0,y+2,width,8,down ? f->focus : f->key);
             box(fb,0,y+UI_ROW_H-1,width,1,mix(f->focus,BLACK,7));
+            box(fb,1,y+3,2,UI_ROW_H-6,ink);
         }
         else
         {
@@ -314,30 +427,66 @@ static void file_list(px *fb,const ui_snapshot_t *s,ui_rows_t *dirty,bool full)
             box(fb,0,y+UI_ROW_H-1,width,1,f->rule);
         }
         if (!valid) continue;
-        row_icon(fb,y+4,r->kind,lit || down);
+        if (r->kind==UI_ROW_SETTING) setting_icon(fb,y+4,s->list_top+i,lit || down);
+        else row_icon(fb,y+4,r->kind,lit || down);
         int end=width-5;
-        if (r->flags&UI_ROWF_PLAYING)
+        if (r->kind==UI_ROW_FOLDER || r->kind==UI_ROW_SETTINGS || r->kind==UI_ROW_DRAWER ||
+            r->kind==UI_ROW_FAVORITES || r->kind==UI_ROW_LIST ||
+            (r->kind==UI_ROW_SETTING && s->list_top+i==SET_CREDITS))
+        {
+            end-=14;
+            for (int k=0;k<5;++k)
+            {
+                px c=lit || down ? ink : mix(f->ink,f->paper,9);
+                box(fb,end+4+k,y+6+k,2,1,c);
+                box(fb,end+4+k,y+14-k,2,1,c);
+            }
+        }
+        if (playing)
         {
             end-=19;
-            symbol(fb,end+2,y+4,SPEAKER,lit || down ? on_accent() : f->focus);
+            symbol(fb,end+2,y+4,s->state==UI_STATE_PAUSED ? PAUSED : SPEAKER,lit || down ? ink : f->focus);
         }
         if (r->flags&UI_ROWF_FAVORITE)
         {
             end-=19;
-            symbol(fb,end+2,y+4,STAR,lit || down ? P(0xffde62) : P(0xca8709));
+            symbol(fb,end+2,y+4,STAR,lit || down ? (ink==BLACK ? BLACK : P(0xffde62)) : P(0xca8709));
         }
-        const char *sep=r->kind==UI_ROW_SETTING ? strstr(r->name,": ") : NULL;
-        if (sep && sep-r->name<64)
+        if (r->flags&UI_ROWF_ACTIVE)
         {
-            char key_text[64];
+            end-=19;
+            symbol(fb,end+2,y+4,TICK,lit || down ? on_accent() : f->focus);
+        }
+        const char *sep=(r->kind==UI_ROW_SETTING || r->kind==UI_ROW_LANGUAGE) ? strstr(r->name,": ") : NULL;
+        if (sep && sep-r->name<128)
+        {
+            char key_text[128];
             memcpy(key_text,r->name,sep-r->name);
             key_text[sep-r->name]=0;
+            if (r->kind==UI_ROW_SETTING && s->list_top+i==SET_LANGUAGE)
+            {
+                int h=y+5+(int)down, w=UI_LANG_NEXT-UI_LANG_NAME;
+                label(fb,30,h,UI_LANG_PREV-31,key_text,ink);
+                int x=UI_LANG_NAME+(w-ui_text_width(sep+2))/2;
+                if (x<UI_LANG_NAME) x=UI_LANG_NAME;
+                label(fb,x,h,UI_LANG_NEXT-x,sep+2,lit || down ? ink : mix(f->focus,f->ink,6));
+                triangle(fb,UI_LANG_PREV+7,h+5,1,6,ink);
+                triangle(fb,UI_LANG_NEXT+14,h+5,-1,6,ink);
+                continue;
+            }
+            int min_x=34+ui_text_width(key_text);
+            if (min_x>end-24) min_x=end-24;
             int value_x=end-ui_text_width(sep+2);
-            if (value_x<122) value_x=122;
+            if (value_x<min_x) value_x=min_x;
             label(fb,30,y+5+(int)down,value_x-34,key_text,ink);
-            label(fb,value_x,y+5+(int)down,end-value_x,sep+2,lit || down ? ink : f->focus);
+            label(fb,value_x,y+5+(int)down,end-value_x,sep+2,lit || down ? ink : mix(f->focus,f->ink,6));
         }
-        else label(fb,30,y+5+(int)down,end-30,r->name,ink);
+        else
+        {
+            bool file=r->kind<=UI_ROW_FLAC || (r->kind>=UI_ROW_WAV && r->kind<=UI_ROW_FILM);
+            if (file) entry_label(fb,y+5+(int)down,end,ds_display(r->name),ink,duration);
+            else label(fb,30,y+5+(int)down,end-30,r->name,ink);
+        }
     }
     if (redraw_hint)
     {
@@ -370,6 +519,78 @@ static void file_list(px *fb,const ui_snapshot_t *s,ui_rows_t *dirty,bool full)
 static void triangle(px *fb,int x,int y,int sign,int n,px color)
 {
     for (int i=0;i<n;i++) box(fb,x+i*sign,y-i,1,1+2*i,color);
+}
+
+static const char *tool_label(ui_tool_t tool,bool muted,bool marked)
+{
+    switch (tool)
+    {
+    case TOOL_SEARCH: return TR("검색","Search");
+    case TOOL_QUEUE: return TR("대기열","Queue");
+    case TOOL_NOW: return TR("현재 곡","Now playing");
+    case TOOL_LYRICS: return TR("가사","Lyrics");
+    case TOOL_LEVELS: return TR("스펙트럼","Spectrum");
+    case TOOL_MUTE: return muted ? TR("음소거 해제","Sound on") : TR("음소거","Mute");
+    case TOOL_SLEEP: return TR("취침 예약","Sleep");
+    case TOOL_ROOT: return TR("메모리 카드","Memory card");
+    case TOOL_PREV: return TR("이전 쪽","Previous");
+    case TOOL_NEXT: return TR("다음 쪽","Next");
+    case TOOL_MARK: return marked ? TR("책갈피 해제","Remove bookmark") : TR("책갈피 저장","Add bookmark");
+    case TOOL_RECALL: return TR("책갈피로","Go to");
+    case TOOL_SLIDES: return TR("슬라이드","Slides");
+    default: return "";
+    }
+}
+
+static void tool_panel(px *fb,const ui_snapshot_t *s)
+{
+    static const uint8_t marks[TOOL_COUNT]={
+        FIND,SONGS,NOTE,LINES,LEVELS,MUTED,CLOCK,HOME,UP,UP,TAG,RESUME,SCREEN
+    };
+    int view=s->page ? s->page->mode : VIEW_DECK;
+    int bookmark=view==VIEW_BOOK ? s->page->bookmark : 0;
+    bool marked=bookmark && bookmark==s->page->page+1;
+    box(fb,0,UI_LIST_Y,UI_W,UI_LIST_H,f->rule);
+    for (int slot=0;slot<UI_TOOLS;++slot)
+    {
+        int x=2+(slot&1)*128, y=UI_LIST_Y+2+((slot/2)*UI_LIST_H+3)/4;
+        ui_tool_t action=ui_tool(slot,view);
+        bool down=s->pressed==UI_CTL_TOOL0+slot, focus=down || s->tools==slot+1;
+        bool inactive=(action==TOOL_RECALL && !bookmark) || (action==TOOL_PREV && s->page->page==0) ||
+                      (action==TOOL_NEXT && s->page->page+1>=s->page->pages);
+        bool active=(action==TOOL_SLEEP && s->sleep_seconds) || (action==TOOL_MUTE && !s->volume) ||
+                    (action==TOOL_SLIDES && s->slides) || (action==TOOL_MARK && marked) ||
+                    (action==TOOL_LEVELS && view==VIEW_SCOPE) || (action==TOOL_LYRICS && view==VIEW_WORDS);
+        px bg=focus ? f->focus : f->paper, ink=focus ? on_accent() : f->ink;
+        if (inactive) ink=mix(ink,bg,7);
+        soft(fb,x,y,124,28,focus ? mix(f->focus,BLACK,7) : f->rim);
+        soft(fb,x+1,y+1,122,26,bg);
+        box(fb,x+4,y+2,116,6,down ? bg : mix(bg,focus ? f->key : f->body,11));
+        if (active) box(fb,x+4,y+6,2,16,focus ? ink : f->focus);
+        int dy=y+8+(int)down;
+        char value[96];
+        const char *name=tool_label(action,!s->volume,marked);
+        if (action==TOOL_SLEEP && s->sleep_seconds)
+        {
+            snprintf(value,sizeof(value),"%u:%02u",s->sleep_seconds/60u,s->sleep_seconds%60u);
+            name=value;
+        }
+        else if (action==TOOL_RECALL && bookmark)
+        {
+            snprintf(value,sizeof(value),"%s %d",name,bookmark);
+            name=value;
+        }
+        int w=ui_text_width(name);
+        if (w>94) center(fb,x+4,dy,116,name,ink);
+        else
+        {
+            px icon=focus || inactive ? ink : mix(f->focus,f->ink,8);
+            if (action==TOOL_PREV || action==TOOL_NEXT)
+                triangle(fb,x+(action==TOOL_PREV ? 11 : 20),dy+5,action==TOOL_PREV ? 1 : -1,6,icon);
+            else symbol(fb,x+9,dy,action==TOOL_MUTE && !s->volume ? SPEAKER : marks[action],icon);
+            label(fb,x+27,dy,94,name,ink);
+        }
+    }
 }
 
 static void transport(px *fb,const ui_snapshot_t *s)
@@ -490,7 +711,7 @@ static void upper_page(px *fb,const ui_snapshot_t *s)
     else paper(fb,0,192,true);
     box(fb,0,0,256,20,f->body);
     box(fb,0,19,256,1,f->rim);
-    label(fb,8,4,reading ? 168 : 236,reading ? p->name : s->title,f->ink);
+    label(fb,8,4,reading ? 168 : 236,ds_display(reading ? p->name : s->title),f->ink);
     if (reading)
     {
         char buf[256];
@@ -503,7 +724,7 @@ static void upper_page(px *fb,const ui_snapshot_t *s)
             if (n>255) n=255;
             memcpy(buf,p->line[i],n);
             buf[n]=0;
-            label(fb,12,24+15*i,232,buf,f->ink);
+            label(fb,12,24+15*i,232,ds_display(buf),f->ink);
         }
     }
     else if (p->pages)
@@ -512,7 +733,7 @@ static void upper_page(px *fb,const ui_snapshot_t *s)
         {
             int y=26+i*21;
             if (i==3) box(fb,0,y-4,256,20,f->focus);
-            center(fb,7,y,242,p->line[i],i==3 ? on_accent() : f->lit);
+            center(fb,7,y,242,ds_display(p->line[i]),i==3 ? on_accent() : f->lit);
         }
     }
     else center(fb,6,88,244,TR("같은 이름의 .lrc 파일이 없습니다","No matching .lrc file"),f->lit);
@@ -570,25 +791,42 @@ void skin_draw(const ui_snapshot_t *s,ui_target_t *t)
         upper_deck(s,t,c);
     unsigned press=c&UI_CHANGED_PRESS ? s->pressed : 0;
     unsigned old=c&UI_CHANGED_PRESS ? last_press : 0;
-    if (c&(UI_CHANGED_LIST|UI_CHANGED_STATE|UI_CHANGED_PRESS|UI_CHANGED_TRACK))
+    static unsigned last_duration;
+    if ((c&(UI_CHANGED_LIST|UI_CHANGED_STATE|UI_CHANGED_PRESS|UI_CHANGED_TRACK)) ||
+        (s->tools && (c & (UI_CHANGED_VOLUME|UI_CHANGED_PAGE))) ||
+        ((c&UI_CHANGED_TIME) && s->duration_ms/1000!=last_duration))
     {
+        last_duration=s->duration_ms/1000;
         static uint32_t header;
         uint32_t key=row_key(s->folder,(unsigned)s->list_kind |
             ((unsigned)s->favorite<<3) | ((unsigned)s->shuffle<<4) |
             ((unsigned)s->repeat<<5) | ((unsigned)s->list_truncated<<7) |
             ((unsigned)(s->pressed>=UI_CTL_BACK &&
-                s->pressed<=UI_CTL_REPEAT ? s->pressed : 0)<<8));
+                s->pressed<=UI_CTL_MENU ? s->pressed : 0)<<8) | ((unsigned)!!s->tools<<15) |
+            ((unsigned)s->list_count<<16));
         if (c==UI_CHANGED_ALL || key!=header)
         {
             header=key;
             folder_bar(t->bottom,s);
             mark(&t->bottom_dirty,0,24);
         }
-        file_list(t->bottom,s,&t->bottom_dirty,c==UI_CHANGED_ALL);
+        static bool covered;
+        if (s->tools)
+        {
+            tool_panel(t->bottom,s);
+            mark(&t->bottom_dirty,UI_LIST_Y,UI_TRANSPORT_Y);
+        }
+        else file_list(t->bottom,s,&t->bottom_dirty,covered || c==UI_CHANGED_ALL);
+        covered=s->tools!=0;
     }
     if ((c&UI_CHANGED_STATE) || (press && press<=UI_CTL_VOL_UP) || (old && old<=UI_CTL_VOL_UP))
     {
-        transport(t->bottom,s);
+        if (s->first_language)
+        {
+            paper(t->bottom,UI_TRANSPORT_Y,192-UI_TRANSPORT_Y,false);
+            center(t->bottom,0,166,256,"Tap a name to continue",f->ink);
+        }
+        else transport(t->bottom,s);
         mark(&t->bottom_dirty,UI_TRANSPORT_Y,192);
     }
     last_press=s->pressed;

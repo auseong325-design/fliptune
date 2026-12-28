@@ -68,7 +68,7 @@ static void text_fuzz(void)
 static int expected(int x, int y, int count)
 {
     if (y < 24)
-        return x < 32 ? UI_CTL_BACK : x < 160 ? UI_CTL_NONE : x < 192 ? UI_CTL_FAVORITE :
+        return x < 32 ? UI_CTL_BACK : x < 160 ? UI_CTL_MENU : x < 192 ? UI_CTL_FAVORITE :
                x < 224 ? UI_CTL_SHUFFLE : UI_CTL_REPEAT;
     if (y < 150)
         return count > 6 && x >= 240 ? UI_CTL_SCROLLBAR : UI_CTL_ROW0 + (y - 24) / 21;
@@ -89,6 +89,17 @@ static void hits(void)
                 CHECK(got == want, "hit %d,%d count %d: %d != %d", x, y, count, got, want);
             }
     }
+    s.tools = 1;
+    for (int y = 0; y < UI_LIST_H; ++y)
+        for (int x = 0; x < UI_W; ++x)
+        {
+            int row = y < 32 ? 0 : y < 63 ? 1 : y < 95 ? 2 : 3;
+            CHECK(ui_default_hit(&s, x, y + UI_LIST_Y) == UI_CTL_TOOL0 + row*2 + (x >= 128),
+                  "tool hit at %d,%d", x, y);
+        }
+    s.tools = 0;
+    s.list_kind = UI_LIST_SETTINGS;
+    CHECK(ui_default_hit(&s, 100, 10) == UI_CTL_NONE, "settings title");
     CHECK(ui_default_hit(&s, -1, 10) == UI_CTL_NONE && ui_default_hit(&s, 256, 10) == UI_CTL_NONE &&
           ui_default_hit(&s, 10, 192) == UI_CTL_NONE, "outside");
 }
@@ -115,7 +126,7 @@ static void strings(void)
 {
     for (int en = 0; en < 2; en++)
     {
-        lang_set(en);
+        lang_set(en, NULL);
         for (int i = 0; i < T_COUNT; i++)
         {
             const unsigned char *p = (const unsigned char *)T(i);

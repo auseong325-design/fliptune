@@ -110,7 +110,7 @@ static const char *book_type(const char *ext)
         {".xlsx","표","Spreadsheet"}, {".xlsm","표","Spreadsheet"}
     };
     for (unsigned i=0; ext && i<sizeof(type)/sizeof(*type); i++)
-        if (!strcasecmp(ext,type[i].ext)) return language_en ? type[i].en : type[i].ko;
+        if (!strcasecmp(ext,type[i].ext)) return TX(type[i].ko, type[i].en);
     return TX("전자책","E-book");
 }
 
@@ -188,7 +188,7 @@ static bool memo_preview(const char *path)
     }
     memset(&media_pv_info,0,sizeof(media_pv_info));
     snprintf(media_pv_info.tags.title,sizeof(media_pv_info.tags.title),"%s",info.author);
-    snprintf(media_pv_info.tags.artist,sizeof(media_pv_info.tags.artist),TX("움직이는 메모","Animated memo"));
+    snprintf(media_pv_info.tags.artist,sizeof(media_pv_info.tags.artist),"%s", TX("움직이는 메모","Animated memo"));
     snprintf(media_pv_info.tags.album,sizeof(media_pv_info.tags.album),TX("%u장","%u pages"),(unsigned)info.frames);
     return media_pv_ok=true;
 }

@@ -10,7 +10,7 @@ enum { VOICE_OUT_Q8 = 12186903 };       // 33513982 / 704 Hz, in 1/256
 
 // ---- Microphone, 47605 Hz mono
 enum { MIC_GAIN_VOICE = 55 };           // 27.5 dB; quiet recordings are lifted when they play
-bool mic_start(int gain);               // 0.5 dB steps, 0..119. false: no memory
+bool mic_start(int gain);               // 0.5 dB steps, 0..119. false: unavailable (mic_dead) or no memory
 int mic_read(int16_t *out, int max);    // max: 16 or more
 bool mic_dead(void);                    // nothing comes, by either way
 unsigned mic_lost(void);                // gaps since the start

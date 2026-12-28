@@ -1,0 +1,1968 @@
+key	English	ar
+493943aa	  Gapless	  بلا فواصل
+5ef603de	 · Album RG	 · RG الألبوم
+c84cdac6	 · Track RG	 · RG الأغنية
+36b9b7f9	%c	%c
+37b9b98c	%d	%d
+acdf7caa	%d / 4 on	نشط %d / 4
+cf833a7e	%d added	أضيف %d
+bee88980	%d added, no room for %d	أضيف %d، ﻻ مكان ﻟ %d
+445fbb26	%d beats a minute	%d ضربة في الدقيقة
+eb327864	%d cm hang out	%d سم
+26ae1dc2	%d days, %lu plays	%d يوما، %lu عرضا
+45eb1235	%d flakes in the water	%d رقاقة في الماء
+ab92a9e5	%d left	%d متبقية
+3c1929f8	%d min	%d د
+b2b17079	%d min left	%d دقيقة متبقية
+88f700a8	%d not on this card	%d لا يوجد في هذه البطاقة
+1606b839	%d notes	%d مذكرة
+ced04661	%d of %d lines	%d من %d خطاً
+71a61b1b	%d of %d · %d more	%d من %d · %d آخرين
+1c503581	%d of %d · %s/s · %s s	%d من %d · %s/s · %s ح
+803f49da	%d of 24 coils touch	%d من 24 لولبة تتلامس
+9096b524	%d of mine	%d مني
+04faee1f	%d on the pegs	%d على الدعامات
+392fceae	%d on their way down	%d في طريقهم للهبوط
+e5a6ec84	%d pages	%d صفحة
+b1216e88	%d pictures left	%d صورة متبقية
+7c31c0a0	%d pins	%d دبوساً
+4c010b15	%d s	%d ح
+0383f71d	%d songs in the queue	%d أغنية في الطابور
+1a4e95bf	%d steps	%d خطوة
+a7add81a	%d steps, the most was %u	%d خطوة، أكبرها %u خطوة
+0d6a05d1	%d strokes	%d ضربة
+33f67362	%d to-dos in it	%d مهمة متوقعة
+29468a1d	%d turns a minute	%d دورة في الدقيقة
+31a56408	%d year ago	%d سنة مضت
+4387d05b	%d years ago	%d سنة مضت
+aac64246	%d,%03d won	%d,%03d ون
+b16a4e51	%d.%d cm long	طوله %d.%d سم
+f2131ce2	%d.%d s	%d.%d ح
+ff9eb00f	%d.%d s to the turn	%d.%d ثانية إلى الدوران
+b8ac278b	%d.%d turns	%d.%d دورة
+a5720d8c	%d.%d turns a second	%d.%d دورة في الثانية
+fa156811	%d.%d/s	%d.%d/s
+53eb515e	%d/s	%d/s
+2efa1322	%d:%02d left	%d: %02d متبقية
+ad5fbb1c	%dx	%dx
+a2733183	%lu	%lu
+c4641610	%lu.%lu · max %lu.%lu ms	%lu.%lu · %lu.%lu مللي ثانية
+00370df5	%lu×	%lu×
+34ba876d	%s  %u  Skip %u  Errors %u	%s  %u  تخطي %u  أخطاء %u
+bdef24ea	%s %d o'clock	%s %d ساعة
+200201f2	%s left	%s متبقية
+85eb230d	%s playlist	قائمة التشغيل %s
+74d3744a	%s track list	قائمة مسارات %s
+8c36ea07	%u pages	%u صفحة
+92556a40	%u pages   %u a second	%u صفحة   %u ثانية
+d59a4135	%u pages   %u a second   first drawn by %s	%u صفحة   %u ثانية   السحب اﻷول من %s
+f77058b5	%u pages   one in two seconds	%u صفحة   واحد كل ثانيتين
+8ec0d5ba	%u sec	%u ثانية
+f1acc2be	+0.1 s	+0.1 s
+e37afe84	+0.5 s R	+0.5 s R
+c09ec7f0	+10s	+10s
+dc81dea8	-0.1 s	-0.1 s
+c620b4f6	-10s	-10s
+3cd21a2f	0.1 s earlier	قبل 0.1 ثانية
+8765bfbd	0.1 s later	بعد 0.1 ثانية
+d2386f93	0.5 s earlier	قبل 0.5 ثانية
+e4172951	0.5 s later	بعد 0.5 ثانية
+3c24a12a	1 Keys: %s	1 نغمة: %s
+6db5d69f	1 missed call	1 مكالمة فائتة
+4430d8c0	1 note	1 مذكرة
+e8e58c55	1 song	أغنية 1
+da481aa9	1-7 notes	1-7 نغمات
+6f0e2fa5	1.44 MB, 2 × 80 tracks	1.44 MB، 2 × 80 مسارا
+b0abdae9	116 Speaking clock	116 الساعة الناطقة
+376a9db3	12 cm wide, 1.2 mm thick	عرض 12 سم، سمك 1.2 مم
+202ca912	15m	15m
+322cc568	15s	15s
+32148185	16 notes wait to be saved	16 مذكرة تنتظر الحفظ
+60eb96e3	1m	1m
+f7bcf0bd	200 at most	200 كحد أقصى
+60f252a8	2m	2m
+41d176ef	3 MP3s, 128k	3 MP3، 128 ألف
+90516be7	3 sec	3 ثوان
+8fd69a56	300 pages at most	300 صفحة كحد أقصى
+50ae6a57	300 turns a minute	300 دورة في الدقيقة
+1a4fad81	30m	30m
+044f8adf	30s	30s
+0c49d6a6	4 matches  ·  No PC reference	تطابق 4 مرات · لا مرجع من PC
+960d79c3	4.76 cm a second	4.76 سم في الثانية
+dad5c6f9	45 rpm jukebox	صندوق موسيقى 45 لفة في الدقيقة
+f15619a9	48 kHz   /   16 bit   /   gaps %u	48 kHz   /   16 bit   /   الثغرات %u
+62960e3f	48 kHz · 16 bit	48 kHz · 16 bit
+6f68aaf8	5 s to the turn	5 ثواني للدوران
+577893d6	50 laps at most	50 دورة كحد أقصى
+5431687b	60 min	60 د
+d39c4d62	60m	60m
+6339fda9	8-bit	8-bit
+0d735909	80 min	80 دقيقة
+98b9f7b8	90 min	90 د
+4763b0d0	90s PC audio	صوت PC في سنوات الـ90
+c40bf6cc	A	A
+1a2a0fc7	A / B Close	A / B إغلاق
+fe8f1570	A Add   Y Folder   X Add all	A إضافة   Y المجلد   X إضافة الكل
+0bb3e798	A Again	A مجددًا
+c34e2aa8	A Apply	A تطبيق
+c3cb1506	A Cancel	A إلغاء
+8f627074	A Change	A التغيير
+c50fcad8	A Check again	A تحقق مرة أخرى
+3f712a5a	A Connect	A  اتصال
+60d489be	A Edit cycle	A دورة التحرير
+c4cbdf22	A Go	A إذهب
+6c3752e4	A Join	A انضم
+ddd53426	A Light Left On	ضوء بقي مشتعلا
+d047017d	A Mute	A كتم
+ce077871	A On/Off   X Preset   Y Mode   B Back	A مفعّل/معطل   X المحدد مسبقا   Y الطريقة   B رجوع
+034043e4	A Open	A فتح
+9c362435	A Open    Y Find    X Menu	A فتح    Y بحث    X القائمة
+e324a22e	A Pause	A توقف
+df92767f	A Pause   L/R Browse	A إيقاف مؤقت   L/R تبديل الصور
+be0d0da8	A Pause   X Label	A توقف   X الوسم
+784b1a3c	A Pause   Y Turn over   X Label	A توقف   Y تحويل   X الوسم
+167ac5ce	A Play	A تشغيل
+884b9467	A Play    B Back	A تشغيل    B رجوع
+8c768063	A Play    B Edit search    X Menu	A تشغيل   B تعديل البحث   X قائمة
+9045a0cb	A Play    X Menu    Y Find	A تشغيل    X القائمة    Y بحث
+ad34b65f	A Play   L/R Browse	A تشغيل   L/R تبديل الصور
+dd342ec8	A Play   X Label	A تشغيل   X كتابة الغلاف الداخلي
+1a1099dc	A Play   Y Turn over   X Label	A تشغيل   Y قلب   X الغلاف الداخلي
+fbb7d940	A Play/Pause   X Restart   Y Mute	A تشغيل/توقف مؤقت   X إعادة البدء   Y كتم
+55cc7c40	A Preview	A معاينة
+fc9fd0ce	A Retry	A إعادة
+06fd7f74	A Retry   /   B Release	A إعادة المحاولة · B فصل
+1c13c99a	A Scan    X Menu	A مسح الملفات    X القائمة
+bf1f318f	A Scan    Y Find	A مسح الملفات    Y بحث
+4e0d0af8	A Select    B Back    X Reset	A انتقـي    B رجوع    X تصفير
+a0f16f0c	A Set	A تطبيق
+71ee76a8	A Start	A البداية
+821f819f	A Take out   X New   Y Bin	A أخرج   X جديد   Y السلة
+08d63f4d	A Toggle    X All on    B Back	A التبديل    X كل شيء على    B رجوع
+f4ca939e	A Unmute	A إزالة الصمت
+37e6e63f	A X Y|flip, drive, shutter	A X Y|قفل، قيادة، شاشة
+8a8838eb	A X Y|lid, disc, spin	A X Y|غطاء، قرص، دوار
+623aa60b	A X Y|next, slap it, last one	A X Y|التالي، صفعه، آخر واحد
+cb02359d	A Y X|flip, pencil, play	A Y X|قفل، قلم، لعب
+86faa64b	A Y X|turn, lid, pins	A Y X|دورة، غطاء، الدبابيس
+68bd9a6a	A Y|wind it, turn it over	A Y|لفّه , اقله
+37a86947	A as a line begins	A عندما يبدأ خط
+7f36ba4e	A blank tape	A شريط فارغ
+6b61b8de	A card with a cover	بطاقة مع غلاف
+0dfb9ee8	A console timer is in use	A توقيت اللعبة مستعمل
+1b119c54	A data cable is required	A كابل بيانات مطلوب
+173a5559	A date first is fine: 12/24 dentist	A التاريخ الأول جيد: 12/24 طبيب أسنان
+7f806641	A date, or who it is for	A التاريخ، أو الجهة التي تخصها
+6ada6f8b	A few words	بضع كلمات
+8b824592	A folded note	A مذكرة مطوية
+4b74094a	A little closer	أقرب قليلاً
+6510fd93	A month ago	قبل شهر
+d58ee45a	A note for the label	ملاحظة بشأن الوسم
+4536e680	A note from the PC	وصلت مذكرة من PC
+3a897b7f	A or tap again to open	A أو انقر مرة أخرى لفتح
+e1b10fc9	A or tap again to play	A أو انقر مرة أخرى لتشغيل
+d3dff7bd	A photo as the picture	صورة كالصورة
+8335fe33	A photo for a stamp	صورة لطابع
+cd07794f	A photo for the cover	صورة للغلاف
+aab579c7	A photo for the diary	صورة لليومية
+a5285c90	A photo for the note	صورة للمذكرة
+bad67f18	A photo to trace	صورة للتعقب
+8ef9e198	A quiet moment, no music	A لحظة هدوء، لا موسيقى
+9518f1a4	A set. Tap again at the end.	تم ضبط A · اضغط زر المقطع عند النهاية
+23016ee4	A single one	A منفردة
+8768afd5	A slow card	بطاقات ذاكرة بطيئة
+f63f1b9d	A song counts after 30 seconds	الأغنية تحسب بعد 30 ثانية
+231c21cb	A sticker from the drawer	A ملصق من الدرج
+0c66e3e4	A sticker of yours	A ملصق منك
+54bffb9e	A title for the tape	عنوان الشريط
+cd9ae103	A · Y|fold · step back	A · Y|طي · خطوة إلى الوراء
+8dd5ba3d	A#	A#
+ae51dde3	A-B	A-B
+d93c4657	A-B loop	تكرار A-B
+b8c4ba7f	A-B loop active	تكرار A-B نشط
+5c842f6b	ABC	ABC
+1fd50d13	AM	AM
+30a11f10	ARM9  ·  DSP unavailable	ARM9 · تعذر التحقق من DSP
+9dc3aa14	Add	إضافة
+f4a6ca83	Add a photo	لصق صورة
+08d8b027	Add all	إضافة الكل
+83a0f1a4	Add bookmark	أضف علامة
+d400696d	Add empty	يضاف فارغ
+90314554	Add lyrics	أضف كلمات
+3e3e186a	Add songs	إضافة أغانٍ
+cf1d1846	Add to queue	أضف إلى صف التشغيل
+d3a66531	Add to-do	أضف إلى المهام
+0806000b	Added as next track	أضيف بوصفه المسار التالي
+36880693	Added to favorites	أضيف إلى المفضلات
+421cf959	Added to queue	أضيف إلى صف التشغيل
+700560f3	Address	العنوان
+40aca9c5	Advanced 4-6   /   WPA2-AES	متقدم 4-6   /   WPA2-AES
+5a87d709	After the PC connection	يمكن الإخراج بعد فصل PC
+58fb56ef	Again	مجددًا
+1eeb6f83	Again in %d min	مرة أخرى في %d دقيقة
+0f36c784	Again in 5 minutes	مرة أخرى بعد 5 دقائق
+c221c77a	Alarm	الإنذار
+6899b8ab	Alarm off	الإنذار معطل
+21544887	Alarm on	الإنذار مفعّل
+0ab69a0c	Album	الألبوم
+b9acdd12	Album keeps relative track levels.	الألبوم يحتفظ بمستويات المسارات النسبية.
+5c7535ed	Albums	الألبومات
+1a446a3b	Align time	تعديل التوقيت
+75afe364	All	الكل
+87e2c40c	All 	الكل
+3c74f9fe	All 27 are taken	جميع الـ 27 مأخوذة
+acf37fce	All 3 starts since power-on used	جميع 3 بدء منذ الطاقة المستخدمة
+fbdd468f	All black	كلها سوداء
+14b4e30d	All different	كلها مختلفة
+2ae6a9c8	All of it inside the square	كلها داخل المربع
+e5cba2bc	All pages	جميع الصفحات
+a1fbb27a	All songs	الأغاني
+b42531a1	All the snow lies	كل الثلج يكذب
+f79a3770	All tracks	الأغاني
+d42eb409	All white	كلها بيضاء
+0cef48e2	Allow writing	السماح بالكتابة
+cb3e18fc	Already on this tape	بالفعل في هذا الشريط
+1f5359b4	Already saved	تم حفظه بالفعل
+593d926a	An end|take it over to the side	نهاية|خذها إلى الجانب
+a3677331	Analog	عقارب
+c4563d7d	Animate the theme and tab changes.	حرك الموضوع وتغيرات القسم.
+90ff850e	Animated memo	مذكرة متحركة
+eac477f5	Animated memo by %s	مذكرة متحركة من %s
+23783cc8	Another camera can read it now	كاميرا أخرى تستطيع قراءته الآن
+ad312070	Another photo	صورة أخرى
+e1e7f292	Another port   /   a data cable	ميناء آخر   /   كابل بيانات
+f94ea0ff	Answer	الرد
+13849eb0	Antenna	هوائي
+387f4caf	Antenna in	هوائي في
+52f79494	Antenna out	هوائي خارجي
+913311a6	Arcade pixels	بكسلات الأركيد
+10324237	Arrows move in the text	السهام تتحرك في النص
+c5b66239	Arrows pick letters	السهام تختار الحروف
+91fb442a	Art	غلاف
+441552f7	Artists	الفنانون
+bd9fd997	As new	كجديد
+366429ee	Assign actions for the player.	حدد أفعال الأزرار.
+38b1dca7	Audio IRQ	السمعي IRQ
+540e58f7	Audio output is busy	المخرج الصوتي مشغول
+126befb6	Auto	آلي
+4fac09ee	Auto adapts to the storage device.	التكيف الآلي مع جهاز التخزين.
+fd833f2f	Auto number	رقم السيارة
+b416d431	Auto turn	الدوران الآلي
+881a85ce	Auto · Tools	تلقائي · الأدوات
+d09ed450	Automatic retry %u of 3	إعادة محاولة آلية %u من 3
+2f0a0eee	A|middle key: TENA	A|المفتاح الأوسط: TENA
+c70bfb85	B	B
+bf4bc273	B  Edit search	B  بحث
+ba2686c2	B & W	B & W
+c5370dd8	B Back	B رجوع
+5c351e19	B Cancel	B إلغاء
+83675605	B Close	B إغلاق
+342ebdf4	B Release	B فصل
+96ba2b14	B Release. After Wi-Fi, relaunch	B فصل · بعد Wi-Fi أعد فتح التطبيق
+827f55e7	B Stop	B إيقاف
+a830bc9c	B stops	B إيقاف
+c2954bc2	Back	رجوع
+89059523	Back 5 s  Y	رجوع 5 ث  Y
+d7296bcc	Back B	رجوع B
+a5a016e4	Back in its place	عودة في مكانه
+56aa12ea	Back into its case	العودة إلى قضيتها
+58257381	Back to that song	عودة إلى تلك الأغنية
+66723fa7	Back to the theme's own	العودة إلى الموضوع الخاص
+ceda04ab	Back to the theme's own.	عودة إلى الموضوع نفسه.
+8a389e17	Backdrop	ثانيا - الخلفية
+2958a1fd	Beat bubbles: off	فقاعات الضرب: معطلة
+b2dd54e1	Beat bubbles: on	فقاعات الضرب
+1292303b	Behind the player now	تم تعيينها كخلفية
+e94dad58	Bell	جرس
+5f2154d0	Berry phone charm	(بيري)
+bfd16c5e	Bin	السلة
+c80a2a07	Bin it	خذها
+c150b74c	Birthday	عيد الميلاد
+2b043744	Black	أسود
+b3ca767e	Black dial	ساعة سوداء
+6960127e	Black paper	ورقة سوداء
+ca086d0c	Blackboard	اللوح الأسود
+223440e3	Block all keys while closed, even L/R.	عند الإغلاق تقفل كل الأزرار حتى L/R
+5a67f29b	Blow at the microphone	انفخ في الميكروفون
+01f9fab7	Blow|at the microphone	نفخ|انفخ في الميكروفون ليدور
+e9dd1fed	Blue	أزرق
+2e9c2e27	Blue taskbar	شريط المهام الأزرق
+e5a0f27e	Bookmarks	العلامات
+b3b50333	Bookmarks full	العلامات كاملة
+516318c2	Both	كلاهما
+6989c1df	Bottom drawer	أدراج أسفل
+2df3bf8e	Bouncy ball	الكرة المرتفعة
+f884324a	Brightness	السطوع
+ba924d32	Bring in	أحضره
+cc1778d7	Bring some tofu.	أحضر بعض التوفو
+0eac1f07	Browse	الملفات
+3cd8f897	Browse SD and cartridge folders.	تصفح SD وملفات الخرطوشة.
+138f40b0	Browse files	تصفح الملفات
+8df5852f	Browser	تصفح الملفات
+ccbef093	Brush	فرشاة
+c185d795	Buffer %u ms	%u مللي ثانية
+70f76efd	Buffering	التخزين الاحتياطي
+f2df36c3	Buffering the cart track	تخفيف مسار العربة
+2a368226	Button A|click; bolt: flash	زر A|نقر ؛ ثقب : ومض
+014251c6	Buttons	التحكم
+00a1d60f	Buttons|press hard or long	التحكم|ضغط قوي أو طويل
+d748cd1d	By hand	باليد
+c60bf9f2	C	C
+95da4403	C#	C#
+cc4aeb7f	CD and its case	قرص CD وعلبته
+5bd65103	CRC error	خطأ CRC
+3d1ddef4	Calc	الحساب الآلي
+57219b6d	Calculator	آلة حسابية
+9e52653f	Calendar	الجدول الزمني
+341dd0c9	Call	الدعوة
+9c1fc362	Call time	وقت المكالمة
+83916517	Calling	المكالمات
+e74c7b6e	Camera	الكاميرا
+dd982899	Can be written	يمكن كتابته
+35afca3b	Cancel	إلغاء
+9b297f01	Cancel indexing	إلغاء الفهرسة
+f8463bba	Canceled	أُلغي
+a62b09bc	Cancelled	الملغاة
+084b8088	Cannot add track.	تعذرت إضافة الأغنية
+89f66ab7	Cannot change favorites.	لا يمكن تغيير المفضلات.
+20d18665	Cannot change queue.	تعذر تغيير القائمة
+4f1dcf1b	Cannot decode video	لا يمكن فك تشفير الفيديو
+9a948872	Cannot divide by zero	لا يمكن القسمة على صفر
+7357c32b	Cannot open document.	لا يمكن فتح المستند.
+3ffc40bc	Cannot open file	لا يمكن فتح الملف
+89f37662	Cannot open folder	لا يمكن فتح المجلد
+c1a3fadb	Cannot open it now.	لا أستطيع فتحه الآن
+b6959e5f	Cannot open the folder	لا يمكن فتح المجلد
+4f8c0793	Cannot open the picture	لا يمكن فتح الصورة
+4f62e4e5	Cannot open this page	لا يمكن فتح هذه الصفحة
+9a756f84	Cannot open this picture	لا يمكن فتح هذه الصورة
+134b2aed	Cannot open video.	لا يمكن فتح الفيديو.
+1547a93d	Cannot play it	تعذر التشغيل
+493bbdd8	Cannot read language data	لا يمكن قراءة بيانات اللغة
+d76503a9	Cannot read page	لا يمكن قراءة الصفحة
+b61b32fe	Cannot read the cart track	لا يمكن قراءة مسار العربة
+27adaded	Cannot read the file	لا يمكن قراءة الملف
+18204927	Cannot read this song	لا يمكنني قراءة هذه الأغنية
+802d2781	Cannot read. L/R to skip	تعذرت القراءة · L/R صفحة أخرى
+93c7ee8c	Cannot save logs.	لا يمكن حفظ السجلات.
+36e24a62	Cannot save the read test.	لا يمكن حفظ اختبار القراءة.
+c0caa9cf	Cannot save.	تعذر الحفظ
+3f0a0a43	Cannot start scan.	لا يمكن بدء المسح.
+c188d754	Cannot update card seed	لا يمكن تحديث بذرة البطاقة
+27271669	Cannot use this picture.	لا يمكنني استخدام هذه الصورة
+31b11269	Capsule machine	آلة كبسولة
+0cfd64eb	Capsule|twist the lid open	الكبسولة|افتح الغطاء
+0855387f	Card	البطاقة
+25dc0097	Card pairing missing	عدم وجود زوج من البطاقات
+1f83c6b8	Card speed	سرعة البطاقة
+61f05ef3	Card verification failed	فشل التحقق من البطاقة
+2a273ae4	Cards	البطاقات
+c15ce909	Cart files rest until released	ملفات عربة التسوق تنتظر الإفراج عنها
+95211e41	Cart files rest until then	ملفات عربة الراحة حتى ذلك الحين
+d3691e35	Cart track too large	مسار العربة كبير جداً
+508dd413	Cart track: buffered, repeats	مسار العربة: معزول، متكرر
+07efa996	Cartridge	بطاقات لعبة
+1366c7a6	Cartridge + SD	خرطوشة + SD
+78ed7582	Cartridge removed or off	أزيلت الخرطوشة أو أطفئت
+4a1711ef	Case open	القضية مفتوحة
+2b037e49	Case shut	قضية مغلقة
+713fd3d9	Cassette	كاسيت
+68fef3a7	Cat	القطة
+91107bc0	Ch.	ش.
+e5e38b98	Chalk	الطباشير
+5269149a	Change both backlights together.	تغيير كلتا الأضواء الخلفية معاً.
+74be9304	Change menus and hints.	لغة القائمة.
+37085ca4	Changes after the PC connection	يمكن التغيير بعد فصل PC
+c408ac68	Charge the flash	شحن المصابيح
+95ef539c	Charges apply.	تطبق رسوم.
+e4c7a67e	Charm: heart	القلب
+a786e5a0	Charm: none	السحر: لا شيء
+87fa9242	Charm: star	النجم
+592c8de7	Check	تحقق
+bc229c8f	Check PC listener and firewall	تحقق من مستمع الحاسوب والجدار الناري
+9722e9b2	Check box	المربع المحدد
+569c4fa2	Check comic or use DSPG.	تحقق من الكتاب المصور أو حوله إلى DSPG
+5b8d6a5a	Check encoding or memory.	تحقق من الترميز أو الذاكرة.
+62fd4ff2	Check file name	اسم الملف
+ecee49c6	Check format or encoding.	تحقق من الشكل أو الترميز.
+665857df	Check picture or use DSPG.	تحقق من الصورة أو استخدم DSPG.
+8b2a337d	Check the card on a PC	تحقق من البطاقة على حاسوب شخصي
+89c12f8d	Check the card on the PC	تحقق من البطاقة على الحاسوب
+89a4c0c2	Check the list and the file.	تحقق من القائمة والملف
+c3da306d	Check the saved file on PC	تحقق من الملف المحفوظ على الحاسوب
+d320c97c	Check the theme files.	تحقق من ملفات الموضوع.
+39ebf0ce	Check wireless settings	تحقق من الإعدادات اللاسلكية
+74d5a515	Checking PC certificate	التحقق من شهادة الحاسوب الشخصي
+aadcb615	Checking card	بطاقات الدفع
+57605fef	Checking for changes	التحقق من التغييرات
+9208cb98	Cherry	الكرز
+1ea6d796	Children's Day	يوم الطفل
+73c66160	Choose	انتقـي
+4fe7ebbc	Choose Steady if the sound breaks up	اختار مستقر إذا كان الصوت يتقطع
+7dbf917d	Choose a picture	اختار صورة
+eeb9f946	Choose a picture of a code	اختار صورة لرمز
+14975c1e	Choose a saved network	اختار شبكة محفوظة
+a7ad74c8	Choose a track in Files	اختر أغنية من الملفات
+31a4ecb1	Choose a track to build a queue.	اختار مسار لبناء صف.
+cc7b83b7	Choose a tune	اختار نغمة
+cbd80f78	Choose drive	اختيار التخزين
+97bf807a	Choose drive  ▶	اختيار التخزين  ▶
+f1c20b64	Choose one	اختار واحدة
+91d34b64	Choose several	اختار عدة
+b3cbc028	Choose switches	اختار المفاتيح
+e73ca569	Choose which views to cycle with Y.	اختار الرؤى التي تدور مع Y.
+bd3243be	Choose with left and right	اختار مع اليسار واليمين
+a9bd7d9b	Christmas	عيد الميلاد
+812746a9	Circle	دائرة
+04a57fc2	Clear	إفراغ
+1dde574e	Clear A-B	مسح A-B
+797a9445	Clear all	إزالة كلها
+58d69dc7	Clear all times	إزالة جميع الأوقات
+2c968dae	Clear done	إزالة المنجز
+d7b9c72b	Clear it	أزيله
+04b4828b	Clear layer	طبقة نظيفة
+3b6534c6	Clear the decorations	إزالة الزخرفة
+68e77ddd	Clear the times of all lines?	هل أزالت أوقات كل الخطوط؟
+e96a56ab	Clear this time	إخلاء هذه المرة
+6a22af72	Clear writing	كتابة واضحة
+49428aa4	Click wheel	عجلة نقر
+bbf85ae1	Click, %d teeth to go	%d أسنان متبقية
+cd86acc3	Close	إغلاق
+40414025	Close the document or video	إغلاق الوثيقة أو الفيديو
+39e5bd34	Close without saving?	أغلق بدون حفظ؟
+79d12c97	Clouds	السحب
+2ecca61d	Colour	اللون
+c2061642	Colours: rainbow	الألوان: قوس قزح
+a1b7945d	Colours: the song's cover	الألوان: غلاف الأغنية
+39bb4191	Comb|run along the teeth	مشط|تسير على طول الأسنان
+7fc0ad62	Comic	كوميدي
+c1bf0f5c	Company	شركة
+c45a945b	Compare one file, or time the card.	مقارنة ملف واحد، أو وقت البطاقة.
+628ea1a2	Complete	كاملة
+3d2c12b6	Connected to PC	موصولة بالحاسوب الشخصي
+209b9da7	Connected to the PC	موصولة بالحاسوب الشخصي
+544be6d5	Connecting to PC	الاتصال بالحاسوب الشخصي
+050913a9	Connection ended	انتهى الاتصال
+f728d840	Constitution Day	يوم الدستور
+73ac94c3	Contact	جهة اتصال
+871f67c3	Contents	المحتويات
+ab43d664	Continue	متابعة
+bf6b71aa	Controls PC playback and volume	تحكم في التشغيل وصوت PC
+76cb1274	Controls the PC. Songs need the PC app	يسيطر على الحاسوب الأغاني تحتاج إلى تطبيق الحاسوب
+5381c91e	Convert on PC	تحويل على الحاسوب الشخصي
+4b73ecd1	Convert to DSPG on PC.	تحويل إلى DSPG على الحاسوب الشخصي.
+dce5543e	Convert to MD on PC.	تحويل إلى MD على الحاسوب.
+d98b7ab9	Convert video on PC.	تحويل الفيديو على الحاسوب.
+8dc21305	Copied	نُسخ
+2c423e76	Copied: %d	النسخ: %d
+658f3664	Copy	نسخ
+69b2a2a1	Copy and send	نسخ وإرسال
+455e16e6	Copy, send	نسخة، إرسال
+14803181	Could not add it	لم أستطع إضافته
+a6fb25ba	Could not change it	لم أستطع تغييره
+f2dd3eab	Could not join access point	لا يمكن الانضمام إلى نقطة الوصول
+a766429d	Could not move it.	لم أستطع تحريكه
+e1e12e03	Could not play	تعذر التشغيل
+a776887d	Could not read the draft	لم يستطع قراءة المشروع
+e9946cad	Could not read this tape	لا يمكن قراءة هذا الشريط
+05631be8	Could not save	لم يتسن حفظ
+62015a5c	Could not save the screens.	تعذر حفظ الشاشة
+f5ec06cb	Counting: off	عد مرات التشغيل متوقف
+ca6a1527	Counting: on	عد مرات التشغيل مفعل
+63047220	Cover	الغلاف
+00e5ede5	Cover art	فن الغلاف
+1a5d5c4a	Cover: %s	الغلاف: %s
+32fff8a9	Covers	الغلاف
+7335a69f	Crank|the tune follows the hand	كرنك|النغمة تتبع اليد
+b2414c57	Crayon	قلم رصاص
+cd381515	Creaking, it gives way	تشقق، انه يعطي الطريق
+824699f5	Cream	عاجي
+09843980	Created by	من إعداد
+0ddb8d68	Credits Room	قاعة الشكر
+44a43a82	Cross · X|choose, press a key	الصليب · X|اختار، اضغط على مفتاح
+bd25c6af	Current theme    %s	السمة    %s
+9525b78e	Custom	مخصص
+58e25863	Cut	قطع
+bb1e285a	Cut from a photo	مقطع من صورة
+cd8fa493	Cut out	قطع
+7530c0ce	Cycle through the enabled views.	تتعاقب الشاشات المفعلة فقط أثناء التشغيل
+c10bf213	D	D
+15ce4190	D#	D#
+cdbb8dbb	D-pad Move    A Apply    B Cancel	الأسهم تحريك   A تطبيق   B إلغاء
+ab94f52c	D-pad selects and adjusts. B returns.	الأسهم للتنقل والضبط · B رجوع
+73dce01b	DSpico not responding	DSpico لا يستجيب
+bc817fd9	Daisy	(ديزي)
+45570065	Dark	الظلام
+3f5279c5	Data	بيانات
+3b527379	Date	التاريخ
+ddd92645	Date and song	التاريخ والأغنية
+4ac0fa9d	Date or name	التاريخ أو الاسم
+34046a44	Date, song, photo	تاريخ، أغنية، صورة
+a5cb7279	Date:	التاريخ:
+5d72fcaa	Days	أيام
+a31b2d6f	Decode	فك التشفير
+18ce2786	Decorate	تزيين
+19dc307e	Default	افتراضي
+345e8eea	Del	تحذف
+20cc7478	Delay	التأخير
+5797ea6a	Delete	حذف
+6f42fcbe	Delete for good	حذف نهائي
+8adfbb71	Delete this file?	حذف ملف هذه الأغنية؟
+f225740a	Deleted	حذفت
+3b860451	Deleted: %d	حذفت: %d
+f1e2a3d8	Desk	مكتب
+0ec24245	Details	التفاصيل
+bdcbb413	Device	الجهاز
+e9a81397	Diagnostics	التشخيص
+d805512c	Diary	يوميات
+bedd669b	Digital	ساعة
+eb653212	Dinner is ready.	العشاء جاهز
+1e706c21	Discard	التخلي
+004b6533	Discard the unsaved tune?	هل ترفض النغمة غير المحفوظة؟
+a270314d	Disconnecting	الانفصال
+c13adc05	Disc|turn to wind, its hub frees it	القرص|تحول إلى الرياح، محورها يحررها
+5a05d9b5	Display	الشاشة
+f843faf4	Document	الوثيقة
+8dd31791	Done	تم
+4c1d19bd	Dots 25%	قلم منقط 25%
+8d35b8a1	Dots 50%	قلم منقط 50%
+8e464c28	Double	مزدوجة
+ffcdf535	Double it	مضاعفة
+affac210	Double or clear	مزدوجة أو واضحة
+a4995035	Down	أسفل
+2a2f4868	Drag it out	أخرجها
+0f6d1e33	Draw	رسم
+3d466534	Draw a line around it	رسم خط حولها
+95910799	Draw on lower	السحب من الرصيد الأدنى
+09238020	Draw on upper	رسم على العلوي
+02e1ec30	Drawer	الدرج
+4949cab8	Drawer X	الدرج X
+4c6e809b	Drawer tools	أدوات أدراج
+75394665	Drawing	رسم
+4a047209	Drawing on the lower layer	السحب من الطبقة السفلى
+205b2b64	Drawing on the upper layer	الرسم على الطبقة العليا
+5ba0f0e1	Drawn without a song	رسمت بدون أغنية
+108524ac	Drop	انخفاض
+efbba12f	Drop the word times	أسقط الكلمة مرات
+c00bf080	E	E
+8fde6be2	E-book	كتاب إلكتروني
+42c8eff6	END, END!	انتهى، انتهى!
+23cc1903	EQ	EQ
+6046417e	EQ off	EQ معطل
+fab72bc4	EQ on	EQ مفعّل
+c50cd8bb	Earlier	سابقا
+c2c76cb1	Edit	تعديل
+24aa6281	Edit X	تعديل X
+3198e66a	Edit buttons  ▶	إعدادات الأزرار  ▶
+bef0d662	Edit queue	تحرير الصف
+6325e5e4	Edit text	تحرير النص
+6e0b855b	Edit this line	تعديل هذا السطر
+739e2c14	Eight at most	ثمانية كحد أقصى
+339b905f	Eject it	أخرجه
+a0f62cba	Electric blue	أزرق كهربائي
+43352167	Email	البريد
+773827e0	Emergency numbers	أرقام الطوارئ
+d1571f8e	Empty	فارغ
+5fa5633c	Empty for a pause	فارغ للتوقف
+cf93764a	End	النهاية
+d0bdad94	End B	فصل B
+75fa6c9c	End the PC connection first	افصل PC قبل القياس
+20078669	End the preview	إنهاء الاستعراض
+7ffe8cb9	Ends with the PC connection.	متاح بعد فصل PC
+aff863ad	Enter	أدخل
+524abbbe	Enter PC address	أدخل عنوان الحاسوب
+c9c960fe	Enter a local PC address	أدخل عنوان حاسوب محلي
+111014e2	Enterprise	المؤسسة
+0e3c6075	Erase	حذف
+700b2b05	Eraser	مسحوق
+d02b533f	Event	حدث
+4050f67c	Every year: off	كل سنة: لا ينطبق
+5a0e3a0a	Every year: on	كل سنة
+c30bf539	F	F
+25d2d7ee	F#	F#
+1550acf5	Faded	متلاشي
+853ab7cf	Fast	سريع
+616156cf	Fast enough for 24-bit music and video	سرعة كافية للموسيقى والفيديو 24 بت
+96ba2041	Fast enough for music	سريع بما فيه الكفاية للموسيقى
+46c8243a	Fastest way out	أسرع طريق للخروج
+7c6c19ed	Favorite	المفضلة
+6fcec5a4	Favorite +/-	المفضلة +/-
+7c2c53ba	Favorites	المفضلة
+2b183663	File	الملف
+e71d1b30	Files	الملفات
+49c8b101	Files & remote control	التحكم عن بعد
+4d3364d7	Files menu	قائمة الملفات
+32184168	Fill	ملء
+c9f59afd	Fill the picture	ملء الصورة
+331842fb	Film	فيلم
+7e48eaca	Film camera	آلة تصوير فيلمية
+3e1cd17a	Find	بحث
+8bcff7e6	Find "%s"	ابحث عن "%s
+7d4b34d5	Find Y	بحث Y
+ce184d4b	Find in the drawer	ابحث في الدرج
+bdc60a15	Find music	ابحث عن الموسيقى
+e08dc2c1	Finder Y|to the eye	فاينر Y|إلى العين
+48eef07a	Finding music  ·  B Cancel	البحث عن أغان قابلة للتشغيل · B إلغاء
+3834d1a2	Finding saved WPA2 networks	إيجاد شبكات WPA2 المحفوظة
+cf42acd0	Finding the position	إيجاد الوضع
+560c1b62	Finding your PC	إيجاد حاسوبك الشخصي
+396b29de	Fine for MP3, FLAC may skip	جيد ل MP3، FLAC قد تتخطى
+e4b958bc	Finger	إصبع
+b96d582c	Finger gives you larger targets.	الأصبع يعطيك أهداف أكبر
+89f72088	Finish scanning or indexing first	أنجز المسح أو الفهرسة أولا
+bf9d5f84	Finish this one first	أنتهي من هذا أولاً
+6024cb99	First line	السطر الأول
+3af62ed8	Five gonggi stones	خمسة أحجار غونغجي
+c9e9d98a	Flash is charging	الفلاش يقوم بالشحن
+ac2a8ce2	Flash is off	اللمبة مطفأة
+491ecbc8	Flash off	إطفاء الوميض
+672afcf2	Flash ready	جاهز
+3b036886	Flip	قلب
+5eccac5e	Flip and clear	قلّب وتطهير
+31e1db2b	Flipbook	دفتر متحرك
+bda48aa7	Floor: %s	الطابق: %s
+fcb67a38	Floppy disk	قرص مرن
+e5b18593	Fold it	طيها
+06357afd	Folder	المجلد
+66edb98e	Folder cover	غلاف الملف
+5a0120ba	Folder cover, photo	غﻻف مجلد، صورة فوتوغرافية
+542fed8a	Folders	المجلدات
+44b9baa2	Folding phone	هاتف قابل للطي
+68a32cf9	Fonts	الخطوط
+11cb80d5	Foot X|its other tune	قدم X|نغمة أخرى
+19cd1dd3	Forbid writing	حظر الكتابة
+4ae4fc76	Force play	تشغيل قسري
+3c380724	Force play   ◀▶ Seek   B Files	تشغيل قسري   ◀▶ تنقل   B قائمة
+fb85ccdf	Force play · No audio   B Files	تشغيل قسري بلا صوت   B قائمة
+d3ab9c75	Found %u songs	وجدت %u أغنية
+7a04cf88	Found it	وجدته
+c0edf046	Foundation Day	يوم التأسيس
+af9641c5	Four	أربع
+da421e80	Four of them	أربعة منهم
+5e7ac146	Frame	الإطار
+1a5607a7	Frame %d / %d	الإطار %d / %d
+2663fbe8	Fri	جمعة
+bc09cf52	Friday	الجمعة
+18743595	From	المصدر
+cbce790f	From a note or file	من مذكرة أو ملف
+832351f8	From before	من قبل
+1219df05	From start	من البداية
+2a76488b	From the PC	من الحاسوب الشخصي
+4da48f76	From the PC · %u:%02u	من الحاسوب الشخصي · %u:%02u
+c236898c	From the PC · %u:%02u:%02u	من الحاسوب الشخصي · %u:%02u:%02u
+37e190ac	From the card	من البطاقة
+2e77457f	From the drawer	من الدرج
+deec840e	From the start	من البداية
+330ab658	From today	اعتبارا من اليوم
+7fa5ff5c	Full	كامل
+c20bf3a6	G	G
+fdd05a5f	G#	G#
+b8966714	Gaps	الثغرات
+7038ca8a	Gaps %u	الثغرات %u
+be974b8f	Gel	هيا
+65d70ee9	Genres	الأنواع
+db8da720	Get it	خذها
+b9bb1c87	Getting an IP address	الحصول على عنوان IP
+a8a69bd1	Glass keys	مفاتيح زجاجية
+2e7e4f44	Glass marble	رخام زجاجي
+080eb1f6	Glitter	لامع
+b68d20dc	Go on	واصلي
+d9b9e9e0	Go on %u:%02u	واصلي %u:%02u
+ca7f9c70	Go on without	واصلي بدوني
+b74eb9b0	Go to	اذهب إلى
+52243e14	Go to folder	فتح المجلد
+787b9108	Goes into the drawer after the connection	يوضع في الدرج بعد قطع الاتصال
+68011d3c	Going in	أنا أدخل
+9f8ef6ce	Gone	ذهبت
+5dc8029f	Green LCD MiniDisc	MD بشاشة LCD خضراء
+2fb366b1	Grid	الشبكة
+e905aea0	Grid off	إزالة الشبكة
+2a53471e	Grid on	الشبكة على
+3a61baf5	Grooves 1.6 µm apart	الشقوق 1.6 ميكرومتر
+44e67b40	Hand	يدوي
+3d9fcefb	Handle|one full turn	التعامل|دورة كاملة
+29b02b2e	Hang up	أغلقي
+c25f7e72	Hangul Day	يوم الهانغول
+ed662bc1	Hangul document	مستند هانغل
+bcaf64ca	Having a closer look	النظر عن كثب
+7e77b654	Headroom	Headroom
+b6e00083	Heart	القلب
+d2a179d0	Hearts	القلوب
+b421d99c	Hello?	مرحباً؟
+9b181d80	Here and there	هنا وهناك
+9e13a743	Hidden network	شبكة خفية
+52b09edc	Hide lower	إخفاء أسفل
+cd577cde	Hide password	إخف كلمة المرور
+8aa77c8c	Hide the tips	إخفي الإرشادات
+ba68f196	Hide tools	إخفاء الأدوات
+969de901	Hide upper	إخفاء أعلى
+361987ac	High quality	نوعية عالية
+e9d11bd6	Hold # to unlock	اضغط # لفتح القفل
+1ec1d682	Hold A and move to draw	امسك A وتحرك للرسم
+36b6d860	Hold B|put it down	توقف B|ضعه أسفل
+5fef8fce	Hold L and use the D-pad to select	اضغط مطولا على L واختر بالأسهم
+52f50eae	Home	البيت
+52b276f8	Hope you’ll keep listening :)	واصلوا الاستماع :)
+6331a486	How to touch it	كيف تلمسه
+6cbb2391	Hub|turn it round and round	المحور|دعها تدور و تدور
+45aa17b3	Idle	خمول
+0d91e86c	Idle plays only when music is stopped.	الاستعداد يعمل فقط عند توقف الموسيقى
+b4c64ccc	In %d d %d h	خلال %d يوماً و%d ساعة
+14db0469	In %d day	في %d يوما
+eec774ee	In %d days	في %d يوما
+fb7c9e64	In %d h %d min	في %d ساعة و%d دقيقة
+0243d6cb	In %d min	في %d دقيقة
+5c724dd9	In a folder, Y changes the view.	في مجلد، يغير Y الرؤية.
+96edd2b9	In a row	على التوالي
+a9453962	In the drawer	في الدرج
+4773e11d	In use	مستعملة
+b8adfdd9	Included	مشمولة
+6927a8fb	Incoming call	مكالمة واردة
+117eb265	Independence Day	يوم الاستقلال
+4c1a45b1	Index failed. Standard seek active.	فشل الفهرس. البحث العادي نشط.
+70919b34	Index for seek	فهرس البحث
+ad43cc0a	Indexed	مفهرسة
+826c9daf	Indexing unavailable now.	الفهرسة غير متاحة الآن.
+8fe1e625	Info	بيانات
+7e9b6ec7	Inner	داخلية
+20e6562e	Inner camera	كاميرا داخلية
+9f93e11b	Input	التحكم
+0f317948	Insert	يدرج
+008cd99d	Internal SD music still plays	الموسيقى الداخلية SD لا تزال تعمل
+a7a882da	Internal SD queue as it plays	صف SD الداخلي أثناء التشغيل
+6a49e701	Into the bin	في سلة المهملات
+33891347	Into the drawer: %s	في الدرج: %s
+1fcc7240	Into the drive	في السيارة
+76940c4b	Invalid page file.	ملف الصفحة غير صحيح.
+5edc2051	It has only one side	انه له جانب واحد فقط
+1be8ee3a	It is behind the player now.	تم تعيينها كخلفية لشاشة التشغيل
+6a03a543	It is with the drawer's photos	إنها مع صور الدرج
+62d9a629	It lies behind the flap	إنها خلف النافذة
+aeed118b	It opens after the PC connection	تفتح المذكرة بعد فصل PC
+7608e982	It takes two pages	يستغرق صفحتين
+e5ab410e	It will ring	انه سوف يرن
+a61732cf	It will vibrate	سوف يهتز
+ebe7a280	Its file is damaged	ملفه متلف
+19469782	Its file is from another version	ملفه من نسخة أخرى
+64174a4b	Its file is missing	ملفه مفقود
+c0cfb680	Its name	اسمها
+7784edd0	Its note is gone	المذكرة ذهبت
+4e097412	Its song	أغنيتها
+f2758f8e	Jewel ring	خاتم مجوهرات
+ecfa8256	Jingle Bells (1857)	جينغل بيلز (1857)
+42d9307c	Job	وظيفة
+fdfbb6f0	Join the same private LAN	اتصل بنفس الشبكة الخاصة مثل PC
+6220908d	Joining access point	نقطة دخول متصلة
+48a275db	Just close	فقط أغلق
+21eea81f	KO	KO
+50e33dfd	Karaoke	كاريوكي
+555cbe68	Keep	إبقاء
+bbd9bc34	Keep at least one view on.	إبقي على رأي واحد على الأقل.
+475a0f06	Keep drawing	واصل الرسم
+a987c2f5	Keep it	إنقذها
+35b90956	Keep it on, with the volume up	إبقيه على، مع الصوت أعلى
+feec69b5	Keep listening	استمري بالإستماع
+870ddd43	Keep the cable in until done	إبقي الكابل حتى الانتهاء
+97dd60d8	Keep the original too	احتفظ بالأصلي أيضاً
+e8c7a850	Keep writing	إستمر بالكتابة
+4352a42f	Kept for the next time	احتفظ بها للمرة القادمة
+595bc56c	Kept in the drawer	احتفظت في الدرج
+2799d369	Kept in the stamp box	محفوظة في صندوق الطوابع
+074f1a9e	Key ring	حلقة مفاتيح
+5572c854	Key tone	نغمة
+72401941	Keys locked	مقفل
+4e2f7aae	Keys unlocked	مفتوح
+e5c17bd7	Keys: %s	نغمة: %s
+57448d2a	Keys: full	لوحة المفاتيح (45)
+8cc8496d	Keys: phone	لوحة المفاتيح (12)
+70ac6a58	Keys: phone pad	لوحة المفاتيح (12)
+009cf274	Keys|a sound at every depth	مفاتيح|صوت في كل عمق
+03df49d2	Keys|tap or hold	مفاتيح|النقر أو الإبقاء
+17db4a79	Kraft	بني
+f2769c25	L + and R + mean hold for 0.5 sec.	L + وR + متوسط الاحتفاظ لمدة 0.5 ثانية
+7121a0e8	L -0.5 s	L -0.5 s
+87359dfc	L Prev	L السابق
+711141db	L/R Browse   Drag after zoom	L/R تبديل الصور   اسحب بعد التكبير
+a33d17cd	L/R Pages   Drag after zoom	L/R الصفحات   سحب بعد التقريب
+16160e5b	L/R Previous / Next	L/R السابقة / التالية
+61b50c85	L/R skip   /   START play or pause	L/R السابق والتالي · START تشغيل/إيقاف مؤقت
+9eccf29d	Label	الوسم
+1abd4bdb	Label|tap it for a note	الوسم|انقر عليها لإنشاء ملاحظة
+90950f6c	Labour Day	عيد العمال
+54b01559	Laid beside the machine	وضعت بجانب الآلة
+9a73db9b	Language	اللغة
+b6eb148a	Lap	أكتوبر
+a55538df	Lap %d	صفحة %d
+3b16f474	Laps are written here	الدورات مكتوبة هنا
+711e8fe4	Large videos may stutter	قد تتعطل الفيديوهات الكبيرة
+64cb88d2	Larger	أكبر
+f557b1a6	Last 64 tracks played	آخر 64 مقطوعة مسجلة
+e4d1270b	Last: %s	آخر: %s
+f7f62b49	Later	لاحقا
+655116eb	Lay down	استلقي
+c4befc32	Layer %d/2	الطبقة %d/2
+bc7fe97f	Layers	الطبقات
+bebd8872	Layers and photo	الطبقات والصور
+92af1ae5	Layers, photo	طبقات، صور فوتوغرافية
+3fe1dab2	Least sound ready	صوت جاهز على الأقل
+a95b27a0	Leave a message	اترك رسالة
+2b5c2684	Leave empty for auto name	اتركه فارغا للإسم الآلي
+fb3e2fed	Leave it	اتركه
+4034eed1	Leave one on to keep a single view.	فعل شاشة واحدة لتبقى ثابتة
+0dd32fba	Leave room for signal peaks.	تترك مساحة لقمم الإشارة.
+e7df26fc	Leave the first page while a song plays	ترك الصفحة الأولى أثناء تشغيل الأغنية
+a48c401c	Leave the music on for the card speed.	اترك الموسيقى تعمل لسرعة البطاقة
+432d7c62	Leave them	اتركهم
+49f46e5c	Leave without	إجازة بدون أجر
+ad94ade2	Leave without saving	إجازة بدون مدخرات
+2ef713a1	Left hand	اليسرى
+9b6c3df9	Left/right · Up/down · L/R 10	اليسار/اليمين · زيادة/نقصان · L/R 10
+1b9d20f9	Length: %d steps	الطول: %d خطوة
+9015b095	Length: %d steps now	الطول: %d خطوة الآن
+5ebb132f	Let it ring	دعه يرقص
+d688bb3a	Liberation Day	يوم التحرير
+a8532270	Library	المكتبة
+a0398cd9	Library / Playlists / %s	المكتبة / القوائم / %s
+ee6063e2	Library full at %u tracks.	المكتبة مليئة بـ %u مسارا
+e9ea49e9	Library is empty	المكتبة فارغة
+8c1b5c97	Library menu	قائمة المكتبة
+858e11cf	Library updated	استكمال المكتبة
+92d75426	Lid	العضو
+12b6047d	Lid lock	قفل الغطاء
+db178ffe	Lid|lift its right side	العضو|يرفع جانبه الأيمن
+8ad2f8cf	Light	الضوء
+0824ee02	Light off	إطفاء الشاشة
+38ccafe8	Light on	الضوء على
+f65d7c84	Lighter	مطفأة
+9808f547	Line	خط
+7919e619	Lined	مبطنة
+8d2937a1	List	قائمة
+d551eade	List available storage devices.	قائمة أجهزة التخزين المتاحة.
+8cec5755	Loading lyrics	تحميل الكلمات
+71b42d62	Lock	أزرار قفل
+406a5eb3	Locked	مقفلة
+70b9c49e	Locked  ·  Hold SELECT 1s to unlock	مقفل · اضغط SELECT لمدة 1 ث للفتح
+4a2c7862	Locked  ·  Tap to wake	مقفل · المس للعودة
+7c6c5346	Long distance	المسافات الطويلة
+7a2023a0	Look at it	انظري إليها
+21ba5950	Look at the last one	انظري إلى الأخير
+2f715c1a	Looking	أبحث
+0415e00f	Looking %d	البحث %d
+26e675b6	Looking for music: %u	البحث عن الموسيقى: %u
+6095fd8b	Loop	حلقة
+e5e71668	Loop all	تكرار الكل
+d11dab67	Loop cleared	تم إزالة الحلقة
+e3570fdb	Loop one	تكرار 1
+a810fbcd	Low %u    Late IRQ %u    Clip %lu	منخفض %u    متأخر IRQ %u    المقطع %lu
+69eb0584	Lower brightness saves power.	شاشات خافتة توفير الطاقة.
+daf1e183	Lower it	أخفضه
+337da0e1	Lying-screen phone	هاتف بشاشة مسطحة
+9e1f0405	Lyrics	كلمات
+c80bfd18	M	M
+3d5db2ee	Make a ringtone	صنع نغمة رنين
+a310424e	Make it 60 min	جعله 60 دقيقة
+2bc2c69d	Make it 90 min	جعله 90 دقيقة
+7e81f3d6	Make it a CD	تحويل إلى CD
+3f97a2c1	Make it a tape	جعله شريط
+42bc8f1d	Making the GIF	صنع المنتدى البيئي العالمي
+a5536eb7	Marker	علامة
+c7d3cfc0	Match levels with ReplayGain tags.	تطابق المستويات مع علامات ReplayGain.
+7d13d32d	Matte hi-fi	الصوت العالي الجودة
+a36ea663	Max ms	الحد الأقصى
+06c84f63	Memo	ملاحظة
+fc0a9a2b	Memo sent	مذكرة أرسلت
+22caef41	Memorial Day	يوم الذكرى
+00c6075a	Menu	القائمة
+23bda662	Menu X	القائمة X
+3191a182	Merge both	دمج الاثنين
+7749d228	Merge the photo	دمج الصورة
+ae0ed984	Message	رسالة
+e0a79fec	Mic unavailable. Try Record again.	تعذر توصيل الميكروفون · أعد التسجيل
+80d4cd68	Microphone off	تم إطفاء الميكروفون
+43ff0330	Microphone: dull	حساسية منخفضة
+4e110740	Microphone: keen	حساسية عالية
+ba6ea054	Microphone: normal	حساسية عادية
+2702a628	Microphone: off	الميكروفون: مطفأ
+9a1aa389	Min %u ms	%u مللي ثانية كحد أدنى
+f2281abf	Min --	أنا
+1d247ee2	Mirror	المرآة
+3c945c01	Mix	خلط
+7e8d07f3	Mix 	عشوائي
+dcb3a0b0	Mix off	عشوائي لا
+bab1178e	Mix on	عشوائي نعم
+ff5f8dbb	Mix songs	مجموعة أغان
+cb992a70	Mixing desk	جهاز مزج
+177ec731	Mixtape	شريط مزيج
+3e93ace6	Mixtapes	أشرطة مزيج
+3e0ba797	Mobile	المتنقلة
+534e7732	Mode	الطريقة
+4ea382e1	Mon	اثنين
+3a56e759	Monday	الاثنين
+d2cc604e	More (%d/%d)	أكثر (%d/%d)
+cc37c914	More than 12 digits	أكثر من 12 رقما
+aad07647	Motion	الحركة
+7f2c2a34	Move	تحرك
+1f9f281c	Move all lines	تحرك جميع الخطوط
+818d5d17	Move back	تحرك إلى الخلف
+29b622dc	Move it with the D-pad, A puts it	حرك بالأسهم والصق بزر A
+d04f8085	Move on	تحركوا
+8028df8e	Move to next	انتقل إلى التالي
+35ca7347	Move to side A	انتقل إلى الجانب A
+36ca74da	Move to side B	انتقل إلى الجانب B
+4f1c4f4b	Move to the bin	نقل إلى سلة المهملات
+84c6720f	Move with the line	تحرك مع الخط
+befeb2f6	Move ▶	تحرك ▶
+c9f6bd12	Moved to next	نُقلت إلى التالية
+3432ac13	Moved to side A	نقلت إلى الجانب A
+3532ada6	Moved to side B	نقلت إلى الجانب B
+6974a567	Moved to the bin	نقلت إلى سلة المهملات
+c34f063e	Moved to the drawer's bin.	انتقلت إلى سلة الأدراج
+584a1d74	Music	موسيقى
+283dc6d5	Music box	صندوق موسيقي
+73ae9c88	Music keeps playing	يستمر تشغيل الموسيقى
+c1e09952	Music keeps playing.	يستمر تشغيل الموسيقى
+50a4f8e7	Music library	المكتبة
+b5ceb0df	Music may skip on this card	الموسيقى يمكن أن تتخطى على هذه البطاقة
+61f4e894	Music output stays unchanged.	تبقى جودة الصوت ومستواه كما هما
+bbbc5f3f	Music pauses while transferring	توقف الموسيقى أثناء النقل
+6cabc441	Music tiles	ألواح موسيقية
+88fbd4bb	Music waits where it stopped	الموسيقى تنتظر حيث توقفت
+3f609f74	Mute	كتم
+7ddaae25	Mute / unmute	كتم الصوت
+0237c7c7	Mute A	كتم A
+d51a6630	Muted	الصوت مكتوم
+99e01bb0	My games	ألعابي
+0fe07306	Name	الاسم
+f69da080	Neon waveform	شكل موجة النيون
+8b242db1	New	جديد
+b11d900a	New Year's Day	يوم السنة الجديدة
+05930b95	New flipbook	دفتر متحرك جديد
+788c7123	New note	مذكرة جديدة
+ea6b15f8	New page	صفحة جديدة
+414394dd	New photo	صورة جديدة
+5b36e65b	New picture	صورة جديدة
+ad92b88e	New recording	تسجيل جديد
+381953b3	New tape	شريط جديد
+c9be52fd	New tune	نغمة جديدة
+70067b95	New without saving	التقط من جديد دون حفظ
+3555f04a	Newer	أحدث
+dce2da08	Next	التالية
+1b15eb62	Next line	السطر التالي
+cab7c8b6	Next tune	النغمة التالية
+e26b93fa	Next ▶	التالية ▶
+8c9a1101	Night	ليلي
+99e85715	No IPv4 address	لا عنوان IPv4
+79afcd22	No answer.	لا إجابة.
+5e5f47ad	No camera (%d-%X)	لا كاميرا (%d-%X)
+5b399bd7	No card to write to.	لا توجد بطاقة للحفظ
+a03aa663	No code found	لا يوجد رمز
+7abbaece	No data	ﻻ توجد بيانات
+7ebbb51a	No date	بلا تاريخ
+470ebe1b	No days yet	لا يوجد أيام بعد
+d05ccc39	No draft: too many are left	تعذر الحفظ المؤقت لكثرة العناصر المتبقية
+50e12a53	No favorites	المفضلة فارغة
+23af0de6	No history	لا يوجد سجل تشغيل
+48e943fa	No items	فارغ
+9304c2b6	No line has a time yet	لا يوجد خط له وقت بعد
+fe6bb08c	No longer counting	لم يعد يحسب
+769720d4	No loop	التكرار متوقف
+640e2b6a	No lyrics	لا توجد كلمات
+59cac116	No lyrics for this song yet	لا يوجد كلمات لهذه الأغنية بعد
+d29421ef	No matches	لا نتائج
+37c35c43	No memory for the microphone	الذاكرة لا تكفي للميكروفون
+7470051e	No memory for the toys now	لا ذاكرة للألعاب الآن
+98a0ddce	No more USB starts	لا مزيد من بدء USB
+0ec22dff	No music found yet	لا توجد أغاني بعد
+833614c1	No music was on	لم تكن هناك موسيقى
+19b5d4d8	No pictures in the drawer	لا توجد صور في الدرج
+bb92509c	No pictures in this folder	لا توجد صور في هذا المجلد
+00bbaf7e	No playable tracks.	لا توجد أغان قابلة للتشغيل
+efcd3281	No playlists	لا توجد قوائم محفوظة
+3aa2ecbc	No reply from the console	لا يوجد رد من جهاز التحكم
+6463e8a7	No result	لا توجد نتائج
+ffa17353	No room for it	لا مكان له
+f4013d7f	No room for more	لا مجال للمزيد
+127ca672	No room on side A	لا مكان على الجانب A
+117ca4df	No room on side B	لا مكان على الجانب B
+8ae6a7bd	No saved WPA2 network in range	لا توجد شبكة WPA2 محفوظة في المدى
+283f7124	No saved networks	لا توجد شبكات محفوظة
+1f1e815f	No song	لا أغنية
+37db005b	No song is playing	لا توجد أغنية تُعزف
+09e7c88b	No song with this one	لا أغنية مع هذا
+c78ee97d	No song yet	الموسيقى متوقفة مؤقتا
+885df4ba	No songs here	لا أغاني هنا
+69c5bd9e	No songs yet	لا توجد أغاني بعد
+38017498	No sound from the microphone	لا صوت من الميكروفون
+9e6d0d4b	No supported files	لا ملفات للعرض
+bc19005d	No tapes yet	لا توجد أشرطة بعد
+435957e1	No text files here and no notes	لا ملفات نصية هنا ولا ملاحظات
+2a99e06b	No track playing	لا شيء قيد التشغيل
+39cdef4a	No tracks	لا أغانٍ
+304ff7fb	None	لا شيء
+e6c7b419	None of them is on this card	لا توجد أي من هذه الأغاني على البطاقة
+58de2772	Normal	عادي
+4e7874b3	Normal quality	النوعية العادية
+a8062fa9	Not a flipbook	ليس كتاباً
+4e6387ed	Not enough memory	الذاكرة لا تكفي
+66d1107a	Not found	غير موجود
+04c65a3b	Not ready yet	غير جاهز بعد
+a1fc49de	Not scanned	لم يجر مسحها
+f5536f5e	Not while the PC plays	ليس عندما يلعب الحاسوب
+1440c15d	Note	ملاحظة
+975cdbec	Note · %s	ملاحظة · %s
+4a065f47	Note: %s	ملاحظة: %s
+9db5b440	Notebook	حاسوب محمول
+0ff01b6a	Notes	حواشي
+b50b0c00	Notes not in the drawer yet: %u	المذكرات المعلقة: %u
+36817a65	Notes put into the drawer: %u	الملاحظات المودعة في الدرج: %u
+32c90ed2	Notes still in memory: %u	الملاحظات التي لا تزال في الذاكرة: %u
+60d60190	Notes that wait for it: %u	الملاحظات المنتظرة: %u
+23edc642	Nothing copied	لا شيء مستنسخ
+c652a1ba	Nothing here yet	لا شيء هنا بعد
+c6cc6e81	Nothing in the drawer from this month	لا شيء في الدرج من هذا الشهر
+6fc2f840	Nothing is playing	لا شيء يلعب
+a3980ce8	Nothing new	لا شيء جديد
+44709dae	Nothing on this layer there	لا شيء على هذه الطبقة هناك
+ca33e78e	Nothing plays on the PC	لا تعمل أي أغنية على PC
+f0bf3650	Nothing there	لا شيء هناك
+173dd238	Nothing to do	لا شيء للقيام به
+f2571234	Nothing to paste	لا شيء لللصق
+7850f32f	Nothing to play	لا شيء للعب
+c94a5a73	Nothing to read there	لا شيء للقراءة هناك
+0bc023f3	Nothing written yet	لا شيء مكتوب بعد
+8b3dc597	Now	الآن
+988afe05	Now Playing	قيد التشغيل
+6aa26665	Now playing	شاشة التشغيل
+61e9eac0	Number	العدد
+a83c6c89	OK: use it	حسناً: استخدمه
+b75c4c72	Ocean blue CD	مشغل CD أزرق بحري
+0dc6b4aa	Off	لا
+25af4d83	Off shows the picture in silence.	معطل: فتح صامت.
+31119886	Off the hub	خارج المحور
+3744ec41	Off. It never appears by itself.	لا يظهر أبداً من تلقاء نفسه
+9219bd15	Offline after 5 min idle	غير متصل بعد 5 دقائق من عدم النشاط
+a6ead101	Older	كبار السن
+60e47df0	On	نعم
+e7eca8a0	On side A	على الجانب A
+eaecad59	On side B	على الجانب B
+ed046395	Once more	مرة أخرى
+080422d4	Once more: open it	مرة أخرى: افتحها
+1cb1b18f	One	واحدة
+dabab67d	One 	واحدة
+666c80a3	One full turn of the handle	دورة كاملة واحدة للمقبض
+449f8e14	One lies in the hole	أحدهم يسقط في الحفرة
+0163ceef	One line	خط واحد
+07c5ccb5	One moment	لحظة
+fb1c03a3	One phrase a line	جملة واحدة في كل سطر
+5ef16f47	Only for the sound of the PC	فقط لصوت الحاسوب
+d960f052	Only reads. Nothing is written.	تقرأ فقط، لا شيء مكتوب
+7df50e02	Only the PC plays	الحاسوب فقط يلعب
+91f7eb9d	Only the clicks	فقط النقرات
+538b10e9	Open	فتح
+9c85df05	Open file	فتح الملف
+0e0c8616	Open it	افتحها
+49e4b497	Open it in the drawer	افتحها في الدرج
+0cddc760	Open page	صفحة مفتوحة
+6855939a	Open queue	عرض صف التشغيل
+719b8797	Open the bin	افتح السلة
+95b561f5	Open the capsule	افتح الكبسولة
+8e93f39f	Open the lid	افتح الغطاء
+ab1591bf	Open the lid to restore manual lock.	فتح الغطاء لاستعادة القفل.
+93297596	Open the note	افتح المذكرة
+015825b7	Opening	الافتتاح
+f28d472c	Opening cancelled	ألغي الافتتاح
+fe30a9b1	Opening the drawer	فتح الدرج
+14c53148	Opens after the PC connection	يفتح بعد فصل PC
+269d1cac	Opens without the PC remote	يفتح بدون جهاز الحاسوب عن بعد
+c551d9c1	Orientation	التوجيه
+a2fe7692	Original	الأصل
+59af43d0	Other words	كلمات أخرى
+f9561f87	Out again	أخرج مرة أخرى
+e47c5a23	Out of memory	نفذت الذاكرة
+2e7a8214	Outer	خارجية
+0f56f12b	Outer camera	كاميرا خارجية
+899cae30	Over by %s	زيادة بمقدار %s
+6a494fba	Overview	ألف - لمحة عامة
+9c6c403a	PC asleep or cable out	PC في وضع السكون أو الكابل مفصول
+d1d202b2	PC audio over USB	صوت الحاسوب عن طريق USB
+b4692eb5	PC match	مباراة PC
+19ba95a9	PC not found	الحاسوب الشخصي غير موجود
+e2632e0a	PC remote	تحكم بالحاسوب
+6e9bdeb3	PC sound	صوت الحاسوب
+2ec3ac05	PC sound is paused	صوت الحاسوب متوقف
+c1046e4f	PC to DSPG	من PC إلى DSPG
+e199c1f6	PC to MD	PC to MD
+71356ec2	PC unreachable	الحاسوب الشخصي غير متاح
+4763ab34	PC verification failed	فشل التحقق من الحاسوب الشخصي
+ad422fd9	PC vol.	صوت PC
+23fff466	PM	PM
+d5459660	Packing the toys	تعبئة الألعاب
+e83d9196	Page	الصفحة
+3dcb1db0	Page %u	الصفحة %u
+385b1565	Page %u of %u	الصفحة %u من %u
+88ba4144	Page file	ملف الصفحة
+1b09e5dc	Page ▶	الصفحة ▶
+7decab7f	Pages	الصفحات
+36b37bd3	Paint	رسم
+30b54bac	Pair the SD in Connection	زوج SD في الاتصال
+fea8bfd9	Paper	الورق
+6c2602d0	Paper and ink	الورق والحبر
+bf853146	Paper glider	طائرة ورقية
+adf977f7	Paper star	نجمة ورقية
+78ff74ab	Paper: %s	ورقة: %s
+ca2872e6	Paper: lines	ورق: خطوط
+a1846a5d	Paper: plain	الورق: عادي
+fea24b75	Paper: squares	الورق: مربعات
+f3d35cff	Part %d of %d	الجزء %d من %d
+2cc30838	Password	كلمة المرور
+b34a0288	Paste	لصق
+44f9bf2d	Pause	توقف
+991f5157	Pause  X	توقف  X
+287ff003	Pause music and turn off both screens.	أوقف الموسيقى وأطفئ الشاشات
+de281feb	Paused	عند التوقف
+ec3e9980	Peak decode	فك تشفير الذروة
+1059e620	Peak draw	ذروة السحب
+6291ea2e	Peak read	قراءة الذروة
+e4cd725a	Peel off	ابتعد
+d4509490	Pen	قلم
+4eeb6b24	Pencil	قلم رصاص
+4930944f	Phone	الهاتف
+3ade6bf8	Phone number	رقم الهاتف
+53219983	Photo	صورة
+cfc73f2b	Photo as picture	الصورة كصورة
+7d3485d0	Photo kept, but not shown	احتُفظ بالصورة ولكن لم تُعرض
+639bee18	Pick	اختار اللون
+b98dd249	Pick a day	اختار يوماً
+c1250993	Pick a position. A to finish.	اختر الموضع · A تم
+808eea72	Pick action	انتخب إجراء
+269fd6dc	Pick button	زر الاختيار
+4921c451	Pick from a folder	اختار من مجلد
+37102314	Pick from the queue	اختار من الصف
+c2b90f6a	Pick it up	خذها
+5f186b29	Picture	صورة
+31a9dbfb	Pinwheel	دوّارة ورقية
+99a3727e	Pixels 32 × 32	32 × 32 بيكسل
+28b95156	Pixels 64 × 64	64 × 64 بيكسل
+9ad2489c	Place	وضع
+3fdfa72e	Place: %s	المرتبة: %s
+a5b8c207	Plain	بسيطة
+29ab6f83	Play	تشغيل
+c30a39d9	Play  X	تشغيل  X
+cec47867	Play PC sound on the DSi	تشغيل صوت الحاسوب على DSi
+48915b67	Play a song first	لعب أغنية أولا
+a19a1499	Play a song to stick it there	تعزف أغنية لتضعها هناك
+d3e7a8c9	Play a track first	لعب أغنية أولا
+2047d96d	Play at least 0.25s between A and B.	حدد 0.25 ثانية على الأقل بين A وB
+f6a65e3d	Play from here	تشغيل من هنا
+f0fbc20a	Play from the start	لعب من البداية
+2ca2b024	Play next	لعب التالي
+9644d450	Play something on the PC	إلعب شيئاً على الحاسوب
+53bbeaf0	Play song	تشغيل الأغنية
+12e3455a	Play the ringtone	تشغيل نغمة الرنين
+f6ab4798	Playback info	معلومات التشغيل
+1c70fc20	Player	المشغل
+e2e38607	Player menu	قائمة التشغيل
+1e1a69ec	Player menu  ·  Save logs	X من شاشة التشغيل · حفظ السجل
+fe3c8812	Player only	لشاشة التشغيل فقط
+9bd0d541	Playing  %s	قيد التشغيل %s
+f01ce77d	Playing PC sound	تشغيل صوت الحاسوب
+9daf8ca7	Playing back then	الأغنية التي كنت تسمعها
+e6f887ea	Playlist name	اسم قائمة التشغيل
+3c235368	Playlists	القوائم
+9e86fc8a	Plays after the PC connection	استمع بعد فصل PC
+28be2da0	Plug the DSpico into the PC	صل منفذ USB في DSpico بالحاسوب
+506afad9	Pocket cassette	كاسيت جيب
+ae180e54	Pocket radio	جهاز لاسلكي بالجيب
+4fc71c18	Point a phone's camera at the screen above	وجه كاميرا الهاتف نحو الشاشة العلوية
+bbd32450	Polka dots	النقاط
+2546d646	Portrait L	الشكل الرأسي L
+3f46ff34	Portrait R	الشكل الرأسي R
+9ac70a05	Pos.	البريد.
+06656504	Possible after the PC connection	متاح بعد فصل PC
+605cc5de	Postage	البريد
+7a3062bf	Power save	توفير الطاقة
+b6acc51d	Power save pauses decorations.	توفير الطاقة يوقف الزخرفة.
+61245df5	Presets, ten bands, sound modes.	إعدادات مسبقة، عشرة نطاقات، أنماط صوتية.
+b993f343	Press Y during PC search	اضغط Y أثناء البحث في الحاسوب
+ff81b147	Press Y to enter PC address	اضغط على Y لإدخال عنوان الحاسوب
+7cf0e672	Press a button to stop	اضغط على زر للتوقف
+9ca78472	Press slowly	اضغط ببطء
+85b018d5	Press while it plays	اضغط أثناء التشغيل
+b8880942	Press with a tap	اضغط بلمسة واحدة
+76bb3d8a	Prev line	السطر السابق
+fdda4cf7	Preview	معاينة
+ead1fb48	Previous	السابقة
+47e70708	Private LAN required	مطلوب شبكة محلية خاصة
+aa02cb3c	Pull all pins out?	سحب كل الدبابيس؟
+9d3fa1c1	Push|they knock together	دفع|إنهم يضربون معاً
+2a420865	Put a sticker in	ضعي ملصقاً
+8eff4799	Put back	أعيدها
+cb209268	Put into the drawer	ضعه في الدرج
+8c9939e8	Put it down, next one	ضعه أسفل، التالي
+4f694655	Put on side A	ضعه جانباً A
+4c69419c	Put on side B	ضعه جانباً B
+da893dad	Put the disc back	ضع القرص مجدداً
+be031561	Put the pencil in	ضع القلم
+1e126483	Putting the photo into the drawer	وضع الصورة في الدرج
+ba6c61c3	QR code	رمز QR
+9a9b2a58	Queue	صف التشغيل
+2f3d6f19	Queue   X Menu   Save M3U8	صف التشغيل   X قائمة   حفظ M3U8
+bde66919	Queue  %d	صف التشغيل %d أغنية
+9cf5355c	Quick	سريع
+617e661c	Quick plays the sound a little sooner	سريع يلعب الصوت مبكراً قليلاً
+18c80d8e	R Next	R التالية
+5675f954	Radio	راديو
+5c15be49	Rainbow	قوس قزح
+c6dfaf42	Rainbow spring	ربيع قوس قزح
+a311e772	Range	النطاق
+4f0befe5	Read	قراءة
+4740f8cb	Read %d.%d cm from the middle	يقرأ %d.%d سم من الوسط
+6fa911f7	Read KiB	قراءة KiB
+3995e236	Read a QR code	قراءة رمز QR
+ef32b58e	Read another	قراءة أخرى
+fc788f0f	Read error	خطأ في القراءة
+081beb8c	Read four times and compare CRCs.	قراءة الملف أربع مرات ومقارنة قيم CRC
+f2a2e00a	Read from a picture	قراءة من صورة
+dfb5bbe9	Read now	اقرأ الآن
+60c591e1	Read only	القراءة فقط
+ec972fa6	Read or CRC error	خطأ قراءة أو CRC
+baec30f2	Read size  %u KiB	انظر الحجم  %u KiB
+730a29f3	Read size takes effect on next open.	ينطبق على المسار التالي.
+dd6035cb	Read test	اختبار قراءة
+5ee7339b	Reading	القراءة
+efb1eec5	Reading   B Cancel	القراءة   B إلغاء
+f8ae2584	Reading here and there	القراءة هنا وهناك
+2388684d	Reading in a row	قراءة متتالية
+38268bf0	Reading tools	أدوات القراءة
+f2c43f6b	Reading, track %d	قراءة، المسار %d
+de003348	Receiving from PC	استلام من الحاسوب…
+310e7c1c	Recently played	مؤخرًا
+3830c6e4	Reconnect to continue	إعادة الاتصال لمواصلة
+ba0d9891	Reconnecting to the PC	إعادة الاتصال بالحاسوب الشخصي
+9f4565ec	Record	تسجيل
+e75cf20c	Recording	تسجيل
+3a2e265e	Recording: %s	التسجيل: %s
+7412e5e9	Redo	إعادة
+e83f513e	Reduce redraws and cover preloading.	تقليل تحديث الشاشة وقراءة الأغلفة
+51445e35	Register WPS in System Settings	تسجيل WPS في إعدادات النظام
+cb4844e6	Reject	رفض
+4cebd535	Released. Safe to unplug.	انقطع الاتصال · يمكنك نزع الكابل
+11a8890b	Releasing USB	جار فصل USB
+07809065	Remote and song info	التحكم عن بعد ومعلومات الأغنية
+d9d1c983	Remote only	عن بعد فقط
+9c1911d6	Remote: off	عن بعد: مطفأة
+21a5901d	Remove	إزالة
+c294837d	Remove backdrop	إزالة الخلفية
+e6d79ceb	Remove bookmark	إزالة العلامة
+f335408e	Remove the photo	فصل الصورة
+eea0e270	Removed from favorites	أزيلت من المفضلات
+e3cc5c0a	Removed from queue	حذفت من قائمة الانتظار
+c80631f3	Rename	إعادة تسمية
+3ee197e8	Reorder	إعادة الترتيب
+1af307e0	Reordering	إعادة الترتيب
+06626d4a	Repeat	تكرار
+ff9139f2	Replay	إعادة
+7066c995	ReplayGain	ReplayGain
+cd5cccee	Rescan all	إعادة فحص البطاقة
+0ac8a560	Reset	تصفير
+6ae989b7	Rest	الراحة
+0e52cd9a	Rewinding, then a new film	إعادة اللف، ثم فيلم جديد
+61726fb6	Right hand	اليد اليمنى
+8b907a5b	Rim|hold it to lean it	روما|امسكها لكي تنحني
+21f64b68	Rings	حلقات
+f16eb007	Ringtone	رنين
+73d1357f	Robot	روبوت
+7ac433c6	Roll the cylinder up	لف الاسطوانة
+8956b53e	Rolling down	التدرج التدريجي
+2b9ee353	Room for %lu.%lu MiB at present	مساحة لـ %lu.%lu ميغابايت حاليا
+4210f9a9	Room for %u h %u min	يمكن تسجيل %u ساعة و%u دقيقة
+86f49705	Room for %u min	يمكن تسجيل %u دقيقة
+69bb427a	Room for a day and more	يمكن التسجيل لأكثر من يوم
+029643ed	Room left %s	الغرفة المتبقية %s
+ec0a0a2a	Rotate	الدوران
+0f184d30	Row size	حجم الصف
+d60c1322	S	S
+1bb258af	SD card of the console	بطاقة SD للمنصة
+1616f8e9	SRC	SRC
+03fde3d8	START Reading tools	START أدوات القراءة
+5be61419	START Span	START شاشتان
+e0c352c1	START Subtitles   ▲▼ Volume   ◀▶ Seek	START ترجمة   ▲▼ صوت   ◀▶ تنقل
+5f2474a4	START Tools	START الأدوات
+3601d84c	START settings. SELECT screen / lock.	START إعدادات   SELECT إطفاء وقفل
+46dd06b2	START wakes the PC	START إيقاظ الحاسوب
+0fca27c6	Same router   /   2.4 GHz	نفس الموجه   /   2.4 GHz
+38a72a77	Sat	سبت
+0e68b936	Saturday	السبت
+4d2d5d68	Save	حفظ
+b844ae3e	Save GIF	حفظ GIF
+80901991	Save M3U8	حفظ M3U8
+599f0993	Save Y	حفظ Y
+eb863114	Save again	حفظ مرة أخرى
+03c2d7d9	Save and close	حفظ وإغلاق
+cc8d3b76	Save and go on	احفظ و استمر
+7a72aa86	Save and leave	حفظ ومغادرة
+9b7858c9	Save as a note	حفظ كملاحظة
+0d8b3ae3	Save as it is	إلا كما هي
+0685388d	Save failed	فشل في الحفظ
+ff48a851	Save failed. Retrying.	تعذر حفظ الإعدادات · محاولة أخرى
+1ad9342c	Save it as HWPX first.	حفظه كـ HWPX أولاً.
+3bf607db	Save logs	حفظ السجلات
+172778b6	Save playlist	حفظ قائمة التشغيل
+bd6ebaca	Save the lyrics?	حفظ الكلمات؟
+39971922	Save, then a new one	حفظ، ثم واحد جديد
+8a6979e4	Saved	حُفظ
+390e0355	Saved WPA2 settings only	حفظ إعدادات WPA2 فقط
+39f3d841	Saved afterwards	تم حفظها بعد ذلك
+5456a35f	Saved as UTF-8 for the new letters	حفظ بصيغة UTF-8 للأحرف الجديدة
+24d5e4c9	Saved as a new one	حفظ كتسجيل جديد
+63710e85	Saved as a note	محفوظة كملاحظة
+312890cd	Saved in Drawer/GIF	محفوظة في الدرج/GIF
+5fbbbd13	Saved networks only	الشبكات المحفوظة فقط
+a6906af1	Saved · the old one is .bak	تم الحفظ · الكلمات الأصلية في .bak
+98698fee	Saver	شاشة توقف
+a088ceae	Saver in %ds    Screen off  %s	التوقف بعد %d ث   إطفاء الشاشة %s
+6908a7ba	Saver is off. Turn it on in Settings.	شاشة التوقف معطلة   START إعدادات
+d52892c3	Saving	الادخار
+10459f6c	Scan done. Cannot save index.	تم الفحص، لا يمكن حفظ الفهرس.
+8fce9522	Scan done. Folders not read: %u	الملفات غير المقروءة: %u
+d9324c2d	Scan failed	فشل المسح
+145a537e	Scan failed. Check the card.	فشل المسح فحص البطاقة
+bceacbd8	Scan failed. Library kept.	فشل المسح، احتفظ بالمكتبة
+20d4809c	Scan folder	مجلد مسح
+be82e351	Scan stopped	تم إيقاف المسح
+4b94e2ac	Scan stopped. Library kept.	توقف المسح المكتبة محفوظة
+96ca474e	Scanning	المسح الضوئي
+76e82962	Scanning folder and subfolders	مسح المجلد والمجلدات الفرعية
+8130f0eb	Scanning storage for music	مسح تخزين الموسيقى
+63e6658b	Scope	موجة
+9bd8c631	Screen	الشاشة
+b4018620	Screen off	إطفاء الشاشة
+cf4db742	Screen size	حجم الشاشة
+d51a9351	Screenshot	لقطة شاشة
+29efc854	Screen|push it round	الشاشة|دفعه حول
+c646a2c9	Search	بحث
+94f50c43	Search results	بحث
+46d7183b	Search tracks	مسارات البحث
+8c5ceb17	Searching	بحث…
+a889b573	Searching...	البحث...
+c2fe21db	Security	دال - الأمن
+17b183e0	See	انظر
+e6faffd8	See PC for details	انظر PC للاطلاع على التفاصيل
+ccfe07c1	See it drawn	انظري الى الرسم
+7dea374d	See its back	انظر إلى ظهره
+4ae755f9	See its front	انظر إلى الواجهة
+69547488	See list	انظر القائمة
+34ce6462	See picture	انظر الصورة
+d77213d1	Seek	البحث
+fab327db	Seek index  %d%%  ·  B Stop	فهرس البحث  %d%%  ·  B إيقاف
+402bfce0	Seek index already available.	فهرس البحث متاح بالفعل.
+0c41c0c2	Seek index ready	فهرس البحث جاهز
+3e892b4d	Select	انتقـي
+b5f6f094	Select a file in the browser first.	اختار ملفاً في المتصفح أولاً.
+ebc37195	Select a music file.	اختر ملف موسيقى.
+4eed8214	Select a song   X   Favorite +/-	اختار أغنية  X  المفضلة +/-
+6f22e9bf	Select a track first.	اختر مسار أولاً.
+6af21072	Select all	تحديد الكل
+3d2347db	Select this device as PC output	اختار هذا الجهاز كمخرج للحاسوب
+f28e14cf	Send	إرسال
+60629057	Send DSi sound to the PC	إرسال صوت DSi إلى الحاسوب
+9bd85148	Send as QR	إرسال كرمز QR
+2cd6c3f4	Send on PC · L/R skip	أرسل من PC · L/R تبديل الأغنية
+83fd00e9	Sending	الإرسال
+658d587f	Sending to PC	إرسال للحاسوب…
+b3e13d9e	Sending to the PC	جار الإرسال إلى PC
+28292527	Seoul	سيول
+cb4fc169	Sepia	سيبيا
+476ad9a1	Set B	مجموعة B
+1668eb97	Set a time first	حدد وقت أولاً
+ec91e5cc	Set it by the pips	ضعه من خلال البذور
+ed93852a	Set point A	النقطة المحددة A
+ec938397	Set point B	النقطة المحددة B
+c547d07e	Set the clock	حدد الساعة
+61ce0e20	Set the clock first	حدد الساعة أولاً
+abd160ff	Set the console's clock first	حدد ساعة اللعبة أولاً
+e73b1b77	Set the height of each list entry.	تحديد ارتفاع الصف.
+4b058728	Settings	الإعدادات
+79d0f19c	Shake|snow flies and settles	اهز|الثلج يطير ويستقر
+995771c8	Shake|the hubs rattle	اهز|اهتزاز المحاور
+59d10810	Shoot	التقاط
+8fd78d2f	Show another	أظهر آخر
+a9f1b99f	Show as QR	أظهر كـ QR
+3484e353	Show cover art or file names.	عرض رسم الغلاف أو أسماء الملفات.
+231071f7	Show it a code	أظهر له رمزاً
+e96d0921	Show lower	أظهر أدنى
+500e3555	Show password	أظهر كلمة السر
+1cfe72a3	Show the photo	أرني الصورة
+633b9907	Show tools	أظهر الأدوات
+800954c8	Show upper	أعلى
+7bc563b7	Shown in the drawer	يظهر في الدرج
+dc2d5c18	Shown in the file list	يظهر في قائمة الملفات
+79d00594	Shown on this page	الواردة في هذه الصفحة
+f7f6e5b4	Shown with this picture	يظهر مع هذه الصورة
+92e2b8ee	Shuffle	عشوائي
+8bae9e5d	Shut the lid	أغلق الغطاء
+6a558a19	Shutter %d mm open	الغالق مفتوح بمقدار %d مم
+537e1314	Shutter shut	الغالق مغلق
+ef6917de	Shutter|push it aside, let go	الغالق|اسحبه جانبا وأفلته لتسمع النقرة
+fa00e0f5	Side %c  %s / %s	صفحة %c  %s / %s
+70c75a61	Side A	الوجه A
+6b95604b	Side A is over   Y Turn over	انتهى الوجه A   Y قلب الشريط
+6dc755a8	Side B	الوجه B
+72b40fe6	Side B is over   Y Turn over	انتهى الوجه B   Y قلب الشريط
+d8bf2c24	Silent	صامت
+b1509af1	Silent Night (1818)	ليلة صامتة (1818)
+a37defef	Silent mode	الوضع الصامت
+fc524e7e	Silver jukebox	صندوق موسيقي فضي
+f1776509	Single	واحدة
+48ce514d	Size of the stamp	حجم الطابع
+d0d936c7	Size ×%d	الحجم ×%d
+32d7a557	Skipped	تم التجاوز
+6c08444d	Sky blue flip phone	هاتف محمول أزرق
+f494f6cd	Slap the machine	صفع الآلة
+2fa62ca8	Sleep	مؤقت النوم
+9c74c1af	Slides	الشرائح
+edc18ed8	Slow	بطيء
+316d4841	Small, left	صغير، يسار
+cb7a5fe2	Small, right	صغير، يمين
+3dfa3cdb	Smaller	أصغر
+5b61147b	Snow globe	الكرة الثلجية
+92ba04a5	So that the drawer stays with you	لكي يبقى الدرج معك
+7477a3d5	Soft	هادئ
+1c7dbf6b	Soft and On also play over music.	الخافت والعادي يعملان مع الموسيقى أيضا
+41b7b642	Some lines begin too early	بعض السطور تبدأ مبكرا جدا
+d0178040	Something rattles	شيئاً ما يهتز
+dc2f19a7	Song cover	أغنية غلاف
+eebf1e7d	Song cover, photo	غلاف أغنية، صورة
+00ed4df2	Song notes: corner	مذكرة الأغنية في الزاوية
+f2f825c3	Song notes: hide	إخفاء مذكرة الأغنية
+d09684bf	Song notes: open	توسيع مذكرة الأغنية
+a3a69a8e	Song playing now	الأغنية تلعب الآن
+0c121880	Song search	بحث
+166425e6	Songs count after 30 seconds	الأغاني تحسب بعد 30 ثانية
+bd9290b3	Songs of the month	أغاني هذا الشهر
+505c75bb	Sort by time	الترتيب بحسب الوقت
+afaef1ef	Sorting	الفرز
+b3ca9a34	Sound	الصوت
+38ae5707	Sound A	الصوت A
+bc5128a1	Sound off	إطفاء الصوت
+a30a5085	Sound on	الصوت على
+7a0de5eb	Sound only, no control of the PC	الصوت فقط، لا تحكم في الحاسوب
+82e377d6	Sound: %s	الأصوات: %s
+c1c43225	Space	مسافة
+8777939e	Spacing	المسافات
+aba837e1	Span	النطاق
+284d5ead	Speaking clock	ساعة الكلام
+72fb1a0a	Spectrum	الطيف
+8c1c75a5	Spectrum  ·  Channels	الطيف  ·  القنوات
+b838a97d	Spectrum  ·  Stereo	الطيف  ·  استريو
+dbab4966	Spin it	دعه يدور
+0d61c0a0	Spinning top	القمة الدائرة
+8bd7d6f4	Spinning up	التوسع
+c805050a	Spray	الرش
+4e4f9879	Spreadsheet	جدول بياني
+fac98c66	Square	مربع
+1cfdec24	Stamp	ختم
+a49e01e5	Stamp box	صندوق طوابع
+fabb0cf5	Stamps	الطوابع
+54da3f8a	Stamps have no paper	الطوابع ليس لها ورق
+51677b91	Star	نجمة
+e8b4058c	Starred tracks	المفضلة
+07e804c6	Stars	النجوم
+0ae8097f	Start	البداية
+240e6185	Start listening on the PC	بدء الاستماع على الحاسوب
+e30ed26c	Start sound	صوت البدء
+4344c203	Start the USB monitor on the PC	إبدأ رصد USB على الحاسوب
+7f632fdb	Starting USB	بدء USB
+541c6a43	Starting Wi-Fi	بدء Wi-Fi…
+f33a66c9	Starting the camera	تشغيل الكاميرا
+3df3caf9	Starts in %ds. Pick Off to stop it.	يبدأ بعد %d ث · اختر إيقاف للإلغاء
+488c5c7e	Stay here	إبقى هنا
+cd945433	Steady	مستقرة
+104d41aa	Step back	خطوة إلى الوراء
+8ea3eee7	Stick	لصق
+0d05ab39	Stick a note on	لصق ملاحظة على
+492b48fc	Stick: straw	عصا: قش
+28818be8	Stick: wood	عصا: خشب
+735832a7	Sticker %d of %d	الملصق %d من %d
+f7a88ce8	Sticker photo	صورة
+2a10a2ba	Sticky	ملاحظات لاصقة
+bbb21e33	Sticky hand	اليد اللاصقة
+145c600a	Sticky note	ملاحظة لاصقة
+283742f8	Sticky note on this page	ملاحظة ملصقة على هذه الصفحة
+9bffd6ca	Still on the finger	لا يزال على الإصبع
+4b7f7705	Stop	إيقاف
+f732a035	Stop A-B	إيقاف تكرار A-B
+8ebe1666	Stop scan	إيقاف المسح
+5e228694	Stop the ringtone	أوقف الرنين
+0d9421bb	Stop the spring	أوقف الربيع
+863f19ee	Stopped	توقف
+4eeb8290	Stopped, the card is full	توقفت، البطاقة ممتلئة
+5ba58168	Stopwatch	ساعة توقّف
+34eddf06	Storage	التخزين
+ef05e796	Storage read test	اختبار قراءة التخزين
+c70b28d4	Stroke %d / %d	السقوط %d / %d
+22368e02	Stroke down to lower it	انقر لأسفل لتخفيضه
+f632a7d6	Stuck in the drawer	عالق في الدرج
+d4460444	Stuck to the book	متشبث بالكتاب
+fcd7d67d	Stuck to the list	عالقة في القائمة
+8f8cd8c5	Stuck to the picture	عالقة في الصورة
+2dd27901	Stuck to this book	عالقة في هذا الكتاب
+d6748e38	Stuck to this moment	عالق في هذه اللحظة
+f27de347	Stuck to this page	عالقة في هذه الصفحة
+3b8667fe	Stuck to this picture	عالقة في هذه الصورة
+af437662	Stuck to this playlist	عالقة في هذه القائمة
+7c3f9b4d	Stuck to this song	عالقة في هذه الأغنية
+e4717c6f	Stylus	قلم
+a07924ef	Subject	الموضوع
+e83d0abb	Subtitles %c%d.%d s	%c%d.%d ثانية
+02aa14f7	Subtitles off	الترجمة مغلقة
+ac104153	Subtitles on	الترجمة الشفوية
+32d31457	Summer beach	الشاطئ الصيفي
+42d8d701	Sun	أحد
+d0f065f9	Sunday	الأحد
+73281b6e	Symmetry and grid	التماثل والشبكة
+78cb8f6e	Symmetry off	التناظر معطل
+6a611c94	Symmetry on	التناظر على
+c5d77a1b	Symmetry, grid	التناظر، الشبكة
+8f3184bc	System	النظام
+d10c0b43	T	T
+7a6de0a2	TENA off	TENA مغلقة
+c4ea1708	TENA on	TENA على
+8cdbd876	Take	خذ
+bba89bbd	Take a picture first	ألتقط صورة أولا
+dca8954d	Take another one	خذ واحدة أخرى
+7079ae32	Take it off	أخرجه
+5e080abf	Take off	إقلع
+7a8981b6	Take the capsule out	أخرج الكبسولة
+0a76035a	Take the disc out	أخرج القرص
+7c73a9ea	Take the pencil out	أخرج القلم
+a4bb9193	Take this off	أخرج هذا
+b2851c43	Takes the screen above %s	يأخذ الشاشة أعلى %s
+bce14d7d	Tall sheet	صفحة طويلة
+9ec9ba74	Tap Return  ·  X Turn saver off	المس للعودة · X تعطيل شاشة التوقف
+f92c4fa9	Tap a cover to switch themes.	انقر على غلاف لتغيير المواضيع.
+170c18d8	Tap it to spin	لمسها للدوران
+d2ab2f36	Tap it: back, and off	لمسها: عودة، وإطفاء
+23f29840	Tap it: it hops	لمسها : إنها تقفز
+feee49f5	Tap it: it hops and rolls	لمسها: إنها تقفز وتدور
+fa9acbdb	Tap it: it twirls	لمسها : إنها تدور
+cceb7d9a	Tap it: slap!	ضربة!
+498587fd	Tap it: up it goes	المسها لتقفز
+f88e73e6	Tap the brush to draw here	لمس الفرشاة لرسم هنا
+883a02c5	Tap the glass	أضرب الزجاج
+7d96b855	Tap the name to browse themes.	لمس لتصفح المواضيع.
+ee6ab8c2	Tap the photo to put it there	انقر على الصورة لوضعها هناك
+79bd5204	Tap the print to see all photos	انقر على الصورة لرؤية جميع الصور
+5ca6657b	Tap to return	انقر للعودة
+fdf07c68	Tap to return    X Off	المس للعودة   X إيقاف
+f391f291	Tap to throw and catch	انقر للرمي والامساك
+abbf28d5	Tap to unfold	انقر لتوسيع
+45325475	Tap where to stamp	انقر إلى أين تطبع
+6cf16c65	Tape	كاسيت
+d70831c1	Tap|pick it up	انقر هنا|خذها
+ebaa8c90	Tear off	نزع الورقة
+d94186be	Tempo: %d beats	الوتيرة: %d ضربة
+134a5afa	Tempo: %d beats now	الزمن: %d ضربة الآن
+e6ca7f90	Test canceled	ألغي الاختبار
+8992f779	Test the connection and retry	اختبر الاتصال وحاول مرة أخرى
+0535d93b	Testing	الاختبار
+3e142d5e	Text	النص
+3abd6e67	Text / Scan / DSPG	النص / مسح الملفات / DSPG
+e13ae781	Text limit is 2 MiB.	الحد الأقصى للنص هو 2 ميغابايت.
+3ded129c	Thank you for listening.	شكرا لاستماعك.
+f1a67bb4	That name cannot be used	هذا الاسم لا يمكن استخدامه
+a5bec11c	That name is already taken.	هذا الاسم مأخوذ بالفعل.
+86165d02	That name is not allowed.	هذا الاسم غير مسموح به
+82d6cbce	That name is taken	هذا الاسم مأخوذ
+09d98ae6	That song is not on the card	تلك الأغنية ليست على البطاقة
+cd56fc31	That song is playing now.	لا يمكن نقل الأغنية أثناء تشغيلها
+261f4372	That song left the queue	تلك الأغنية تركت الطابور
+bd729860	That was the last line	هذا كان السطر الأخير
+1ac42096	The PC did not recognize it	لم يتعرف عليه PC
+09842e0f	The PC has the cartridge	الحاسوب يملك الخرطوشة
+5c36124a	The PC is gone	انقطع الاتصال بالحاسوب
+64f84786	The PC is reading the device	يقوم الحاسوب بقراءة الجهاز
+0908fca0	The USB connection is lost	انقطع اتصال USB
+25c0d961	The bell if the queue is empty	الجرس إذا كان الصف فارغا
+7833330d	The bin	القمامة
+d66c15da	The bin is empty	السلة فارغة
+4a9aaf80	The call has ended	إنتهت المكالمة
+a79ed977	The camera is starting	الكاميرا تبدأ
+0edb221d	The capsule is out	الكبسولة خارجة
+1bde0d0a	The card	البطاقة
+fc565cff	The card is full	البطاقة ممتلئة
+2b64c2c2	The cartridge cannot be written now	لا يمكن كتابة الخرطوشة الآن
+26af8bdd	The cartridge did not answer	لم تستجب الخراطيش
+71386a1c	The cartridge is silent	الخرطوشة صامتة
+8e573217	The coin has dropped	لقد سقطت العملة
+6fed5e73	The console plays along	اللعبة تلعب معي
+ec688830	The date	التاريخ
+6d969d23	The disk is write-protected	القرص محمي من الكتابة
+9d77a973	The drawer opens after the connection	يفتح الدرج بعد قطع الاتصال
+ed2131e8	The drawer pays the coin	الدرج يدفع العملة
+aa3f28c9	The file could not be read	لا يمكن قراءة الملف
+8cc25ca9	The file is gone	الملف ذهب
+3c65bffd	The folding one	التى تطوى
+d423454e	The game is simply there, no bill	اللعبة ببساطة هناك، لا فاتورة
+d29b5474	The key in the middle calls it	المفتاح في الوسط يدعوه
+fc1ff1c0	The keys	المفاتيح
+943835a8	The keys are locked	مقفل
+a6f9d912	The label	الوسم
+95d49a0f	The line is full.	الخط ممتلئ
+042814b9	The list is full	القائمة كاملة
+9cb0865d	The lying one	الكذابة
+1851edc7	The making was not kept	لم يتم الحفاظ على الصنع
+7d64fc3f	The music box from the intro.	صندوق الموسيقى من المقدمة.
+908fede0	The note	المذكرة
+8e4060c7	The note is gone	المذكرة ذهبت
+65bf4dc1	The other camera	الكاميرا الأخرى
+f1ef43e2	The page is full	الصفحة ممتلئة
+1a595156	The photo could not be saved	لا يمكن حفظ الصورة
+0ebf0c09	The photo is in the drawer	الصورة في الدرج
+8019ad4a	The photos taken	الصور المأخوذة
+e9137227	The picture is too large	الصورة كبيرة جداً
+fea83065	The printed side	الجانب المطبوع
+d7a54b10	The queue is empty	الطابور فارغ
+0928ace4	The rest cannot be read.	ولا يمكن قراءة الباقي.
+95133620	The side that is read	الجانب الذي يقرأ
+a1a20469	The snowman	رجل الثلج
+f86bdbd5	The song has changed	الأغنية تغيرت
+b22bc392	The song is gone	الأغنية ذهبت
+75746d1d	The sound broke up during the test	انقطع الصوت أثناء الاختبار
+b07b6e8d	The sound of the opening picture.	يلعب صوت عند البدء.
+8d8000b6	The test was not finished	لم يكتمل الاختبار
+cdccad46	The text is damaged. Only the preview is left.	النص متضرر، لا يبقى سوى العرض المسبق.
+25b7209c	The timer is up	الوقت انتهى
+43d5145d	The timer lasts for this session.	توقيت لمرة واحدة
+c3f7ff58	The whole queue	الطابور بأكمله
+4eaf7c92	Theme	السمة
+ff9ed844	Then turn the console off and on	ثم أطفئ الجهاز ثم أشغله
+343144df	There is a small gap	هناك فجوة صغيرة
+e1c51761	There is no text here.	لا يوجد نص هنا.
+a6493878	There is text here	هناك نص هنا
+c944ddfd	This PDF is encrypted.	هذا PDF مشفر.
+c57a3f34	This cannot be undone	هذا لا يمكن إلغاؤه
+cdc0b082	This card cannot be written	لا يمكن كتابة هذه البطاقة
+f4d203ce	This distribution copy is locked.	نسخة التوزيع هذه مقفلة.
+e6fb7e70	This document has a password.	هذه الوثيقة لها كلمة سر.
+0425290a	This ink: black	هذا الحبر: أسود
+7f9ca637	This ink: blue	هذا الحبر: أزرق
+5f15b462	This ink: red	هذا الحبر: أحمر
+203af7ec	This ink: white	هذا الحبر: أبيض
+d9b03025	This is the first page	هذه هي الصفحة الأولى
+b7324c7c	This lap	هذه الجولة
+b4812f9f	This line has no time yet	هذا الخط ليس له وقت بعد
+923612c2	This memo is damaged.	هذه المذكرة متضررة
+e28b5db7	This month	هذا الشهر
+a494e528	This note cannot be edited	لا يمكن تحرير هذه المذكرة
+455aaf34	This note is not kept	لا تحفظ هذه المذكرة
+e8a0d5a5	This one came with the box	هذا جاء مع الصندوق
+6ecf6b46	This one was just read	تم قراءة هذا للتو
+5b2b00a8	This page	هذه الصفحة
+0e512529	This page has no readable text. Convert it to DSPG on a PC to see it.	هذه الصفحة لا تحتوي على نص قابل للقراءة. قم بتحويلها إلى DSPG على الحاسوب لرؤيتها.
+8fe9ff1d	This page is empty.	هذه الصفحة فارغة.
+28340ace	This page is new	هذه الصفحة جديدة
+e2f6c547	This recording cannot be opened	لا يمكن فتح هذا التسجيل
+c428b4e1	This side is empty	هذا الجانب فارغ
+15f59f6a	This song	هذه الأغنية
+b4af5fc8	This song fits on it	هذه الأغنية تناسبه
+1109aa05	This song takes %d disks	هذه الأغنية تستغرق %d قرص
+78ea2e55	This text cannot be edited here	لا يمكن تحرير هذا النص هنا
+1c31ad73	This tune cannot be read	لا يمكن قراءة هذا النغمة
+02e429c3	Throw away	إلى السلة
+0699308c	Thu	خميس
+99eb4fd7	Thursday	الخميس
+eff64655	Tidy	التنظيم
+b5f34e7a	Tidy up	نظّف
+4e958d08	Time %s	الوقت %s
+aca008f1	Time is up	إنتهى الوقت
+1c9a3d84	Time lyrics	مزامنة الكلمات
+ad6e573d	Time the lyrics	مزامنة الكلمات
+63e3c62e	Time to get up	وقت الاستيقاظ
+eb53a5c2	Timer	توقيت
+f206a165	Tiny car	سيارة صغيرة
+24d471a9	Title	العنوان
+78dbde24	Title, artist or album	العنوان أو الفنان أو الألبوم
+aeed8209	Titles and lyrics stay as written.	لم تتغير العناوين والكلمات.
+41f59644	To	إلى
+61899fc0	To end: B Release, then unplug	اضغط B للفصل ثم انزع الكابل
+a5a4a78c	To tape	إلى شريط
+082e6fd6	To-do	المهام
+453eabf7	To-do · %s	المهام · %s
+e7c0775e	Today	اليوم
+6142a61d	Today's drawer	أدراج اليوم
+4d56d846	Tomorrow	غداً
+dc9f2da1	Tone	طن
+ec8d23f4	Tones, Hz	نغمة الأزرار Hz
+7c6efcc6	Too blurred to read	غموض جداً للقراءة
+5bd74845	Too long (up to 64 KB)	النص طويل جدا (حتى 64 KB)
+0f73f72b	Too long. Select a part with L	طويل جداً L
+308b3688	Too short, not kept	قصير جداً، لم يتم الاحتفاظ به
+d02a481c	Too soon for a photo. The frame is still there	من السابق لأوانه لالتقاط صورة الإطار ما زال هناك
+5842d2d4	Took the screen above instead	أخذت الشاشة أعلاه بدلا من ذلك
+950196fc	Tools	الأدوات
+76e2f860	Top screen	العليا
+b6e2919e	Top ▶	العليا ▶
+20e0d8c5	Touch it	لمسها
+be535b52	Toy box	صندوق لعب
+bece5c9c	Toys	الألعاب
+26f8e74e	Trace	التتبع
+ae3d4081	Trace 1	المسار 1
+ab3d3bc8	Trace 2	المسار 2
+a7101c3d	Trace a photo	تتبع صورة
+20f8dddc	Track	أغنية
+8f6e8163	Transfer failed	فشل النقل
+46b0499a	Try -3dB when boosting bass.	حاول -3dB عند تعزيز الباس.
+d9f0b888	Try the camera again	حاول الكاميرا مرة أخرى
+fab4f425	Tue	ثلاثاء
+fe18fbb0	Tuesday	الثلاثاء
+eae94cb3	Tune	ملحوظة
+8d43d240	Tunes	ألحان
+99b4e017	Turn both screens off after inactivity.	إطفاء الشاشات بعد عدم النشاط.
+0b62f22b	Turn it over	إقلبه
+8b7bf5a0	Turn on counting to begin	تفعيل العد للبدء
+9c4e4e6e	Turn over, rings off	إستدر، أطفئ الرنين
+4005de3b	Turn the case over	سلم القضية
+b7e63e06	Turn the disc	حرك القرص
+7c40e4c1	Turn the handle	حرك المقبض
+7e4fe7da	Twist the lid	لف الغطاء
+7f2e89b8	Two inks a page	حبرا لكل صفحة
+d155d06d	Type	النوع
+92084c34	Type here, read above	اكتب هنا، اقرأ أعلاه
+0470282d	Type them	أكتبهم
+f86e1c91	UI sounds	أصوات القوائم
+40935c9a	USB  48 kHz  16 bit	USB  48 kHz  16 bit
+f58fbff7	USB link	وصلة USB
+f7c41ccd	USB session lost	انقطع اتصال USB
+da4baaa9	Unavailable	غير متاحة
+71fd4acf	Undo	تراجع
+69fd5e77	Unfinished page found	عُثر على صفحة غير منتهية
+cc200e59	Unknown	غير معروف
+61e1cbff	Unplug and plug the cable again	إزالة وتوصيل الكابل مرة أخرى
+3aa43670	Unplug the USB cable first	إزالة كابل USB أولاً
+4118ef5d	Unplug, then power off and on	إزالة التيار الكهربائي، ثم إطفاء وتشغيل الطاقة
+036fe008	Unroll the cylinder	أفتح الأسطوانة
+5c25f281	Until %s	حتى %s
+2e35a678	Untitled	بدون عنوان
+42f35940	Up	أعلى
+4b0f2111	Up Next	صف التشغيل
+3df2979f	Up to 1,024 lines	حتى 1,024 سطرا
+558e0286	Up to 64 KB	حتى 64 KB
+81bbd842	Up, down: move   ← → other side	أعلى، أسفل: تحرك   ← → الجانب اﻵخر
+be216e7d	Up, down: move the song	أعلى، أسفل: تحريك الأغنية
+e8480547	Up/down PC volume   /   A mute	▲▼ صوت PC · A كتم
+8bcadacc	Up/down volume   /   A mute	▲▼ الصوت · A كتم
+9ec68864	Up/down volume   /   Left/right 10 s	▲▼ الصوت · ◀▶ 10 ث
+ca3117b5	Up/down, volume keys: PC   /   A mute	▲▼ وأزرار الصوت لضبط PC · A كتم
+54479dc1	Upside down	رأساً على عقب
+ba1c5c94	Use	الاستعمال
+9b860aa9	Use a picture	استخدام صورة
+4929fff6	Use an .lrc file with the same name.	استخدم ملف .lrc بنفس الاسم.
+83ebe5fd	Use arrows or tap a view to show it.	استخدم الأسهم أو لمس العرض لعرضه.
+7c6d9c79	Use arrows. Tap name to preview.	لمس لعرض مسبق.
+45268d26	Use as backdrop	استخدامه كخلفية
+1e77da81	Use it	إستخدمه
+d257b09c	Use the arrows to apply directly.	السهام تطبقه الآن.
+9f05fab6	Use the camera	إستخدم الكاميرا
+f75f7345	Use the same Windows account	استخدام نفس حساب ويندوز
+030689e8	Vanes|flick them or wave it	فاينس|حركهم أو لوح بهم
+cc9e5846	Vib	النشاط
+5b67c80c	Video	فيديو
+0e380afe	Video only	الفيديو فقط
+5e4baa18	View	العليا
+a997f3e3	View Y	الشاشة العلوية Y
+c1ad8fb6	View cycle	دورة العرض
+9cc5bf1f	Vinyl	أسطوانة
+27d1a499	Voice	تسجيل
+b746061f	Vol +	Vol +
+b54602f9	Vol -	Vol -
+18a85161	Volume   /   Seek 10 s   /   L/R skip	▲▼ صوت · ◀▶ 10 ث · L/R أغنية
+d384d726	Volume %ddB	الصوت %d ديسيبل
+7535d4f9	Volume %u%%	الصوت %u%%
+951facd1	Volume 0dB	الصوت 0dB
+d20c0cd6	W	W
+e94b6415	WPA2 only   /   AES   /   2.4 GHz	WPA2 فقط   /   AES   /   2.4 GHz
+98d080b1	Wait a moment after starting.	انتظر لحظة بعد البدء.
+871799f9	Waiting for audio	إنتظار الصوت
+7031021d	Waiting for the PC	الانتظار لـ PC
+ec266ec8	Watch	المراقبة
+566a8f9b	Water rings	حلقات المياه
+66eab633	Weather	الطقس
+72645431	Web	شبكة الويب
+8ea5eff1	Web address	العنوان الشبكي
+74645757	Wed	أربعاء
+e8239b77	Wednesday	الأربعاء
+aaba2715	What you shot is in the drawer	ما أطلقت عليه النار في الدرج
+b1bc63c9	Wheel X|wind to the end	عجلة X|الرياح إلى النهاية
+e819bb9a	Where are you?	أين أنت؟
+e7864414	Which day	أي يوم
+899b9d44	While on the PC no photo is kept	لا تحفظ الصور أثناء الاتصال بالحاسوب
+6ceb2d06	White	أبيض
+fb396c84	White paper	ورقة بيضاء
+40e66e5d	Whole song	الأغنية بأكملها
+49e40ec1	Wi-Fi	Wi-Fi
+2d477e81	Wi-Fi startup failed	فشل بدء تشغيل شبكة Wi-Fi
+77501a0a	Wide	واسع
+4c56a665	Wind the key on the left to play.	أدر المفتاح على اليسار للعزف.
+41454f11	Wind the spring	رياح الربيع
+baa0fefb	Wind the wheel	لف العجلة
+785ff5e7	Winding, %d teeth to go	اللف، %d أسنان متبقية
+93413b94	Wine	عنابي
+6eba5763	With songs: quiet	مع أغاني: هادئة
+ccd5faac	With songs: wait	مع الأغاني: انتظر
+7d970743	With the song	مع الأغنية
+552cd6f8	Without a camera it takes this screen	بدون كاميرا انها تأخذ هذه الشاشة
+f76531bb	Without a name	بدون عنوان
+0274af2a	Words	الكلمات
+65f433f0	Words have times, too	الكلمات لها أوقات أيضاً
+67872ad8	Words on the photo	الكلمات على الصورة
+0ab5f196	Words on the picture	الكلمات على الصورة
+8e28a006	Words to find	كلمات للعثور عليها
+a049fe50	Words to use	الكلمات المستخدمة
+e9e2db80	Words, title or artist	الكلمات أو العنوان أو الفنان
+fd0de908	Work the music	عمل الموسيقى
+49949c7d	Works without a camera	يعمل بدون كاميرا
+23739fa7	Wound, ready to shoot	جريح، جاهز للإطلاق
+899cb52b	Write a memo	كتابة مذكرة
+0db59bb9	Write a new one	كتابة واحدة جديدة
+bcc5a9a1	Write here with the stylus	اكتب هنا بالقلم
+be04fe4e	Write something first	أكتب شيئاً أولاً
+34405e6a	Write the words	اكتب الكلمات
+3c4e7def	Writing	كتابة…
+9e027bca	X  Edit text	X  تحرير النص
+f469edd5	X All on	X كل شيء على
+de30892a	X Del	X تحذف
+dd0a87b0	X Force play or convert	X تشغيل قسري أو تحويل على PC
+b688518c	X Menu  ·  Details / Save logs	X القائمة  ·  التفاصيل / حفظ السجلات
+06179273	X New tape	X شريط جديد
+c55962f2	X Next tab    B Back    START Close	X تبويب   B رجوع   START إغلاق
+83ce9600	X Next tab   Y View cycle   B Back	X التبويب التالي   Y تبديل العلوية   B رجوع
+8d866bca	X PC remote	X تحكم بالحاسوب
+b66e5ea0	X Reset	X تصفير
+62b986a8	X Save	X حفظ
+1d00fbcf	X Y|flick, paper	X Y|فيلم، ورقة
+7fd91de7	X Zoom   Y Invert	X التقريب   Y عكس
+ae74d275	X resets the selected button only.	X يعيد زر الاختيار فقط.
+c7c4e93e	X · Y|lay down · come near	X · Y|استلقي · اقترب
+2a739548	X, up|another place, lift it	X، أعلى|مكان آخر، أرفعه
+8786711b	X|bump the drawer	X|أغلقي الدرج
+d394364e	Y A X|two buttons, shake	Y A X|زران، اهز
+e4e03389	Y A|pour it left, right	Y A|سكب اليسرى، اليمنى
+19d696a5	Y Console	Y لوحة مفاتيح
+de3a6376	Y Day	Y يوم
+b95d988f	Y Find	Y بحث
+00f48c17	Y Go on	Y واصلي
+16a6cf8d	Y IP	Y IP
+37e0e1c0	Y Invert	Y عكس
+fe9a818f	Y Languages	Y اللغة
+b20a14e2	Y Night	Y ليلي
+aae20c93	Y PC Link	Y اتصال PC
+98734c72	Y Raw	Y خام
+cbdf81e8	Y Read test  ·  X Menu	Y اختبار سرعة القراءة  ·  X القائمة
+133fa72b	Y Rotate	Y الدوران
+4ce19c91	Y Style	Y الأسلوب
+a57c1e6a	Y X B A|the four, left to right	Y X B A|الأربعة، من اليسار إلى اليمين
+e99d463a	You heard it on the PC	سمعته على الحاسوب
+7fb2ea9c	Z%d 	Z%d
+62399752	Zoom	التقريب
+47bf4f67	Zoom / Rotate / Browse	التقريب / الدوران / الملفات
+a3985109	a tap	قفزة
+1a47e90b	abc	abc
+55337483	after the song	بعد الأغنية
+cce8c264	after the tone.	بعد النبرة
+21047f49	are not called	لم يُدعَوا
+45ae647c	at %s	عند %s
+ff14ed04	bar %d, beat %d	خط %d، ضربة %d
+a45b6f9d	beep	صدى
+85891190	best %d.%d a second	أفضل %d.%d ثانية
+7eed431b	between two hands	بين يديك
+1f34232e	calls	المكالمات
+b3711c47	check	تحقق
+5c7ea86f	click	انقر
+df5c91f2	click both ways	انقر باتجاهين
+b1629aa2	clicky	كليك
+c70a073f	closes at %s mm	يغلق عند %s مم
+5a172136	colours from the cover	ألوان من الغلاف
+97604d61	cutting mat	فرشة قطع
+8b030cb8	desk	مكتب
+20b2cfa9	dots	نقاط
+b3b066ba	drums	براميل
+2b48bc07	edits go to a copy	التحرير يذهب إلى نسخة
+b8f0c7ac	end of the tape	نهاية الشريط
+68cc9af4	four colours	أربعة ألوان
+a20832bc	from the left hand to the right	من اليسار إلى اليمين
+8cad376e	from the right hand to the left	من اليمين إلى اليسار
+f55334b0	fully wound	ملفوفة بالكامل
+57a2ed8e	held by one end	ممسك بطرف واحد
+4f3acf3f	hr	hr
+3246ed81	it hangs	إنها معلقة
+af9ee094	it is still moving	لا يزال يتحرك
+732379a0	it stands as a bow	انه يقف مثل قوس
+18b57ccf	it stands closed	إنها مغلقة
+6b18c841	its own tempo: %d	الوتيرة الخاصة: %d
+d00594c0	linear	خطي
+c9b18210	lining	التبطين
+4f516a81	low	منخفض
+c98f4557	min	د
+28999611	new	جديد
+5cb68de8	next	التالية
+e68b9c52	normal	عادي
+6b5d154b	not saved yet	لم يحفظ بعد
+f74c6c4f	note %s	الملاحظة %s
+8bb7d8cf	of its time	في وقته
+ab3a8a0a	off	لا
+617eb240	over to the left	إلى اليسار
+d84b6e75	over to the right	إلى اليمين
+45e7afde	piano	الطابق الأرضي
+3cbf75b7	play, pause	تشغيل / إيقاف مؤقت
+40bbb6cc	pressed %d%%	مضغوط %d%%
+f45be528	previous	السابقة
+ec467e5e	quilt	مبطّنة
+39f431b8	rainbow colours	ألوان قوس قزح
+2e8928b0	rainbow: this song has no cover	هذه الأغنية لا غلاف لها
+08124a06	run down	نفذت
+bb26f5b2	sec	sec
+a9b449dd	shown %d times slower	%d مرة أبطأ
+63f23804	silent	صامت
+1ab97f1f	slowly	ببطء
+438d3c7e	spring %d:%02d	الربيع %d: %02d
+ffd47faf	stairs	السلالم
+764aa2fd	stripes	خطوط
+8a91f1ab	tactile	اللمسية
+07429627	taut	ثقيلة
+f40531c2	that is all of them	هذا كلهم
+db3c9be3	the lid is shut	الغطاء مغلق
+f9c0d2df	the others lie still	الآخرون لا يزالون جالسين
+4233c0d7	the water is still	الماء لا يزال
+0699930e	to TENA	إلى TENA
+785f46f6	tones	نغمات
+32ed4824	turning backwards	التحول إلى الوراء
+62c84fe3	two hands	يد واحدة
+3a5b6e54	walking down	المشي للأسفل
+c61c46c1	water %d cm/s	%d سم/ثانية
+6d72e804	while the PC has the cartridge	بينما الحاسوب الشخصي لديه الخرطوشة
+365dfc72	wind %d.%d m/s	الرياح %d.%d م/ث
+3cffe23a	wind it the other way	لفها في الاتجاه الآخر
+4f07a971	winding	اللف
+31e7ff4f	winding the spring	لف الربيع
+561799c4	wooden desk	مكتب خشبي
+6098da3f	worn	مستعملة
+f27a6375	write a note	كتابة مذكرة
+938a58f7	yellow floor	الأرضية الصفراء
+608be493	← → choose, A done	← → اختر · A إضافة
+bb4fccb8	→ 47.6kHz  TPDF  Peak %s%s	→ 47.6kHz  TPDF  الذروة %s%s
+02bf23c9	≡ List	القائمة
+970fa787	▣ Art	غلاف
+ca2127a6	▲ Up	▲ أعلى
+1a28f41d	▲▼ Volume   ◀▶ Seek   B Files	▲▼ صوت   ◀▶ تنقل   B قائمة
+29cd762e	▲▼ Volume   ◀▶ Turn pages   B Files	▲▼ صوت   ◀▶ صفحة بصفحة   B قائمة
+d60afe15	◀ Back	◀ رجوع
+eb008d69	◀ File   ▶ Speed	◀ الملف   ▶ السرعة
+db33ddb3	◀ Move	◀ تحرك
+2c49ed8d	◀ Page	◀ الصفحة
+a30174fb	◀ Prev	◀ السابق
+42ad0aef	◀ ▶ Change    A Set	◀ ▶   A تطبيق
+e74d2c74	◀ ▶ Languages   B Back	◀ ▶ اللغة  B رجوع
+1d5753a4	◀ ▶ Page   A Apply   B Cancel	◀ ▶ الصفحة   A تطبيق   B إلغاء
+83677515	★ Favorite    A Play	★ المفضلة   A تشغيل
+86473874	♪ Ringtone	♪ نغمة رنين

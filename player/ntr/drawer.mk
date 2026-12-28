@@ -6,7 +6,7 @@ STUDIO := $(addprefix arm9/source/studio/,$(addsuffix .twl.c,memo editor keys le
             stamp desk desk_calc desk_core desk_draw flip_play tape tape_art tape_list sync sync_list))
 CORE := $(addprefix studio.twl/,$(addsuffix .c,canvas trail pack sprites qr flip flip_file flip_view))
 DRAWER_SRC := $(STUDIO) $(CORE) $(addprefix arm9/source/,storage.c browser.c playlist.c music_queue.c) \
-              $(addprefix ntr/drawer/,table.c shell.c files.c notes.c clock.c browse.c paint.c replay.c diary.c look.c link.c pins.c port.c gfx.c)
+              $(addprefix ntr/drawer/,table.c shell.c roll.c roll_art.c roll_audio.c files.c notes.c clock.c browse.c paint.c replay.c diary.c look.c link.c pins.c port.c gfx.c)
 NOTE_SRC := $(addprefix studio.twl/,canvas.c pack.c) arm9/source/storage.c \
             $(addprefix ntr/drawer/,note.c files.c notes.c pins.c port.c gfx.c)
 DRAWER_OBJ := $(DRAWER_SRC:%=$(D)/%.o) $(D)/host.o

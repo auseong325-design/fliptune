@@ -47,6 +47,7 @@ def switch_off(work):
     tone(folder / "sd/A.mp3", 440, 44100, 20, "libmp3lame", extra=("-b:a", "128k"))
     s = Seq()
     s.wait(130)
+    s.press(A, gap=30)  # first run
     s.press(DOWN)
     s.press(A)                          # Settings
     s.wait(12)

@@ -125,8 +125,10 @@ static int32_t gain_of(int level, int volume)
 
 void nds_mixer_update(nds_mixer_t *m, nds_player_t *p)
 {
-    // 1 / frames in Q32: 248 on the DSi. 170 or 171 on the DS, the rest snaps.
-    const int32_t part = (int32_t)((1ll << 32) / ((NDS_SPAN + 1) / 2));
+    // nds_update has advanced the tick. Odd ticks cover the shorter DS
+    // interval, so their ramp must reach the target in 170 frames, not 171.
+    const int32_t part = (p->s.tick & 1) ? (1ll << 32) / (NDS_SPAN / 2)
+                                        : (1ll << 32) / ((NDS_SPAN + 1) / 2);
     int waves = 0;
     for (int i = 0; i < NDS_VOICES; i++)
     {

@@ -37,7 +37,7 @@
 |:---:|:---:|:---:|
 | ![메모장과 한글 자판](images/drawer-memo.png) | ![스티커 메모 쓰기](images/drawer-sticky.png) | ![책 쪽에 붙인 메모](images/drawer-book.png) |
 
-**메모장**은 두벌식과 영문, 기호 자판을 쓴다. START 메뉴에서 되돌리기, 찾기, 체크 표시, 날짜와 노래 넣기를 고르고 종이를 줄·원고지·백지로 바꾼다. **글자판: 휴대폰**은 ㅣ·ㆍ·ㅡ로 모음을 만드는 큰 자판이다. 짧은 글은 QR 코드로 띄워 휴대폰으로 옮길 수 있다. **날짜, 노래, 사진 → 사진 붙이기**로 사진 한 장을 함께 둔다.
+**메모장**은 두벌식과 영문, 기호 자판을 쓴다. 일반 자판에서 **X**로 선택한 언어의 추가 자판을 연다. START 메뉴에서 되돌리기, 찾기, 체크 표시, 날짜와 노래 넣기를 고르고 종이를 줄·원고지·백지로 바꾼다. **글자판: 휴대폰**은 ㅣ·ㆍ·ㅡ로 모음을 만드는 큰 자판이다. 짧은 글은 QR 코드로 띄워 휴대폰으로 옮길 수 있다. **날짜, 노래, 사진 → 사진 붙이기**로 사진 한 장을 함께 둔다.
 
 펜 없이도 쓸 수 있다. 어깨 버튼(오른손잡이는 **L**)을 짧게 누르면 방향키가 글자판과 본문 사이를 오간다. 글자판에서는 방향키로 고르고 A로 친다. 같은 버튼을 누른 채 방향키를 움직이면 글을 고른다.
 
@@ -189,7 +189,7 @@ Hold the shoulder button on your pen side, **R** for right-handers and **L** for
 
 | Page | What it does |
 |---|---|
-| Notes | Korean and English keyboards, a large phone keypad, find, undo, check boxes, three kinds of paper, one photo on each note and QR codes for short texts. Tap the free shoulder button to type with the D-pad and A. Hold it and use the D-pad to select text. |
+| Notes | Language-specific layouts, Korean and English, a large Korean/English phone keypad, find, undo, check boxes, three kinds of paper, one photo on each note and QR codes for short texts. Tap the free shoulder button to type with the D-pad and A. Hold it and use the D-pad to select text. |
 | Sticky | Five colors, handwriting or text. Stick notes to a song, a moment in it, a photo, a book page, a playlist or the drawer, up to eight on each. |
 | Paint | Pens, crayon, marker, fill, shapes, stamps and text on two layers. Seven papers, a long sheet, pixel sizes and album covers. Left and Right undo and redo, Up and Down change the brush, L moves the paper. Left-handers use Y, A, X, B and R. |
 | How it was drawn | Watch a picture being drawn again, fit it to the current song or save it as a GIF. |

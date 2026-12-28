@@ -225,7 +225,7 @@ static void day_words(char *out, size_t size)
     {
         if (!count[i]) continue;
         char part[24];
-        snprintf(part, sizeof(part), "%s%s %d", n ? " · " : "", language_en ? kinds_en[i] : kinds_ko[i], count[i]);
+        snprintf(part, sizeof(part), "%s%s %d", n ? " · " : "", TX(kinds_ko[i], kinds_en[i]), count[i]);
         if (n + strlen(part) >= size) break;
         strcpy(out + n, part);
         if (utext_width(out) > 142) { out[n] = 0; break; }
@@ -329,7 +329,7 @@ static void draw_sheet(bool all, bool set)
         panel(TOP, SHEET_X, SHEET_Y, SHEET_W, SHEET_H);
         rect(TOP, SHEET_X + 3, SHEET_Y + SHEET_H, SHEET_W - 6, 1, blend(T->line, T->text, 60));
         rect(TOP, SHEET_X + 2, SHEET_Y + SHEET_H - 3, SHEET_W - 4, 1, T->line);
-        for (int i = 0; i < 7; i++) label(TOP, GRID_X + i * CELL, 43, CELL, language_en ? en[i] : ko[i], !i ? desk_day_inks()[0] : i == 6 ? desk_day_inks()[1] : T->sub, CENTER);
+        for (int i = 0; i < 7; i++) label(TOP, GRID_X + i * CELL, 43, CELL, TX(ko[i], en[i]), !i ? desk_day_inks()[0] : i == 6 ? desk_day_inks()[1] : T->sub, CENTER);
         for (int i = 1; i <= desk_month_days(year, month); i++) one_day(i, on && i == d);
         drawn = d;
         drawn_on = on;
@@ -967,7 +967,7 @@ static void draw_tools(void)
         const int id = TOOL_BUTTON + i, x = 5 + 50 * i, y = 148, w = 46, h = 40;
         const bool on = (i == tool) ^ (pressed(id) || focus() == id);
         zone(id, x, y, w, h);
-        const char *t = names[language_en][i];
+        const char *t = TX(names[0][i], names[1][i]);
         if (!part(40 + i, hs(on, t))) continue;
         fill(BOT, x, y, w, h, T->bg);
         kit_button(BOT, x, y, w, h, on, NULL);

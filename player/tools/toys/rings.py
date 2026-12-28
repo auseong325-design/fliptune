@@ -48,6 +48,12 @@ def card():                                         # behind the water: a printe
         d.ellipse((x - r, y - r, x + r, y + r), outline=(222, 244, 250)); d.arc((x - r, y - r, x + r, y + r), 20, 160, fill=(112, 164, 190)); r > 2 and d.point((x - 1, y - 2 + (r < 3)), fill=WHITE)
     # a screw
     d.ellipse((98, 90, 109, 101), fill=(150, 156, 164)); d.ellipse((99, 91, 107, 99), fill=(198, 202, 208)); d.rectangle((100, 95, 107, 96), fill=(74, 80, 90)); d.rectangle((103, 92, 104, 99), fill=(74, 80, 90))
+    # The water darkens towards the back of the mould. Leave a texel of
+    # padding on all sides so rounding cannot sample a transparent neighbour.
+    for x in range(24):
+        k = x / 23
+        c = tuple(round(a + (b - a) * k) for a, b in zip((166, 225, 239), (70, 148, 185)))
+        d.line((99 + x, 36, 99 + x, 40), fill=(208, 245, 255) if x == 2 else c)
     return im
 # The label. The display does not filter: strokes two dots thick, and at rest one dot of it is one of the screen (see build).
 LW, LH = 38, 43
@@ -94,7 +100,7 @@ def used():                                         # the window after some year
 
 def build():
     s = Set('rings'); tc, ts, tu = Tex(card()), Tex(signs()), Tex(used(), 'a5i3'); s.texture(tc, ts, tu); z = D / 2
-    blue, flat_, side = Mat(BLUE, .52, .35, gloss=11), Mat(BLUE, .54, .3, gloss=5), Mat(BLUE, .5, .25); clear = Mat((180, 216, 222), .86, .2); yel = Mat(YEL, .58, .35, gloss=11); collar = Mat((232, 184, 52), .52, .3)
+    blue, flat_, side = Mat(BLUE, .52, .35, gloss=11), Mat(BLUE, .54, .3, gloss=5), Mat(BLUE, .5, .25); yel = Mat(YEL, .58, .35, gloss=11); collar = Mat((232, 184, 52), .52, .3)
     pic = Mat((255, 255, 255), .86, tex=tc); ink, sign = (Mat((255, 255, 255), .62, .2, tex=t) for t in (tc, ts)); zin = DZ - .72
     # ---- the case: front with the opening, rounded edges, walls
     b = .24; p, n = rrect(W, H, 1.25, 4); ins = p - n * b; ow = rrect(6, 6, .45, 4)[0] + (0, DY + 3); m = Mesh(); q = len(p); up = np.array((0, 0, 1.))
@@ -111,10 +117,17 @@ def build():
         if not np.allclose(p[i], p[j]): ni, nj = ((*n[k], 0.) for k in (i, j)); m.add([(*p[i], -z + b), (*p[j], -z + b), (*p[j], z - b), (*p[i], z - b)], [ni, nj, nj, ni], None, side)
     s.part('WALL', m)
     # ---- the tank: its walls, the picture behind it, the floor with two nozzles
-    m = Mesh(); o2 = rrect(6, 6, .45, 2)[0] + (0, DY + 3)
-    for i in range(len(o2)):
-        j = (i + 1) % len(o2); m.flat([(*o2[j], z), (*o2[i], z), (*o2[i], zin), (*o2[j], zin)], clear)
-    m = m + quad(6, 6, pic, (0, 0, 96, 88), zin + .005).at(T(0, DY + 3, 0))
+    # Match every vertex of the front lip. The inside walls face the water,
+    # so the DS does not cull the ceiling and the far side when tilted.
+    m = Mesh()
+    water = Mat((255, 255, 255), tex=tc, light=False)
+    for i in range(q):
+        j = (i + 1) % q
+        m.flat([(*ow[i], z), (*ow[j], z), (*ow[j], zin), (*ow[i], zin)], water,
+               [(100, 37), (100, 39), (121, 39), (121, 37)])
+        face, normals, _, _ = m.f[-1]
+        assert normals[0] @ (np.array((0, DY + 3, DZ)) - face[0]) > 0
+    m = m + quad(6, 6, pic, (0, 0, 96, 88), zin).at(T(0, DY + 3, 0))
     for x in (-2, 2): m = m + lathe([(.24, 0), (.18, .17), (.18, .17), (.09, .17)], 7, collar).at(T(x, DY, DZ) @ R('z', 8 if x < 0 else -8)) + disc(0, .1, 5, Mat((38, 74, 104), .6)).at(T(x, DY + .165, DZ) @ R('x', -90))
     peg = Mat((226, 212, 166), .72, .25)            # clear and white plastic turns yellow first
     for x, h in PEGS: m = m + lathe([(.32, 0), (.32, .10), (.32, .10), (.13, .17), (.11, h - .1), (.0, h)], 6, peg).at(T(x, DY, DZ - .02))

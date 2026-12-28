@@ -224,6 +224,13 @@ static bool describe(decoder_t *d, gme_t *e, track_info_t *info)
     bool known = m->length > 0;
     e->body = known ? frames_of(m, m->length) : (uint64_t)SYNTH_SECONDS * m->rate;
     e->fade = known && m->fade >= 0 ? frames_of(m, m->fade) : SYNTH_FADE * m->rate;
+    if (m->recorded_frames)
+    {
+        // A shorter TIME or playlist is useful. Never hold the last register values past EOF.
+        if (m->whole > MAX_FILE) return fail(d, "File too large");
+        if (!known || e->body > m->recorded_frames) e->body = m->recorded_frames;
+        if (e->fade > m->recorded_frames - e->body) e->fade = m->recorded_frames - e->body;
+    }
     synth_length(&e->clock, e->body, e->fade);
     snprintf(info->codec, sizeof(info->codec), "%s", m->ops->codec);
     info->rate = m->rate;
@@ -288,7 +295,9 @@ static bool build(gme_t *e)
     e->snaps = malloc(e->snap_count * size);
     if (!e->snaps && e->snap_count > 1) e->snap_count = 1, e->snaps = malloc(size);
     if (!e->snaps) return false;
-    e->snap_step = ((e->clock.end + (uint64_t)LEAD * m->rate) / e->snap_count / SKIP + 1) * SKIP;
+    uint64_t span = e->clock.end;
+    if (!m->recorded_frames) span += (uint64_t)LEAD * m->rate;
+    e->snap_step = e->snap_count == 1 ? SKIP : (span / e->snap_count / SKIP + 1) * SKIP;
     return true;
 }
 
@@ -341,7 +350,7 @@ static bool block(gme_t *e)
     for (int i = 0; i < 3 && !e->next; i++)
     {
         run(e, MIX_FRAMES, true);
-        if (!silent(e)) { e->silent = 0, e->next = true; break; }
+        if (e->m.recorded_frames || !silent(e)) { e->silent = 0, e->next = true; break; }
         e->ahead++;
         if (++e->silent * MIX_FRAMES >= SILENCE * e->m.rate) return false;
     }
@@ -464,6 +473,7 @@ static bool gme_open(decoder_t *d, track_info_t *info)
     if (!describe(d, e, info)) return false;
     if (d->probing) return true;
     if (!build(e)) return fail(d, "Out of memory");
+    if (e->m.recorded_frames) { keep(e); return true; }
     // Sound starts at once, however long the program takes to begin.
     uint32_t most = LEAD * e->m.rate / MIX_FRAMES * MIX_FRAMES;
     while (e->frame < most && !e->next && decoder_continue())

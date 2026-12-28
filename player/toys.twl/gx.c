@@ -117,6 +117,7 @@ void rot_home(const rot_t *r, const rot_t *home, float out[3])
 // The camera
 
 static float near_ = 10, half_ = 2.3f, lift_;               // half height of the near plane
+static float aperture = .2309f;
 static mt view;
 static uint32_t *list_ram;
 unsigned gx_polys, gx_verts;
@@ -180,7 +181,7 @@ static bool open_;
 void gx_look(const mt *look, float near, float far, float lift)
 {
     near_ = near;
-    half_ = near * .2309f;                                  // 26 degrees high
+    half_ = near * aperture;
     lift_ = lift;
     m4x4 p;
     memset(&p, 0, sizeof(p));
@@ -198,6 +199,7 @@ void gx_look(const mt *look, float near, float far, float lift)
 
 void gx_open(void)
 {
+    aperture = .2309f;                                      // 26 degrees high
     // glInit() has been called once, by the cover flow.
     glEnable(GL_TEXTURE_2D | GL_ANTIALIAS | GL_BLEND);
     glClearColor(0, 0, 0, 0);
@@ -230,6 +232,19 @@ void gx_open(void)
     WIN_IN = 0x3E;
     WIN_OUT = 0x3F;
     open_ = true;
+}
+
+void gx_stage(void)
+{
+    gx_open();
+    windowDisable(WINDOW_0);
+    WIN_IN = WIN_OUT = 0x3F;
+    aperture = 18.f / 112;           // 36 mm gate, 112 mm lens
+    // One warm light above the cylinder, a dim cool reflection off the rim.
+    GFX_LIGHT_VECTOR = 92u | (uint32_t)(-382 & 1023) << 10 | (uint32_t)(-326 & 1023) << 20;
+    GFX_LIGHT_COLOR = RGB15(31, 28, 23);
+    GFX_LIGHT_VECTOR = 1u << 30 | 407u | (uint32_t)(-146 & 1023) << 10 | 272u << 20;
+    GFX_LIGHT_COLOR = 1u << 30 | RGB15(6, 8, 12);
 }
 
 void gx_close(void)
@@ -337,8 +352,9 @@ void gx_end(void)
 
 bool gx_ready(void) { return !GFX_BUSY; }
 #else
-void gx_look(const mt *look, float near, float far, float lift) { (void)far; near_ = near; half_ = near * .2309f; lift_ = lift; view = *look; }
-void gx_open(void) {}
+void gx_look(const mt *look, float near, float far, float lift) { (void)far; near_ = near; half_ = near * aperture; lift_ = lift; view = *look; }
+void gx_open(void) { aperture = .2309f; }
+void gx_stage(void) { aperture = 18.f / 112; }
 void gx_close(void) { list_ram = NULL; }
 void gx_show(bool on) { (void)on; }
 void gx_skin(const void *lists, const void *tex, uint32_t tex_size, const void *pal, uint32_t pal_size) { (void)tex; (void)tex_size; (void)pal; (void)pal_size; list_ram = (uint32_t *)lists; }

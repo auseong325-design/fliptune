@@ -68,6 +68,7 @@ static void type_banner(const app_model_t *m)
                                       TX("보관함 검색","Find music"),T->text);
     const char *name=v->keyboard==KBD_KO ? TX("한글","KO") :
                      v->keyboard==KBD_SYMBOL ? "#+=" : v->shifted ? "ABC" : "abc";
+    if (v->keyboard>=KBD_EXTRA) name=keycap_name(v->keyboard);
     // A recessed language indicator, like the small status window on a
     // phone keypad. Preserve clean, square edges for the tile-style skin.
     const uint16_t high=blend(T->button,RGB(255,255,255),145);
@@ -254,21 +255,53 @@ static void type_key(int id, const library_view_t *v)
     {
         const char *glyph=keycap_glyph(v->keyboard,v->shifted,id);
         if (id==CAP_LANGUAGE) glyph=v->keyboard==KBD_KO ? "ABC" : TX("한글","KO");
+        if (id==CAP_LANGUAGE && language_id>LANG_EN) glyph=keycap_name(keycap_next(v->keyboard));
         if (id==CAP_SYMBOL) glyph=v->keyboard==KBD_SYMBOL ? TX("복귀","abc") : "#+=";
         if (id==CAP_SPACE) glyph=TX("띄어쓰기","Space");
         if (id==CAP_OK) glyph=v->enter ? v->enter : v->naming ? TX("저장","Save") : TX("검색","Find");
         bool big=!control && id>=10;
+        char sample[7];
+        // A lone combining vowel or tone mark has zero advance. Give it
+        // a visible anchor on the cap, never in the text being edited.
+        if (v->keyboard>=KBD_EXTRA && !control && *glyph && !utext_width_font(big ? FONT_16 : FONT_12,glyph))
+        {
+            memcpy(sample,"◌",3);
+            memcpy(sample+3,glyph,strlen(glyph)+1);
+            glyph=sample;
+        }
         text_center(BOT,big ? FONT_16 : FONT_12,x+1,cy-(big ? 8 : 6),w-2,glyph,label);
     }
     if ((id==23 || id==26) && v->keyboard!=KBD_SYMBOL && !focus)
         rect(BOT,cx-2,y+h-3,5,1,blend(cap,label,132));
 }
 
+// Use exactly the same visual line for painting and touch hit testing.
+static const char *key_line(const library_view_t *v, const key_order_t **order,
+                            int *caret, int *x, int *w)
+{
+    int n = (int)strlen(v->query);
+    *caret = v->caret < 0 ? 0 : v->caret > n ? n : v->caret;
+    while (*caret && ((uint8_t)v->query[*caret] & 0xc0) == 0x80) --*caret;
+    *x = 31;
+    *w = 207;
+    *order = keycap_order(v->query);
+    if (!*order) return v->query;
+    *caret = (*order)->edge[*caret];
+    if ((*order)->rtl)
+    {
+        int pad = *w - 5 - utext_width_font(FONT_16,(*order)->text);
+        if (pad > 0) { *x += pad; *w -= pad; }
+    }
+    return (*order)->text;
+}
+
 // Keep a complete UTF-8 glyph on each boundary. The composing syllable is
 // underlined, the insertion point stays visible even at the end of the buffer.
 static void type_input(const library_view_t *v)
 {
-    const int x=31,w=207;
+    int x, w, pos;
+    const key_order_t *order;
+    const char *line = key_line(v,&order,&pos,&x,&w);
     rect(BOT,0,CAP_HEADER,256,CAP_INPUT_BOTTOM-CAP_HEADER,T->bg);
     rrect(BOT,4,25,248,25,blend(T->line,T->text,94));
     rrect(BOT,5,26,246,23,T->panel);
@@ -284,11 +317,9 @@ static void type_input(const library_view_t *v)
         for (int i=0;i<5;i++) rect(BOT,18+i,39+i,3,2,T->accent);
     }
 
-    char before[sizeof(v->query)];
-    size_t n=strlen(v->query),caret=(size_t)v->caret;
-    if (caret>n) caret=n;
-    while (caret>0 && ((uint8_t)v->query[caret]&0xc0)==0x80) --caret;
-    memcpy(before,v->query,caret);
+    char before[sizeof(order->text)];
+    size_t n=strlen(line),caret=(size_t)pos;
+    memcpy(before,line,caret);
     before[caret]=0;
     int obscured=utext_width_font(FONT_16,before)-(w-5);
     int first=obscured<=0 ? 0 : utext_fit(FONT_16,before,obscured);
@@ -310,8 +341,8 @@ static void type_input(const library_view_t *v)
     if (caret<n)
     {
         const int room=w-width-4;
-        text(BOT,FONT_16,x+width+4,29,room,v->query+caret,T->text);
-        if (utext_width_font(FONT_16,v->query+caret)>room)
+        text(BOT,FONT_16,x+width+4,29,room,line+caret,T->text);
+        if (utext_width_font(FONT_16,line+caret)>room)
             for (int i=0;i<3;i++) rect(BOT,x+w+5-i,37-i,1,1+2*i,T->sub);
     }
     rect(BOT,x+width+1,29,2,16,T->accent);
@@ -378,12 +409,28 @@ static void search_key(int x, int w, const char *key, const char *label)
     stext(TOP,FONT_12,x+w+3,166,46,label,T->text);
 }
 
-static void search_shortcuts(void)
+static void search_shortcuts(bool naming)
 {
-    search_key(14,15,"X",TX("한영","ABC"));
-    search_key(63,15,"Y",TX("지움","Del"));
-    search_key(111,22,"LR",TX("커서","Move"));
-    search_key(167,39,"START",TX("전체","List"));
+    const char *labels[] = {TX("한영","ABC"),TX("지움","Del"),TX("커서","Move"),
+                            naming ? TX("저장","Save") : TX("전체","List")};
+    static const char *const keys[] = {"X","Y","LR","START"};
+    static const int widths[] = {15,15,22,39}, fixed[] = {14,63,111,167};
+    // Leave space for the *next* key. A 46px clip alone still let the
+    // next cap cover the end of a translated label.
+    int used = 0;
+    for (int i=0;i<4;i++) used+=widths[i]+3+utext_width(labels[i]);
+    if (used>241)
+    {
+        used-=utext_width(labels[2]);
+        labels[2]="◀▶";
+        used+=utext_width(labels[2]);
+    }
+    int gap = (256-used)/5, x = gap;
+    for (int i=0;i<4;i++)
+    {
+        search_key(language_id>LANG_EN ? x : fixed[i],widths[i],keys[i],labels[i]);
+        x+=widths[i]+3+utext_width(labels[i])+gap;
+    }
 }
 
 static void search_note(int x,int y)
@@ -409,11 +456,12 @@ static void search_preview(const library_view_t *v)
         stext(TOP,FONT_12,10,20,145,*v->query ? TX("검색 결과","Search results") :
                                               TX("모든 곡","All songs"),heading);
         rect(TOP,14,159,228,1,blend(T->panel,T->text,66));
-        if (keyboard) search_shortcuts();
+        if (keyboard) search_shortcuts(false);
         else str(TOP,FONT_12,12,166,232,TX("B  검색어 수정","B  Edit search"),T->text,CENTER,true);
     }
     char buf[64];
-    snprintf(buf,sizeof(buf),TX("%d곡",v->matches==1 ? "%d song" : "%d songs"),v->matches);
+    snprintf(buf,sizeof(buf),language_id > LANG_EN ? "♪ %d" :
+             TX("%d곡",v->matches==1 ? "%d song" : "%d songs"),v->matches);
     const char *count=filling ? TX("음악 찾는 중","Scanning") : v->searching ? TX("검색 중","Searching") : buf;
     if (changed(TOP,3,hs(43,count)) || full)
         type_line(156,18,90,FONT_12,count,heading,T->bg,RIGHT,true);
@@ -483,7 +531,8 @@ static void type_top(const app_model_t *m)
         uint16_t ink=gfx_chrome(TOP) ? type_ink(gfx_chrome(TOP)[26*256+15]) : T->text;
         skin_stamp(TOP,10,21,ink);
         stext(TOP,FONT_12,29,20,136,TX("재생목록 저장","Save playlist"),ink);
-        snprintf(buf,sizeof(buf),TX("%d곡",count==1 ? "%d song" : "%d songs"),count);
+        snprintf(buf,sizeof(buf),language_id > LANG_EN ? "♪ %d" :
+                 TX("%d곡",count==1 ? "%d song" : "%d songs"),count);
         text_right(TOP,FONT_12,168,20,78,buf,ink);
         rect(TOP,15,84,226,1,blend(T->panel,T->text,65));
         for (int i=0;i<count && i<4;i++)
@@ -493,10 +542,7 @@ static void type_top(const app_model_t *m)
             stext(TOP,FONT_12,40,89+i*17,199,player_queue_name(i),T->text);
         }
         rect(TOP,15,159,226,1,blend(T->panel,T->text,65));
-        search_key(14,15,"X",TX("한영","ABC"));
-        search_key(63,15,"Y",TX("지움","Del"));
-        search_key(111,22,"LR",TX("커서","Move"));
-        search_key(167,39,"START",TX("저장","Save"));
+        search_shortcuts(true);
     }
     // Preview the normalized name, including a user-typed extension.
     if (!changed(TOP,4,hs(192,v->query)) && !full) return;
@@ -509,7 +555,9 @@ static void type_top(const app_model_t *m)
         int n=utext_fit(FONT_16,buf,216-utext_width_font(FONT_16,end));
         if ((size_t)n+sizeof(end)<=sizeof(buf)) memcpy(buf+n,end,sizeof(end));
     }
-    type_line(18,47,220,FONT_16,buf,T->text,T->panel,LEFT,true);
+    const key_order_t *ordered = keycap_order(buf);
+    type_line(18,47,220,FONT_16,ordered ? ordered->text : buf,T->text,T->panel,
+              ordered && ordered->rtl ? RIGHT : LEFT,true);
     if (changed(TOP,5,hi(valid,!!v->query[0])) || full)
         type_line(18,65,220,FONT_12,!valid ? TX("파일 이름 확인","Check file name") :
             *v->query ? "_dsimusic/" : TX("자동 번호","Auto number"),T->sub,T->panel,LEFT,true);

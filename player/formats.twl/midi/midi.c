@@ -1,4 +1,4 @@
-// MIDI, RMI, KAR and Recomposer songs, played with a SoundFont or the built-in bank.
+// MIDI, Recomposer and DOS scores, played with a SoundFont or the built-in bank.
 #include <stdlib.h>
 #include <string.h>
 #include "msynth.h"
@@ -234,41 +234,57 @@ static int parse(const uint8_t *file, uint32_t size, seq_t *q, track_info_t *inf
     int result = rcp_parse(file, size, q, info);
     snprintf(info->codec, sizeof(info->codec), result == SMF_NONE ? "MIDI" : "RCP");
     if (result == SMF_NONE) result = smf_parse(file, size, q, info);
-    info->rate = SYNTH_RATE;
-    info->channels = 2;
-    info->bits = 16;
-    info->gapless = true;
     return result;
 }
 
 static bool explain(decoder_t *d, const seq_t *q, int result)
 {
     if (q->failed) snprintf(d->error, sizeof(d->error), "Out of memory");
+    else if (result != SMF_OK && d->error[0]) return false;
     else if (result == SMF_NONE) snprintf(d->error, sizeof(d->error), "Not a MIDI file");
     else if (result == SMF_BAD) snprintf(d->error, sizeof(d->error), "No notes in this file");
     else return true;
     return false;
 }
 
-static bool probe(decoder_t *d, track_info_t *info)
+// Keep the scratch off the stack when opening a song or walking a catalogue.
+static __attribute__((noinline)) void probe_head(decoder_t *d, seq_t *q, track_info_t *info)
 {
+    uint8_t head[512];
+    dio_seek(d, 0, SEEK_SET);
+    size_t n = dio_read(d, head, sizeof(head));
+    parse(head, n, q, info);
+    q->notes = 0;                // No length estimate from a partial track
+}
+
+static bool load_score(decoder_t *d, seq_t *q, track_info_t *info)
+{
+    info->rate = SYNTH_RATE;
+    info->channels = 2;
+    info->bits = 16;
+    info->gapless = true;
+    int result = dos_read(d, q, info);
+    if (result != SMF_NONE) return explain(d, q, result);
+
     uint32_t size;
-    if (d->file_size > MEASURE)
+    if (q->count && d->file_size > MEASURE)
     {
         // Large files are recordings or black MIDI. Only what is certain.
-        uint8_t head[512];
-        size_t n = dio_read(d, head, sizeof(head));
-        seq_t q = { .count = true };
-        parse(head, n, &q, info);
-        info->total_frames = 0;
+        probe_head(d, q, info);
         return true;
     }
-    uint8_t *file = dio_load(d, MEASURE * 4, &size);
+    uint8_t *file = dio_load(d, q->count ? MEASURE * 4 : LARGEST, &size);
     if (!file) return false;
-    seq_t q = { .count = true };
-    int result = parse(file, size, &q, info);
+    result = parse(file, size, q, info);
     free(file);
-    if (!explain(d, &q, result)) return false;
+    return explain(d, q, result);
+}
+
+static bool probe(decoder_t *d, track_info_t *info)
+{
+    seq_t q = { .count = true };
+    if (!load_score(d, &q, info)) return false;
+    if (!q.notes) return true;
     synth_clock_t clock;
     bool loops = looped(&q);
     if (!planned(&q, loops, &clock)) synth_length(&clock, last_note(&q, loops) + 2 * SYNTH_RATE, 0);
@@ -305,20 +321,14 @@ static void load_banks(decoder_t *d, bank_t *b, want_t *want, unsigned wants)
 
 static bool open(decoder_t *d, track_info_t *info)
 {
-    uint32_t size;
-    uint8_t *file = dio_load(d, LARGEST, &size);
-    if (!file) return false;
     player_t *p = calloc(1, sizeof(*p));
     if (!p)
     {
-        free(file);
         snprintf(d->error, sizeof(d->error), "Out of memory");
         return false;
     }
     d->priv = p;
-    int result = parse(file, size, &p->seq, info);
-    free(file);
-    if (!explain(d, &p->seq, result)) return false;
+    if (!load_score(d, &p->seq, info)) return false;
     p->loops = looped(&p->seq);
     if (d->probing)
     {

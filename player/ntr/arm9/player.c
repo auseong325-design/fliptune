@@ -220,7 +220,7 @@ static decoder_t *open_track(int index, track_info_t *info)
         stats.open_failures++;
         static char reason[64];
         snprintf(reason, sizeof(reason), "%s", err);
-        message = *reason ? decoder_reason(reason, settings.english) : T(T_CANNOT_PLAY);
+        message = *reason ? lang_reason(reason) : T(T_CANNOT_PLAY);
         return NULL;
     }
     // Tag title falls back to the file name in the UI.
@@ -567,6 +567,7 @@ void player_set_shuffle(bool on)
 }
 
 uint32_t player_queue_serial(void) { return queue_serial; }
+int player_queue_count(void) { return qcount; }
 
 bool player_queue_at(int at, char path[512])
 {

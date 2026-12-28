@@ -14,6 +14,7 @@
 #include <unistd.h>
 
 bool language_en;
+unsigned language_id;
 static unsigned seed = 7, pumps, opened;
 static int rounds = 60;
 static unsigned rnd(unsigned n)
@@ -394,6 +395,43 @@ static void languages(void)
     assert(!unlink("film.smi"));
 }
 
+static void regional_tracks(void)
+{
+    static const struct { const char *file; unsigned id; } choices[] = {
+        {"film.jpn.srt", 2}, {"film.pt-PT.srt", 8}, {"film.pt_BR.srt", 9},
+        {"film.zh-Hans.srt", 11}, {"film.ZH-tw.srt", 12}, {"film.uk.srt", 28},
+        {"film.fil.srt", 41}, {"film.per.srt", 57},
+    };
+    char body[128];
+    language_en = true;
+    put("film.smi", sami, strlen(sami));
+    for (unsigned i = 0; i < sizeof choices / sizeof *choices; i++)
+    {
+        int n = snprintf(body, sizeof(body), "1\n00:00:01,000 --> 00:00:02,000\n%s\n", choices[i].file);
+        put(choices[i].file, body, n);
+    }
+    for (unsigned i = 0; i < sizeof choices / sizeof *choices; i++)
+    {
+        language_id = choices[i].id;
+        assert(subtitle_open("./film.avi", pump));
+        assert(!strcmp(subtitle_text(subtitle_find(1500)), choices[i].file));
+    }
+    for (unsigned i = 0; i < sizeof choices / sizeof *choices; i++) assert(!unlink(choices[i].file));
+    static const char multi[] =
+        "<SAMI><HEAD><STYLE>\n.ENCC {lang:en-US;}\n.AA {lang:pt-BR;}\n"
+        ".BB {lang:zh-Hant;}\n</STYLE></HEAD><BODY>\n"
+        "<SYNC Start=1000><P Class=ENCC>English<P Class=AA>Brasil<P Class=BB>Taiwan\n"
+        "<SYNC Start=2000><P>&nbsp;\n</BODY></SAMI>\n";
+    put("film.smi", multi, sizeof multi - 1);
+    language_id = 9;
+    assert(subtitle_open("./film.avi", pump) && !strcmp(subtitle_text(subtitle_find(1500)), "Brasil"));
+    language_id = 12;
+    assert(subtitle_open("./film.avi", pump) && !strcmp(subtitle_text(subtitle_find(1500)), "Taiwan"));
+    assert(!unlink("film.smi"));
+    language_id = 0;
+    language_en = false;
+}
+
 // Two languages one behind the other, close to the largest file.
 static void large(void)
 {
@@ -445,6 +483,7 @@ int main(int argc, char **argv)
     lines();
     names();
     languages();
+    regional_tracks();
     large();
     subtitle_close();
     assert((rounds < 20 || opened > 1000) && subtitle_find(0) == -1 && !*subtitle_text(3));

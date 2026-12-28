@@ -10,6 +10,9 @@ internal enum NoteKind { Memo, Sticky, Paint, Diary, Flip, Voice, Photo, Other, 
 internal sealed class DrawerError(string ko, string en) : IOException(ko)
 {
     public string English { get; } = en;
+    public FormattableString? Detail { get; private init; }
+    internal static DrawerError Format(string ko, FormattableString en) =>
+        new(ko, en.ToString()) { Detail = en };
 }
 
 internal sealed class Note
@@ -345,7 +348,7 @@ internal sealed class DrawerStore
         {
             var file = new FileInfo(p);
             if (!file.Exists || (p != path && file.Length == 0)) continue;
-            if (file.Length > IniLimit) throw new DrawerError($"{month}/month.ini 파일이 너무 큽니다.", $"{month}/month.ini is too large.");
+            if (file.Length > IniLimit) throw DrawerError.Format($"{month}/month.ini 파일이 너무 큽니다.", $"{month}/month.ini is too large.");
             return File.ReadAllBytes(p);
         }
         return null;
@@ -402,7 +405,7 @@ internal sealed class DrawerStore
     {
         string path = Full(month + "/month.ini");
         if (text.Length > IniLimit && Is(month, Trash)) text = Newest(text);
-        if (text.Length > IniLimit) throw new DrawerError($"{month}/month.ini 파일이 너무 커집니다.", $"{month}/month.ini would become too large.");
+        if (text.Length > IniLimit) throw DrawerError.Format($"{month}/month.ini 파일이 너무 커집니다.", $"{month}/month.ini would become too large.");
         Recover(path);
         // A list that was cut off while it was new would be taken for a whole one.
         if (text.Length > 0) { if (!File.Exists(path)) Create(path); Replace(path, text); }

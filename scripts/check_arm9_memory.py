@@ -28,6 +28,18 @@ print(f"ARM9 DTCM user stack region {stack} bytes, ITCM {itcm}/32768")
 if stack < 6144 or itcm > 32768:
     sys.exit("ARM9 link budget exceeded")
 
+# crt0 copies the launcher's arguments at __twl_end__ *before* it moves
+# the ARM9i image. An overlap silently replaces code or data with argv[0].
+staged_end = symbols["__arm9i_lma__"] + symbols["__arm9i_size__"]
+argv_gap = symbols["__twl_end__"] - staged_end
+print(f"ARM9i end before relocation 0x{staged_end:08x}, gap to argv {argv_gap} bytes")
+if argv_gap < 0:
+    sys.exit("ARM9i load image overlaps launcher arguments")
+if not (symbols["__twl_bss_start__"] <= symbols["pcm_fifo"] and
+        symbols["pcm_fifo"] + 65536 * 4 <= symbols["__twl_bss_end__"] and
+        symbols["pcm_fifo"] % 1024 == 0):
+    sys.exit("ARM9 audio FIFO must stay in TWL BSS on a 1 KiB boundary")
+
 # GCC suffixes .isra.N/.constprop.N can differ between the .su and the ELF.
 def canon(name):
     return re.split(r"\.(?:isra|constprop|part|cold|llvm)\b", name, maxsplit=1)[0]

@@ -62,7 +62,7 @@ static const char *ink_name(int ink)
 {
     static const char *const ko[] = {"연필", "펜", "붓", "마커", "형광펜", "크레용", "분필", "뿌리개", "젤리펜", "무지개", "지우개"};
     static const char *const en[] = {"Pencil", "Pen", "Brush", "Marker", "Lighter", "Crayon", "Chalk", "Spray", "Gel", "Rainbow", "Eraser"};
-    return language_en ? en[ink] : ko[ink];
+    return TX(ko[ink], en[ink]);
 }
 
 int paint_ink_icon(int i) { return ink_icon[(unsigned)i < INK_COUNT ? i : INK_PEN]; }
@@ -732,7 +732,7 @@ static void flyout_draw(bool all)
         static const char *const ko[] = {"채우기", "색 뽑기", "오리기", "글자", "손"};
         static const char *const en[] = {"Fill", "Pick", "Cut", "Text", "Hand"};
         for (int i = 0; i < 5; i++)
-            btn_icon(B_TOOL + i, 3 + i * 50, y + 3, 49, 35, tool == T_FILL + i, language_en ? en[i] : ko[i], extra_icon[T_FILL + i]);
+            btn_icon(B_TOOL + i, 3 + i * 50, y + 3, 49, 35, tool == T_FILL + i, TX(ko[i], en[i]), extra_icon[T_FILL + i]);
         break;
     }
     case F_SHAPE:

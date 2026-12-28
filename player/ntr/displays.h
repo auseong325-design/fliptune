@@ -107,14 +107,14 @@ static void night(px *fb,const ui_snapshot_t *s)
         snprintf(time,sizeof(time),"%02u:%02u",s->hour,s->minute);
         center(fb,80,75,96,time,cream);
     }
-    center(fb,6,171,244,str_or(s->title,"DS Fliptune"),cream);
+    center(fb,6,171,244,str_or(ds_display(s->title),"DS Fliptune"),cream);
 }
 
 static void equalizer(px *fb,const ui_snapshot_t *s)
 {
     box(fb,0,0,256,192,BLACK);
     status(fb,s,true);
-    center(fb,6,29,244,str_or(s->title,"DS Fliptune"),PAPER);
+    center(fb,6,29,244,str_or(ds_display(s->title),"DS Fliptune"),PAPER);
     for (int k=0;k<16;k++)
     {
         int x=10+k*15;
@@ -149,39 +149,49 @@ static void find_screen(px *fb,px *pad,const ui_snapshot_t *s)
             box(fb,0,y+1,256,1,mix(f->focus,PAPER,10));
         }
         symbol(fb,6,y+4,NOTE,sel ? on_accent() : f->focus);
-        label(fb,27,y+4,225,p->line[i],sel ? on_accent() : f->ink);
+        file_label(fb,27,y+4,225,ds_display(p->line[i]),sel ? on_accent() : f->ink);
     }
     box(pad,0,0,256,192,f->body);
-    soft(pad,4,3,248,26,f->rim);
-    soft(pad,5,4,246,24,f->paper);
+    soft(pad,UI_FIND_STEP,3,UI_W-2*UI_FIND_STEP,26,f->rim);
+    soft(pad,UI_FIND_STEP+1,4,UI_W-2*UI_FIND_STEP-2,24,f->paper);
+    for (int i=0;i<2;i++)
+    {
+        int x=i ? UI_W-UI_FIND_STEP : 0;
+        soft(pad,x+2,3,28,26,f->rim);
+        soft(pad,x+3,4,26,24,f->paper);
+        bool enabled=i ? p->page+1<p->pages : p->page>0;
+        for (int j=0;j<6;j++) box(pad,x+15-j,i ? 18-j : 12+j,2+j*2,1,enabled ? f->ink : f->rule);
+    }
+    const int field=UI_W-2*UI_FIND_STEP-12;
     if (!*p->name)
-        label(pad,10,10,234,p->option==1 ? TR("영문 · 숫자","Letters and digits") :
+        label(pad,UI_FIND_STEP+6,10,field,p->option>=KBD_EXTRA ? keycap_name(p->option) :
+              p->option==KBD_EN ? TR("영문 · 숫자","Letters and digits") :
               TR("한글 · 초성 검색","Hangul initials"),f->lit);
     else
     {
-        char prefix[97];
+        char prefix[2 * 97];
         int at=p->length[1];
         memcpy(prefix,p->name,at);
         prefix[at]=0;
         char *left=prefix;
-        while (*left && ui_text_width(left)>225)
+        while (*left && ui_text_width(left)>field-3)
         {
             do ++left; while (((unsigned char)*left&192)==128);
         }
-        label(pad,10,10,233,p->name+(left-prefix),f->ink);
-        box(pad,10+ui_text_width(left),8,1,16,f->focus);
+        label(pad,UI_FIND_STEP+6,10,field,p->name+(left-prefix),f->ink);
+        box(pad,UI_FIND_STEP+6+ui_text_width(left),8,1,16,f->focus);
     }
     for (int i=0;i<44;i++)
     {
         int x=i<40 ? 3+i%10*25 : (i-40)*64+2;
         int y=i<40 ? 32+i/10*31 : 157;
         int w=i<40 ? 24 : 60;
-        bool go=i==43 || (i==39 && p->option==2);
+        bool go=i==43 || (i==39 && p->shifted);
         soft(pad,x,y,w,29,f->rim);
         soft(pad,x+1,y+1,w-2,26,go ? f->focus : f->body);
         box(pad,x+3,y+2,w-6,9,mix(go ? f->focus : f->body,PAPER,7));
-        const char *name=i<40 ? p->keys[i] : i==40 ? (p->option==1 ? "ㄱㄴ" : "ABC") :
+        const char *name=i<40 ? p->keys[i] : i==40 ? (keycap_next(p->option)==KBD_KO ? "ㄱㄴ" : keycap_name(keycap_next(p->option))) :
                          i==41 ? TR("지움","Del") : i==42 ? TR("닫기","Back") : TR("재생","Play");
-        center(pad,x,y+8,w,!strcmp(name," ") ? "_" : name,go ? on_accent() : f->ink);
+        center(pad,x,y+8,w,!strcmp(name," ") ? "_" : ui_key_label(name),go ? on_accent() : f->ink);
     }
 }

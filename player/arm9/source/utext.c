@@ -10,12 +10,20 @@
 // tools/gen_aa_font.py (file themes, 2 bits per pixel, anti-aliased).
 typedef struct {
     uint32_t count, height;
-    const uint8_t *cp, *adv, *bmp;
+    const uint8_t *cp, *adv, *bmp, *halves;
     bool aa;                // 2 bits per pixel, rows of u32
     int y_shift;            // Rows the glyph cell starts above y
 } font_t;
 
 static font_t fonts[2];
+#ifdef MUSIC_LANGUAGES
+// A theme can have a smaller alphabet than either native font. Keep the
+// original tables available for missing glyphs and a compact supplementary
+// set for scripts and accents that occur only in the new menus.
+extern const uint8_t world_twl_bin[];
+static font_t native[2];
+enum { NATIVE = 65536, WORLD_STRIDE = 62 };
+#endif
 static uint16_t *fb[3];             // Top, bottom, off screen
 static uint16_t *fb_own[2];         // The screens' own bitmaps (utext_redirect)
 static int clip_x0, clip_y0, clip_x1 = 256, clip_y1 = 192;
@@ -41,13 +49,15 @@ static uint16_t rd16(const uint8_t *p)
 static bool font_load(font_t *f, const uint8_t *d)
 {
     bool aa = memcmp(d, "UFA2", 4) == 0;
-    if (!aa && memcmp(d, "UF12", 4) != 0)
+    bool packed = (d == font12_bin || d == font16_bin) && !memcmp(d, "UFH2", 4);
+    if (!aa && !packed && memcmp(d, "UF12", 4) != 0)
         return false;
     f->count = rd32(d + 4);
     f->height = rd32(d + 8);
     f->cp = d + rd32(d + 12);
     f->adv = d + rd32(d + 16);
     f->bmp = d + rd32(d + 20);
+    f->halves = packed ? f->bmp + 4 * f->count : NULL;
     f->aa = aa;
     f->y_shift = aa ? (int32_t)rd32(d + 24) : 0;
     return true;
@@ -65,6 +75,9 @@ void utext_init(int top_bg, int bottom_bg)
 {
     font_load(&fonts[FONT_12], font12_bin);
     font_load(&fonts[FONT_16], font16_bin);
+#ifdef MUSIC_LANGUAGES
+    memcpy(native, fonts, sizeof(native));
+#endif
     fb[0] = fb_own[0] = bgGetGfxPtr(top_bg);
     fb[1] = fb_own[1] = bgGetGfxPtr(bottom_bg);
     utext_clear(0);
@@ -157,14 +170,55 @@ static uint32_t next_cp(const char **s)
     return c;
 }
 
+#ifdef MUSIC_LANGUAGES
+// One record is [u16 code] + [i8 bearing, u8 advance, u16 rows[12]]
+// + the same with 16 rows. The sign of the index distinguishes it from
+// native or theme glyphs. -1 is always reserved for a missing glyph.
+static const uint8_t *world_glyph(const font_t *f, int g)
+{
+    return world_twl_bin + 4 + (-g - 2) * WORLD_STRIDE + (f == &fonts[FONT_16] ? 28 : 2);
+}
+static int world_index(uint32_t cp)
+{
+    int lo = 0, hi = (int)rd32(world_twl_bin) - 1;
+    while (lo <= hi)
+    {
+        int i = (lo + hi) >> 1;
+        unsigned c = rd16(world_twl_bin + 4 + i * WORLD_STRIDE);
+        if (c == cp) return -2 - i;
+        if (c < cp) lo = i + 1;
+        else hi = i - 1;
+    }
+    return -1;
+}
+#endif
+
 static int glyph_for(const font_t *f, uint32_t cp)
 {
+#ifdef MUSIC_LANGUAGES
+    bool compact = f == &fonts[FONT_12] && cp >= 0x100 && cp < 0x530;
+    if (compact)
+    {
+        int g = world_index(cp);
+        if (g < -1) return g;
+    }
+#endif
     int g = find(f, cp);
-    return g >= 0 ? g : find(f, '?');
+    if (g >= 0) return g;
+#ifdef MUSIC_LANGUAGES
+    const font_t *base = &native[f == &fonts[FONT_16]];
+    if (base->cp != f->cp && (g = find(base, cp)) >= 0) return NATIVE + g;
+    if (!compact && (g = world_index(cp)) < -1) return g;
+#endif
+    return find(f, '?');
 }
 
 static int advance(const font_t *f, int g)
 {
+#ifdef MUSIC_LANGUAGES
+    if (g < -1) return world_glyph(f, g)[1];
+    if (g >= NATIVE) return native[f == &fonts[FONT_16]].adv[g - NATIVE];
+#endif
     return g >= 0 ? f->adv[g] : 0;
 }
 
@@ -260,25 +314,64 @@ static void draw_glyph_aa(int screen, const font_t *f, int g, int x, int y, int 
     }
 }
 
-static void draw_glyph(int screen, const font_t *f, int g, int x, int y, int maxx, uint16_t color)
+static void draw_glyph(int screen, const font_t *f, int g, int x, int y, int left, int maxx, uint16_t color)
 {
     // The clip rectangle (utext_clip) applies to the screens.
     bool clip = screen != UTEXT_OFFSCREEN;
     int minx = clip ? clip_x0 : 0, miny = clip ? clip_y0 : 0, maxy = clip ? clip_y1 : 192;
+    // A combining mark can overlap an earlier glyph in this line, but
+    // must stay inside the requested cell and the dirty rectangle.
+    if (minx < left) minx = left;
     if (clip && maxx > clip_x1)
         maxx = clip_x1;
+    if (g == -1) return;
+#ifdef MUSIC_LANGUAGES
+    const uint8_t *extra = NULL;
+    if (g < -1 || g >= NATIVE)
+    {
+        if (g < -1)
+        {
+            extra = world_glyph(f, g);
+            x += (int8_t)extra[0];       // Thai vowels can overhang their consonant
+        }
+        else g -= NATIVE;
+        f = &native[f == &fonts[FONT_16]];
+    }
+#endif
     if (f->aa)
     {
         draw_glyph_aa(screen, f, g, x, y, minx, maxx, miny, maxy, color);
         return;
     }
-    const uint8_t *b = f->bmp + 2 * f->height * g;
-    for (uint32_t r = 0; r < f->height; r++)
+    const uint8_t *b, *second;
+#ifdef MUSIC_LANGUAGES
+    if (extra)
     {
+        b = extra + 2;
+        second = b + f->height;
+    }
+    else
+#endif
+    if (f->halves)
+    {
+        // Two direct lookups per glyph. The row data stays in ROM order
+        // and needs no allocation, expansion or mutable glyph cache.
+        const uint8_t *ids = f->bmp + 4 * g;
+        b = f->halves + rd16(ids) * f->height;
+        second = f->halves + rd16(ids + 2) * f->height;
+    }
+    else
+    {
+        b = f->bmp + 2 * f->height * g;
+        second = b + f->height;
+    }
+    for (uint32_t r = 0; r < f->height; r++, b += 2)
+    {
+        if (r == f->height / 2) b = second;
         int yy = y + (int)r;
         if (yy < miny || yy >= maxy)
             continue;
-        uint16_t bits = rd16(b + 2 * r);
+        uint16_t bits = rd16(b);
         if (bits == 0)
             continue;
         uint16_t *line = fb[screen] + yy * 256;
@@ -307,14 +400,14 @@ int utext_draw(int screen, int font, int x, int y, int w, const char *s, uint16_
         int a = advance(f, g);
         if (ell && cx + a > x + w - ell)
             break;
-        draw_glyph(screen, f, g, cx, y, maxx, color);
+        draw_glyph(screen, f, g, cx, y, x, maxx, color);
         cx += a;
     }
     if (ell)
     {
-        draw_glyph(screen, f, dot, cx, y, maxx, color);
+        draw_glyph(screen, f, dot, cx, y, x, maxx, color);
         cx += advance(f, dot);
-        draw_glyph(screen, f, dot, cx, y, maxx, color);
+        draw_glyph(screen, f, dot, cx, y, x, maxx, color);
         cx += advance(f, dot);
     }
     return cx - x;

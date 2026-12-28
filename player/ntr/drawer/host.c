@@ -79,7 +79,6 @@ const uint16_t *host_cover(void)
 const uint16_t *host_colors(void) { return theme_colors(); }
 const uint16_t *host_backdrop(void) { return VRAM_D; }
 uint16_t *host_screen(int s) { return drawer_screen(s); }
-bool host_english(void) { return settings.english; }
 
 uint32_t host_status_key(void)
 {

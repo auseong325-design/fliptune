@@ -17,7 +17,6 @@ static const uint16_t *f;
 #define COAL RGB(7, 13, 24)
 
 static theme_t theme;
-bool language_en;
 
 static uint16_t mix(uint16_t a, uint16_t b, unsigned n)     // n of 32
 {
@@ -34,7 +33,6 @@ uint16_t kit_ink(uint16_t face)
 void port_theme(void)
 {
     f = host_colors();
-    language_en = host_english();
     const uint16_t on = kit_ink(f[FOCUS]);
     theme = (theme_t){
         .bg = f[BODY], .panel = f[PAPER], .accent = f[FOCUS], .accent_light = f[KEY], .accent_dark = f[FOCUS],
@@ -188,9 +186,9 @@ void kit_key(int id, int page, bool shifted, int focus, const char *enter)
     case CAP_RIGHT: kit_triangle(BOT, cx - 3, cy - 5, 6, 11, 1, ink); return;
     default: break;
     }
-    const char *t = id == CAP_LANGUAGE ? page == KBD_KO ? "ABC" : TX("한글", "KO") :
+    const char *t = id == CAP_LANGUAGE ? (page == KBD_EN && language_id <= LANG_EN ? TX("한글", "KO") : keycap_name(keycap_next(page))) :
                     id == CAP_SYMBOL ? page == KBD_SYMBOL ? TX("복귀", "abc") : "#+=" :
                     id == CAP_SPACE ? TX("띄어쓰기", "Space") : id == CAP_OK ? enter ? enter : TX("확인", "OK") :
                     keycap_glyph(page, shifted, id);
-    gfx_text(BOT, FONT_12, x + 1, cy - 6, w - 2, t, ink, CENTER, 0);
+    gfx_text(BOT, FONT_12, x + 1, cy - 6, w - 2, ui_key_label(t), ink, CENTER, 0);
 }

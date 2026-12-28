@@ -304,12 +304,20 @@ static void settings_file(void)
     uint8_t raw[4096];
     wipe_settings_dir();
     settings_load();
-    CHECK(settings.volume == 24 && settings.resume == RESUME_PAUSED && !settings_dirty(), "defaults");
-    CHECK(settings_save() && !present(SETTINGS_FILE), "nothing to write");
+    CHECK(settings.volume == 24 && settings.resume == RESUME_PAUSED && settings.language == LANG_EN &&
+          !settings_dirty(), "defaults");
+    CHECK(!settings_recorded() && !present(SETTINGS_FILE), "setup before the first save");
+    CHECK(settings_save() && settings_recorded(), "confirm the default language");
+    settings_load();
+    CHECK(settings_recorded() && settings.language == LANG_EN && !settings_dirty(), "English survives reboot");
+    CHECK(settings_save() && get(SETTINGS_FILE, raw, sizeof(raw)) == sizeof(settings_t),
+          "an unchanged profile needs no second write");
+    wipe_settings_dir();
+    settings_load();
 
     settings.volume = 25;
     settings.palette = 1;
-    settings.english = 1;
+    settings.language = 1;
     CHECK(settings_dirty() && settings_save() && !settings_dirty(), "first save");
     CHECK(get(SETTINGS_FILE, raw, sizeof(raw)) == sizeof(settings_t) && !memcmp(raw, "NDSM", 4), "one copy");
     settings_t first = settings;
@@ -322,6 +330,21 @@ static void settings_file(void)
     settings_t second = settings;
     settings_load();
     CHECK(!memcmp(&settings, &second, sizeof(second)) && settings.resume_ms == 123456, "newest copy loads");
+
+    for (unsigned id = 0; id <= 255; id++)
+    {
+        settings_t saved = second;
+        saved.language = (uint8_t)id;
+        saved.check = fnv(&saved);
+        memcpy(raw + 1024, &saved, sizeof(saved));
+        put(SETTINGS_FILE, raw, 1024 + sizeof(saved));
+        settings_load();
+        CHECK(!memcmp(&settings, id < LANGUAGE_COUNT ? &saved : &first, sizeof(saved)),
+              "language %u must load the newest valid slot", id);
+    }
+    memcpy(raw + 1024, &second, sizeof(second));
+    put(SETTINGS_FILE, raw, 1024 + sizeof(second));
+    settings_load();
 
     // Saves alternate; the file never grows again.
     for (int i = 0; i < 9; i++)
@@ -707,6 +730,18 @@ static void folders(void)
     lib_open_settings();
     lib_row(0, &row, buf, "");
     CHECK(lib.kind == LIST_SETTINGS && row.kind == UI_ROW_SETTING && buf[0], "settings rows");
+    lib_open_languages();
+    CHECK(lib_total() == LANGUAGE_COUNT && language_at(lib.cursor) == language_id, "current language selected");
+    for (int i = 0; i < lib_total(); i++)
+    {
+        lib_row(i, &row, buf, "");
+        unsigned id = language_at(i);
+        CHECK(language_row(id) == (unsigned)i && row.kind == UI_ROW_LANGUAGE && strstr(buf, language_code(id)) &&
+              !!(row.flags & UI_ROWF_ACTIVE) == (id == language_id) &&
+              !(row.flags & UI_ROWF_PLAYING), "language row %d", i);
+    }
+    lib_up();
+    CHECK(lib.kind == LIST_SETTINGS && lib.cursor == SET_LANGUAGE, "back from language picker");
     lib_up();
     CHECK(lib.kind == LIST_FOLDER && lib.cursor == 1, "back from settings");
     lib_init(pump, progress);           // frees the list (leak check)
@@ -1116,7 +1151,7 @@ int main(void)
         perror("work folder");
         return 2;
     }
-    lang_set(0);
+    lang_set(0, NULL);
     utf8();
     scroll();
     fav_paths();

@@ -473,7 +473,16 @@ def group_lyrics(work, check):
 
 
 def group_keys(work, check):
-    sd = work / "keys" / "sd"
+    from test_languages import settings
+    key_entry(work, check, "keys", ["qe", "d"])
+    korean = work / "keys-ko" / "sd" / "_dsmusic"
+    korean.mkdir(parents=True)
+    (korean / "settings.bin").write_bytes(settings("ko"))
+    key_entry(work, check, "keys-ko", ["ㅂㄷ", "ㅇ"])
+
+
+def key_entry(work, check, case, expected):
+    sd = work / case / "sd"
     tone(sd / "M/1.mp3", 440, 44100, 60, "libmp3lame", extra=["-b:a", "128k"])
 
     def write():
@@ -520,12 +529,12 @@ def group_keys(work, check):
     s.press(A)
     s.wait(150)
     s.shot("end")
-    b = Boot(work, "keys", "run", s)
+    b = Boot(work, case, "run", s)
     memo = [(sd / "Drawer" / f).read_text(encoding="utf8") for f in used(sd) if f.endswith(".txt")]
-    check("a memo is written with keys alone", memo == ["ㅂㄷ\nㅇ"], memo)
+    check(f"{case}: a memo is written with keys alone", memo == ["\n".join(expected)], memo)
     file = sd / "M/1.lrc"
     lines = [l.split("]")[1].strip() for l in file.read_text(encoding="utf8").splitlines() if l.startswith("[0")] if file.exists() else None
-    check("lyrics are written and timed with keys alone", lines == ["ㅂㄷ", "ㅇ"] and not b.rows[-1]["underruns"], lines)
+    check(f"{case}: lyrics are written and timed with keys alone", lines == expected and not b.rows[-1]["underruns"], lines)
 
 
 def group_draft(work, check):

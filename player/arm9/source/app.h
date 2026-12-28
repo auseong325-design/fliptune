@@ -17,7 +17,7 @@
 #include "profile.h"
 #include "library.h"
 
-#define APP_VERSION "1.0.0"
+#define APP_VERSION "1.1.0"
 
 typedef enum { MODE_BROWSER, MODE_PLAYER, MODE_SETTINGS, MODE_QUEUE, MODE_LIBRARY, MODE_READER, MODE_MOVIE,
                MODE_STUDIO } app_mode_t;
@@ -103,6 +103,7 @@ typedef enum {
     ACT_WALL,               // the open picture, or arg 1: the file under the cursor, behind the player
     ACT_WALL_OFF,
     ACT_FILM_TEXT,          // 0: next subtitle language or off, else a shift in ms
+    ACT_LANGUAGE_PICKER, ACT_LANGUAGE_MOVE,
 } action_t;
 
 typedef struct {
@@ -136,6 +137,8 @@ typedef struct {
     int settings_page;
     preferences_t prefs;
     int cycle_row;                 // -1 outside the top-view rotation editor
+    int language_cursor;           // display row, not a language ID. -1 if closed
+    bool first_language;           // choose before the first settings record is written
     int bind_slot, bind_choice;    // -1 = not displaying this level
     int saver;                    // actual screen state, independent of preference
     bool economy, save_failed;
@@ -165,12 +168,12 @@ typedef struct {
 
 // After storage and audio are up: opens the file browser. Returns false if
 // no storage is usable.
-// "sd:/" or "fat:/" as reported by the launcher, set before app_init().
+// "sd:/" or "fat:/" selected by the boot probe, set before app_init().
 // NULL keeps the cartridge first.
 extern const char *app_launch_drive;
 // Before app_init(), for the picture at the start: the setting on the card.
 bool app_start_sound(void);
-bool app_init(bool fat_ok);
+bool app_init(void);
 // After app_init: saved settings and the last track (paused where it was).
 void app_restore(void);
 // Writes settings and the resume point when they changed (force: always).

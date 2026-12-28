@@ -1,6 +1,22 @@
-# DSi 터치 자판 · On-screen keyboard
+# DS · DSi 터치 자판 · On-screen keyboard
 
 [한국어 사용법](Guide.md) · [English guide](Guide.en.md) · [테마](Themes.md) · [Themes](Themes.en.md)
+
+## 58개 언어와 입력
+
+**DS·DS Lite**에서는 카드 최상위의 **설정 → 언어**에서 좌우로 바꾸거나 이름 또는 **A**로 목록을 연다. 폴더 제목의 **≡ → 검색** 또는 **SELECT + ↑**로 파일 이름을 찾는다. **X**로 검색과 서랍의 일반 자판에서 언어별 배열을 넘긴다. 설치와 복구는 [DS 안내서](DS.md)를 참고한다.
+
+이 소스의 DSi판은 **설정 → 조작 → 언어**에서 고른 언어에 맞춰 검색과 재생목록 이름 자판을 연다. **X** 또는 왼쪽 아래 자판 키로 한글·영문·추가 자판을 순환한다. 언어를 바꿔도 곡명과 파일 이름은 바뀌지 않는다. **Shift**는 다음 글자 한 개에만 적용된다. 일본어는 자판을 넘겨 청음과 탁음을 찾고 Shift로 가타카나를 입력한다. 태국어 결합 기호의 점선 원은 키의 위치 표시다.
+
+한글 초성 외에도 `cafe`로 `Café`, `がっき`로 `ｶﾞｯｷ`를 찾을 수 있다. 중국어 간체·번체에서는 `zhongguo`, `zg`, `ㄓㄨㄥㄍㄨㄛ`, `ㄓㄍ`로 `中国` 또는 `中國`을 검색할 수 있다. 대표 독음 한 가지를 쓰며 한자 변환은 지원하지 않는다. 아랍어·페르시아어·히브리어 검색어는 화면에 오른쪽부터 쓰고 입력한 순서대로 저장한다.
+
+### Extra layouts on DS and DSi
+
+On DS or DS Lite use left/right in **Settings → Language** at the card root. Tap the name or press **A** for all choices. Tap **≡ → Search** or press **SELECT + Up** to search. **X** changes layouts in file search and on the full drawer keyboard. See the [DS guide](DS.md#getting-started-on-a-ds-or-ds-lite).
+
+On DSi, under **Settings → Input → Language**, use left/right to switch or tap the name or press **A** or **Y** for the list. During search or playlist naming, press **X** to cycle through the extra pages, Korean and English. Shift applies to one character. In Japanese, Shift enters katakana. The dotted circle behind a Thai combining mark appears only on the key. The phone keypad retains its original Korean and English layouts.
+
+Try `cafe` for `Café`, or hiragana for katakana. With either Chinese interface, `zhongguo`, `zg`, `ㄓㄨㄥㄍㄨㄛ` and `ㄓㄍ` can find `中国` and `中國`. Searches use the usual reading of each character. The input pages do not convert phonetic text to Han characters. Arabic, Persian and Hebrew queries retain their original byte order when displayed from the right.
 
 ## 제목이 어렴풋이 기억날 때
 
@@ -21,7 +37,7 @@
 | 동작 | 터치 | 본체 버튼 |
 |---|---|---|
 | 글자 입력 | 키를 한 번 누르기 | 방향키로 선택한 뒤 A |
-| 한글·영문 전환 | 왼쪽 아래 ABC 또는 한글 | X |
+| 자판 전환 | 왼쪽 아래의 다음 자판 표시 | X |
 | 쌍자음·대문자·윗기호 | 왼쪽 ⇧를 누른 뒤 글자 | 해당 키에 A |
 | 기호 | 아래의 #+= | 해당 키에 A |
 | 한 단계 지우기 | 오른쪽 지우기 | Y |
@@ -43,7 +59,7 @@
 
 A playlist name can use up to 96 UTF-8 bytes, enough for 32 Korean syllables or 96 plain English letters. The top screen shortens long names for the preview. Scroll with **L** and **R** in the input field to check the full name before saving.
 
-**X** changes language and **Y** deletes. Tap in the text or press **L** and **R** to move the insertion point. Tap ⇧ for uppercase or shifted Korean keys and **#+=** for symbols. An underline marks the Korean syllable in progress. Backspace removes its last component first. **B** cancels. Notes and the diary in the [drawer](Drawer.md#drawer) use the same Korean layout and also offer a large phone keypad. On the DS, **SELECT + Up** opens the keyboard to search the current folder.
+**X** switches keyboards and **Y** deletes. Tap in the text or press **L** and **R** to move the insertion point. Tap ⇧ for uppercase or shifted Korean keys and **#+=** for symbols. An underline marks the Korean syllable in progress. Backspace removes its last component first. **B** cancels. Notes and the diary in the [drawer](Drawer.md#drawer) use the same Korean layout and also offer a large phone keypad. On the DS, **SELECT + Up** opens the keyboard to search the current folder.
 
 ## 입력과 저장 예시 · Examples
 
@@ -51,7 +67,7 @@ A playlist name can use up to 96 UTF-8 bytes, enough for 32 Korean syllables or 
 | :---: | :---: | :---: |
 | ![초성 ㅇㄹ 검색](images/keys-initials.png) | ![기존 이름 안내](images/keys-duplicate.png) | ![자동 번호로 저장](images/keys-numbered.png) |
 
-- ‘여름’을 찾을 때 **ㅇ**과 **ㄹ**만 차례로 눌러도 된다. **X**를 누르면 입력한 문자를 유지한 채 한글과 영문 사이를 오갈 수 있다.
+- ‘여름’을 찾을 때 **ㅇ**과 **ㄹ**만 차례로 눌러도 된다. **X**를 누르면 입력한 문자를 유지한 채 한글·영문과 선택 언어의 자판을 오갈 수 있다.
 - 같은 이름이 있으면 마지막 숫자만 바꿔서 다시 저장한다. `/` 같은 문자는 지워야 한다. 이름을 비우고 저장하면 사용하지 않는 첫 번째 번호가 붙는다.
 - For Korean titles, enter the initial consonants of the syllables you remember. **X** switches layouts without clearing the line.
 - If a name is already taken, change the final digit and save again. Remove characters such as `/`. An empty name picks the first free number.

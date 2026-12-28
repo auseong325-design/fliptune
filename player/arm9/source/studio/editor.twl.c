@@ -369,10 +369,26 @@ void editor_seek(editor_t *e, int at)
     e->closed = true;
 }
 
+#ifdef DRAWER_DS
+static const key_order_t *ordered_row(editor_t *e, int line, int *skip)
+{
+    const char *s;
+    int n = editor_line(e, line, &s);
+    *skip = e->width && n >= 4 && check_mark(s) ? 4 : 0;
+    return n > *skip ? ds_order(s + *skip, n - *skip) : NULL;
+}
+#endif
+
 static int column(editor_t *e, int line, int at)
 {
     char part[256];
     int from = e->line[line], n = at - from;
+#ifdef DRAWER_DS
+    int prefix;
+    const key_order_t *order = ordered_row(e, line, &prefix);
+    if (order && n >= prefix)
+        return (prefix ? 14 : 0) + ds_column(order, n - prefix, e->width ? 0 : CELL);
+#endif
     if (!e->width)
     {
         int c = 0;
@@ -393,6 +409,11 @@ static int offset(editor_t *e, int line, int x)
     const char *s;
     int n = editor_line(e, line, &s), from = e->line[line], best = from, gap = 1 << 20;
     int skip = e->width && n >= 4 && check_mark(s) ? 4 : 0;
+#ifdef DRAWER_DS
+    const key_order_t *order = ds_order(s + skip, n - skip);
+    if (order) best = from + skip + ds_nearest(order, s + skip, n - skip, x - (skip ? 14 : 0), e->width ? 0 : CELL);
+    else
+#endif
     for (int i = skip; i <= n; i++)
     {
         if (((uint8_t)s[i] & 0xc0) == 0x80) continue;
@@ -416,6 +437,13 @@ bool editor_key(editor_t *e, int what, const char *text)
     {
     case KEYS_LEFT: case KEYS_RIGHT:
         e->closed = true;
+#ifdef DRAWER_DS
+        {
+            int skip;
+            const key_order_t *order = ordered_row(e, editor_caret_line(e), &skip);
+            if (order && order->rtl) return type_step(&e->e, what == KEYS_LEFT ? 1 : -1);
+        }
+#endif
         return type_step(&e->e, what == KEYS_LEFT ? -1 : 1);
     case KEYS_UP: case KEYS_DOWN:
     {
@@ -583,8 +611,32 @@ void editor_sheet(editor_t *e, int s, int x, int y, int w, int h, int style, boo
         if (picked)
         {
             int left = a > from ? column(e, line, a) : 0, right = b < from + n ? column(e, line, b) : column(e, line, from + n) + 3;
+#ifdef DRAWER_DS
+            int skip;
+            if (ordered_row(e, line, &skip))
+            {
+                left = column(e, line, a > from ? a : from);
+                right = column(e, line, b < from + n ? b : from + n);
+                if (left > right) { int temp = left; left = right; right = temp; }
+            }
+#endif
             rect(s, x + left, ry + 1, right - left, CELL - 2, blend(paper, T->accent, 90));
         }
+#ifdef DRAWER_DS
+        // Reorder only the visible copy, leaving the checkbox and UTF-8
+        // editor offsets in logical order for hit testing and saving.
+        int prefix = e->width && n >= 4 && check_mark(part) ? 4 : 0;
+        const key_order_t *order = ds_order(part + prefix, n - prefix);
+        if (order)
+        {
+            size_t count = strlen(order->text);
+            if (count < sizeof(part) - prefix)
+            {
+                memcpy(part + prefix, order->text, count + 1);
+                n = prefix + (int)count;
+            }
+        }
+#endif
         if (e->width)
         {
             int mark = n >= 4 ? check_mark(part) : 0, tx = x;

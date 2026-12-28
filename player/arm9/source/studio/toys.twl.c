@@ -870,19 +870,22 @@ static void sheet_song(bool all)
     if (part(SLOT_LINE, 1) || all) rect(TOP, 17, 114, 222, 1, blend(T->panel, T->line, 200));
 }
 
-static void sheet_tips(const char *const lines[3])
+static void sheet_tips(const char *const ko[3], const char *const en[3])
 {
     // "Key|what it does": the key in a small frame, as on the buttons of a manual.
     for (int i = 0; i < 3; i++)
     {
-        const char *t = lines[i] ? lines[i] : "", *bar = strchr(t, '|');
+        const char *t = TX(ko[i], en[i]);
+        if (!t) t = "";
+        const char *bar = strchr(t, '|');
         if (!part(SLOT_TIP + i, hs(31, t))) continue;
         const int y = 120 + i * 21;
         rect(TOP, 12, y, 232, 18, T->panel);
         if (!bar) { label(TOP, 18, y + 2, 222, t, T->text, LEFT); continue; }
-        char key[24];
+        char key[64];
         snprintf(key, sizeof(key), "%.*s", (int)(bar - t), t);
-        const int w = utext_width(key) + 10;
+        int w = utext_width(key) + 10;
+        if (w > 108) w = 108;
         rrect(TOP, 17, y, w, 17, blend(T->line, T->text, 60));
         rrect(TOP, 18, y + 1, w - 2, 15, blend(T->panel, T->accent, 40));
         label(TOP, 17, y + 2, w, key, T->text, CENTER);
@@ -927,7 +930,7 @@ static void page_draw(bool all)
     if (!t || !t->whole || tip)
     {
         sheet_song(all);
-        if (tip) sheet_tips(t ? (language_en ? t->tip_en : t->tip_ko) : language_en ? box_tips_en : box_tips_ko);
+        if (tip) sheet_tips(t ? t->tip_ko : box_tips_ko, t ? t->tip_en : box_tips_en);
     }
     if (!tip) t->top(all);
     if (view == VIEW_LIST && !covered())
@@ -947,7 +950,7 @@ static const char *floor_word(void)
 {
     static const char *const ko[FLOORS] = {"서랍 천", "고무판", "나무 책상", "노란 장판", "이불"};
     static const char *const en[FLOORS] = {"lining", "cutting mat", "wooden desk", "yellow floor", "quilt"};
-    return language_en ? en[sp.toy_floor % FLOORS] : ko[sp.toy_floor % FLOORS];
+    return TX(ko[sp.toy_floor % FLOORS], en[sp.toy_floor % FLOORS]);
 }
 
 static const char *loud_word(void)

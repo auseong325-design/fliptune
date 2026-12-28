@@ -5,6 +5,7 @@
 
 #include "library.h"
 #include "settings.h"
+#include "lang.h"
 #include "util.h"
 
 #define MAGIC 0x4D53444Eu   // "NDSM"
@@ -13,7 +14,8 @@
 
 #define ROOT_LEN (sizeof(LIB_ROOT) - 1)
 
-_Static_assert(sizeof(settings_t) == 540 && offsetof(settings_t, sequence) == 18 &&
+_Static_assert(sizeof(settings_t) == 540 && offsetof(settings_t, language) == 12 &&
+               offsetof(settings_t, sequence) == 18 &&
                sizeof(settings_t) <= SLOT_STEP, "settings record layout");
 // The joined path lies exactly over the two split fields.
 _Static_assert(offsetof(settings_t, resume_list) == 17 && offsetof(settings_t, resume_dir) == 24 &&
@@ -42,6 +44,7 @@ static void defaults(settings_t *s)
     s->version = VERSION;
     s->size = sizeof(*s);
     s->volume = 24;
+    s->language = LANG_EN;
     s->resume = RESUME_PAUSED;
 }
 
@@ -49,7 +52,7 @@ static bool valid(const settings_t *s)
 {
     return s->magic == MAGIC && s->version == VERSION && s->size == sizeof(*s) &&
            s->check == checksum(s) && s->volume <= 31 && s->repeat <= 2 && s->shuffle <= 1 &&
-           s->english <= 1 && s->resume < RESUME_MODES && s->lid < LID_MODES &&
+           s->language < LANGUAGE_COUNT && s->resume < RESUME_MODES && s->lid < LID_MODES &&
            s->sound < SOUND_MODES && s->screen_off < SCREEN_OFF_MODES && s->resume_list < RESUME_LISTS &&
            (s->resume_list >= RESUME_LIST_FOLDER_LONG ?
                 memchr(s->resume_path, 0, sizeof(s->resume_path)) != NULL :
@@ -182,6 +185,11 @@ void settings_load(void)
     saved = settings;
 }
 
+bool settings_recorded(void)
+{
+    return slot >= 0;
+}
+
 bool settings_dirty(void)
 {
     return memcmp(&saved, &settings, offsetof(settings_t, check)) != 0;
@@ -197,7 +205,7 @@ bool settings_dir(void)
 
 bool settings_save(void)
 {
-    if (!settings_dirty())
+    if (settings_recorded() && !settings_dirty())
         return true;
     if (!settings_dir())
         return false;

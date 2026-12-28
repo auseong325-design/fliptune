@@ -181,7 +181,7 @@ static void draw(bool all)
     title(TX("사진 오리기", "Cut out"));
     action("");
     inside(true);
-    for (int i = 0; i < SHAPES; i++) btn(B_SHAPE + i, RX, 25 + i * 22, RW, 20, shape == i, language_en ? en[i] : ko[i]);
+    for (int i = 0; i < SHAPES; i++) btn(B_SHAPE + i, RX, 25 + i * 22, RW, 20, shape == i, TX(ko[i], en[i]));
     btn(B_CUT, RX, 137, RW, 32, k->made_w > 0, TX("오리기", "Cut"));
     btn(B_AGAIN, VX, 172, 76, 18, false, TX("다시 찍기", "New photo"));
     if (part(3, shape == BY_HAND) || all) fill(BOT, 84, 172, 114, 18, T->bg);

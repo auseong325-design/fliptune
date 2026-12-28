@@ -2,9 +2,9 @@
 
 ![DSi Fliptune: the music box and the name](docs/DSi-Music/images/opening.gif)
 
-**English** · [한국어](README.ko.md) | [Download 1.0.0](https://github.com/auseong325-design/fliptune/releases/tag/v1.0.0) · [Quick start](distribution/QuickStart.en.md) · [Guide](docs/DSi-Music/Guide.en.md) · [Film on YouTube](https://youtu.be/5ibWKmLX3-8)
+**English** · [한국어](README.ko.md) | [Download 1.1.0](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.0) · [Quick start](distribution/QuickStart.en.md) · [Guide](docs/DSi-Music/Guide.en.md) · [Film on YouTube](https://youtu.be/5ibWKmLX3-8)
 
-A music player for the Nintendo DSi. It opens [110 file extensions](docs/DSi-Music/Formats.md#english) without conversion, from MP3 and FLAC to AAC, Opus, WMA, MIDI, trackers and console sound chips. The upper screen shows the cover, synced lyrics or a spectrum while you pick the next song on the lower one.
+A music player for the Nintendo DSi. It opens [176 file extensions](docs/DSi-Music/Formats.md#english) without conversion, from MP3 and FLAC to AAC, Opus, WMA, MIDI, trackers and console sound chips. The upper screen shows the cover, synced lyrics or a spectrum while you pick the next song on the lower one.
 
 Two more programs come with it. **DS Fliptune** is a smaller edition for the DS and DS Lite. The **Windows app** has the same 22 themes, plays the music on your PC and keeps it in sync with the card.
 
@@ -12,21 +12,28 @@ Two more programs come with it. **DS Fliptune** is a smaller edition for the DS 
 | :---: | :---: | :---: |
 | ![Now playing in Lagoon CD](docs/DSi-Music/images/en/theme-lagoon.png) | ![Synced lyrics in Berry Charm](docs/DSi-Music/images/en/lyrics.png) | ![Spectrum in Metro FM](docs/DSi-Music/images/en/spectrum.png) |
 
+**[New in 1.1.0](CHANGELOG.md)** · Both handhelds now offer 58 menu languages, 66 more music file extensions and a Credits Room with a playable music box. DS adds a touch menu. DSi handles more SD launch paths and recovers from interrupted microphone input.
+
+| DS · Two-screen credits | DSi · Music box on stage |
+| :---: | :---: |
+| ![DS Credits Room](docs/DSi-Music/images/ds-credits.png) | ![DSi Credits Room](docs/DSi-Music/images/dsi-credits.png) |
+
 ## Download
 
 | Your console | File | Open this |
 |---|---|---|
-| **DSi, DSi XL** | [DSi-Music-1.0.0-SD.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.0.0/DSi-Music-1.0.0-SD.zip) (8 MB) | `roms/dsi_music.nds` in DSi mode |
+| **DSi, DSi XL** | [DSi-Music-1.1.0-SD.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/DSi-Music-1.1.0-SD.zip) | `roms/dsi_music.nds` in DSi mode |
 | **3DS family** | the same DSi file | through TWiLight Menu++ |
-| **DS, DS Lite** | [DS-Music-1.0.0-NTR.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.0.0/DS-Music-1.0.0-NTR.zip) (4 MB) | `roms/ds_music.nds` |
-| **DSi with the Windows app** | [DSi-Music-1.0.0.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.0.0/DSi-Music-1.0.0.zip) (96 MB) | also `PC/DSi-Music.exe` |
+| **DS, DS Lite** | [DS-Music-1.1.0-NTR.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/DS-Music-1.1.0-NTR.zip) | `roms/ds_music.nds` |
+| DS and DSi on one card | [**Fliptune-1.1.0-Card.zip**](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/Fliptune-1.1.0-Card.zip) | `roms/ds_music.nds` / `roms/dsi_music.nds` |
+| **DSi with the Windows app** | [DSi-Music-1.1.0.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/DSi-Music-1.1.0.zip) | also `PC/DSi-Music.exe` |
 
-The console has to be able to run homebrew already. Fliptune does not change its firmware.
+The Windows bundle includes the DS and DSi companion app (1.1.0+ds.dsi). The console has to be able to run homebrew already. Fliptune does not change its firmware.
 
 1. Back up your card.
-2. Copy `roms/` and `_dsimusic/` from the ZIP to the root of the card. In the big ZIP they are inside `SD/`. The DS edition has `roms/` and `_dsmusic/`.
+2. Merge `roms/` and `_dsimusic/` for DSi, or `roms/` and `_dsmusic/` for DS. The shared card ZIP includes all three folders. The Windows bundle keeps the card files inside `SD/`. Update the DS codec modules and `languages.bin` along with the ROM.
 3. Put music in any folder and open the player.
-4. On the DSi, press **START, X, X, A** to change the language from Korean to English. On the DS, open **설정** at the root of the card and press **A** on **언어**. In the Windows app, click **English** in the title bar.
+4. On first launch, choose your language. English is highlighted by default. Updates keep your selection. Open **Settings → Input → Language** on DSi or **Settings → Language** on DS. Use left/right to switch or tap the name for all 58 languages. The Windows app has its own searchable list of the same 58 languages.
 
 **A** plays or pauses, **B** opens the files, **X** opens the menu and **Y** changes the upper screen. The [quick start](distribution/QuickStart.en.md) has the rest.
 
@@ -35,7 +42,7 @@ The console has to be able to run homebrew already. Fliptune does not change its
 
 Your music, settings and pairing data stay where they are. The files kept their old names.
 
-- **From 0.54.0-alpha.7 or later:** replace `roms/dsi_music.nds` and `PC/DSi-Music.exe`. On the DS, replace `roms/ds_music.nds` and merge `_dsmusic/codecs` onto the card.
+- **From 0.54.0-alpha.7 or later:** replace `roms/dsi_music.nds` and `PC/DSi-Music.exe`. On the DS, replace `roms/ds_music.nds` and copy both `_dsmusic/codecs/` and `_dsmusic/languages.bin` from the same ZIP.
 - **From 0.54.0-alpha.2:** also add `ipod`, `itunes`, `classicamp`, `luna` and `diner` to `_dsimusic/themes/`.
 - **From 0.53:** also add `folder`, `soda` and `orbit`.
 
@@ -45,7 +52,7 @@ Your music, settings and pairing data stay where they are. The files kept their 
 
 | | DSi, DSi XL | 3DS family | DS, DS Lite |
 |---|---|---|---|
-| Music | 110 extensions | 110 extensions | 107 extensions |
+| Music | 176 extensions | 176 extensions | 173 extensions |
 | Books, photos and video | Yes | Yes | Text, pictures and DPG video |
 | Drawer | Yes | Yes | Yes, without recording, camera and backdrop |
 | Toys | Yes | Yes | No |
@@ -56,7 +63,7 @@ The launcher has to start the DSi edition in DSi mode with access to the card. O
 
 ## 22 themes
 
-Every theme has its own buttons, cover, motion and sounds. Press **START → X → A** to choose one. The [theme page](docs/DSi-Music/Themes.en.md) shows them all, and the [offline gallery](https://github.com/auseong325-design/fliptune/releases/download/v1.0.0/Theme-Gallery.html) lets you hear them in a browser.
+Every theme has its own buttons, cover, motion and sounds. Press **START → X → A** to choose one. The [theme page](docs/DSi-Music/Themes.en.md) shows them all, and the [offline gallery](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/Theme-Gallery.html) lets you hear them in a browser.
 
 | Wheel Classic | Studio 11 | Luna XP |
 | :---: | :---: | :---: |
@@ -142,9 +149,9 @@ The DS has 4 MB of memory, so this edition is built around playing music. It kee
 | :---: | :---: | :---: |
 | ![DS Fliptune in Amp 98](docs/DSi-Music/images/en/ds-classicamp.png) | ![DS Fliptune in Tape Deck](docs/DSi-Music/images/en/ds-tape.png) | ![DS Fliptune in Metro FM](docs/DSi-Music/images/en/ds-metro.png) |
 
-## What has been tested on real hardware
+## Troubleshooting
 
-Builds up to 0.61 mostly worked well on a real DSi with a DSpico, and USB audio in both directions is confirmed there. What came later has only run in an emulator and on a PC: most of the toys, camera pictures in the drawer, QR codes, sync and the PC's song on the DSi. Wi-Fi with a real router and the speed of DivX video on a real card are open too. The [release notes](CHANGELOG.md#english) have the full list.
+If startup stalls on DSi, hold **L** while launching to try the console SD card. Release **L** when launching from a cartridge. On DS, copy the matching `_dsmusic/codecs/` and `_dsmusic/languages.bin` alongside the updated ROM. See the [release notes](CHANGELOG.md) for the full list of changes.
 
 If something breaks, please [open an issue](https://github.com/auseong325-design/fliptune/issues) with your console, launcher, version and what the screen said. English and Korean are both fine.
 
@@ -156,7 +163,7 @@ If something breaks, please [open an issue](https://github.com/auseong325-design
 | Music | [Music formats](docs/DSi-Music/Formats.md#english) · [Search and playlists](docs/DSi-Music/Keyboard.md#find-a-song-and-save-the-queue) · [Themes](docs/DSi-Music/Themes.en.md) |
 | While you listen | [Drawer](docs/DSi-Music/Drawer.md#drawer) · [Toys](docs/DSi-Music/Toys.md#toy-box) · [Books, photos and video](docs/DSi-Music/Media.en.md) |
 | With a PC | [Windows app](docs/DSi-Music/Desktop.en.md) · [Wi-Fi](docs/DSi-Music/WiFi.md#english-quick-start) · [USB audio](docs/DSi-Music/USB.md#english-quick-start) |
-| Source | [Build and test](BUILD.md) · [Changes](CHANGELOG.md#english) · [Credits](distribution/CREDITS.md) |
+| Source | [Build and test](BUILD.md) · [Changes](CHANGELOG.md) · [Credits](distribution/CREDITS.md) |
 
 ## How I develop Fliptune
 
@@ -168,7 +175,7 @@ I rely heavily on AI coding agents, including Claude and Codex, to write and deb
 
 The console players are written in C, ARM assembly and Rust, the Windows app in C#. The handheld code is offered under the [RPSL 1.0](LICENSE). The Windows app, fonts and third-party parts have [notices of their own](NOTICE.txt). `Source.zip` in the release holds the complete source with the modified components and build instructions.
 
-The pictures come from the 1.0.0 programs running in an emulator and on Windows, some of them from the console's screen code on a PC. Connected devices are simulated.
+The pictures come from the 1.1.0 programs running in an emulator and on Windows, some of them from the console's screen code on a PC. Connected devices are simulated.
 
 Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 

@@ -56,8 +56,8 @@ typing: $(BUILD)/test_typing
 	$(BUILD)/test_typing
 
 # The SPU backend of arm9/source/audio_out.c against a simulated SPU.
-$(BUILD)/test_spu: test_spu.c ../arm9/source/audio_out.c ../common/spu_ipc.h ../common/watch.h nds_mock/nds.h | $(BUILD)
-	$(CC) $(CFLAGS) -Wno-format -Wno-unused-function -Inds_mock -I../arm9/source -o $@ test_spu.c
+$(BUILD)/test_spu: test_spu.c ../arm9/source/audio_out.c ../common/spu_ipc.h ../common/watch.h ../experiments/usb/pico.h nds_mock/nds.h | $(BUILD)
+	$(CC) $(CFLAGS) -Wno-format -Wno-unused-function -Inds_mock -I../arm9/source -DMUSIC_USB -I../experiments/usb -o $@ test_spu.c
 
 run: all
 	python3 test_reason.py
@@ -69,14 +69,14 @@ run: all
 	$(BUILD)/test_eq
 	$(BUILD)/test_eq_peak
 	$(BUILD)/test_tone
-	./test_decoders.sh
+	bash test_decoders.sh
 
 clean:
 	rm -rf $(BUILD)
 
 # Run after test_decoders.sh has generated the source media.
 APP := ../arm9/source
-$(QUEUE): ../rust/queue/Cargo.toml ../rust/queue/Cargo.lock $(wildcard ../rust/queue/src/*.rs)
+$(QUEUE): ../rust/queue/Cargo.toml ../rust/queue/Cargo.lock ../rust/queue/src/han.bin $(wildcard ../rust/queue/src/*.rs)
 	cd ../rust/queue && cargo +nightly-2026-12-04 build --release --locked
 CORE := $(APP)/catalog.c $(APP)/library.c $(APP)/typing.c $(APP)/collection.c $(APP)/player.c $(APP)/browser.c $(APP)/music_queue.c $(APP)/playlist.c $(APP)/session.c $(APP)/config.c $(APP)/storage.c $(APP)/lyrics.c \
                       $(ENGINE) ../engine/eq.c ../engine/eq_tables.c ../engine/tone.c $(DECODE) $(HELIX) $(QUEUE)
@@ -156,7 +156,7 @@ docs: $(BUILD)/test_docs
 	@echo "Documents PASS"
 
 $(BUILD)/test_subtitle: test_subtitle.c $(APP)/subtitle.twl.c $(APP)/subtitle.h $(APP)/view_stream.c ../engine/cp949_table.c ../codecs/tjpgd/tjpgd.c $(QUEUE) | $(BUILD)
-	$(CC) $(CFLAGS) $(SAN) -I$(APP) -Wl,--gc-sections -o $@ $(filter %.c %.a,$^)
+	$(CC) $(CFLAGS) $(SAN) -DMUSIC_LANGUAGES -I$(APP) -Wl,--gc-sections -o $@ $(filter %.c %.a,$^)
 
 $(BUILD)/test_lists: test_lists.c $(APP)/playlist.c $(APP)/music_queue.c $(APP)/storage.c ../engine/cp949_table.c $(QUEUE) | $(BUILD)
 	$(CC) $(CFLAGS) $(SAN) -I$(APP) -Wl,--gc-sections -o $@ $(filter %.c %.a,$^)
@@ -261,10 +261,10 @@ $(BUILD)/chimes.h: ../tools/chimes.py ../tools/themes.txt | $(BUILD)
 
 # Keep path names distinct (several codecs ship a decoder.c). Rebuild just
 # the changed files for subsequent sanitizer and container-matrix runs.
-UI_SRC := ../tests/test_ui.c $(patsubst cover_gl.c,../tests/cover_gl.c,$(filter %.c,$(UI) $(CORE))) \
+UI_SRC := ../tests/test_ui.c $(APP)/language.twl.c $(patsubst cover_gl.c,../tests/cover_gl.c,$(filter %.c,$(UI) $(CORE))) \
           $(wildcard $(APP)/studio/*.c ../studio.twl/*.c ../toys.twl/*.c)
 UI_OBJ := $(patsubst ../%.c,$(BUILD)/ui/%.o,$(UI_SRC))
-UI_FLAGS := $(CFLAGS) -DMUSIC_UI_TEST -I../codecs/vpx -I$(BUILD) -Inds_mock -I$(APP) -I../common -DTEST_FAST_SBI $(SAN)
+UI_FLAGS := $(CFLAGS) -DMUSIC_UI_TEST -DMUSIC_LANGUAGES -I../codecs/vpx -I$(BUILD) -Inds_mock -I$(APP) -I../common -DTEST_FAST_SBI $(SAN)
 
 $(BUILD)/ui/codecs/tremor/%.o: UI_FLAGS += -I../codecs/tremor
 $(BUILD)/ui/codecs/opus/%.o: UI_FLAGS += -include ../codecs/opus/dsi_opus.h $(addprefix -I../codecs/opus/,include celt silk silk/fixed src)
@@ -273,6 +273,13 @@ $(BUILD)/ui/%.o: ../%.c Makefile | $(BUILD)/chimes.h
 	$(CC) $(UI_FLAGS) -MMD -MP -c $< -o $@
 
 -include $(UI_OBJ:.o=.d)
+
+# Also relink the assembly fixture when its incbin inputs change.
+$(BUILD)/font%.bin: ../arm9/data/font%.bin ../tools/pack_font.py
+	python3 ../tools/pack_font.py $< $@
+
+$(BUILD)/ui/arm9/source/utext.o: ../arm9/data/world.twl.bin $(BUILD)/font12.bin $(BUILD)/font16.bin
+$(BUILD)/ui/toys.twl/curtain.o: ../arm9/data/curtain.twl.bin
 
 $(BUILD)/test_ui: $(UI_OBJ) fixture_fonts.S $(BUILD)/picture.o $(QUEUE)
 	$(CC) $(UI_FLAGS) -Wl,--no-as-needed -lm -Wl,--wrap=localtime,--gc-sections,--wrap=calloc,--wrap=aligned_alloc,--wrap=malloc,--wrap=memalign -o $@ $^ -lm

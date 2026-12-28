@@ -11,7 +11,9 @@
 // Pages. STUDIO_LAST opens what was open last.
 enum { STUDIO_HOME, STUDIO_MEMO, STUDIO_STICKY, STUDIO_PAINT, STUDIO_DIARY, STUDIO_FLIP, STUDIO_TAPE, STUDIO_SYNC,
        STUDIO_VOICE, STUDIO_PHOTO, STUDIO_BROWSE, STUDIO_DESK, STUDIO_STAMP, STUDIO_RENAME, STUDIO_REPLAY, STUDIO_TOYS,
-       STUDIO_SCAN, STUDIO_MONTH, STUDIO_PAGES };
+       STUDIO_SCAN, STUDIO_MONTH,
+       STUDIO_CREDITS,
+       STUDIO_PAGES };
 
 // arg: a file (its full path), or NULL for something new. False with a
 // notice if the page cannot open; nothing has changed then.
@@ -33,6 +35,8 @@ bool studio_busy(void);
 bool studio_quick(void);
 // Where the player was started from (argv[0]), or NULL: the toys lie in this file.
 extern const char *pack_rom;
+// A checked menu table from the same ROM or _dsimusic/lang.
+bool pack_language(const char *id, uint32_t crc, uint32_t bytes, uint8_t *out);
 // The player was started from the cartridge that is about to become the PC's
 // loudspeaker: the toys come into memory, the last one first. False: there is
 // no room for any. Afterwards put_back() frees it and saves what they remember.

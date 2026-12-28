@@ -40,7 +40,7 @@ typedef struct {
     uint8_t repeat;         // UI_REPEAT_*
     uint8_t shuffle;
     uint8_t palette;
-    uint8_t english;
+    uint8_t language;       // offset 12: 0 Korean, 1 English, 2..57 extra languages
     uint8_t resume;         // RESUME_*
     uint8_t lid;            // LID_*
     uint8_t sound;          // SOUND_*
@@ -79,7 +79,9 @@ void settings_resume_clear(void);
 
 // Defaults, then the newest valid stored record. Never writes.
 void settings_load(void);
-// Writes when the record changed since the last load/save. Returns false on
+bool settings_recorded(void);
+// Writes the first record even when English (the default) was confirmed.
+// Later calls write only changes since the last load/save. Returns false on
 // a write error (read-only card); the player keeps running either way.
 bool settings_save(void);
 bool settings_dirty(void);

@@ -1,6 +1,7 @@
 # Host build of every music decoder. Run: make -C player/tests/formats
 #   build/decode       optimized
 #   build/decode-san   with ASan and UBSan
+#   make check-twl or make check-ntr, optionally SUITES="vgm hvl"
 # The same sources and per-directory flags as the consoles. OUT and QUEUE may
 # point outside the tree.
 CC := gcc
@@ -20,12 +21,27 @@ SRC := $(shell find $(DIRS) -name '*.c') $(P)codecs/kjmp2/mp2.c \
 WARN := -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare
 FLAGS := -g $(WARN) -fwrapv -fno-strict-aliasing -ffunction-sections -fdata-sections -DMUSIC_FORMATS_ALL -DTEST_FAST_SBI -I$(P)engine -I$(P)codecs/helix -I$(P)codecs/drflac -I$(P)codecs/tjpgd -I$(P)common
 SAN := -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer
-CFLAGS :=
+# decode_file.c tests cached input as well as ordinary file reads.
+CFLAGS := -DMUSIC_USB
 CXXFLAGS :=
 FP := $(P)
 
 .PHONY: all
 all: $(OUT)/decode $(OUT)/decode-san
+
+# Keep objects, the Rust registry and generated fixtures separate by target.
+.PHONY: check-twl check-ntr
+check-twl: all
+	DECODE="$(abspath $(OUT))/decode" DECODE_SAN="$(abspath $(OUT))/decode-san" \
+	    FORMAT_WORK="$${FORMAT_WORK:-$(abspath $(OUT))/media}" python3 run.py $(SUITES)
+
+check-ntr:
+	cargo +nightly-2026-12-04 build --manifest-path $(P)rust/queue/Cargo.toml --release --locked \
+	    --features ntr --target-dir "$(abspath $(OUT))/ntr/queue"
+	$(MAKE) all OUT="$(abspath $(OUT))/ntr" CC="$(CC) -DMUSIC_NTR" CXX="$(CXX) -DMUSIC_NTR" \
+	    QUEUE="$(abspath $(OUT))/ntr/queue/release/libmusic_queue.a"
+	DECODE="$(abspath $(OUT))/ntr/decode" DECODE_SAN="$(abspath $(OUT))/ntr/decode-san" \
+	    FORMAT_WORK="$${FORMAT_WORK:-$(abspath $(OUT))/ntr/media}" python3 run.py $(SUITES)
 
 # $(1) directory, $(2) compiler flags
 define objects
@@ -35,6 +51,9 @@ $(OUT)/$(1)/%.c.o: $(P)%.c Makefile
 $(OUT)/$(1)/%.cpp.o: $(P)%.cpp Makefile
 	@mkdir -p $$(@D)
 	@$(CXX) -std=gnu++17 -fno-exceptions -fno-rtti $(2) $$(CXXFLAGS) -MMD -MP -c $$< -o $$@
+ifneq ($(filter %/vgm/mdx.c,$(SRC)),)
+$(OUT)/$(1)/tests/decode_file.c.o: CFLAGS += -DTEST_MDX_BANK
+endif
 $(OUT)/$(1)/codecs/tremor/%.o: CFLAGS += -w -I$(P)codecs/tremor
 $(OUT)/$(1)/codecs/opus/%.o: CFLAGS += -w -include $(P)codecs/opus/dsi_opus.h $(addprefix -I$(P)codecs/opus/,include celt silk silk/fixed src)
 -include $(patsubst $(P)%,$(OUT)/$(1)/%.d,$(SRC))

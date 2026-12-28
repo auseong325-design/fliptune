@@ -354,20 +354,20 @@ static void draw_line(pen_t *p, int from, int to, int32_t level, int32_t slope)
     }
 }
 
-// Tables keep the parts below 1 / 64 frame.
+// Tables keep the parts below 1 / 128 frame.
 static inline void draw_jump(pen_t *p, uint32_t time, int32_t jump)
 {
     int at = first(time);
     if (p->next <= at) pen_next(p, at);
     int32_t delta = (jump >> 16) * p->gain >> 14;
-    if (delta) sid_kernel(p->bus + at, sid_step[((at << TIME) - time) >> (TIME - 6)], delta);
+    if (delta) sid_kernel(p->bus + at, sid_step[((at << TIME) - time) >> (TIME - 7)], delta);
 }
 
 static inline void draw_bend(pen_t *p, uint32_t time, int32_t bend)
 {
     int at = first(time);
     int32_t delta = (bend >> 16) * p->gain >> 17;
-    if (delta) sid_kernel(p->bus + at, sid_bend[((at << TIME) - time) >> (TIME - 6)], delta);
+    if (delta) sid_kernel(p->bus + at, sid_bend[((at << TIME) - time) >> (TIME - 7)], delta);
 }
 
 // A jump at a register write, with the envelope as it is.
@@ -539,6 +539,35 @@ static void voice_run(const sid_t *s, voice_t *v, uint32_t t)
 
 // --- Voices that depend on each other -----------------------------------------------------------------------------
 
+// Sync can reset an oscillator between two regular corners. Ring modulation
+// can also reverse a triangle there. Correct the change of slope as well as
+// the level step, just as draw_pieces does at a natural corner.
+static int32_t linked_slope(const model_t *m, const voice_t *v)
+{
+    if (wave(v) == 1) return m->tri[(v->phase ^ ((uint32_t)v->flip << 31)) >> m->tri_shift].slope;
+    if (wave(v) == 2) return m->saw[v->phase >> m->saw_shift].slope;
+    return 0;
+}
+
+static void linked_change(const sid_t *s, voice_t *v, uint32_t t, bool reset, bool flip)
+{
+    if (!s->beat->sound || v->route > 1 || !s->model->gain[v->env])
+    {
+        if (reset) v->phase = 0;
+        v->flip = flip;
+        return;
+    }
+    const model_t *m = s->model;
+    int32_t old = level(m, v), slope = linked_slope(m, v);
+    if (reset) v->phase = 0;
+    v->flip = flip;
+    pen_t pen = {s, s->analog->bus[v->route], m->gain[v->env], 0, 1 << 30};
+    uint32_t time = frames(s->beat, t);
+    draw_jump(&pen, time, level(m, v) - old);
+    int64_t bend = (int64_t)linked_slope(m, v) - slope;
+    if (bend) draw_bend(&pen, time, (int64_t)v->inc * bend >> 30);
+}
+
 static inline int source(int i) { return i ? i - 1 : 2; }
 static inline bool rings(const voice_t *v) { return (v->control & (RING | TRI | SAW)) == (RING | TRI); }
 
@@ -577,10 +606,9 @@ static void run_all(const sid_t *s, uint32_t t)
                 voice_t *v = c->voice + i;
                 if (!turn[i]) continue;
                 voice_run(s, v, next);
-                int32_t was = level(s->model, v);
-                if (rise[i] && v->control & SYNC) fell |= v->phase >= HALF, v->phase = 0;
-                if (rings(v)) v->flip = rise[i];
-                draw_now(s, v, next, v->route, level(s->model, v) - was);
+                bool reset = rise[i] && (v->control & SYNC);
+                if (reset) fell |= v->phase >= HALF;
+                linked_change(s, v, next, reset, rings(v) && rise[i]);
             }
             // A voice that starts again may turn over the next one.
             for (int i = 0; i < 3 && fell; i++)
@@ -588,9 +616,7 @@ static void run_all(const sid_t *s, uint32_t t)
                 voice_t *v = c->voice + i;
                 if (!v->flip || phase_at(c->voice + source(i), next) >= HALF) continue;
                 voice_run(s, v, next);
-                int32_t was = level(s->model, v);
-                v->flip = false;
-                draw_now(s, v, next, v->route, level(s->model, v) - was);
+                linked_change(s, v, next, false, false);
             }
             now = next;
         }
@@ -711,7 +737,7 @@ void sid_write(const sid_t *s, uint32_t t, unsigned reg, unsigned value)
             uint32_t time = frames(s->beat, t);
             int at = first(time);
             int32_t delta = (standing(s) >> 14) * ((int)(value & 15) - (int)(was & 15)) / 15;
-            sid_kernel(s->analog->bus[2] + at, sid_step[((at << TIME) - time) >> (TIME - 6)], delta);
+            sid_kernel(s->analog->bus[2] + at, sid_step[((at << TIME) - time) >> (TIME - 7)], delta);
         }
         if (reg >= 23) route(s, t);
         note(s, t);

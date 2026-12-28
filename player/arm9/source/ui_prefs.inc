@@ -2,14 +2,14 @@
 // selected row's hint is rendered, leaving all touch targets visible.
 #define PREF_X 82
 #define PREF_Y 49
-#define PREF_H(page) ((page) == PAGE_SOUND ? 23 : 28)
-#define PREF_TOP(page, row) (PREF_Y + (row) * PREF_H(page) + ((page) == PAGE_SOUND ? 1 : 4))
+#define PREF_H(page) (page_rows(page) > PREF_ROWS ? 23 : 28)
+#define PREF_TOP(page, row) (PREF_Y + (row) * PREF_H(page) + (page_rows(page) > PREF_ROWS ? 1 : 4))
 #define BIND_Y 24
 #define BIND_END 164
 #define SET_H 20
 
 typedef struct { const char *ko, *en; } label_t;
-static const char *local_label(label_t s) { return language_en ? s.en : s.ko; }
+static const char *local_label(label_t s) { return TX(s.ko, s.en); }
 
 static const label_t pages[PAGE_COUNT] = {
     {"소리", "Sound"}, {"화면", "Display"}, {"조작", "Input"}, {"기기", "Device"}
@@ -62,7 +62,7 @@ static const struct {
     [ROW_LANGUAGE] = {
         {"언어","Language"}, {"언어는 메뉴와 안내에만 적용됩니다","Change menus and hints."},
         {"곡 제목과 가사는 그대로 표시","Titles and lyrics stay as written."},
-        2, {{"한국어","한국어"},{"English","English"}}},
+        0},
     [ROW_KEYS] = {
         {"버튼 지정","Buttons"}, {"재생 화면의 버튼 기능을 바꿉니다","Assign actions for the player."},
         {"START 설정    SELECT 화면 끄기·잠금","START settings. SELECT screen / lock."},
@@ -96,7 +96,11 @@ static const struct {
     [ROW_CHECK] = {
         {"읽기 검사","Read test"}, {"고른 곡 비교, 또는 카드의 속도 측정","Compare one file, or time the card."},
         {"카드 속도는 음악을 튼 채로 재요","Leave the music on for the card speed."},
-        2, {{"고른 곡","File"},{"카드 속도","Card speed"}}}
+        2, {{"고른 곡","File"},{"카드 속도","Card speed"}}},
+    [ROW_CREDITS] = {
+        {"크레딧 룸","Credits Room"}, {"시작 화면의 오르골을 만나 보세요","The music box from the intro."},
+        {"왼쪽 태엽을 감아 연주하세요","Wind the key on the left to play."},
+        1, {{"오르골","Music box"}}}
 };
 
 static const char *const bind_keys[BIND_COUNT] = {
@@ -139,7 +143,7 @@ static int pref_value(const app_model_t *m, int item)
     case ROW_TOP: return m->top_view;
     case ROW_MOTION: return !m->prefs.still;
     case ROW_SAVER: return m->prefs.saver;
-    case ROW_LANGUAGE: return language_en;
+    case ROW_LANGUAGE: return language_id;
     case ROW_LOCK: return m->prefs.lid_lock;
     case ROW_BROWSER: return !m->list_flow;
     case ROW_SIZE: return m->list_big;
@@ -159,6 +163,7 @@ _Static_assert(SAVER_COUNT + 1 < PREF_STRIDE, "saver preview must fit in a touch
 static const char *pref_label(int item, int i)
 {
     if (i < 0) return TX("시스템","System");
+    if (item == ROW_LANGUAGE) return language_name(i);
     if (item == ROW_SAVER) return local_label(savers[i]);
     if (!rows[item].options[0].ko) return local_label(yes_no[i != 0]);
     return local_label(rows[item].options[i]);
@@ -166,7 +171,8 @@ static const char *pref_label(int item, int i)
 
 static uint32_t pref_key(const app_model_t *m)
 {
-    uint32_t key = hi(hi(hi(101, m->settings_page), m->settings_row), language_en);
+    uint32_t key = hi(hi(hi(101, m->settings_page), m->settings_row), language_id);
+    key = hi(key, m->language_cursor);
     key = hi(hi(hi(hi(key, m->eq_avail), m->eq_preset), m->tone), m->save_failed);
     for (int i = 0; i < page_rows(m->settings_page); i++)
         key = hi(key, pref_value(m, page_item(m->settings_page, i)));
@@ -208,6 +214,18 @@ static const char *theme_caption(int n)
     return skin_id(n);
 }
 
+static int pref_title_font(int item, bool language_picker, const char *title)
+{
+    if ((language_picker || item == ROW_CREDITS) && utext_width_font(FONT_16, title) > 132)
+        return FONT_12;
+    return FONT_16;
+}
+
+static bool full_row_button(int item, const char *label)
+{
+    return item == ROW_CREDITS && utext_width_font(FONT_12, label) > 72;
+}
+
 static void draw_pref_help(const app_model_t *m)
 {
     int item = page_item(m->settings_page, m->settings_row);
@@ -233,7 +251,29 @@ static void draw_pref_help(const app_model_t *m)
     const char *keys = TX("X 다음 탭    B 뒤로    START 닫기", "X Next tab    B Back    START Close");
     const char *action = TX("◀ ▶ 변경   A 선택","◀ ▶ Change    A Set");
     const char *current;
-    if (m->cycle_row >= 0)
+    if (m->language_cursor >= 0)
+    {
+        int cursor = m->language_cursor;
+        snprintf(head, sizeof(head), "%d / %d", cursor + 1, LANGUAGE_COUNT);
+        title = language_name(language_at(cursor));
+        current = language_description(language_at(cursor));
+        action = language_name(language_id);
+        keys = TX("◀ ▶ 페이지   A 적용   B 취소","◀ ▶ Page   A Apply   B Cancel");
+        if (m->first_language)
+        {
+            tip = "Choose your language";
+            detail = "Tap a name or press A.";
+            keys = "◀ ▶ Page   A Select   B English";
+        }
+    }
+    else if (item == ROW_LANGUAGE)
+    {
+        current = language_name(language_id);
+        snprintf(value, sizeof(value), "A / %s", TX("Y 언어 목록","Y Languages"));
+        action = value;
+        keys = TX("◀ ▶ 언어 목록   B 뒤로","◀ ▶ Languages   B Back");
+    }
+    else if (m->cycle_row >= 0)
     {
         title = TX("위 화면 순환","View cycle");
         current = pref_label(ROW_TOP,m->cycle_row);
@@ -324,10 +364,12 @@ static void draw_pref_help(const app_model_t *m)
     if (m->save_failed) detail = TX("설정 저장 실패 · 다시 시도 중","Save failed. Retrying.");
     skin_stamp(TOP,116,26,T->accent);
     stext(TOP,FONT_12,134,26,114,head,T->sub);
-    stext(TOP, FONT_16, 116, 45, 132, title, T->text);
+    int font = pref_title_font(item, m->language_cursor >= 0, title);
+    stext(TOP, font, 116, 45, 132, title, T->text);
     stext(TOP, FONT_12, 116, 68, 132, current, T->text);
-    stext(TOP, FONT_12, 116, 87, 132, action, T->sub);
-    int w=m->theme_cursor>=0 ? 240*(m->theme_cursor+1)/skin_count() :
+    panel_hint(87, action);
+    int w=m->language_cursor>=0 ? 240*(m->language_cursor+1)/LANGUAGE_COUNT :
+          m->theme_cursor>=0 ? 240*(m->theme_cursor+1)/skin_count() :
           m->bind_choice>=0 ? 240*(m->bind_choice+1)/(FN_COUNT-1) :
           m->bind_slot>=0 ? 240*(m->bind_slot+1)/BIND_COUNT :
           m->cycle_row>=0 ? 240*(m->cycle_row+1)/TOP_VIEWS : 240*(m->settings_row+1)/page_rows(m->settings_page);
@@ -388,6 +430,14 @@ static void pref_button(int x, int y, int w, bool on, const char *label)
         on ? T->btn_on_text : T->btn_text, CENTER, !on);
 }
 
+// A light label band tracks the D-pad even when the selected value is
+// unchanged. Keep the option keycaps and their original hit boxes intact.
+static void focus_label(int y, int end)
+{
+    rrect(BOT, 1, y, end-2, SET_H, blend(T->panel, T->accent, 43));
+    rect(BOT, 1, y+2, 3, SET_H-4, blend(T->accent, T->text, 96));
+}
+
 static void draw_cycle(const app_model_t *m)
 {
     static const label_t views[TOP_VIEWS] = {
@@ -403,7 +453,7 @@ static void draw_cycle(const app_model_t *m)
     for (int i = 0; i < TOP_VIEWS; i++)
     {
         int y = PREF_TOP(PAGE_DISPLAY, i);
-        if (i == m->cycle_row) triangle(BOT,3,y+6,5,9,1,T->accent);
+        if (i == m->cycle_row) focus_label(y, 135);
         stext(BOT, FONT_12, 9, y+4, 123, local_label(views[i]), T->text);
         bool enabled = mask & (1u<<i);
         pref_button(138, y, 54, !enabled, local_label(yes_no[0]));
@@ -413,10 +463,37 @@ static void draw_cycle(const app_model_t *m)
     pref_button(138, 165, 111, false, TX("X 모두 켜기","X All on"));
 }
 
+enum { LANG_Y = 25, LANG_STEP = 22, LANG_BAR = 164 };
+
+static void draw_languages(int cursor, bool setup)
+{
+    int page = cursor / LANGUAGE_ROWS;
+    for (int row = 0; row < LANGUAGE_ROWS; row++)
+    {
+        int pos = page * LANGUAGE_ROWS + row, y = LANG_Y + row * LANG_STEP;
+        if (pos >= LANGUAGE_COUNT) break;
+        unsigned id = language_at(pos);
+        bool focus = pos == cursor;
+        pref_button(7, y, 242, focus, "");
+        uint16_t ink = focus ? T->btn_on_text : T->btn_text;
+        if (id == language_id) triangle(BOT, 12, y + 6, 5, 9, 1, ink);
+        int split = 27 + utext_width(language_name(id));
+        text(BOT, FONT_12, 22, y + 4, split - 24, language_name(id), ink);
+        text_right(BOT, FONT_12, split, y + 4, 242 - split, language_description(id), ink);
+    }
+    char page_no[16];
+    snprintf(page_no, sizeof(page_no), "%d / %d", page + 1, (LANGUAGE_COUNT + LANGUAGE_ROWS - 1) / LANGUAGE_ROWS);
+    pref_button(7, LANG_BAR, 78, false, setup ? "B English" : TX("B 뒤로","B Back"));
+    pref_button(90, LANG_BAR, 42, false, "◀");
+    text_center(BOT, FONT_12, 133, LANG_BAR + 4, 73, page_no, T->text);
+    pref_button(207, LANG_BAR, 42, false, "▶");
+}
+
 static void draw_prefs(const app_model_t *m)
 {
     if (!changed(BOT, 1, pref_key(m))) return;
     fill(BOT, 0, 22, 256, 170, T->bg);
+    if (m->language_cursor >= 0) { draw_languages(m->language_cursor, m->first_language); return; }
     if (m->cycle_row >= 0) { draw_cycle(m); return; }
     if (m->bind_slot >= 0) { draw_bindings(m); return; }
     for (int i = 0; i < PAGE_COUNT; i++)
@@ -431,12 +508,26 @@ static void draw_prefs(const app_model_t *m)
         int y = PREF_TOP(m->settings_page, i);
         int n = rows[item].count;
         int sel = pref_value(m, item);
-        if (i == m->settings_row) triangle(BOT,3,y+6,5,9,1,T->accent);
+        const char *label = local_label(rows[item].name);
+        if (full_row_button(item, label))
+        {
+            bool on = i == m->settings_row;
+            pref_button(7, y, 243, on, label);
+            triangle(BOT, 235, y+5, 6, 10, 1, on ? T->btn_on_text : T->btn_text);
+            continue;
+        }
+        if (i == m->settings_row) focus_label(y, PREF_X);
         if (item == ROW_TOP)
             pref_button(8, y, 70, false, TX("위 화면 ▶","Top ▶"));
         else
-            stext(BOT, FONT_12, 9, y+4, 72, local_label(rows[item].name), T->text);
-        if (item == ROW_THEME)
+            stext(BOT, FONT_12, 9, y+4, 72, label, T->text);
+        if (item == ROW_LANGUAGE)
+        {
+            pref_button(PREF_X, y, 21, false, "◀");
+            pref_button(PREF_X + 23, y, 122, true, language_name(sel));
+            pref_button(PREF_X + 147, y, 21, false, "▶");
+        }
+        else if (item == ROW_THEME)
         {
             button(BOT, "seg32", PREF_X, y, 32, SET_H, false, "◀");
             button(BOT, "seg32", PREF_X + 136, y, 32, SET_H, false, "▶");
@@ -458,7 +549,8 @@ static void draw_prefs(const app_model_t *m)
             bool active = item == ROW_EQ && (m->eq_on || toned) && m->eq_avail;
             pref_button(PREF_X, y, 168, active, name);
             uint16_t c = active ? T->btn_on_text : T->btn_text;
-            if (item == ROW_EQ && m->eq_avail) triangle(BOT, 235, y+5, 6, 10, 1, c);
+            if (((item == ROW_EQ && m->eq_avail) || item == ROW_CREDITS) && utext_width(name) <= 130)
+                triangle(BOT, 235, y+5, 6, 10, 1, c);
         }
         else
         {
@@ -473,6 +565,20 @@ static app_action_t act(action_t a, int32_t arg);
 
 static app_action_t touch_prefs(const app_model_t *m, int px, int py)
 {
+    if (m->language_cursor >= 0)
+    {
+        if (py >= LANG_BAR - 3)
+        {
+            if (px < 88) return act(ACT_LANGUAGE_PICKER, 0);
+            if (px < 135 || px >= 204) return act(ACT_LANGUAGE_MOVE, px < 135 ? -LANGUAGE_ROWS : LANGUAGE_ROWS);
+        }
+        else if (py >= LANG_Y && py < LANG_Y + LANGUAGE_ROWS * LANG_STEP)
+        {
+            int pos = m->language_cursor / LANGUAGE_ROWS * LANGUAGE_ROWS + (py - LANG_Y) / LANG_STEP;
+            if (pos < LANGUAGE_COUNT) return act(ACT_LANGUAGE, language_at(pos));
+        }
+        return act(ACT_NONE, 0);
+    }
     if (m->cycle_row >= 0)
     {
         if (py < PREF_Y) return act(ACT_NONE, 0);
@@ -498,6 +604,9 @@ static app_action_t touch_prefs(const app_model_t *m, int px, int py)
     if (r >= page_rows(m->settings_page)) return act(ACT_NONE, 0);
     int item = page_item(m->settings_page, r), n = rows[item].count;
     int x = px - PREF_X;
+    if (item == ROW_CREDITS) return act(ACT_SETTINGS_TAP, r * PREF_STRIDE + 1);
+    if (item == ROW_LANGUAGE)
+        return act(ACT_SETTINGS_TAP, r * PREF_STRIDE + (x >= 146 ? 3 : x >= 0 && x < 22 ? 1 : 2));
     if (item == ROW_TOP && x < 0) return act(ACT_SETTINGS_TAP, r * PREF_STRIDE + TOP_VIEWS + 1);
     if (item == ROW_SAVER && x >= 0)
     {
@@ -524,21 +633,58 @@ static bool fits_pref(const char *s, int pixels)
 bool ui_test_pref_labels(void)
 {
     bool old = language_en, ok = true;
-    for (int lang=0; lang<2; lang++)
+    for (int id=0; id<LANGUAGE_COUNT; id++)
+    {
+        ok &= fits_pref(language_name(id),121);
+        ok &= fits_pref(language_description(id),215 - utext_width(language_name(id)));
+    }
+    for (int lang=language_id > LANG_EN; lang<2; lang++)
     {
         language_en = lang;
         for (int item=0; item<ROW_COUNT; item++)
         {
-            ok &= fits_pref(local_label(rows[item].name),72);
+            const char *label = local_label(rows[item].name);
+            if (item == ROW_TOP) ok &= fits_pref(TX("위 화면 ▶","Top ▶"),68);
+            else ok &= fits_pref(label, full_row_button(item, label) ? 243-38 : 72);
+            int w = utext_width_font(pref_title_font(item, false, label), label);
+            if (w > 132)
+            {
+                fprintf(stderr, "Preference title needs %dpx, has 132px: %s\n", w, local_label(rows[item].name));
+                ok = false;
+            }
             ok &= fits_pref(local_label(rows[item].tip),232);
             ok &= fits_pref(local_label(rows[item].detail),232);
             int n = rows[item].count;
             for (int j=0; j<n && item!=ROW_EQ && item!=ROW_THEME; j++)
                 ok &= fits_pref(pref_label(item,j),pref_width(n)-2);
         }
+        ok &= fits_pref(TX("미리 보기","Preview"),64);
         for (int i=0; i<SAVER_COUNT; i++) ok &= fits_pref(local_label(savers[i]),64);
         for (int i=1; i<FN_COUNT; i++) ok &= fits_pref(local_label(bind_labels[i]),59);
         for (int i=0; i<PAGE_COUNT; i++) ok &= fits_pref(local_label(pages[i]),60);
+        ok &= fits_pref(TX("재생","Player"),63);
+        ok &= fits_pref(TX("목록","Files"),63);
+        ok &= fits_pref(TX("대기열","Queue"),63);
+        ok &= fits_pref(TX("설정","Settings"),63);
+        ok &= fits_pref(TX("보관함","Library"),63);
+        ok &= fits_pref(TX("반복","Loop"),50);
+        ok &= fits_pref(TX("셔플","Mix"),50);
+        ok &= fits_pref(TX("탐색","Seek"),50);
+        ok &= fits_pref(TX("무음","Mute"),50);
+        ok &= fits_pref(TX("▲ 상위","▲ Up"),46);
+        ok &= fits_pref(TX("≡ 목록","≡ List"),48);
+        ok &= fits_pref(TX("▣ 커버","▣ Art"),48);
+        ok &= fits_pref(TX("편집 X","Edit X"),48);
+        ok &= fits_pref(TX("완료","Done"),48);
+        ok &= fits_pref(TX("순서 바꾸는 중","Reordering"),110);
+        ok &= fits_pref(TX("셔플 켬","Mix on"),76);
+        ok &= fits_pref(TX("셔플 끔","Mix off"),76);
+        ok &= fits_pref(TX("B 닫기","B Close"),60);
+        ok &= fits_pref(TX("터치 돌아가기  ·  X 보호기 끄기","Tap Return  ·  X Turn saver off"),232);
+        ok &= fits_pref(TX("◀ ▶ 페이지   A 적용   B 취소","◀ ▶ Page   A Apply   B Cancel"),246);
+        ok &= fits_pref(TX("◀ ▶ 언어 목록   B 뒤로","◀ ▶ Languages   B Back"),246);
+        ok &= fits_pref(TX("X 다음 탭    B 뒤로    START 닫기","X Next tab    B Back    START Close"),246);
+        ok &= fits_pref(TX("X 다음 탭    Y 위 화면 순환    B 뒤로","X Next tab   Y View cycle   B Back"),246);
     }
     language_en = old;
     return ok;

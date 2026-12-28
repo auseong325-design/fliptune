@@ -32,7 +32,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define UI_API_VERSION 3
+#define UI_API_VERSION 4
 
 #define UI_W 256
 #define UI_H 192
@@ -45,7 +45,7 @@
 // Default layout (bottom screen). Coordinates are inclusive-exclusive:
 // a band "y 24..150" covers rows 24 through 149.
 //
-//   y   0.. 24  header     BACK x0..32 | folder title x32..160 |
+//   y   0.. 24  header     BACK x0..32 | folder title / menu x32..160 |
 //                          FAVORITE x160..192 | SHUFFLE x192..224 |
 //                          REPEAT x224..256
 //   y  24..150  file list  6 rows of 21 px: row i covers
@@ -53,6 +53,7 @@
 //                          scroll strip x 240..256 of the list band returns
 //                          UI_CTL_SCROLLBAR only when list_count > UI_ROWS
 //                          (ui_default_hit); otherwise the row is hit
+//                          the menu replaces this band with 2 x 4 keys
 //   y 150..192  transport  PREV x0..51 | PLAY/PAUSE x51..103 |
 //                          NEXT x103..154 | VOLUME- x154..205 |
 //                          VOLUME+ x205..256
@@ -71,6 +72,10 @@
 #define UI_TRANSPORT_Y   (UI_LIST_Y + UI_LIST_H)       // 150
 #define UI_TRANSPORT_H   (UI_H - UI_TRANSPORT_Y)       // 42
 #define UI_SCROLLBAR_X   240
+// Language stepper on the first settings row. Keep 112 pixels for
+// the native name, including both regional names for Portuguese.
+enum { UI_LANG_PREV = 82, UI_LANG_NAME = 104, UI_LANG_NEXT = 216 };
+enum { UI_TOOLS = 8, UI_FIND_STEP = 32 };
 
 // Controls. Values are stable; new ones are only appended.
 typedef enum {
@@ -87,10 +92,12 @@ typedef enum {
     UI_CTL_PALETTE,         // next palette
     UI_CTL_NOW_PLAYING,     // show the playing track in the browser
     UI_CTL_SCROLLBAR,       // list jump; position from the touch y
+    UI_CTL_MENU,            // folder name opens / closes tools, queue title returns
     UI_CTL_ROW0 = 32,       // list row 0..5 on screen: first tap selects,
                             // tapping the selected row opens/plays it,
                             // vertical drag scrolls the list
     UI_CTL_ROW_LAST = UI_CTL_ROW0 + UI_ROWS - 1,
+    UI_CTL_TOOL0 = 40, UI_CTL_TOOL_LAST = UI_CTL_TOOL0 + UI_TOOLS - 1,
 } ui_control_t;
 
 typedef struct {
@@ -121,13 +128,19 @@ typedef enum {
     UI_ROW_INFO,            // read-only line (diagnostics, empty folder)
     UI_ROW_WAV, UI_ROW_LIST, UI_ROW_TEXT, UI_ROW_PHOTO, UI_ROW_RETRO, UI_ROW_FILM,
     UI_ROW_DRAWER,          // virtual folder at the top of the root
+    UI_ROW_LANGUAGE,        // native name followed by language code
 } ui_row_kind_t;
+
+// Settings page rows (order as shown).
+enum { SET_LANGUAGE, SET_RESUME, SET_LID, SET_SOUND, SET_SCREEN, SET_PALETTE, SET_SHUFFLE,
+       SET_REPEAT, SET_SAVER, SET_VISUAL, SET_START, SET_FIND, SET_CREDITS, SET_INFO_CPU, SET_INFO_MEMORY, SET_INFO_VERSION, SET_ROWS };
 
 // ui_row_t.flags
 #define UI_ROWF_CURSOR    0x01  // keyboard/touch selection
 #define UI_ROWF_PLAYING   0x02  // the audible file
 #define UI_ROWF_FAVORITE  0x04
 #define UI_ROWF_PRESSED   0x08  // finger down on this row
+#define UI_ROWF_ACTIVE    0x10  // currently applied language
 
 typedef struct {
     const char *name;       // display text (file name, folder name, option)
@@ -138,8 +151,13 @@ typedef struct {
 typedef enum {
     UI_LIST_FOLDER = 0,     // a card folder (fat:/...)
     UI_LIST_FAVORITES,
-    UI_LIST_SETTINGS, UI_LIST_PLAYLIST,
+    UI_LIST_SETTINGS, UI_LIST_PLAYLIST, UI_LIST_LANGUAGES, UI_LIST_QUEUE,
 } ui_list_kind_t;
+
+static inline bool ui_has_menu(unsigned list)
+{
+    return list == UI_LIST_FOLDER || list == UI_LIST_PLAYLIST || list == UI_LIST_FAVORITES;
+}
 
 // ui_snapshot_t.changed (also passed to skin_draw) - what differs from the
 // previous call. UI_CHANGED_ALL on the first frame, after a palette change,
@@ -161,10 +179,24 @@ typedef enum {
 #define UI_METER_MAX    32      // meter_* steps: 0 = below -48 dBFS, 32 = 0 dBFS
 
 enum { VIEW_DECK, VIEW_WORDS, VIEW_BOOK, VIEW_PHOTO, VIEW_FILM, VIEW_SAVER, VIEW_FIND, VIEW_SCOPE };
+
+typedef enum {
+    TOOL_SEARCH, TOOL_QUEUE, TOOL_NOW, TOOL_LYRICS, TOOL_LEVELS, TOOL_MUTE, TOOL_SLEEP, TOOL_ROOT,
+    TOOL_PREV, TOOL_NEXT, TOOL_MARK, TOOL_RECALL, TOOL_SLIDES, TOOL_COUNT
+} ui_tool_t;
+
+// Both input paths and the renderer use the same context-dependent order.
+static inline ui_tool_t ui_tool(int slot, int view)
+{
+    if (view == VIEW_BOOK && slot < 4) return (ui_tool_t)(TOOL_PREV + slot);
+    if (view == VIEW_PHOTO && slot == TOOL_LYRICS) return TOOL_SLIDES;
+    return (ui_tool_t)slot;
+}
 #define PAGE_LINES 10
 typedef struct {
     int mode, page, pages, length[PAGE_LINES];
     int bookmark, option;
+    bool shifted, rtl;
     const char *keys[40];
     const char *line[PAGE_LINES];
     const uint16_t *picture;
@@ -208,6 +240,7 @@ typedef struct {
     // --- Browser (bottom screen) ---
     uint8_t list_kind;      // ui_list_kind_t
     bool no_card;           // DLDI volume unavailable at boot
+    bool first_language;    // initial language choice, before the browser opens
     bool list_truncated;    // Partial list: entry cap, low memory or a read error
     const char *folder;     // "fat:/Music/Album/", "Favorites", "Settings"
     uint16_t list_count;    // total entries in this list
@@ -216,12 +249,15 @@ typedef struct {
     uint8_t row_count;      // rows[] valid entries, 0..UI_ROWS
     ui_row_t rows[UI_ROWS];
     uint8_t pressed;        // ui_control_t under the finger, UI_CTL_NONE
+    uint8_t tools;          // zero for list, else 1 + selected tool slot
+    uint16_t sleep_seconds; // remaining, zero when off
+    bool slides;            // the photo tour is running
 
     // --- System ---
     uint8_t battery;        // 0..4 (DS reports only 4 = ok, 1 = low)
     bool charging;          // DS Lite style power LED is not readable; false
     uint8_t hour, minute;   // RTC
-    bool english;           // UI language: false = Korean (default), true = English.
+    uint8_t language;       // 0 Korean, 1 English, 2..57 additional languages.
                             // Core text (settings rows, messages, virtual
                             // folder names) is already in this language.
 } ui_snapshot_t;
@@ -274,6 +310,8 @@ void skin_status(uint16_t *fb, const ui_snapshot_t *s);
 void ui_text_clip(int x0, int y0, int x1, int y1);
 // Width of the whole string in pixels.
 int ui_text_width(const char *s);
+// Only the key gets a dotted circle. Never insert it into the edited text.
+const char *ui_key_label(const char *s);
 // Bytes of the longest prefix that fits in w pixels.
 int ui_text_fit(const char *s, int w);
 // Solid rectangle, clipped.

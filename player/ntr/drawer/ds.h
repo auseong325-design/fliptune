@@ -8,6 +8,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #define DRAWER_DS       // studio/shell.h: what this console does not have
+#include "../arm9/order.h"
 #undef errno
 int *drawer_errno(void);            // errno belongs to the player's thread data
 #define errno (*drawer_errno())

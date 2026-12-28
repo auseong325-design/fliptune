@@ -8,7 +8,9 @@
 enum {
     MAX_UNITS = 24,
     SKIP = 8 * MIX_FRAMES,      // Frames at once without sound, at most 2048
-    WARM = 16 * MIX_FRAMES,     // Frames rendered before a seek point
+    // The DC filter settles in samples (1/2048 per frame). Use an even
+    // number of blocks nearest to 4096 frames, including the shorter DS mix.
+    WARM = 2 * MIX_FRAMES * ((2048 + MIX_FRAMES / 2) / MIX_FRAMES),
 };
 
 typedef struct unit {

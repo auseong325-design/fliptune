@@ -29,7 +29,7 @@ typedef struct lib_block {
 
 list_t lib;
 bool lib_card_ok;
-char lib_info_cpu[64], lib_info_memory[64];
+char lib_info_cpu[96], lib_info_memory[96];
 
 static void (*pump)(void);
 static void (*progress)(uint32_t);
@@ -154,6 +154,8 @@ static bool hidden_root(const char *name)
 
 int lib_total(void)
 {
+    if (lib.kind == LIST_SETTINGS) return SET_ROWS;
+    if (lib.kind == LIST_LANGUAGES) return LANGUAGE_COUNT;
     return lib.virt + lib.count;
 }
 
@@ -360,6 +362,14 @@ void lib_open_settings(void)
     list_replace(&next);
 }
 
+void lib_open_languages(void)
+{
+    list_t next = { .kind = LIST_LANGUAGES };
+    list_replace(&next);
+    lib_set_cursor(language_row(language_id));
+    lib_scroll_to(lib.cursor - 2);
+}
+
 bool lib_open_at(const char *dir, const char *name, bool favorites)
 {
     if (favorites)
@@ -388,6 +398,11 @@ static void parent(const char *cwd, char *out, size_t n, char *child, size_t cn)
 
 void lib_up(void)
 {
+    if (lib.kind == LIST_LANGUAGES)
+    {
+        lib_open_settings();
+        return;
+    }
     if (lib.kind==LIST_PLAYLIST)
     {
         static char dir[512];
@@ -413,14 +428,10 @@ void lib_up(void)
         lib_open_folder(LIB_ROOT, NULL);
 }
 
-static int total_rows(void)
-{
-    return lib.kind == LIST_SETTINGS ? SET_ROWS : lib_total();
-}
 
 void lib_set_cursor(int index)
 {
-    int total = total_rows();
+    int total = lib_total();
     if (total <= 0)
     {
         lib.cursor = lib.top = 0;
@@ -439,7 +450,7 @@ void lib_set_cursor(int index)
 
 void lib_move(int delta, bool wrap)
 {
-    int total = total_rows();
+    int total = lib_total();
     if (total <= 0)
         return;
     int c = lib.cursor + delta;
@@ -450,7 +461,7 @@ void lib_move(int delta, bool wrap)
 
 void lib_scroll_to(int top)
 {
-    int total = total_rows();
+    int total = lib_total();
     int max = total > UI_ROWS ? total - UI_ROWS : 0;
     if (top < 0) top = 0;
     if (top > max) top = max;
@@ -464,6 +475,7 @@ void lib_scroll_to(int top)
 
 ui_row_kind_t lib_row_kind(int i)
 {
+    if (lib.kind == LIST_LANGUAGES) return UI_ROW_LANGUAGE;
     if (lib.kind == LIST_SETTINGS)
         return i >= SET_INFO_CPU ? UI_ROW_INFO : UI_ROW_SETTING;
     if (i < lib.virt)
@@ -522,17 +534,17 @@ static void setting_text(int i, char *buf)
         break;
 #ifdef MUSIC_NTR
     case SET_SAVER:
-        k=settings.english ? "Screen saver" : "화면 보호기";
-        v=settings.english ? (const char *[]){"Off","Station clock","Vinyl","Starlight"}[saver] :
-                             (const char *[]){"끔","벽시계","레코드","별밤"}[saver];
+        k=TX("화면 보호기", "Screen saver");
+        v=lang_saver(saver);
         break;
     case SET_VISUAL:
-        k=settings.english ? "Visualizer" : "시각화";
-        v=visual ? (settings.english ? "Spectrum" : "스펙트럼") : (settings.english ? "Stereo" : "좌우 레벨");
+        k=TX("시각화", "Visualizer");
+        v=visual ? TX("스펙트럼", "Spectrum") : TX("좌우 레벨", "Stereo");
         break;
-    case SET_START: k=settings.english ? "Start sound" : "시작 소리"; v=start_quiet ? T(T_V_OFF) : T(T_V_ON); break;
-    case SET_FIND: k=settings.english ? "Find in folder" : "폴더 검색"; v="SELECT + UP"; break;
+    case SET_START: k=TX("시작 소리", "Start sound"); v=start_quiet ? T(T_V_OFF) : T(T_V_ON); break;
+    case SET_FIND: k=TX("폴더 검색", "Find in folder"); v="SELECT + ↑"; break;
 #endif
+    case SET_CREDITS: snprintf(buf, 128, "%s", TX("크레딧 룸", "Credits Room")); return;
     case SET_INFO_CPU: snprintf(buf, 128, "%s", lib_info_cpu); return;
     case SET_INFO_MEMORY: snprintf(buf, 128, "%s", lib_info_memory); return;
     case SET_INFO_VERSION: snprintf(buf, 128, "%s %s (DS)", T(T_INFO_VERSION), NTR_VERSION); return;
@@ -552,6 +564,14 @@ void lib_row(int i, ui_row_t *row, char *buf, const char *audible)
     row->flags = i == lib.cursor ? UI_ROWF_CURSOR : 0;
     row->name = buf;
     buf[0] = 0;
+    if (lib.kind == LIST_LANGUAGES)
+    {
+        // Names are already shaped in their own script, even offline.
+        unsigned id = language_at(i);
+        snprintf(buf, 128, "%s: %s", language_name(id), language_code(id));
+        if (id == language_id) row->flags |= UI_ROWF_ACTIVE;
+        return;
+    }
     if (lib.kind == LIST_SETTINGS)
     {
         setting_text(i, buf);

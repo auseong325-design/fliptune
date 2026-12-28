@@ -46,11 +46,11 @@ static int cue_for(action_t action, int arg)
     {
     case ACT_LIST_MOVE: case ACT_LIST_SELECT: case ACT_QUEUE_MOVE:
     case ACT_MENU_MOVE: case ACT_LIBRARY_X: case ACT_LIBRARY_Y:
-    case ACT_CYCLE_MOVE: case ACT_SETTINGS_MOVE: case ACT_THEME_MOVE: case ACT_BIND_MOVE: case ACT_EQ_SELECT:
+    case ACT_LANGUAGE_MOVE: case ACT_CYCLE_MOVE: case ACT_SETTINGS_MOVE: case ACT_THEME_MOVE: case ACT_BIND_MOVE: case ACT_EQ_SELECT:
         return MOVE;
     case ACT_SETTINGS_TAP:
         return arg % PREF_STRIDE ? SILENT : MOVE; // explicit values dispatch their own action
-    case ACT_CYCLE_OPEN: case ACT_MENU: case ACT_THEME_PICKER: case ACT_EQ_PAGE:
+    case ACT_LANGUAGE_PICKER: case ACT_CYCLE_OPEN: case ACT_MENU: case ACT_THEME_PICKER: case ACT_EQ_PAGE:
         return arg ? OPEN : BACK;
     case ACT_SHOW_SETTINGS:
         return app_mode() == MODE_SETTINGS ? OPEN : BACK;

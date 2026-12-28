@@ -229,16 +229,29 @@ static const char *label(const catalog_t *c, int i, int key)
 {
     const record_t *r = c->records + i;
     if (r->tag[key]) return c->text + r->tag[key];
-    if (key) return "알 수 없음";
+    if (key) return TX("알 수 없음","Unknown");
     const char *path = c->text + r->path;
     const char *slash = strrchr(path, '/');
     return slash ? slash + 1 : path;
 }
 
+// The display string for a missing tag is localised. Do not persist it as
+// a collation key or merge it with a real artist named "Unknown". Use the
+// same final group in a new index, a verified cache and after a UI switch.
+static int compare_field(int x, int y, unsigned key)
+{
+    if (key)
+    {
+        bool missing_x = !pending.records[x].tag[key], missing_y = !pending.records[y].tag[key];
+        if (missing_x || missing_y) return (int)missing_x - (int)missing_y;
+    }
+    return strcasecmp(label(&pending,x,key), label(&pending,y,key));
+}
+
 static int compare(int x, int y, unsigned key)
 {
     const record_t *a = pending.records + x, *b = pending.records + y;
-    int cmp = strcasecmp(label(&pending,x,key), label(&pending,y,key));
+    int cmp = compare_field(x,y,key);
     if (cmp) return cmp;
     if (key == SORT_ARTIST || key == SORT_GENRE)
     {
@@ -423,7 +436,7 @@ static void verify_step(void)
             return;
         }
         pending.work[id] = key + 1;
-        if (key && (!g || strcasecmp(label(&pending,ids[g-1],key), label(&pending,id,key))))
+        if (key && (!g || compare_field(ids[g-1],id,key)))
             pending.groups[key][pending.counts[key]++] = g;
         job.grouped++;
         budget--;
@@ -442,7 +455,7 @@ static void sort_step(void)
             if (job.order && job.grouped < n)
             {
                 unsigned g = job.grouped++;
-                if (!g || strcasecmp(label(&pending, ids[g-1], job.order), label(&pending, ids[g], job.order)))
+                if (!g || compare_field(ids[g-1],ids[g],job.order))
                     pending.groups[job.order][pending.counts[job.order]++] = g;
                 budget--;
                 continue;
@@ -693,8 +706,6 @@ int catalog_index(catalog_order_t key, int pos)
 const char *catalog_field(int index, catalog_order_t key)
 {
     if (index < 0 || index >= catalog_count() || (unsigned)key >= 4) return "";
-    // Persisted ordering must never depend on the current UI language.
-    if (key && !current.records[index].tag[key]) return TX("알 수 없음","Unknown");
     return label(&current,index,key);
 }
 const char *catalog_path(int index)

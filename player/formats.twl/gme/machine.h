@@ -42,6 +42,7 @@ struct machine {
     bool cut;                       // Something was not there
     int songs, song;                // Both from the file. song: from 0, -1 for the first to play
     int32_t length, fade;           // Of the song in ms, or -1
+    uint32_t recorded_frames;       // A finite recording includes its silences. Zero for programs.
     uint32_t head[64];              // The header as the machine needs it
     void *state;                    // CPU and memory. A copy of the bytes is a snapshot
     uint32_t state_size;
@@ -94,7 +95,7 @@ extern const machine_ops_t nsf_machine, nsfe_machine, gbs_machine, kss_machine, 
 extern const machine_ops_t hes_machine, sap_machine, spc_machine;
 
 // parts.c: chips that VGM files do not have.
-extern const chip_ops_t vrc6_ops, n163_ops, beeper_ops, msm5205_ops;
+extern const chip_ops_t vrc6_ops, n163_ops, beeper_ops, covox_ops, msm5205_ops;
 unsigned n163_read(void *state);
 unsigned msm5205_read(void *state, unsigned reg);
 

@@ -15,6 +15,8 @@
 #include "libxmp/mixer.h"
 #include "libxmp/player.h"
 #include "formats.h"
+#include "module_limits.h"
+#include "mptm.h"
 #include "synth.h"
 #include "tags.h"
 
@@ -30,13 +32,9 @@
 #define HISTORY 2048                // Levels of the limiter that are kept
 
 #ifdef MUSIC_NTR
-#define FILE_LIMIT (700 << 10)
-#define DATA_LIMIT (1400 << 10)
 #define STATE_LIMIT (64 << 10)
 #define FAST 300                    // Seconds of music a seek may skip through, by channels
 #else
-#define FILE_LIMIT (2000 << 10)
-#define DATA_LIMIT (3300 << 10)
 #define STATE_LIMIT (384 << 10)
 #define FAST 600
 #endif
@@ -482,7 +480,7 @@ static struct context_data *load(HIO_HANDLE *h, const char *path, const char **c
     *error = -XMP_ERROR_SYSTEM;
     if (!c) return NULL;
     c->m.smpctl = options;
-    c->m.sample_limit = DATA_LIMIT;
+    c->m.sample_limit = XMP_DATA_LIMIT;
     errno = 0;
     *error = libxmp_load(c, h, extension(path, ext), codec);
     if (*error == 0) return c;
@@ -520,10 +518,17 @@ static bool xmp_open(decoder_t *d, track_info_t *info)
     static const char full[] = "Module too large for the memory";
     uint8_t head[2] = {0}, *mem = NULL;
     HIO_HANDLE h = {.file = d, .size = d->file_size};
-    if (dio_read(d, head, 2) == 2 && head[0] == 0x1f && head[1] == 0x8b)
+    char ext[8];
+    bool mptm = !strcmp(extension(d->path, ext), "mptm");
+    if (mptm)
+    {
+        h.size = mptm_payload(d);
+        if (!h.size || dio_seek(d, 0, SEEK_SET)) return false;
+    }
+    else if (dio_read(d, head, 2) == 2 && head[0] == 0x1f && head[1] == 0x8b)
     {
         uint32_t size;
-        if (!(mem = dio_load(d, FILE_LIMIT, &size))) return false;
+        if (!(mem = dio_load(d, XMP_UNPACK_LIMIT, &size))) return false;
         h = (HIO_HANDLE){.mem = mem, .size = size};
     }
     const char *codec = "MOD";
@@ -587,7 +592,7 @@ static bool xmp_open(decoder_t *d, track_info_t *info)
     x->sure = true;
     prime(x, 0);
 
-    describe(info, codec, c->m.mod.name);
+    describe(info, mptm ? "MPTM" : codec, c->m.mod.name);
     info->total_frames = x->end;
     return true;
 }
@@ -599,6 +604,13 @@ static bool xmp_probe(decoder_t *d, track_info_t *info)
     const char *codec;
     uint8_t head[2] = {0};
     extension(d->path, ext);
+    if (!strcmp(ext, "mptm"))
+    {
+        h.size = mptm_payload(d);
+        if (!h.size || dio_seek(d, 0, SEEK_SET) || !libxmp_find_format(&h, ext, title, &codec)) return false;
+        describe(info, "MPTM", title);
+        return true;
+    }
     if (dio_read(d, head, 2) == 2 && head[0] == 0x1f && head[1] == 0x8b)
     {
         for (char *c = ext; *c; c++) if (*c >= 'a' && *c <= 'z') *c -= 32;

@@ -12,23 +12,22 @@ from pathlib import Path
 import numpy as np
 
 import test_stream
-from common import HERE, SAMPLES, WORK, check, decode, fuzz, info, stress
+from common import SYNTH_RATE as RATE, HERE, SAMPLES, WORK, check, decode, fuzz, info, stress
 from test_gme import SCALE, asm, fails, pitch, play, program, save, scale, song
 
-RATE = 47605
 PAL, NTSC = 985248, 1022727
 SOURCES = HERE.resolve().parents[1] / "formats.twl"
 
 
 def build(name, text, *more):
     """A C program around files of the decoder, made once."""
-    out, main = WORK / f"sid_{name}", WORK / f"sid_{name}.c"
+    out, main = WORK / f"sid_{name}_{RATE}", WORK / f"sid_{name}_{RATE}.c"
     with open(WORK / f"sid_{name}.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         watch = [*(SOURCES / "sid").iterdir(), Path(__file__).resolve()]
         if not out.exists() or any(p.stat().st_mtime > out.stat().st_mtime for p in watch):
             main.write_text(text)
-            run = subprocess.run(["gcc", "-O2", "-g", "-w", "-fwrapv", "-fsanitize=undefined,address", f"-I{SOURCES}/sid", f"-I{SOURCES}/common",
+            run = subprocess.run(["gcc", "-O2", "-g", "-w", f"-DTEST_RATE={RATE}", "-fwrapv", "-fsanitize=undefined,address", f"-I{SOURCES}/sid", f"-I{SOURCES}/common",
                                   f"-I{SOURCES.parent}/engine", str(main), *(str(SOURCES / "sid" / m) for m in more), "-lm", "-o", str(out)],
                                  capture_output=True, text=True)
             check(run.returncode == 0, run.stderr[:1500])
@@ -45,7 +44,7 @@ CHIP = r"""
 #include <stdlib.h>
 #include "chip.c"
 
-enum { RATE = 47605, CLOCK = 985248 };
+enum { RATE = TEST_RATE, CLOCK = 985248 };
 typedef struct {
     uint32_t acc, lfsr, freq, pw, rate, test;
     int control, ad, sr, env, state, expo, period, frozen, left;
@@ -241,10 +240,10 @@ int main(int argc, char **argv)
 
 
 def voice_ratio(out, seconds):
-    """How far the difference lies below the sound, up to 14 kHz, for both ways through the chip."""
+    """Compare both ways through the chip within the same normalized passband."""
     slow = np.fromfile(f"{out}.ref", "<f4").reshape(-1, 2)[:seconds * PAL]
     fast = np.fromfile(f"{out}.bus", "<f4").reshape(-1, 2)[8:8 + seconds * RATE]       # 8 frames late
-    n, best = 14000 * seconds, []
+    n, best = round(14000 * RATE / 47605) * seconds, []
     f = np.arange(n) / seconds
 
     def spectrum(x):
@@ -780,6 +779,7 @@ def aliases():
     """The steps of a wave are drawn at their true time: little is between the harmonics. The clock of
     the chip itself is as coarse as that."""
     worst = {}
+    band = round(16000 * RATE / 47605)
     for control, least in ((0x21, -47), (0x41, -47), (0x17, -39)):
         for hz in (2637, 3520, 3729):
             path = save(f"high-{control}-{hz}.sid", psid([song(200, (1, note(hz, control=control, pw=1000) + note(1000, 2, 0)))]), "sid")
@@ -791,10 +791,10 @@ def aliases():
             for k in range(int(24000 / f) + 1):
                 at = round(k * f * len(x) / RATE)
                 rest[max(0, at - 6):at + 7] = 0
-            got = 10 * np.log10(np.sum(rest[:16000 * len(x) // RATE]) / np.sum(power))
+            got = 10 * np.log10(np.sum(rest[:band * len(x) // RATE]) / np.sum(power))
             check(got < least, f"control {control:#x}, {hz} Hz: {got:.0f} dB")
             worst[control] = max(worst.get(control, -200), got)
-    return "saw {:.0f}, pulse {:.0f}, sync {:.0f} dB below 16 kHz".format(*worst.values())
+    return "saw {:.0f}, pulse {:.0f}, sync {:.0f} dB below {} Hz".format(*worst.values(), band)
 
 
 ATTACK = [9, 32, 63, 95, 149, 220, 267, 313, 392, 977, 1954, 3126, 3907, 11720, 19532, 31251]
@@ -843,20 +843,25 @@ def filters():
         """dB between two frequencies of the low-pass, whose steps in time bend them a little."""
         gain = [1 + (np.tan(np.pi * x / RATE) / np.tan(np.pi * hz / RATE)) ** 4 for x in (a, b)]
         return 10 * np.log10(gain[1] / gain[0])
+    # Include the 6581 resonance up to 90% of Nyquist on DS.
+    upper_bin = min(1900, round(16300 * 4096 / RATE))
     said = []
     for cutoff in (200, 500, 1000):
         hz = 30 + cutoff * 12500 / 2048
         low, high, band = curve(NEW, cutoff, 1), curve(NEW, cutoff, 4), curve(NEW, cutoff, 2, 15)
-        for name, got, want in (("low", at(low, hz / 4) - at(low, hz), 3), ("high", at(high, min(hz * 4, 15000)) - at(high, hz), 3),
-                                ("low slope", at(low, hz * 1.5) - at(low, hz * 2.5), slope(hz, hz * 1.5, hz * 2.5)), ("high slope", at(high, hz / 2) - at(high, hz / 4), 11.5)):
+        # Keep the measurement and its averaging window out of the transition
+        # band. The highest test point would otherwise cross the DS Nyquist limit.
+        upper = min(hz * 2.5, 0.36 * RATE)
+        for name, got, want in (("low", at(low, hz / 4) - at(low, hz), 3), ("high", at(high, min(hz * 4, 15000, 0.4 * RATE)) - at(high, hz), 3),
+                                ("low slope", at(low, hz * 1.5) - at(low, upper), slope(hz, hz * 1.5, upper)), ("high slope", at(high, hz / 2) - at(high, hz / 4), 11.5)):
             check(abs(got - want) < 1.8, f"8580 {cutoff}: {name} {got:.1f} dB, expected {want}")
-        peak = f[4 + np.argmax(np.convolve(band, np.ones(5) / 5, "same")[4:1400])]
+        peak = f[4 + np.argmax(np.convolve(band, np.ones(5) / 5, "same")[4:upper_bin])]
         check(abs(peak / hz - 1) < 0.08, f"8580 {cutoff}: band at {peak:.0f} Hz, expected {hz:.0f}")
         said.append(f"{peak:.0f}")
     last = 0
     for cutoff in (300, 900, 1200, 1500, 1900):                 # The older chip: slow at first, then steep
         band = curve(OLD, cutoff, 2, 15)
-        peak = f[4 + np.argmax(np.convolve(band, np.ones(5) / 5, "same")[4:1400])]
+        peak = f[4 + np.argmax(np.convolve(band, np.ones(5) / 5, "same")[4:upper_bin])]
         check(peak > last or cutoff == 300, f"6581 {cutoff}: band at {peak:.0f} Hz after {last:.0f}")
         last = peak
         said.append(f"{peak:.0f}")

@@ -15,6 +15,10 @@
 const drawer_ops_t *drawer;
 static uint8_t *image, *old;                // old: closed, but the ARM7 may still write its last stylus reading
 static uint32_t old_since;
+static bool credits, resume_song;
+static uint32_t paused_serial;
+bool drawer_credits(void) { return credits; }
+void drawer_cancel_resume(void) { resume_song = false; }
 static char wanted[260];
 
 static host_away_t away;
@@ -88,6 +92,26 @@ static bool start(int page, bool ring, bool alarm, const char **error)
     }
     drawer = *(const drawer_ops_t *const *)image;
     wanted[0] = 0;
+    // A standalone page borrows the two LCDs only. Keep the desk clock,
+    // sticky notes and saved drafts in the same state as a closed drawer.
+    if (!ring && page == DRAWER_PAGE_CREDITS)
+    {
+        if (!drawer->open(page, NULL))
+        {
+            *error = "Out of memory";
+            drawer = NULL;
+            free(image);
+            image = NULL;
+            return false;
+        }
+        pl_now_t now;
+        player_now(&now);
+        credits = true;
+        paused_serial = now.serial;
+        resume_song = now.state == PL_PLAYING || now.state == PL_BUFFERING;
+        if (resume_song) player_pause();
+        return true;
+    }
     if (drawer->come(&away, away_ms(), alarm) || (!ring && drawer->open(page, NULL))) return true;
     drawer->leave(&away);
     away_since = drawer_clock();
@@ -106,6 +130,20 @@ bool drawer_close(bool anyway)
 {
     if (!drawer) return true;
     if (!drawer->close(anyway)) return false;
+    if (credits)
+    {
+        // roll_audio_close has already stopped the ARM7 voices. There was
+        // no pen buffer, so this module can be freed without the grace time.
+        credits = false;
+        drawer = NULL;
+        free(image);
+        image = NULL;
+        pl_now_t now;
+        player_now(&now);
+        if (resume_song && now.state == PL_PAUSED && now.serial == paused_serial) player_resume();
+        resume_song = false;
+        return true;
+    }
     drawer_pins_t *now = drawer->pins();
     if (now)
     {
@@ -150,7 +188,7 @@ const char *drawer_wanted(void)
 bool drawer_ring(void)
 {
     static uint32_t looked;
-    if (drawer || drawer_clock() - looked < 1000) return false;
+    if ((drawer && !credits) || drawer_clock() - looked < 1000) return false;
     looked = drawer_clock();
     bool due = away.due && away_ms() >= away.left_ms, alarm = false;
     if (away.alarm)
@@ -164,6 +202,7 @@ bool drawer_ring(void)
         if (tm) last_minute = minute + 1;
     }
     if (!due && !alarm) return false;
+    if (credits && !drawer_close(false)) return false;
     const char *error;
     if (start(0, true, alarm, &error)) return true;
     away.due = false;

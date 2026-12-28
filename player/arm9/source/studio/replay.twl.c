@@ -312,7 +312,7 @@ static void draw(bool all)
     btn(B_FIRST, 8, 96, 118, 32, false, TX("처음부터", "From the start"));
     btn(B_PLAY, 130, 96, 118, 32, d->playing, d->playing ? TX("멈춤", "Pause") : at_end() ? TX("다시 보기", "Again") : TX("보기", "Play"));
     static const uint8_t left[PACES + 1] = {8, 60, 112, 164, 252};
-    for (int i = 0; i < PACES; i++) btn(B_PACE + i, left[i], 135, left[i + 1] - left[i] - 4, 20, pace == i, language_en ? en[i] : ko[i]);
+    for (int i = 0; i < PACES; i++) btn(B_PACE + i, left[i], 135, left[i + 1] - left[i] - 4, 20, pace == i, TX(ko[i], en[i]));
     // The song of that day.
     char song[176];
     if (*d->note.song) snprintf(song, sizeof(song), "%s%s%s", d->note.title, *d->note.artist ? " · " : "", d->note.artist);

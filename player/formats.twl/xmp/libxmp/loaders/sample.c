@@ -239,6 +239,11 @@ int libxmp_load_sample(struct module_data *m, HIO_HANDLE *f, int flags, struct x
 	}
 #endif
 
+	/* Packed input length differs from its PCM size. Its reader enforces
+	 * the chunk boundaries after the sample budget has been checked. */
+	if (flags & SAMPLE_FLAG_PACKED)
+		flags |= SAMPLE_FLAG_NOLOAD;
+
 	/* Empty or invalid samples
 	 */
 	if (xxs->len <= 0) {
@@ -365,7 +370,11 @@ int libxmp_load_sample(struct module_data *m, HIO_HANDLE *f, int flags, struct x
 	xxs->data += guard;
 	dest = xxs->data;
 
-	if (flags & SAMPLE_FLAG_NOLOAD) {
+	if (flags & SAMPLE_FLAG_PACKED) {
+		const struct sample_reader *reader = (const struct sample_reader *)buffer;
+		if (reader->read(f, dest, bytelen, reader->state) < 0)
+			goto err;
+	} else if (flags & SAMPLE_FLAG_NOLOAD) {
 		memcpy(dest, buffer, bytelen);
 	} else
 #ifndef LIBXMP_CORE_PLAYER

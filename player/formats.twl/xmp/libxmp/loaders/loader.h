@@ -12,6 +12,7 @@
 #define SAMPLE_FLAG_8BDIFF	0x0004
 #define SAMPLE_FLAG_7BIT	0x0008
 #define SAMPLE_FLAG_NOLOAD	0x0010	/* Get from buffer, don't load */
+#define SAMPLE_FLAG_PACKED	0x0020	/* Decode into the allocated sample */
 #define SAMPLE_FLAG_BIGEND	0x0040	/* Big-endian */
 #define SAMPLE_FLAG_VIDC	0x0080	/* Archimedes VIDC logarithmic */
 #define SAMPLE_FLAG_INTERLEAVED	0x0100	/* Interleaved stereo sample */
@@ -20,6 +21,13 @@
 #define SAMPLE_FLAG_HSC		0x2000	/* HSC Adlib synth instrument */
 #define SAMPLE_FLAG_ADPCM	0x4000	/* ADPCM4 encoded samples */
 #define SAMPLE_FLAG_SIDE	0x8000	/* Right half is the difference to the left */
+
+/* SAMPLE_FLAG_PACKED passes this as buffer to libxmp_load_sample. The reader
+ * must fill all bytes and return 0, or return -1 on incomplete input. */
+struct sample_reader {
+	int (*read)(HIO_HANDLE *, uint8 *, unsigned, void *);
+	void *state;
+};
 
 /* libxmp_test_name flags */
 #define TEST_NAME_IGNORE_AFTER_0	0x0001

@@ -1,11 +1,11 @@
-> **DSi Fliptune 1.0.0**
+> **DSi Fliptune 1.1.0**
 > Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 
 For conversion (F4) only, install Python 3.12 x64 and run `PC/Install-Converter.cmd` once while online. Keep the PC folder together in a writable location. The player opens Xvid and DivX video up to 352×288. Use Convert (F4) to shrink larger files or those that stutter.
 
-# DSi Fliptune 1.0 quick start
+# DSi Fliptune 1.1.0 quick start
 
-DSi Fliptune is a music player for Nintendo DSi. Besides MP3 and FLAC it plays AAC, Opus, WMA, MIDI, trackers and console sound chips without conversion. Formats.md has the full list. A single ROM (`roms/dsi_music.nds`) covers normal playback, the Wi-Fi link to a PC and DSpico USB audio. A single Windows x64 program (`DSi-Music.exe`) covers every PC feature. Nothing changes the firmware of your console or cartridge.
+DSi Fliptune is a music player for Nintendo DSi. Besides MP3 and FLAC it plays AAC, Opus, WMA, WebA, QOA, Musepack, MIDI, trackers and sound chip files such as S98 without conversion. Formats.md has the full list. A single ROM (`roms/dsi_music.nds`) covers normal playback, the Wi-Fi link to a PC and DSpico USB audio. A single Windows x64 program (`DSi-Music.exe`) covers every PC feature. Nothing changes the firmware of your console or cartridge.
 
 > Back up your card to a PC before you start. Keep your existing music, settings and pairing files.
 
@@ -17,7 +17,7 @@ DSi Fliptune is a music player for Nintendo DSi. Besides MP3 and FLAC it plays A
 | DSi mode from a launcher such as TWiLight Menu++ | Available. The launcher must give access to the card in DSi mode. The 3DS family runs it this way too | Shown only when the DSpico DLDI is identified |
 | DS, DS Lite or DS mode | Nearly the same formats via the separate `ds_music.nds` | Unsupported |
 
-For DS and DS Lite use **DS-Music-1.0.0-NTR.zip** from the same release. The rest of this guide covers **DSi Fliptune**.
+For DS and DS Lite use **DS-Music-1.1.0-NTR.zip** from the same release. The rest of this guide covers **DSi Fliptune**.
 
 In DS mode `dsi_music.nds` shows `DS / DS Lite or DS mode. Run this in DSi (TWL) mode.` and stops. Switch the launcher to DSi mode and start it again.
 
@@ -25,10 +25,13 @@ In DS mode `dsi_music.nds` shows `DS / DS Lite or DS mode. Run this in DSi (TWL)
 
 | File | What it holds | Choose it if |
 |---|---|---|
-| `DSi-Music-1.0.0.zip` | `SD/` for the card and `PC/` for the Windows program | You are new or want the PC program too |
-| `DSi-Music-1.0.0-SD.zip` | Top-level `roms/` and `_dsimusic/` folders, guides and notices | You only need to update the card |
+| `DSi-Music-1.1.0.zip` | `SD/` for the card and `PC/` for the Windows program | You are new or want the PC program too |
+| `DSi-Music-1.1.0-SD.zip` | Top-level `roms/` and `_dsimusic/` folders, guides and notices | You only need to update the card |
+| `Fliptune-1.1.0-Card.zip` | DS and DSi on one card | You share a card across consoles |
 
-Neither ZIP contains music, personal settings or play history.
+For the combined package, merge `roms/`, `_dsimusic/` and `_dsmusic/` into the card root. Use `roms/ds_music.nds` on DS, DS Lite and in DS mode. The packages contain no personal music files, settings or history. When upgrading from 1.0.0, copy the folders from the same ZIP as the ROM. DS needs both `_dsmusic/codecs/` and `_dsmusic/languages.bin`.
+
+**DSi** runs `roms/dsi_music.nds`. The ROM contains 56 additional languages and 14 toys. Copy the 22 themes to `_dsimusic/themes/`.
 
 ## First-time setup
 
@@ -38,6 +41,8 @@ Neither ZIP contains music, personal settings or play history.
 4. Put some music files, such as MP3 or FLAC, in any folder, for example `Music/`.
 5. Keep `PC/DSi-Music.exe` from the full ZIP on your Windows PC. Do not copy it to the card.
 6. Launch `roms/dsi_music.nds` on the DSi in **DSi (TWL) mode**. Pick a folder and track with the D-pad and press A.
+
+**If you never see the logo**, record any stage number and wording. On the console SD, hold **L** as the player starts to skip the slot and transfer SD data using the CPU. Release L on a slot-card launch. After any removal during an SD transfer, power off before reseating the card and starting again. DS mode requires `ds_music.nds` and a launcher providing storage access.
 
 ```text
 Card root
@@ -79,11 +84,19 @@ Older Wi-Fi or USB ROMs can stay on the card as backups. The new ROM opens every
 | Screens and lock | Tap SELECT to turn the screens off or on. Hold it for about a second to lock or unlock controls |
 | Exit | Unlock, release all keys, then press START and SELECT together |
 
-Open **설정 → 조작 → 언어** and select **English**. From the player or file list, press START, X, X, A. Press A again to switch back to Korean.
+On first launch, choose your language. English is highlighted by default. Updates keep your selection. Open **Settings → Language** at the card root on DS or DS Lite, or **Settings → Input → Language** on DSi. On first use, **START → X → X** takes you to the Input tab on DSi.
+
+Tap the arrows beside the current language or press **Left/Right** to switch. Tap the name or press **A** for all 58 choices, sorted by their native names. **Y** also opens the list on DSi. In the list, up/down moves one row and left/right moves six. Press **A** to apply or **B** to cancel.
+
+On DS, tap **≡** or the folder name to open the menu. Tap Search, use **▲▼** beside the search field to pick a result and tap Play. **SELECT + Up** also searches the current folder. Other actions include queue, locate song, lyrics, spectrum, mute/restore, sleep timer and card root. Update `_dsmusic/languages.bin` and `_dsmusic/codecs/` from the same ZIP as the ROM.
+
+Changing the interface leaves song titles, lyrics and filenames intact. Additional languages include machine-assisted translations. Technical terms, dates and lettering in pictures may remain in English. A failed switch retains the previous selection. At startup, missing data falls back to a built-in language. On DSi, check the path to `roms/dsi_music.nds`. The PC app has its own selector for the same 58 languages.
+
+Press **X** during search or playlist naming to cycle through Korean, English and the extra pages for the selected language. Search for `Café` with `cafe`, or type hiragana to find katakana. Both Chinese menus allow searches by the main Mandarin reading in pinyin or zhuyin, including initials. The keyboard does not convert those spellings into Chinese characters.
 
 ## Find a song and save a playlist on DSi
 
-Choose **X → Library**. The first visit looks for music on the card by itself. Press **Y** in the library to type. The top screen shows up to six matches. Press **START** for the full list, then **A** to play. **X** changes language, **Y** deletes, and **L** or **R** moves the cursor.
+Choose **X → Library**. The first visit looks for music on the card by itself. Press **Y** in the library to type. The top screen shows up to six matches. Press **START** for the full list, then **A** to play. **X** switches keyboards, **Y** deletes, and **L** or **R** moves the cursor.
 
 To save the current order, choose **Queue → X → Save M3U8**. Enter a name, check the filename and first four tracks on the top screen, then press **START**. A blank name gets a number. If the name is taken, edit it and try again. Find your list under **Library → Playlists**.
 
@@ -112,6 +125,25 @@ Press **Toys** on the first page of the drawer to open the bottom drawer. It hol
 
 **START** has what each toy can do, and the sound and the floor. Tunes made with the music box are saved as TXT in `Drawer/Musicbox/`.
 
+## The music box in the Credits Room
+
+On DSi, press **START** and choose **Settings → Device → Credits Room**. The credits appear above the stage while the music box from the opening plays “A Light Left On” once. Wind the key to open the lid or play again after the last note.
+
+| Action | Touch | Buttons |
+|---|---|---|
+| Play or pause | Tap the brass cylinder | A |
+| Wind the spring | Move the left key up and down | Up |
+| Open or close the lid | Tap the lid or its brass clasp | X |
+| Find a passage | Slide the cylinder up or down | Y starts over |
+| Play notes by hand | Brush the six silver teeth | |
+| Turn the box | Drag the floor left or right | L or R |
+| Read the credits | Wait for the next page | Left or right |
+| Return to Settings | Tap the lower left corner | B or START |
+
+Closing the console suspends the box. Returning to Settings resumes only a track that was playing on entry. End any PC speaker or remote session first.
+
+**DS and DS Lite** have a small music box under **Settings → Credits Room** at the card root. Both screens carry the scrolling credits. The DS arrangement keeps the melody and pares back the lower part. Tap the box or press **A** to pause or resume. Drag the bar to seek, or press left/right for five-second steps. Up/down changes volume. **Y** restarts and **B** or **START** returns to Settings.
+
 ## Changing the theme on the DSi
 
 1. From the player press **START → X → A**.
@@ -130,7 +162,7 @@ Tap **MENU** during playback. Spin the wheel to highlight an item on the upper s
 
 ## Using the PC program
 
-Open `DSi-Music.exe` on Windows x64. The basic player needs no installation or sign-in. Click **English** at the top of the window to switch the language.
+Open `DSi-Music.exe` on Windows x64. The basic player needs no installation or sign-in. Click the language button at the top of the window to search all 58 languages by local name, English name or code. Windows saves its choice separately.
 
 | Key | Tab | What it does |
 |---|---|---|
@@ -247,23 +279,7 @@ The USB page appears only when the player was launched through the DSpico DLDI. 
 
 A drive called `RPI-RP2` on the PC is the DSpico bootloader. Copy nothing to it, eject it safely and disconnect the cable.
 
-## Not yet tested on real hardware
-
-The 0.61 builds made during development mostly worked well on a real DSi with a DSpico. What came after them was only tested on a PC and in a virtual DSi (melonDS). The items below have not yet been checked on a real DSi or real equipment. Keep your card backup ready in case you need to roll back.
-
-- The toys. Only trial versions of the folding phone and the key ring were tried on a real DSi.
-- Photos from the camera on the pages of the drawer, QR codes and songs of the month
-- The PC's song and tone over USB, and the drawer during a connection. USB audio in both directions and the remote control are confirmed on a real DSpico and PC.
-- Sync between card and PC, and the PC remote over Wi-Fi
-- Resting with the PC and waking it, and the shorter delay when listening on the PC
-- Wi-Fi association with a real router and real wireless transfer speed
-- Launchers other than TWiLight Menu++, which was tried on a New 3DS XL
-- Whether touch-screen flicker during wireless use comes back
-- Wi-Fi on the 3DS family
-- Pictures, books, portrait reading and forced video playback
-- Recording with the microphone, card write speed, and the alarm with the lid closed
-- Whether DivX and Xvid video keeps up with a real card
-- Sound quality, battery life and cartridge behaviour on real hardware
+## Reporting a problem
 
 When you report a problem, include the console model, launcher, version, the steps and any on-screen message.
 

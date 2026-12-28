@@ -213,8 +213,12 @@ static bool save(bool last)
     full[strlen(full) - 1] = 0;
     mkdir(full, 0777);
     list_folder(full, sizeof(full));
-    snprintf(old, sizeof(old), "%s%s", full, p->file);
     const size_t folder = strlen(full);
+    // Never use a truncated old path when removing a renamed tape.
+    const size_t previous = strlen(p->file);
+    if (folder + previous >= sizeof(old)) { errno = EINVAL; return save_failed_notice(); }
+    memcpy(old, full, folder);
+    memcpy(old + folder, p->file, previous + 1);
     if (snprintf(full + folder, sizeof(full) - folder, "%s", name) >= (int)(sizeof(full) - folder)) { errno = EINVAL; return save_failed_notice(); }
     pump();
     if (!store_replace_generated(full, generate, &p->t)) { p->edited = ms(); return save_failed_notice(); }
@@ -607,7 +611,7 @@ static void side_text(char *out, size_t size)
     minutes(used, sizeof(used), tape_time(&p->t, p->t.side, NULL));
     minutes(limit, sizeof(limit), tape_limit(p->t.kind));
     if (cd()) snprintf(out, size, "%s / %s", used, limit);
-    else snprintf(out, size, language_en ? "Side %c  %s / %s" : "%c면  %s / %s", 'A' + p->t.side, used, limit);
+    else snprintf(out, size, TX("%c면  %s / %s", "Side %c  %s / %s"), 'A' + p->t.side, used, limit);
 }
 
 static void draw_hands(const char *hint, bool all)
@@ -770,7 +774,7 @@ static void draw_side(bool all)
         if (part(5, hs(3, name))) { fill(BOT, 4, 26, 125, 20, T->panel); label(BOT, 8, 30, 118, name, T->text, LEFT); }
     }
     static const char *const ko[] = {"60분", "90분", "80분"}, *const en[] = {"60 min", "90 min", "80 min"};
-    btn(B_LONG, 152, 26, 48, 20, false, language_en ? en[p->t.kind] : ko[p->t.kind]);
+    btn(B_LONG, 152, 26, 48, 20, false, TX(ko[p->t.kind], en[p->t.kind]));
     btn(B_MEDIUM, 203, 26, 47, 20, false, cd() ? "CD" : TX("테이프", "Tape"));
     draw_bar(all);
     zone(B_BAR, 6, 48, 244, 14);
@@ -862,7 +866,7 @@ static void pick_row(int i, int x, int y, int w, bool on)
         if (!cd())
         {
             char side[8];
-            snprintf(side, sizeof(side), language_en ? "%c" : "%c면", at < p->t.split ? 'A' : 'B');
+            snprintf(side, sizeof(side), TX("%c면", "%c"), at < p->t.split ? 'A' : 'B');
             label(BOT, x + w - 62, y, 26, side, on ? ink : T->sub, LEFT);
         }
         label(BOT, x + w - 36, y, 32, time, on ? ink : T->sub, RIGHT);

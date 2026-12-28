@@ -118,7 +118,8 @@ static uint32_t seconds_left(void)
 
 static void begin(void)
 {
-    if (d->dead_mic) { toast(TX("마이크를 쓸 수 없어요", "No microphone here")); return; }
+    // A missed start must not disable Record for the rest of this visit.
+    d->dead_mic = false;
     look_for_room();
     if (seconds_left() < 5) { errno = ENOSPC; save_failed_notice(); return; }
     unload();
@@ -133,7 +134,8 @@ static void begin(void)
     {
         rec_close(&d->rec);
         unlink(d->path);
-        toast(TX("메모리가 모자라요", "Not enough memory"));
+        toast(mic_dead() ? TX("마이크 연결 실패 · 다시 녹음하세요", "Mic unavailable. Try Record again.") :
+                           TX("메모리가 모자라요", "Not enough memory"));
         unhush();
         return;
     }
@@ -390,7 +392,7 @@ static bool tick(void)
         {
             d->dead_mic = true;
             finish();
-            toast(TX("마이크를 쓸 수 없어요", "No microphone here"));
+            toast(TX("마이크 연결 실패 · 다시 녹음하세요", "Mic unavailable. Try Record again."));
             return true;
         }
         if (!ok || d->rec.frames >= d->limit)
@@ -715,7 +717,7 @@ static void draw(bool all)
         btn(PLAY, 130, 108, 118, 32, false, d->state == PLAYING ? TX("멈춤", "Stop") : TX("듣기", "Play"));
     if (d->loaded)
         for (int i = 0; i < VOICE_FX; i++)
-            btn(EFFECT + i, 8 + i * 48 + (i > 2), 146, i == 2 ? 47 : 46, 20, d->fx == i, language_en ? fx_en[i] : fx_ko[i]);
+            btn(EFFECT + i, 8 + i * 48 + (i > 2), 146, i == 2 ? 47 : 46, 20, d->fx == i, TX(fx_ko[i], fx_en[i]));
     if (idle)
     {
         btn(QUALITY, 8, 172, 84, 17, false, sp.voice ? TX("음질 높음", "High quality") : TX("음질 보통", "Normal quality"));

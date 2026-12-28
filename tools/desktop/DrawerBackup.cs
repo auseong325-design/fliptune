@@ -364,7 +364,7 @@ internal static class DrawerCopy
             try
             {
                 if (count >= DrawerStore.StampLimit)
-                    throw new DrawerError($"도장은 {DrawerStore.StampLimit}개까지 넣을 수 있습니다.", $"There is room for {DrawerStore.StampLimit} stamps.");
+                    throw DrawerError.Format($"도장은 {DrawerStore.StampLimit}개까지 넣을 수 있습니다.", $"There is room for {DrawerStore.StampLimit} stamps.");
                 byte[] small = NotePicture.Stamp(DrawerStore.ReadSmall(picture, NotePicture.Limit));
                 store.MakeFolder(DrawerStore.Stamps);
                 string file = $"{DrawerStore.Stamps}/stamp-{next:000}.png";

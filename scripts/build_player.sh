@@ -21,8 +21,10 @@ mkdir -p artifacts
 exec > >(tee "$out/build-player.log") 2>&1
 
 bash scripts/build_links.sh "$root" "$out" artifacts
+python3 player/tools/locale_build.py --check
+python3 player/tools/brand/curtain.py --check
 python3 player/tools/gen_src_tables.py > /dev/null
-if ! make -C player -j4 MUSIC_USB=1 MUSIC_WIFI=1 >"$out/compiler.log" 2>&1; then
+if ! make -C player -j4 MUSIC_USB=1 MUSIC_WIFI=1 all >"$out/compiler.log" 2>&1; then
     tail -100 "$out/compiler.log"
     exit 1
 fi
@@ -68,8 +70,12 @@ head -5 artifacts/arm9-memory.txt
 tail -1 artifacts/arm9-memory.txt
 python3 player/tools/make_theme.py artifacts/themes
 cp player/dsi_music.nds artifacts/dsi_music.nds
+# The v25.11.0 menu can abort before hand-off on a second FAT32 boot
+# with the trimmed image. Finish the last 64 KiB block without moving
+# NitroFS or changing the header's used size.
+truncate -s %64K artifacts/dsi_music.nds
 "$BLOCKSDS/tools/ndstool/ndstool" -i artifacts/dsi_music.nds > artifacts/player-rom-info.txt
-python3 scripts/check_rom.py artifacts/dsi_music.nds
+python3 scripts/check_rom.py artifacts/dsi_music.nds --require-32k --aligned
 (cd artifacts
     sha256sum dsi_music.nds > dsi_music.sha256
     theme_files=()

@@ -224,7 +224,19 @@ static bool frame_header(const drflac *f, const uint8_t *p, uint64_t *at)
         if ((p[n] & 0xC0) != 0x80) return false;
         number = number << 6 | (p[n] & 0x3F);
     }
-    n += (block == 6 ? 1 : block == 7 ? 2 : 0) + (rate == 12 ? 1 : rate > 12 ? 2 : 0);
+    // The sync and CRC-8 can both occur in ordinary PCM. Check the block
+    // and rate against STREAMINFO before accepting a search anchor (RFC 9639
+    // section 9.1). The last fixed-size block may be shorter.
+    unsigned frames = block == 1 ? 192 : block < 6 ? 144u << block :
+                      block == 6 ? 1u + p[n] : block == 7 ? 1u + ((p[n] << 8) | p[n+1]) : 1u << block;
+    n += block == 6 ? 1 : block == 7 ? 2 : 0;
+    if (frames > f->maxBlockSizeInPCMFrames || (!(p[1] & 1) && number > 0x7fffffff)) return false;
+    static const uint32_t rates[12] = {0, 88200, 176400, 192000, 8000, 16000,
+                                      22050, 24000, 32000, 44100, 48000, 96000};
+    unsigned hz = rate < 12 ? rates[rate] : rate == 12 ? p[n] * 1000u :
+                  ((p[n] << 8) | p[n+1]) * (rate == 13 ? 1u : 10u);
+    if (rate && hz != f->sampleRate) return false;
+    n += rate == 12 ? 1 : rate > 12 ? 2 : 0;
     unsigned crc = 0;
     for (unsigned i = 0; i < n; i++)
     {
@@ -232,6 +244,8 @@ static bool frame_header(const drflac *f, const uint8_t *p, uint64_t *at)
         for (int bit = 0; bit < 8; bit++) crc = crc << 1 ^ (crc & 0x80 ? 0x107 : 0);
     }
     *at = p[1] & 1 ? number : number * f->maxBlockSizeInPCMFrames;
+    if (!(p[1] & 1) && frames < f->maxBlockSizeInPCMFrames &&
+        f->totalPCMFrameCount && *at + frames != f->totalPCMFrameCount) return false;
     return crc == p[n];
 }
 

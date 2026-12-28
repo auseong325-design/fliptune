@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests/formats"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
-from test_ntr import A, B, DOWN, L, R, SELECT, START, UP, X, Boot, Seq, save_png, tone  # noqa: E402
+from test_ntr import A, B, DOWN, L, R, SELECT, START, UP, X, Y, Boot, Seq, save_png, tone  # noqa: E402
 
 SECONDS = float(os.environ.get("DS_SECONDS", 6))
 
@@ -30,6 +30,7 @@ def generated(folder):
     import test_gsf as gba
     import test_midi as midi
     import test_sdat as nds
+    import test_shn as shn
     folder.mkdir(parents=True)
     made = {}
 
@@ -43,7 +44,17 @@ def generated(folder):
     sine("e aac.m4a", "aac", 790, "-b:a", "192k")
     sine("f adts.aac", "aac", 880, "-b:a", "128k", rate=48000)
     sine("g alac.m4a", "alac", 970)
+    # Exercise the optional Opus decoder while MP4 is open, then switch back
+    # to the ordinary MP4 decoder and to the two WebM packet paths.
+    sine("g1 opus.m4a", "libopus", 1030, "-f", "mp4", rate=48000)
+    sine("g2 ring.m4r", "aac", 1090, "-f", "ipod")
+    sine("g3 opus.caf", "libopus", 1120, "-f", "caf", rate=48000)
+    sine("g4 opus.weba", "libopus", 1190, "-f", "webm", rate=48000)
+    sine("g5 vorbis.mka", "libvorbis", 1270, "-f", "matroska")
+    sine("g6 speech.spx", "libspeex", 1360, "-f", "ogg", rate=16000)
     sine("h true.tta", "tta", 1060)
+    (folder / "h2 short.shn").write_bytes(shn.fixture(round(44100 * (SECONDS + 2))))
+    made["h2 short.shn"] = None
     sine("i pack.wv", "wavpack", 1150)
     sine("j media.wma", "wmav2", 1240, "-b:a", "128k")
     sine("k stream.adx", "adpcm_adx", 1330, rate=32000)
@@ -138,6 +149,52 @@ def heard(b, hz):
         return loud > 20, f"rms {loud:.0f}"
     near = [w for w in windows if abs(w[1] - hz) < 17 and w[3] > 0.95]
     return loud > 120 and len(near) >= len(windows) - 1, f"{len(near)}/{len(windows)} windows at {hz} Hz, rms {loud:.0f}"
+
+
+def busy_playback(work, name, data, repetitions):
+    """Keep decoding while the volume and folder controls redraw the screen."""
+    key = "busy-" + name
+    sd = work / key / "sd" / "M"
+    sd.mkdir(parents=True)
+    (sd / name).write_bytes(data)
+    s = Seq()
+    s.wait(150)
+    s.files()
+    s.press(A)
+    s.wait(20)
+    s.press(A)
+    s.mark("play")
+    s.wait(180)
+    s.mark("busy")
+    s.combo(B)
+    s.wait(30)
+    for _ in range(repetitions):
+        for keypress in (X, UP, UP, Y, DOWN, DOWN):
+            s.press(keypress, hold=5, gap=10)
+        s.wait(10)
+    s.wait(120)
+    s.mark("end")
+    s.wait(4)
+    b = Boot(work, key, "run", s)
+    rows = b.between(s.marks["busy"], s.marks["end"])
+    ok, sound = heard(b, None)
+    continuous = rows and all(r["state"] == 2 and r["level"] and not r["open_failures"]
+                              and not r["underruns"] and not r["decode_errors"] for r in rows)
+    active = len({r["volume"] for r in rows}) >= 2
+    return ok and continuous and active, sound + " " + cost(b)
+
+
+def under_load(work, check):
+    from test_hvl import wide
+    import test_shn as shn
+    import numpy as np
+    check("HVL 16 channels at 200 Hz under UI load",
+          *busy_playback(work, "Filter.hvl", wide(16, 4, positions=192), 12))
+    # Small blocks and hard-to-compress PCM maximize the work per second.
+    samples = np.random.default_rng(32).integers(-32000, 32001, (48000 * 18, 2), dtype=np.int32)
+    taps = (27, -11, 6, 3, -2, 1, -1, 0, 3, 1, -1, -2, 1, 0, -1, 2)
+    data = shn.encode(samples, 48000, 2, 32, 8, 16, [(shn.QLPC, 0)], taps)
+    check("SHN stereo 48 kHz LPC16 under UI load", *busy_playback(work, "Pulse.shn", data, 6))
 
 
 def numbered(work, check):
@@ -257,34 +314,48 @@ def main():
               not row["open_failures"] and not row["underruns"] and not row["decode_errors"], detail)
 
     # Everything in one queue: codecs come and go, none of their memory stays.
-    sd = work / "all" / "sd" / "M"
-    sd.mkdir(parents=True)
-    for name, (file, _) in songs.items():
-        if not name.startswith("n "):
-            shutil.copy(file, sd / name)
-    s = Seq()
-    s.wait(150)
-    s.files()
-    s.press(A)
-    s.wait(20)
-    s.press(A)
-    for i, name in enumerate(n for n in songs if not n.startswith("n ")):
-        s.wait(90)
-        s.mark(name)
-        s.press(DOWN)
+    # A VBlank or a change in audio level can occur while the player
+    # chooses which screen to redraw. Vary the input timing and ensure
+    # the loop keeps running with the drawer closed after every change.
+    def queue(key, delay=0, hold=3, gap=6):
+        sd = work / key / "sd" / "M"
+        sd.mkdir(parents=True)
+        names = [name for name in songs if not name.startswith("n ")]
+        for name in names:
+            shutil.copy(songs[name][0], sd / name)
+        s = Seq()
+        s.wait(150 + delay)
+        s.files()
         s.press(A)
-    s.wait(120)
-    s.press(B)
-    s.wait(60)
-    s.mark("end")
-    b = Boot(work, "all", "run", s)
-    for name in s.marks:
-        if name != "end":
+        s.wait(20)
+        s.press(A)
+        for name in names:
+            s.wait(90)
+            s.mark(name)
+            s.press(DOWN, hold, gap)
+            s.press(A, hold, gap)
+        s.wait(120)
+        s.press(B)
+        s.wait(60)
+        s.mark("end")
+        b = Boot(work, key, "run", s)
+        loops = 0
+        for name in names:
             row = b.mark(name)
-            check("queue: " + name, row["path"].endswith(name.replace(" ", "_")) and row["state"] == 2, row["path"])
-    row = b.mark("end")
-    check("queue: no failures", not row["open_failures"] and not row["decode_errors"] and not row["underruns"],
-          (row["open_failures"], row["decode_errors"], row["underruns"]))
+            check(f"queue {key}: {name}", row["path"].endswith(name.replace(" ", "_")) and
+                  row["state"] == 2 and row["loops"] > loops and not (row["drawer"] & 1), row["path"])
+            loops = row["loops"]
+        row = b.mark("end")
+        check(f"queue {key}: no failures", row["loops"] > loops and not row["open_failures"] and
+              not row["decode_errors"] and not row["underruns"],
+              (row["open_failures"], row["decode_errors"], row["underruns"]))
+
+    queue("all")
+    if os.environ.get("NTR_LONG_TESTS") == "1":
+        queue("delay1", delay=1)
+        queue("delay3", delay=3)
+        queue("longer", hold=4, gap=9)
+        under_load(work, check)
     numbered(work, check)
     on_card(work, songs["h true.tta"][0], check)
     if failed:

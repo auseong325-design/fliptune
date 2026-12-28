@@ -52,6 +52,16 @@ extern const struct format_loader libxmp_loader_uni;
 extern const struct format_loader libxmp_loader_dsm;
 extern const struct format_loader libxmp_loader_mt2;
 extern const struct format_loader libxmp_loader_669;
+extern const struct format_loader libxmp_loader_digi;
+extern const struct format_loader libxmp_loader_dt;
+extern const struct format_loader libxmp_loader_plm;
+extern const struct format_loader libxmp_loader_dmf;
+extern const struct format_loader libxmp_loader_ams;
+extern const struct format_loader libxmp_loader_gt2;
+extern const struct format_loader libxmp_loader_j2b;
+extern const struct format_loader libxmp_loader_symmod;
+extern const struct format_loader libxmp_loader_ims;
+extern const struct format_loader libxmp_loader_c67;
 
 LIBXMP_END_DECLS
 

@@ -92,6 +92,21 @@ static const char *cache_path;
 static uint8_t *const *cache_bytes;
 static long cache_size;
 static unsigned cache_calls,reopens;
+static uint8_t *const *copied_bank;
+static long copied_bytes;
+
+int mdx_usb_open(const char *path,const uint8_t *head,uint32_t bytes)
+{
+    if (strcmp(path,"fat:/Banked.mdx")) return -1;
+    assert(disk_read() && bytes==100000 && head[1]==7);
+    return open("fat:/Bank.pdx",O_RDONLY);
+}
+
+void mdx_usb_bank(uint8_t *const *parts,long size)
+{
+    copied_bank=parts;
+    copied_bytes=size;
+}
 static bool reopen_restart,reopen_closed,reopen_cached,reopen_clocked;
 static repeat_t repeating=REPEAT_ALL;
 static bool rx_ok=true;
@@ -172,6 +187,7 @@ static void pick(unsigned row) { while (view.row!=row) keys(KEY_UP); }
 static void hear(uint32_t word) { arm7(word); poll(1); }
 static void idle_menu(void)
 {
+    assert(!copied_bank && !copied_bytes && !song_size && !track_first);
     assert(view.step==USB_STEP_MENU && !pico_usb_busy() && !pico_usb_reserved() && owner==1);
     assert(!pc_song_open_now && !mail && !lent && !borrowed && !receiving && !track[0] && track_fd<0 && !cached && !cache_bytes);
     assert(rx_inits==rx_frees && disk_read());
@@ -398,12 +414,15 @@ static void send_cartridge(void)
     assert(view.note==USB_NOTE_CANCELLED && !cache_calls && reopens==before && repeating==REPEAT_ALL);
     idle_menu();
 
+    // Copy the container from FAT, keeping the selected song across the handoff.
+    assert(!rename("fat:/Song.mp3","fat:/Score.xmi"));
+    playing.path="fat:/Score.xmi*2";
     keys(KEY_A);
     poll(3);
     assert(view.step==USB_STEP_LOADING && track_done==98304 && !nout && !cache_calls);
     poll(1);
     assert(view.step==USB_STEP_STARTING && view.done==sizeof(song) && pico_usb_reserved() && track_fd<0);
-    assert(cache_calls==1 && !strcmp(cache_path,"fat:/Song.mp3") && cache_size==(long)sizeof(song) &&
+    assert(cache_calls==1 && !strcmp(cache_path,"fat:/Score.xmi*2") && cache_size==(long)sizeof(song) &&
            !memcmp(cache_bytes[0],song,sizeof(song)));
     assert(repeating==REPEAT_ONE && reopens==before+1 && reopen_cached && reopen_closed && reopen_restart);
     assert(nout==3 && outbox[0]==USB_QUIET && outbox[1]==USB_CLOCK && outbox[2]==USB_REQUEST);
@@ -418,7 +437,35 @@ static void send_cartridge(void)
     assert(cache_calls==2 && !cache_path && reopens==before+2 && !reopen_closed && !reopen_restart);
     assert(repeating==REPEAT_ALL && view.note==USB_NOTE_RELEASED);
     idle_menu();
-    assert(!unlink("fat:/Song.mp3") && !unlink("fat:/Big.flac"));
+    // Keep the card available for the bank, and use the original limit
+    // for the combined allocation. No handoff on failure or cancellation.
+    assert(!rename("fat:/Score.xmi","fat:/Banked.mdx") && !rename("fat:/Big.flac","fat:/Bank.pdx"));
+    playing.path="fat:/Banked.mdx";
+    nout=0;
+    keys(KEY_A);
+    poll(4);
+    assert(view.note==USB_NOTE_TOO_LARGE && !nout && cache_calls==2);
+    idle_menu();
+    int bank=open("fat:/Bank.pdx",O_WRONLY);
+    assert(bank>=0 && !ftruncate(bank,DECODER_PART) &&
+           lseek(bank,0,SEEK_END)==DECODER_PART && write(bank,"samples",7)==7 && !close(bank));
+    keys(KEY_A);
+    poll(5);
+    assert(view.step==USB_STEP_LOADING && track_first==1 && track_done==32768 &&
+           view.size==sizeof(song)+DECODER_PART+7 && disk_read() && !nout);
+    keys(KEY_B);
+    assert(view.note==USB_NOTE_CANCELLED && !track[1] && !track[2] && cache_calls==2);
+    idle_menu();
+    keys(KEY_A);
+    poll(9);
+    assert(view.step==USB_STEP_STARTING && view.done==view.size && !disk_read());
+    assert(copied_bytes==DECODER_PART+7 && !memcmp(copied_bank[1],"samples",7));
+    assert(cache_size==(long)sizeof(song) && !memcmp(cache_bytes[0],song,sizeof(song)));
+    hear(says(USB_STREAM,9,0));
+    keys(KEY_B);
+    hear(ENDED);
+    idle_menu();
+    assert(!unlink("fat:/Banked.mdx") && !unlink("fat:/Bank.pdx"));
 }
 
 // PC audio borrows the output; a lost session can start again in place.

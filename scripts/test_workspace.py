@@ -9,14 +9,42 @@ from pathlib import Path
 import re
 import shutil
 import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
 import zipfile
 
 import check_ds
+import check_transfer
 import gallery
 import workspace as ws
+
+
+class TransferFormats(unittest.TestCase):
+    def test_card_and_pc_formats(self):
+        with redirect_stdout(StringIO()):
+            check_transfer.check(ws.ROOT)
+
+    def test_lost_plus_and_wrong_device(self):
+        # A correct total alone misses both of these regressions.
+        for name, before, after, label in (
+            ("tools/wifi/Wire.cs", "mp+ ", "mp ", "Wire.cs"),
+            ("player/engine/formats.h", 'X("mp3", mp3_ops, F_ALL)', 'X("mp3", mp3_ops, F_DSI)', "BOTH"),
+        ):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                for path in ("player/engine/formats.h", "player/rust/queue/src/reader.rs",
+                             "player/rust/queue/src/formats.rs", "tools/wifi/Wire.cs"):
+                    (root / path).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(ws.ROOT / path, root / path)
+                file = root / name
+                text = file.read_text(encoding="utf8")
+                self.assertIn(before, text)
+                file.write_text(text.replace(before, after, 1), encoding="utf8")
+                with self.assertRaisesRegex(SystemExit, "Music extensions differ in " + label):
+                    check_transfer.check(root)
 
 
 class LocalArtifacts(unittest.TestCase):
@@ -35,6 +63,64 @@ class LocalArtifacts(unittest.TestCase):
             dest = self.root / item
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(self.build / item, dest)
+
+    def test_arm9i_staging_bounds(self):
+        # A valid file offset and final ELF address can still hide a boot-time
+        # collision. The ARM9i destination is outside the legacy header CRC.
+        path = self.root / "dsi_music.nds"
+        data = bytearray(path.read_bytes())
+        size, = struct.unpack_from("<I", data, 0x1cc)
+        for load, valid in ((0x027f0000 - size, True), (0x027f0004 - size, False),
+                            (0x027ffe04 - size + 4, False), (0x023ffffc, False)):
+            with self.subTest(load=hex(load)):
+                struct.pack_into("<I", data, 0x1c8, load)
+                path.write_bytes(data)
+                result = subprocess.run([sys.executable, str(ws.ROOT / "scripts/check_rom.py"), str(path)],
+                                        capture_output=True, text=True)
+                if valid:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("Unsafe ARM9i load range", result.stderr)
+
+    def test_embedded_dsi_assets(self):
+        # A stale file from an earlier install must never enter the archive.
+        old = self.root / "small"
+        old.mkdir()
+        (old / "dsi_music.nds").write_bytes(b"stale")
+        ws.stage_sd(self.root)
+        with zipfile.ZipFile(self.root / f"DSi-Music-{self.version}-SD.zip") as z:
+            self.assertEqual([n for n in z.namelist() if n.endswith(".nds")], ["roms/dsi_music.nds"])
+            self.assertFalse(any(n.startswith(("_dsimusic/lang/", "_dsimusic/toys/")) for n in z.namelist()))
+            self.assertEqual(z.read("roms/dsi_music.nds"), (self.root / "dsi_music.nds").read_bytes())
+        ws.check_artifacts(self.root)
+
+    def test_combined_card(self):
+        if not (self.build / "ds/ds_music.nds").is_file():
+            self.skipTest("Needs DS and DSi")
+        shutil.copytree(self.build / "ds", self.root / "ds")
+        (self.root / "BOOT.NDS").write_bytes(b"personal launcher")
+        (self.root / "ds/extra.txt").write_text("private", encoding="ascii")
+        ws.stage_card(self.root)
+        path = self.root / ws.card_name(self.version)
+        before = ws.digest_file(path)
+        ws.stage_card(self.root)
+        self.assertEqual(before, ws.digest_file(path))
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+            self.assertEqual(len({s.casefold() for s in names}), len(names))
+            self.assertTrue({"START.txt", "DS-START.txt", "DSi-START.txt", "CREDITS.md"} <= set(names))
+            self.assertFalse(any(p.endswith(("extra.txt", ".cfg", ".exe", "BOOT.NDS")) for p in names))
+            self.assertCountEqual([p for p in names if p.endswith(".nds")],
+                                  ["roms/dsi_music.nds", "roms/ds_music.nds"])
+            for folder, count in (("_dsimusic/lang",0), ("_dsimusic/toys",0),
+                                  ("_dsimusic/themes",44), ("_dsmusic/codecs",len(check_ds.CODECS))):
+                self.assertEqual(sum(s.startswith(folder+"/") for s in names), count)
+        ws.check_artifacts(self.root)
+        with zipfile.ZipFile(path, "a") as z:
+            z.writestr("unexpected", "extra")
+        with self.assertRaises(SystemExit):
+            ws.check_artifacts(self.root)
 
     def test_sd_layout(self):
         (self.root / "_dsimusic.cfg").write_bytes(b"personal data")
@@ -86,6 +172,12 @@ class LocalArtifacts(unittest.TestCase):
             self.assertEqual([n for n in z.namelist() if n.startswith("PC/") and n.endswith(".exe")], [app.as_posix()])
             self.assertTrue(set(ws.player_documents(self.root)) <= set(z.namelist()))
             self.assertIn("PC/Install-Converter.cmd", z.namelist())
+            for guide in ("Desktop.md", "Desktop.en.md"):
+                text = z.read(guide).decode("utf8")
+                for path in re.findall(r"\]\(([^)#\s]+)", text):
+                    if "://" not in path:
+                        self.assertIn(path, z.namelist())
+            self.assertIn("images/en/pc-library.png", z.namelist())
             self.assertIn("PC/Converter/prepare_media.py", z.namelist())
             self.assertIn("PC/Converter/to_dpg.py", z.namelist())
             self.assertFalse(any("xvid/" in n or "ffmpeg" in n.lower() or ".venv" in n for n in z.namelist()))
@@ -215,10 +307,12 @@ class LocalArtifacts(unittest.TestCase):
 
 
 DS_VERSION = "9.8.7-alpha.3"
-DS_SHOTS = [f"images/ds-shot{i}.png" for i in range(1, 24)]
+DS_SHOTS = ([f"images/ds-shot{i}.png" for i in range(1, 27)]
+            + [f"images/en/ds-shot{i}.png" for i in range(1, 4)])
 DS_NOTICE_FILES = {  # source path: package path, or None when the DS edition must leave it out
     "distribution/licenses/toolchain/libnds-LICENSE.txt": "licenses/toolchain/libnds-LICENSE.txt",
     "distribution/licenses/toolchain/SOURCES.md": "licenses/toolchain/SOURCES.md",
+    "distribution/licenses/Unicode.txt": "licenses/Unicode.txt",
     "player/fonts/Galmuri-OFL.txt": "licenses/fonts/Galmuri-OFL.txt",
     "player/codecs/helix/RPSL.txt": "licenses/codecs/helix/RPSL.txt",
     "player/codecs/drflac/LICENSE.txt": "licenses/codecs/drflac/LICENSE.txt",
@@ -231,7 +325,9 @@ DS_NOTICE_FILES = {  # source path: package path, or None when the DS edition mu
     "player/codecs/plmpeg/README.md": "licenses/codecs/plmpeg/README.txt",
     "player/codecs/wuffs/LICENSE-MIT": "licenses/codecs/wuffs/LICENSE-MIT",
     **{f"player/formats.twl/{name}/LICENSE": f"licenses/formats.twl/{name}/LICENSE"
-       for name in ("alac", "ape", "gme", "midi", "vgm", "wma", "wv", "xmp")},
+       for name in ("alac", "ape", "gme", "hvl", "midi", "mpc", "speex", "vgm", "wma", "wv", "xmp")},
+    **{f"player/formats.twl/{name}/README.md": f"licenses/formats.twl/{name}/README.txt"
+       for name in ("aac", "gsf", "pcm", "qoa", "sdat", "shn", "stream", "web")},
     "player/formats.twl/sid/README.md": "licenses/formats.twl/sid/README.txt",
 }
 
@@ -239,8 +335,11 @@ DS_NOTICE_FILES = {  # source path: package path, or None when the DS edition mu
 CODEC_FILES = {f"{name}.bin": b"DSC1\x12\x34\x56\x78" + name.encode() * 9 for name in check_ds.CODECS}
 
 
+LANGUAGES = b"FTDS\x01\0\0\0fixture"
+
+
 def ds_rom(version=DS_VERSION, unit=0, area=15, name=b"Default (No interface)", io=b"DLDI",
-           stubs=1, title=("DS Fliptune", "Music player"), notice=True, codecs=None, icon=None):
+           stubs=1, title=("DS Fliptune", "Music player"), notice=True, codecs=None, icon=None, languages=LANGUAGES):
     """A small header-valid NTR image with the fields the package check reads."""
     arm9, size = 0x4000, 0x200 + (1 << 15)
     banner = arm9 + size
@@ -272,12 +371,14 @@ def ds_rom(version=DS_VERSION, unit=0, area=15, name=b"Default (No interface)", 
     if notice:
         tail += b"Helix DNA Client technology included.\0RPSL 1.0 source: Source.zip in DS Fliptune\0"
     rom[banner + 0x23C0:banner + 0x23C0 + len(tail)] = tail
-    # A root folder with "codecs" in it, then the table of the files' places
+    # Language file in the root, decoders in a subdirectory.
     codecs = CODEC_FILES if codecs is None else codecs
     inner = b"".join(bytes([len(name)]) + name.encode() for name in codecs) + b"\0"
-    names = struct.pack("<IHHIHH", 16, 0, 2, 16 + 10, 0, 0xF000) + b"\x86codecs\x01\xF0\0" + inner
-    start, places, bodies = len(rom) + len(names) + 8 * len(codecs), b"", b"".join(codecs.values())
-    for body in codecs.values():
+    root = b"\rlanguages.bin\x86codecs\x01\xF0\0"
+    names = struct.pack("<IHHIHH", 16, 0, 2, 16 + len(root), 1, 0xF000) + root + inner
+    files = [languages, *codecs.values()]
+    start, places, bodies = len(rom) + len(names) + 8 * len(files), b"", b"".join(files)
+    for body in files:
         places += struct.pack("<2I", start, start + len(body))
         start += len(body)
     struct.pack_into("<4I", rom, 0x40, len(rom), len(names), len(rom) + len(names), len(places))
@@ -329,6 +430,7 @@ class DsPackage(unittest.TestCase):
 
     def put_rom(self, data):
         self.write(self.out / "ds/ds_music.nds", data)
+        self.write(self.out / "ds/languages.bin", LANGUAGES)
         for name, body in CODEC_FILES.items():
             self.write(self.out / "ds/codecs" / name, body)
         self.list_rom()
@@ -336,7 +438,7 @@ class DsPackage(unittest.TestCase):
     def list_rom(self):
         (self.out / "ds/ds_music.sha256").write_bytes("".join(
             f"{ws.digest_file(self.out / 'ds' / name)}  {name}\n"
-            for name in ("ds_music.nds", *(f"codecs/{file}" for file in CODEC_FILES))).encode())
+            for name in ("ds_music.nds", "languages.bin", *(f"codecs/{file}" for file in CODEC_FILES))).encode())
 
     def refused(self, pattern=None):
         with self.assertRaisesRegex(SystemExit, pattern or ""):
@@ -359,6 +461,7 @@ class DsPackage(unittest.TestCase):
                          f"{ws.digest_file(self.archive)}  {self.archive.name}\n")
         notices = {dest: src for src, dest in DS_NOTICE_FILES.items() if dest}
         expect = {"roms/ds_music.nds": self.out / "ds/ds_music.nds",
+                  "_dsmusic/languages.bin": self.out / "ds/languages.bin",
                   **{f"_dsmusic/codecs/{name}": self.out / "ds/codecs" / name for name in CODEC_FILES},
                   "START.txt": self.src / "distribution/DS-START.txt",
                   "DS-Music.md": self.src / "docs/DSi-Music/DS.md",
@@ -402,6 +505,7 @@ class DsPackage(unittest.TestCase):
             (ds_rom(icon="other"), "not the first picture"),
             (ds_rom(icon="stop"), "does not repeat"),
             (ds_rom(notice=False), "notice"),
+            (ds_rom(languages=b"bad"), "missing DS languages"),
             (ds_rom(codecs={}), "decoder files"),
             (ds_rom(codecs={k: v for k, v in CODEC_FILES.items() if k != "xmp.bin"}), "decoder files"),
             (ds_rom(codecs={**CODEC_FILES, "wv.bin": b"DSC1other build"}), "different builds"),
@@ -417,6 +521,11 @@ class DsPackage(unittest.TestCase):
     def test_refuse_rom_manifest(self):
         good = (self.out / "ds/ds_music.sha256").read_bytes()
         digest = good.split()[0]
+        self.write(self.out / "ds/languages.bin", b"wrong pack")
+        self.refused("changed")
+        self.list_rom()
+        self.refused("differs from the one in the ROM")
+        self.put_rom(ds_rom())
         self.write(self.out / "ds/codecs/wv.bin", b"not the one in the ROM")
         self.refused("changed")
         self.list_rom()
@@ -445,8 +554,8 @@ class DsPackage(unittest.TestCase):
             (guide, lambda b: b + b"[guide](Guide.md)\n", "Unexpected local link"),
             (guide, lambda b: b + b"![pc](images/pc-player.png)\n", "Unexpected local link"),
             (guide, lambda b: b + b"![up](../ds-shot1.png)\n", "Unexpected local link"),
-            (guide, lambda b: b + b"![more](images/ds-unused.png)\n", "23 DS screenshots"),
-            (guide, lambda b: b.replace(DS_SHOTS[5].encode(), DS_SHOTS[4].encode()), "23 DS screenshots"),
+            (guide, lambda b: b + b"![more](images/ds-unused.png)\n", "29 DS screenshots"),
+            (guide, lambda b: b.replace(DS_SHOTS[5].encode(), DS_SHOTS[4].encode()), "29 DS screenshots"),
             (shot, lambda b: b"GIF89a" + b, "Not a PNG"),
             (shot, None, "unsafe package input"),
             (self.src / "player/codecs/helix/RPSL.txt", lambda b: b + b"changed", "Upstream notice changed"),
@@ -504,14 +613,28 @@ class DsPackage(unittest.TestCase):
         full = ws.rom_notices({})
         subset = ws.rom_notices({}, prefixes=ws.DS_NOTICES)
         self.assertEqual(subset, {k: v for k, v in full.items() if k.startswith(ws.DS_NOTICES)})
+        # All formats.twl components except the PSF player also ship on DS.
+        shared = {k for k in full if k.startswith("licenses/formats.twl/") and "/psf/" not in k}
+        self.assertEqual(shared, {k for k in subset if k.startswith("licenses/formats.twl/")})
+        for folder in ("aac", "gsf", "sdat", "stream", "web"):
+            self.assertIn(f"licenses/formats.twl/{folder}/README.txt", subset)
+        credits = (ws.ROOT / "distribution/CREDITS.md").read_text("utf8")
+        credits = credits.split("### 음악 형식별 출처", 1)[1].split("\n## ", 1)[0]
+        notes = re.findall(r"`([a-z0-9]+/[A-Za-z0-9._-]+[.]txt)`", credits)
+        self.assertIn("hvl/README.txt", notes)
+        for note in notes:
+            self.assertIn("licenses/formats.twl/" + note, subset)
         for prefix in ws.DS_NOTICES:
             self.assertTrue(any(name.startswith(prefix) for name in subset), prefix)
         self.assertTrue({"licenses/codecs/helix/RPSL.txt", "licenses/codecs/drflac/LICENSE.txt",
-                         "licenses/fonts/Galmuri-OFL.txt", "licenses/toolchain/SOURCES.md"} <= set(subset))
+                         "licenses/fonts/Galmuri-OFL.txt", "licenses/toolchain/SOURCES.md",
+                         "licenses/formats.twl/hvl/LICENSE", "licenses/formats.twl/mpc/LICENSE",
+                         "licenses/formats.twl/speex/COPYING", "licenses/formats.twl/speex/LICENSE",
+                         "licenses/formats.twl/xmp/libxmp/LICENSE.fliptune"} <= set(subset))
         self.assertFalse(any("/vpx/" in n or "/h264bsd/" in n for n in subset))
         images = ws.ds_images((ws.VAULT / "DS.md").read_text("utf8"))
         self.assertEqual(len(images), ws.DS_SHOTS)
-        self.assertTrue(all(re.fullmatch(r"images/ds-[a-z0-9-]+\.png", image) for image in images))
+        self.assertTrue(all(re.fullmatch(r"images/(?:en/)?ds-[a-z0-9-]+\.png", image) for image in images))
         self.assertTrue((ws.DIST / "DS-START.txt").read_text("utf8").startswith(f"DS Fliptune {ws.app_version()} "))
 
 

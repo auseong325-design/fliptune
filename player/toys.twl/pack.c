@@ -69,7 +69,7 @@ static uint32_t le32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | 
 // One name in a folder of the file table of a .nds. Returns its number, -1 = none.
 static int rom_find(int fd, uint32_t names, uint32_t size, unsigned folder, const char *want, bool dir)
 {
-    uint8_t e[8], name[128];
+    uint8_t e[8], name[127 + 2];  // seven-bit length plus a directory ID
     if (folder * 8 + 8 > size || !peek(fd, names + folder * 8, e, 8)) return -1;
     uint32_t at = le32(e);
     unsigned id = e[4] | e[5] << 8;
@@ -87,20 +87,26 @@ static int rom_find(int fd, uint32_t names, uint32_t size, unsigned folder, cons
     return -1;
 }
 
-static bool in_rom(file_t *f, const char *path, const char *id)
+// A nonzero length requests a language table, whose size and CRC are
+// compiled into the program. Toys carry a section table of their own.
+typedef struct { const char *id; uint32_t revision, length; } asset_t;
+
+static bool in_rom(file_t *f, const char *path, asset_t asset)
 {
     uint8_t h[16];
     char name[24];
     const int fd = start(path);
     if (fd < 0) return false;
-    snprintf(name, sizeof(name), "%s.toy", id);
+    snprintf(name, sizeof(name), asset.length ? "%s.bin" : "%s.toy", asset.id);
     const off_t end = lseek(fd, 0, SEEK_END);
     if (end > 0x8000 && peek(fd, 0x40, h, 16))
     {
         const uint32_t names = le32(h), size = le32(h + 4), fat = le32(h + 8), fat_size = le32(h + 12);
-        if (names < (uint32_t)end && size < 1 << 20 && names + size <= (uint32_t)end && fat < (uint32_t)end && fat_size <= (uint32_t)end - fat)
+        if (names < (uint32_t)end && size < 1 << 20 && size <= (uint32_t)end - names &&
+            fat < (uint32_t)end && fat_size <= (uint32_t)end - fat)
         {
-            const int dir = rom_find(fd, names, size, 0, "toys", true), at = dir < 0 ? -1 : rom_find(fd, names, size, dir, name, false);
+            const int dir = rom_find(fd, names, size, 0, asset.length ? "lang" : "toys", true);
+            const int at = dir < 0 ? -1 : rom_find(fd, names, size, dir, name, false);
             if (at >= 0 && (uint32_t)at * 8 + 8 <= fat_size && peek(fd, fat + at * 8, h, 8))
             {
                 const uint32_t a = le32(h), b = le32(h + 4);
@@ -112,23 +118,47 @@ static bool in_rom(file_t *f, const char *path, const char *id)
     return false;
 }
 
-// Without a word from the launcher: the player itself, by its name where the
-// guides put it, or by any name in the card's root or its folder "roms".
-static const char *look_around(const char *id)
+static bool head_right(const file_t *f, pack_head_t *h, uint32_t make, int *why);
+
+// Several builds can share a card. Only cache a path containing the right
+// revision of this toy, not the first ROM with the same filename.
+static bool matches(const char *path, asset_t asset)
 {
-    static char path[300];
-    static bool looked;
-    static const char *const places[] = {"roms", ""};
-    if (looked) return NULL;
-    looked = true;
     file_t f;
-    for (int i = 0; i < 2; i++)
+    if (!in_rom(&f, path, asset)) return false;
+    pack_head_t h;
+    int why;
+    uint8_t tag[8];
+    const bool ok = asset.length ? f.size == asset.length + 32 && peek(f.fd, f.base, tag, sizeof(tag)) &&
+                                      !memcmp(tag, "FTL1", 4) && le32(tag + 4) == asset.revision
+                                 : head_right(&f, &h, asset.revision, &why);
+    close(f.fd);
+    return ok;
+}
+
+// Some launchers don't pass argv. Also look in TWiLight Menu++'s roms/nds.
+static const char *look_around(asset_t asset)
+{
+    static char path[300], chosen[300];
+    static const char *const places[] = {"roms", "", "roms/nds"};
+    static const char *const common[] = {
+        "roms/dsi_music.nds", "dsi_music.nds", "roms/nds/dsi_music.nds",
+        "BOOT.NDS", "roms/nds/Fliptune.nds", "Fliptune.nds"
+    };
+    static uint32_t last;
+    static bool looked;
+    if (!asset.length && looked && last == asset.revision) return NULL;
+    looked = !asset.length;
+    last = asset.revision;
+    // A large roms/nds folder must not exhaust the search before a
+    // direct launch from BOOT.NDS can find the embedded files.
+    for (unsigned i = 0; i < sizeof(common) / sizeof(*common); i++)
     {
-        snprintf(path, sizeof(path), "%s%s%sdsi_music.nds", card(), places[i], *places[i] ? "/" : "");
-        if (in_rom(&f, path, id)) { close(f.fd); return path; }
+        snprintf(path, sizeof(path), "%s%s", card(), common[i]);
+        if (matches(path, asset)) return strcpy(chosen, path);
     }
     int opened = 0;                     // each one takes a few sectors
-    for (int i = 2; i--; )
+    for (int i = 3; i--; )
     {
         snprintf(path, sizeof(path), "%s%s", card(), places[i]);
         DIR *d = opendir(path);
@@ -142,11 +172,11 @@ static const char *look_around(const char *id)
             if (!dot || (strcasecmp(dot, ".nds") && strcasecmp(dot, ".dsi") && strcasecmp(dot, ".srl"))) continue;
             if ((size_t)snprintf(path, sizeof(path), "%s%s%s%s", card(), places[i], *places[i] ? "/" : "", e->d_name) >= sizeof(path)) continue;
             opened++;
-            if (in_rom(&f, path, id)) { close(f.fd); found = true; }
+            found = matches(path, asset);
             pump();
         }
         closedir(d);
-        if (found) return path;
+        if (found) return strcpy(chosen, path);
     }
     return NULL;
 }
@@ -166,26 +196,34 @@ static bool head_right(const file_t *f, pack_head_t *h, uint32_t make, int *why)
     return true;
 }
 
-static int find(file_t *f, pack_head_t *h, const char *id, uint32_t make)
+static bool asset_file(file_t *f, asset_t asset, int attempt)
 {
     static char path[96];
+    if (attempt == 1)
+    {
+        snprintf(path, sizeof(path), asset.length ? "%s_dsimusic/lang/%s.bin" : "%s_dsimusic/toys/%s.toy", card(), asset.id);
+        f->fd = start(path);
+        if (f->fd < 0) return false;
+        const off_t end = lseek(f->fd, 0, SEEK_END);
+        f->base = 0;
+        f->size = end > 0 ? (uint32_t)end : 0;
+        return true;
+    }
+    if (attempt == 2)
+    {
+        const char *p = look_around(asset);
+        if (!p) return false;
+        pack_rom = p;
+    }
+    return pack_rom && !strncasecmp(pack_rom, card(), strlen(card())) && in_rom(f, pack_rom, asset);
+}
+
+static int find(file_t *f, pack_head_t *h, const char *id, uint32_t make)
+{
     int why, worst = PACK_MISSING;
     for (int i = 0; i < 3; i++)
     {
-        if (i == 1)
-        {
-            snprintf(path, sizeof(path), "%s_dsimusic/toys/%s.toy", card(), id);
-            f->fd = start(path);
-            if (f->fd < 0) continue;
-            const off_t end = lseek(f->fd, 0, SEEK_END);
-            f->base = 0;
-            f->size = end > 0 ? (uint32_t)end : 0;
-        }
-        else
-        {
-            if (i == 2) { const char *p = look_around(id); if (!p) continue; pack_rom = p; }
-            if (!pack_rom || !strchr(pack_rom, ':') || !in_rom(f, pack_rom, id)) continue;
-        }
+        if (!asset_file(f, (asset_t){id, make, 0}, i)) continue;
         if (head_right(f, h, make, &why)) return PACK_OK;
         close(f->fd);
         worst = why;
@@ -193,9 +231,8 @@ static int find(file_t *f, pack_head_t *h, const char *id, uint32_t make)
     return worst;
 }
 
-static bool section(const file_t *f, const pack_head_t *h, int i, uint8_t *out)
+static bool checked_read(const file_t *f, const pack_section_t *s, uint8_t *out)
 {
-    const pack_section_t *s = &h->section[i];
     if (!s->size) return true;
     if (!take(f->fd, f->base + s->at, out, s->size)) return false;
     // In pieces: the sum over 100 KB takes some milliseconds.
@@ -206,6 +243,27 @@ static bool section(const file_t *f, const pack_head_t *h, int i, uint8_t *out)
         pump();
     }
     return crc == s->crc;
+}
+
+static bool section(const file_t *f, const pack_head_t *h, int i, uint8_t *out)
+{
+    return checked_read(f, &h->section[i], out);
+}
+
+bool pack_language(const char *id, uint32_t crc, uint32_t bytes, uint8_t *out)
+{
+    const pack_section_t words = {32, bytes, crc, 0};
+    for (int i = 0; i < 3; i++)
+    {
+        file_t f;
+        if (!asset_file(&f, (asset_t){id, crc, bytes}, i)) continue;
+        uint8_t tag[8];
+        const bool ok = f.size == bytes + 32 && peek(f.fd, f.base, tag, sizeof(tag)) &&
+                        !memcmp(tag, "FTL1", 4) && le32(tag + 4) == crc && checked_read(&f, &words, out);
+        close(f.fd);
+        if (ok) return true;
+    }
+    return false;
 }
 
 static bool bank_right(const pack_head_t *h, const pack_t *p)

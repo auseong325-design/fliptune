@@ -159,9 +159,9 @@ static void say_tool(void)
     static const char *const part[] = {"100%", "50%", "25%"};
     const int k = fu->kind, i = fu->size[k];
     char t[40];
-    if (k == K_FILL) snprintf(t, sizeof(t), "%s %s", language_en ? en[k] : ko[k], part[i]);
-    else if (k == K_SELECT) snprintf(t, sizeof(t), "%s", language_en ? en[k] : ko[k]);
-    else snprintf(t, sizeof(t), "%s · %d", language_en ? en[k] : ko[k], pen_size[k][i]);
+    if (k == K_FILL) snprintf(t, sizeof(t), "%s %s", TX(ko[k], en[k]), part[i]);
+    else if (k == K_SELECT) snprintf(t, sizeof(t), "%s", TX(ko[k], en[k]));
+    else snprintf(t, sizeof(t), "%s · %d", TX(ko[k], en[k]), pen_size[k][i]);
     toast(t);
 }
 

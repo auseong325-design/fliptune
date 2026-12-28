@@ -1,12 +1,16 @@
 //! Index integrity, Hangul initials and case-insensitive substring matches.
 //! No allocations. A query is folded once, then reused for every field.
+use crate::letters::letters;
 use core::{ffi::CStr, slice, str};
 
-const CHO: [char; 19] = [
+pub(crate) const CHO: [char; 19] = [
     'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ',
     'ㅌ', 'ㅍ', 'ㅎ',
 ];
 const LIMIT: usize = 48;
+const HANGUL: u32 = 1;
+const PINYIN: u32 = 2;
+const ZHUYIN: u32 = 3;
 #[repr(C)]
 struct Query {
     folded: [u32; LIMIT],
@@ -17,17 +21,6 @@ struct Query {
     open: u32,
 }
 
-fn fold(c: char) -> Option<u32> {
-    let u = c as u32;
-    match c {
-        ' ' | '\t' | '-' | '_' | '.' | '/' | '·' | '\u{3000}' => None,
-        '\u{1100}'..='\u{1112}' => Some(CHO[(u - 0x1100) as usize] as u32),
-        'Ａ'..='Ｚ' | 'ａ'..='ｚ' | '０'..='９' => {
-            Some(((u - 0xfee0) as u8).to_ascii_lowercase() as u32)
-        }
-        _ => Some(c.to_ascii_lowercase() as u32),
-    }
-}
 // A syllable still being typed on a two-set keyboard can grow: a vowel
 // takes a second vowel and a final can take a second consonant, or move
 // to the next syllable as its initial once a vowel follows.
@@ -133,19 +126,19 @@ impl Query {
         self.initial = 0;
         self.open = 0;
         let mut n = 0;
-        for u in s.chars().filter_map(fold) {
+        for u in letters(s) {
             if n == LIMIT {
                 return false;
             }
             self.folded[n] = u;
             if (0x3131..=0x314e).contains(&u) {
-                self.initial = 1;
+                self.initial = HANGUL;
             }
             n += 1;
         }
         // Prefix table for a linear match. Initial queries also fold any
         // fully written Hangul syllables so a mixed keyboard is usable.
-        if self.initial != 0 {
+        if self.initial == HANGUL {
             for v in &mut self.folded[..n] {
                 *v = initial(*v);
             }
@@ -199,8 +192,8 @@ impl Query {
         let open = self.open != 0 && self.initial == 0;
         let mut k = 0;
         let mut wait: Option<(u32, u32)> = None;
-        for mut u in text.chars().filter_map(fold) {
-            if self.initial != 0 {
+        for mut u in letters(text) {
+            if self.initial == HANGUL {
                 u = initial(u);
             }
             if let Some((held, next)) = wait.take() {
@@ -224,7 +217,78 @@ impl Query {
                 Step::At(next) => k = next,
             }
         }
+        if matches!(self.initial, PINYIN | ZHUYIN)
+            && text.chars().any(|c| ('一'..='鿿').contains(&c))
+        {
+            return self.mandarin(text);
+        }
         false
+    }
+
+    // The main reading of each code point, from 3DS Fliptune's Unihan 16
+    // table. Feed the full spelling and the initials to two KMP cursors.
+    // No transliteration buffer, allocation, or conversion of stored tags.
+    fn mandarin(&self, text: &str) -> bool {
+        static HAN: &[u8; 47438] = include_bytes!("han.bin");
+        let word = |i| u16::from_le_bytes([HAN[i], HAN[i + 1]]) as usize;
+        let count = word(0);
+        let start = 4 + 9 * count;
+        let pinyin = self.initial == PINYIN;
+        let mut cursors = [0; 2];
+        let mut feed = |u: u32, first: bool| {
+            for k in &mut cursors[..if first { 2 } else { 1 }] {
+                match self.step(*k, u, false) {
+                    Step::At(pos) => *k = pos,
+                    Step::Found => return true,
+                    Step::Wait(_) => unreachable!(),
+                }
+            }
+            false
+        };
+        for u in letters(text) {
+            let i = u.wrapping_sub(0x4e00) as usize;
+            if i < 0x5200 {
+                let entry = word(start + 2 * i);
+                let syllable = entry & 1023;
+                if entry != 0xffff && syllable < count {
+                    let at = 4 + 9 * syllable;
+                    let bytes = if pinyin {
+                        &HAN[at..at + 6]
+                    } else {
+                        &HAN[at + 6..at + 9]
+                    };
+                    for (j, &b) in bytes.iter().enumerate() {
+                        if b == 0 {
+                            break;
+                        }
+                        if feed(b as u32 + if pinyin { 0 } else { 0x3104 }, j == 0) {
+                            return true;
+                        }
+                    }
+                    continue;
+                }
+            }
+            if feed(u, true) {
+                return true;
+            }
+        }
+        false
+    }
+}
+
+#[no_mangle]
+unsafe extern "C" fn music_query_chinese(q: *mut Query) {
+    if let Some(q) = unsafe { q.as_mut() } {
+        if q.initial == 0 && q.open == 0 && (1..=LIMIT as u32).contains(&q.len) {
+            q.initial = if q.folded[..q.len as usize]
+                .iter()
+                .any(|u| (0x3105..=0x312f).contains(u))
+            {
+                ZHUYIN
+            } else {
+                PINYIN
+            };
+        }
     }
 }
 
@@ -346,6 +410,26 @@ mod tests {
             ("바람", "보람", false),
             ("Dsi21", "DSI - ２１", true),
             ("rAiN", "Rainy Day", true),
+            ("cafe", "Café", true),
+            ("CAFÉ", "cafe\u{301}", true),
+            ("smorrebrod", "Smørrebrød", true),
+            ("strasse", "Straße", true),
+            ("oeuf", "ŒUF", true),
+            ("dieu", "Điều", true),
+            ("lodz", "Łódź", true),
+            ("istanbul", "İstanbul", true),
+            ("мрія", "МРІЯ", true),
+            ("ηλιος", "Ήλιος", true),
+            ("մայր", "ՄԱՅՐ", true),
+            ("სახლი", "ᲡᲐᲮᲚᲘ", true),
+            ("كتاب", "كِتَاب", true),
+            ("سلام", "سَلَام", true),
+            ("שלום", "שָׁלוֹם", true),
+            ("かぜ", "カゼ", true),
+            ("がっき", "ｶﾞｯｷ", true),
+            ("ぱん", "ハ\u{309a}ン", true),
+            ("かき", "がき", false),
+            ("rain", "รัง", false),
             ("ㅁp3", "뮤직 MP3", false),
             ("ㄲㅊ", "꽃처럼", true),
             ("aaab", "aaaaab", true),
@@ -355,6 +439,39 @@ mod tests {
             assert_eq!(q.matches(text), expected, "{needle}, {text}");
         }
         assert!(!q.compile(&"가".repeat(49)));
+    }
+
+    #[test]
+    fn reading_is_opt_in_and_preserves_direct_matches() {
+        let mut q = Query {
+            folded: [0; LIMIT],
+            prefix: [0; LIMIT],
+            len: 0,
+            initial: 0,
+            open: 0,
+        };
+        for (typed, title, expected) in [
+            ("ZHONGGUO", "中国", true),
+            ("zhongguo", "中國", true),
+            ("zg", "中国", true),
+            ("ㄓㄨㄥㄍㄨㄛ", "中國", true),
+            ("ㄓㄍ", "中国", true),
+            ("CD2yue", "CD 2 月", true),
+            ("zhonghua", "中國", false),
+            ("ㄓㄊ", "中国", false),
+        ] {
+            assert!(q.compile(typed));
+            assert!(!q.matches(title));
+            unsafe { music_query_chinese(&mut q) };
+            assert_eq!(q.matches(title), expected, "{typed}, {title}");
+            assert!(q.matches(typed));
+        }
+        assert!(q.compile("中国"));
+        unsafe { music_query_chinese(&mut q) };
+        assert!(q.matches("中国"));
+        assert!(q.compile("ㄷㅅ"));
+        unsafe { music_query_chinese(&mut q) };
+        assert!(q.matches("도시"));
     }
 
     #[test]

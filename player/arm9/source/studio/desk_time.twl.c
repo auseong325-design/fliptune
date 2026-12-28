@@ -733,7 +733,7 @@ static void alarm_draw(bool all)
             const bool lit = wake.days >> i & 1;
             const int x = 28 + i * 29;
             rrect(TOP, x, 118, 26, 15, lit && wake.on ? T->accent : desk_ghost());
-            label(TOP, x, 119, 26, language_en ? en[i] : ko[i], lit && wake.on ? T->on_accent : ink, CENTER);
+            label(TOP, x, 119, 26, TX(ko[i], en[i]), lit && wake.on ? T->on_accent : ink, CENTER);
         }
     sound_words(line, sizeof(line));
     if (part(4, hs(hi(1, wake.on), line)))
@@ -751,7 +751,7 @@ static void alarm_draw(bool all)
     action("");
     minus_plus(A_HOUR, 6, 28, TX("시", "hr"));
     minus_plus(A_MIN, 134, 28, TX("분", "min"));
-    for (int i = 0; i < 7; i++) btn(A_DAY + i, 6 + 35 * i, 58, 34, 24, wake.days >> i & 1, language_en ? en[i] : ko[i]);
+    for (int i = 0; i < 7; i++) btn(A_DAY + i, 6 + 35 * i, 58, 34, 24, wake.days >> i & 1, TX(ko[i], en[i]));
     btn(A_SOUND, 6, 88, 78, 24, wake.sound == RING_BELL, TX("벨소리", "Bell"));
     btn(A_SOUND + 1, 89, 88, 78, 24, wake.sound == RING_QUEUE, TX("대기열", "Queue"));
     btn(A_SOUND + 2, 172, 88, 78, 24, wake.sound == RING_SONG, TX("이 노래", "This song"));

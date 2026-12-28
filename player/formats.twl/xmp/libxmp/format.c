@@ -11,8 +11,16 @@ static const struct {
 	/* The order matters: the later tests are weaker. */
 	{ &libxmp_loader_xm, "XM", "xm" },
 	{ &libxmp_loader_mod, "MOD", "mod nst wow" },
-	{ &libxmp_loader_it, "IT", "it" },
+	{ &libxmp_loader_it, "IT", "it mptm" },
 	{ &libxmp_loader_s3m, "S3M", "s3m" },
+	{ &libxmp_loader_digi, "DIGI", "digi" },
+	{ &libxmp_loader_dt, "DTM", "dtm" },
+	{ &libxmp_loader_plm, "PLM", "plm" },
+	{ &libxmp_loader_dmf, "DMF", "dmf" },
+	{ &libxmp_loader_ams, "AMS", "ams" },
+	{ &libxmp_loader_gt2, "GT2", "gt2" },
+	{ &libxmp_loader_j2b, "J2B", "j2b" },
+	{ &libxmp_loader_symmod, "SYMMOD", "symmod" },
 	{ &libxmp_loader_flt, "MOD", "" },
 	{ &libxmp_loader_st, "MOD", "" },
 	{ &libxmp_loader_stm, "STM", "stm" },
@@ -47,6 +55,9 @@ static const struct {
 	{ &libxmp_loader_dsm, "DSM", "dsm" },
 	{ &libxmp_loader_mt2, "MT2", "mt2" },
 	{ &libxmp_loader_669, "669", "669" },
+	/* No signature. Check headers and offsets before accepting these. */
+	{ &libxmp_loader_ims, "IMS", "ims" },
+	{ &libxmp_loader_c67, "C67", "c67" },
 };
 
 static int has_word(const char *list, const char *word)

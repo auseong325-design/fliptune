@@ -105,7 +105,7 @@ bool phone_home(const char *n) { return n[0] == HOME_CALL; }
 const char *phone_tone_word(int kind)
 {
     static const char *const ko[TONES] = {"전화음", "또각", "삑", "피아노", "드럼", "끔"}, *const en[TONES] = {"tones", "click", "beep", "piano", "drums", "off"};
-    return language_en ? en[kind % TONES] : ko[kind % TONES];
+    return TX(ko[kind % TONES], en[kind % TONES]);
 }
 
 static void go_(int s)
@@ -213,7 +213,12 @@ static void dial(void)
         n[0] = 0;
         return;
     }
-    if (strcmp(phone_keep.redial, n)) { snprintf(phone_keep.redial, sizeof(phone_keep.redial), "%s", n); toy_changed(); }
+    size_t length = strlen(n);
+    if (length < sizeof(phone_keep.redial) && strcmp(phone_keep.redial, n))
+    {
+        memcpy(phone_keep.redial, n, length + 1);
+        toy_changed();
+    }
     go_(CALLING);
     phone.hold = false;
 }
@@ -388,7 +393,7 @@ static void work(char k)
     else if (k == 'm') go_(MUSIC);
     else if (k == 't')
     {
-        char t[40];
+        char t[sizeof(phone.line1)];
         next_tone();
         snprintf(t, sizeof(t), TX("버튼음: %s", "Keys: %s"), phone_tone_word(phone_keep.tone));
         if (phone.state != DIAL) notice(t, "");             // half a number stays where it is

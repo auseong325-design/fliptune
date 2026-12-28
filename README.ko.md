@@ -1,14 +1,14 @@
-# Fliptune 1.0.0
+# Fliptune 1.1.0
 
 ![DSi Fliptune: 오르골 상자 아이콘과 로고](docs/DSi-Music/images/opening.gif)
 
-[DS · DS Lite / DSi / Windows x64](https://github.com/auseong325-design/fliptune/releases/tag/v1.0.0)
+[DS · DS Lite / DSi / Windows x64](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.0)
 
-**한국어**　·　[English](README.md)　·　[다운로드](https://github.com/auseong325-design/fliptune/releases/tag/v1.0.0)　·　[빠른 시작](distribution/QuickStart.ko.md)
+**한국어**　·　[English](README.md)　·　[다운로드](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.0)　·　[빠른 시작](distribution/QuickStart.ko.md)
 
-위 화면에는 가사나 스펙트럼을 띄우고, 아래 화면에서는 다음 곡을 고르세요. DSi Fliptune은 Nintendo DSi용 음악 플레이어입니다. 알파판에서는 DSi Music이라고 불렀습니다. MP3와 FLAC부터 AAC, Opus, WMA, MIDI, 트래커, 게임기 음원까지 [110가지 확장자](docs/DSi-Music/Formats.md)를 변환 없이 엽니다. 노래를 들으며 메모를 쓰고 그림을 그리면 [서랍](docs/DSi-Music/Drawer.md)에 그 노래와 함께 남고, 서랍 맨 아래 칸에는 [장난감 열세 개](docs/DSi-Music/Toys.md)가 들어 있습니다. Windows 앱과 22가지 테마를 공유하고, 음악을 듣던 기기에서 책과 사진, 짧은 영상도 열 수 있습니다. DS·DS Lite에서는 [DS Fliptune 경량판](docs/DSi-Music/DS.md)으로 같은 음악을 들을 수 있습니다.
+위 화면에는 가사나 스펙트럼을 띄우고, 아래 화면에서는 다음 곡을 고르세요. DSi Fliptune은 Nintendo DSi용 음악 플레이어입니다. 알파판에서는 DSi Music이라고 불렀습니다. MP3와 FLAC부터 AAC, Opus, WMA, MIDI, 트래커, 게임기 음원까지 [176가지 확장자](docs/DSi-Music/Formats.md)를 변환 없이 엽니다. 노래를 들으며 메모를 쓰고 그림을 그리면 [서랍](docs/DSi-Music/Drawer.md)에 그 노래와 함께 남고, 서랍 맨 아래 칸에는 [장난감 열세 개](docs/DSi-Music/Toys.md)가 들어 있습니다. Windows 앱과 22가지 테마를 공유하고, 음악을 듣던 기기에서 책과 사진, 짧은 영상도 열 수 있습니다. DS·DS Lite에서는 [DS Fliptune 경량판](docs/DSi-Music/DS.md)으로 같은 음악을 들을 수 있습니다.
 
-**[1.0에서 달라진 점](CHANGELOG.md)** · 메모와 그림, 장난감을 넣는 서랍이 생겼습니다. USB로 PC 소리를 들을 때 DSi가 PC의 리모컨이 되고, 노래 제목과 표지, 가사도 나옵니다. 카드와 PC의 음악은 달라진 것만 맞춥니다. DivX·Xvid 영상과 자막, 한글(HWP)과 XLSX 문서, 코모도어 64 음악도 그대로 엽니다.
+**[1.1.0에서 달라진 점](CHANGELOG.md)** · DS와 DSi 모두 메뉴 언어가 58개로 늘고, 음악 파일 확장자 66종과 오르골을 연주할 수 있는 크레딧 룸이 추가됐습니다. DS에서는 터치 메뉴로 단축키 기능을 쓸 수 있습니다. DSi에서는 본체 SD로 시작할 때 멈추는 문제와 마이크 입력 복구를 개선했습니다.
 
 | 곡과 앨범 표지 | 가사 따라 읽기 | 스펙트럼 |
 | :---: | :---: | :---: |
@@ -46,27 +46,34 @@
 | :---: | :---: | :---: |
 | ![TENA에 접속한 눕는 전화기](docs/DSi-Music/images/toys-lying.png) | ![옥상 사이를 나는 종이비행기](docs/DSi-Music/images/toys-plane.png) | ![활 모양으로 선 무지개 스프링](docs/DSi-Music/images/toys-spring.png) |
 
+| DS · 두 화면 자막 | DSi · 무대 위 오르골 |
+| :---: | :---: |
+| ![DS 크레딧 룸](docs/DSi-Music/images/ds-credits.png) | ![DSi 크레딧 룸](docs/DSi-Music/images/dsi-credits.png) |
+
 ## 내 기기에 맞는 파일
 
 | 기기 | 받을 파일 | 실행할 파일 |
 |---|---|---|
-| DS·DS Lite, DS 모드 | [**DS-Music-1.0.0-NTR.zip**](https://github.com/auseong325-design/fliptune/releases/download/v1.0.0/DS-Music-1.0.0-NTR.zip) · [경량판 사용법](docs/DSi-Music/DS.md) | `roms/ds_music.nds` |
-| DSi·DSi XL, 3DS 계열 | [**DSi-Music-1.0.0-SD.zip**](https://github.com/auseong325-design/fliptune/releases/download/v1.0.0/DSi-Music-1.0.0-SD.zip) | `roms/dsi_music.nds` |
-| DSi·3DS 계열과 Windows x64 | [**DSi-Music-1.0.0.zip**](https://github.com/auseong325-design/fliptune/releases/download/v1.0.0/DSi-Music-1.0.0.zip) | 위 DSi판과 `PC/DSi-Music.exe` |
+| DS·DS Lite, DS 모드 | [**DS-Music-1.1.0-NTR.zip**](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/DS-Music-1.1.0-NTR.zip) · [경량판 사용법](docs/DSi-Music/DS.md) | `roms/ds_music.nds` |
+| DS·DSi 한 카드에 설치 | [**Fliptune-1.1.0-Card.zip**](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/Fliptune-1.1.0-Card.zip) | `roms/ds_music.nds` / `roms/dsi_music.nds` |
+| DSi·DSi XL, 3DS 계열 | [**DSi-Music-1.1.0-SD.zip**](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/DSi-Music-1.1.0-SD.zip) | `roms/dsi_music.nds` |
+| DSi·3DS 계열과 Windows x64 | [**DSi-Music-1.1.0.zip**](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/DSi-Music-1.1.0.zip) | 위 DSi판과 `PC/DSi-Music.exe` |
 
-**DS·DS Lite에서 듣기**　카드를 백업하고 경량판의 `roms/ds_music.nds`와 음악을 복사하세요. DLDI 드라이버로 카드에 접근할 수 있는 홈브루 런처에서 실행합니다. 폴더 안에서 **A**로 재생하고 **START**로 멈추거나 이어 듣습니다. 즐겨찾기, 셔플·반복, 구간 탐색, 이어 듣기와 22가지 테마를 지원합니다. 카트리지별 실기 호환성은 확인 전입니다. 추가 테마 18개는 ZIP의 `_dsmusic/skins/` 폴더를 카드 최상위의 같은 위치에 합치세요.
+**DS·DS Lite에서 듣기**　카드를 백업하고 같은 ZIP에 있는 `roms/ds_music.nds`와 `_dsmusic/` 폴더를 음악과 함께 복사하세요. DLDI 드라이버로 카드에 접근할 수 있는 홈브루 런처에서 실행합니다. 폴더 안에서 **A**로 재생하고 **START**로 멈추거나 이어 듣습니다. 즐겨찾기, 셔플·반복, 구간 탐색, 이어 듣기와 22가지 테마를 지원합니다. 추가 테마 18개는 ZIP의 `_dsmusic/skins/` 폴더를 카드 최상위의 같은 위치에 합치세요.
 
 | Amp 98 | Tape Deck | Luna XP |
 |:---:|:---:|:---:|
 | ![Amp 98](docs/DSi-Music/images/ds-amp.png) | ![Tape Deck](docs/DSi-Music/images/ds-tape.png) | ![Luna XP](docs/DSi-Music/images/ds-luna.png) |
 
+Windows 동봉판에는 DS·DSi용 앱(1.1.0+ds.dsi)이 들어 있습니다.
+
 ## DSi에서 처음 실행하기
 
-1. SD를 백업하고 [릴리스](https://github.com/auseong325-design/fliptune/releases/tag/v1.0.0)에서 **DSi-Music-1.0.0.zip**을 풉니다. `SD/` **안의 내용**을 카드 최상위에 복사합니다. `-SD.zip`은 `roms/`와 `_dsimusic/` 두 폴더를 카드 최상위에 합칩니다. 기존 음악, 설정, 직접 수정한 테마와 Wi-Fi 등록 정보는 보존하세요.
+1. SD를 백업하고 [릴리스](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.0)에서 **DSi-Music-1.1.0.zip**을 풉니다. `SD/` **안의 내용**을 카드 최상위에 복사합니다. `-SD.zip`은 `roms/`와 `_dsimusic/` 두 폴더를 카드 최상위에 합칩니다. 기존 음악, 설정, 직접 수정한 테마와 Wi-Fi 등록 정보는 보존하세요.
 2. 홈브루 실행 환경에서 `roms/dsi_music.nds`를 DSi 모드로 엽니다. Windows x64에서는 `PC/DSi-Music.exe`를 실행합니다. 펌웨어 변경은 필요 없습니다.
-3. 양쪽 모두 **한국어와 영어**를 지원합니다. 개발 중에 만든 0.61은 실제 DSi에서 대체로 잘 됐습니다. 그 뒤에 들어온 것은 PC와 에뮬레이터에서만 시험했습니다. [아직 실기에서 확인하지 않은 것](CHANGELOG.md)을 먼저 읽어 보세요.
+3. 처음 실행하면 언어 선택 화면이 열립니다. 기본 선택은 영어이며 업데이트하면 저장한 언어를 유지합니다. DSi는 **설정 → 조작 → 언어**, DS·DS Lite는 카드 최상위의 **설정 → 언어**에서 좌우로 바꾸거나 이름 또는 **A**로 전체 목록을 여세요. Windows 앱에서도 같은 58개 언어를 검색해 따로 선택할 수 있습니다.
 
-**0.54.0-alpha.7 이후에서 업데이트할 때** `roms/dsi_music.nds`와 `PC/DSi-Music.exe`만 바꾸세요. DS·DS Lite는 `roms/ds_music.nds`를 바꾸고 `_dsmusic/codecs` 폴더를 카드에 합칩니다. 테마 폴더와 설정은 그대로 씁니다. 파일 이름은 예전 그대로입니다.
+**0.54.0-alpha.7 이후에서 업데이트할 때** `roms/dsi_music.nds`와 `PC/DSi-Music.exe`만 바꾸세요. DS·DS Lite는 `roms/ds_music.nds`를 바꾸고 같은 ZIP의 `_dsmusic/codecs/`와 `_dsmusic/languages.bin`을 카드에 함께 복사합니다. 테마 폴더와 설정은 그대로 씁니다. 파일 이름은 예전 그대로입니다.
 
 **0.54.0-alpha.2에서 업데이트할 때** 카드와 PC 앱을 백업하세요. DSi판은 `roms/dsi_music.nds`를 교체하고 `_dsimusic/themes/`에 `ipod`, `itunes`, `classicamp`, `luna`, `diner` 폴더를 추가하세요. PC에서는 `PC/DSi-Music.exe`를 교체합니다. 기존 설정, 음악과 Wi-Fi 등록 정보는 유지하세요.
 
@@ -78,7 +85,7 @@
 |---|---|---|
 | DSpico에서 DSi 모드로 실행 | 사용 가능 | 호환 DSpico에서 PC 연결 메뉴로 선택 |
 | TWiLight Menu++ 등에서 DSi 모드로 실행 | 사용 가능. DSi 모드에서 카드를 읽을 수 있어야 합니다. 3DS 계열도 이 방법으로 실행합니다. | DSpico가 없으면 꺼짐 |
-| DS·DS Lite 또는 DS 모드 | 별도 `ds_music.nds`로 [107가지 확장자](docs/DSi-Music/Formats.md) 재생 | 미지원 |
+| DS·DS Lite 또는 DS 모드 | 별도 `ds_music.nds`로 [173가지 확장자](docs/DSi-Music/Formats.md) 재생 | 미지원 |
 
 DSi판은 DSi의 확장 메모리와 134 MHz CPU를 사용하고 Wi-Fi는 고급 연결 설정을 사용합니다. USB 오디오는 실제 DSpico와 PC에서 확인했습니다. 3DS 계열은 New 3DS XL의 TWiLight Menu++에서 실행했습니다. 다른 런처와 실제 무선 연결은 확인이 필요합니다.
 
@@ -150,7 +157,7 @@ TXT·Markdown·EPUB은 글을 중심으로, CBZ는 페이지 단위로 봅니다
 | :---: | :---: | :---: |
 | ![Folder Sky](docs/DSi-Music/images/folder.png) | ![Soda Beach](docs/DSi-Music/images/soda.png) | ![Orbit Black](docs/DSi-Music/images/orbit.png) |
 
-[오프라인 테마 갤러리](https://github.com/auseong325-design/fliptune/releases/download/v1.0.0/Theme-Gallery.html)를 내려받아 브라우저에서 열면 22종의 본체와 Windows 화면을 비교하고 조작음을 직접 들어 볼 수 있습니다.
+[오프라인 테마 갤러리](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/Theme-Gallery.html)를 내려받아 브라우저에서 열면 22종의 본체와 Windows 화면을 비교하고 조작음을 직접 들어 볼 수 있습니다.
 
 ## PC와 연결하기
 

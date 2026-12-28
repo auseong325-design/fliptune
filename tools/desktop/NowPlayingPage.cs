@@ -322,7 +322,13 @@ internal sealed partial class StudioForm
         c.Text(T("쪽지 붙이기", "Stick a note"), R(x, y + 234 * h, 150, 25 * h), s.Ink, 15, true);
         var area = SlipArea();
         float side = Math.Min(20, 22 * h), top = y + 234 * h + (25 * h - side) / 2;
-        string[] names = prefs.English ? ["Yellow", "Pink", "Blue", "Green", "Orange"] : ["노랑", "분홍", "하늘", "연두", "살구"];
+        string[] names = [
+            T("노랑", "Yellow"),
+            T("분홍", "Pink"),
+            T("하늘", "Blue"),
+            T("연두", "Green"),
+            T("살구", "Orange")
+        ];
         for (int i = 0; i < 5; i++)
         {
             int n = i;

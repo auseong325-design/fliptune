@@ -4,10 +4,12 @@
 // SD image melonDS reaches through its DLDI driver. No DSi, no network, no
 // BIOS or firmware dumps. All files are local to the working directory.
 //
-// usage: run [card|readonly|nocard]     (in the working directory)
+// usage: run [card|readonly|nocard|noargv|joined] (in the working directory)
 //   card      read/write card from sd/ (default)
 //   readonly  the same card; the driver refuses every write
 //   nocard    no card in the slot: the ROM keeps its unpatched DLDI stub
+//   noargv    DLDI card, launcher omits the argument block
+//   joined    DLDI card, launcher drops the slash after the roms directory
 // Every run is a cold boot. The card image is rebuilt from sd/ and written
 // back to it on exit, so consecutive runs act like power cycles.
 //
@@ -72,7 +74,8 @@ static u32 find_probe(NDS &nds)
 int main(int argc, char **argv)
 {
     std::string mode = argc > 1 ? argv[1] : "card";
-    if (mode != "card" && mode != "readonly" && mode != "nocard") return 2;
+    if (mode != "card" && mode != "readonly" && mode != "nocard" &&
+        mode != "noargv" && mode != "joined") return 2;
     auto rom = read("ds_music.nds");
     if (rom.size() < 0x200) return 2;
     NDSArgs cfg;                    // NTR FreeBIOS + generated NDS firmware
@@ -87,7 +90,16 @@ int main(int argc, char **argv)
     if (console->ConsoleType != 0) return 3;
     console->Reset();
     console->SetNDSCart(std::move(cart));
-    console->SetupDirectBoot("ds_music.nds");
+    // The core copies its cartridge image to the card under the given
+    // name. Only change the disposable launch arguments, never the ROM.
+    console->SetupDirectBoot(mode == "joined" ? "testds_music.nds" : "ds_music.nds");
+    if (mode == "noargv") console->ARM9Write32(0x02FFFE70, 0);
+    if (mode == "joined")
+    {
+        const u32 command = console->ARM9Read32(0x02FFFE74);
+        if (console->ARM9Read32(0x02FFFE78) != sizeof("fat:/testds_music.nds")) return 3;
+        for (int i = 0; i < 4; ++i) console->ARM9Write8(command + 5 + i, "roms"[i]);
+    }
     int date[6];                    // CLOCK="2026 10 9 21 30 0"; without it the emulated chip starts in 2000
     if (const char *text = std::getenv("CLOCK"))
         if (std::sscanf(text, "%d %d %d %d %d %d", date, date + 1, date + 2, date + 3, date + 4, date + 5) == 6)

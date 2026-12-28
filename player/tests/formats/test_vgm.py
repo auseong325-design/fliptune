@@ -9,9 +9,8 @@ from functools import partial
 import numpy as np
 
 import test_stream
-from common import DECODE, SAMPLES, SAN, WORK, check, decode, fuzz, info, stress
+from common import SYNTH_RATE as RATE, DECODE, SAMPLES, SAN, WORK, check, decode, fuzz, info, stress
 
-RATE = 47605
 FULL = 2.0 ** 31
 # Header offset of the clock and a usual value.
 CLOCKS = {
@@ -753,7 +752,7 @@ def volumes():
     # A chip alone always gets a good level, so there are two.
     def balance(v):
         pcm, _ = play("vol.vgm", v.bytes())
-        return rms(pcm[5000:40000, 0]), rms(pcm[52000:69000, 0])
+        return rms(pcm[RATE // 10:RATE * 4 // 5, 0]), rms(pcm[RATE * 11 // 10:RATE * 7 // 5, 0])
 
     base = balance(SONGS["opn2+sn"]())
     for what, change, want in (
@@ -942,11 +941,12 @@ def pure():
     for make in (sn, ay, dmg, huc, scc):
         v, hz = make()
         pcm, _ = play(f"pure_{make.__name__}.vgm", v.bytes())
-        x = pcm[4000:4000 + 32768, 0]
+        x = pcm[RATE // 12:RATE // 12 + round(32768 * RATE / 47605), 0]
         s = np.abs(np.fft.rfft((x - x.mean()) * np.blackman(len(x)))) ** 2
         f = np.arange(len(s)) * RATE / len(x)
         near = np.abs(f - np.round(f / hz) * hz) < 12
-        band = f < 20000
+        # Compare the same passband of the 16-tap step kernel on both targets.
+        band = f < 20000 * RATE / 47605
         dirt = 10 * np.log10(np.sum(s[band & ~near]) / np.sum(s[band]))
         check(dirt < -50, f"{make.__name__}: {dirt:.1f} dB besides the harmonics of {hz:.0f} Hz")
         worst[make.__name__] = dirt

@@ -309,9 +309,14 @@ static void draw_saver(const app_model_t *m)
     const struct tm *tm = ui_clock(now);
     const now_playing_t *np = &m->np;
     bool track = m->saver == SAVER_TRACK && np->valid;
-    const char *file = strrchr(np->path, '/');
-    const char *name = !np->valid ? "" : np->info.tags.title[0] ? np->info.tags.title :
-                       file ? file+1 : np->path;
+    // player_now() clears path whenever there is no audible segment, even
+    // for one frame between tracks. Preview and idle both come through here.
+    const char *name = np->valid ? np->info.tags.title : "";
+    if (np->valid && !*name && np->path)
+    {
+        const char *file = strrchr(np->path, '/');
+        name = file ? file + 1 : np->path;
+    }
     // Move as a unit every 20 s. No data-dependent phase from frame rate.
     static const int8_t offsets[8][2] = {{0,0},{6,4},{9,-3},{3,-9},{-4,-6},{-9,1},{-5,8},{2,9}};
     unsigned phase = !tm || m->prefs.still || m->economy ? 0 : ((unsigned)now / 20) & 7;

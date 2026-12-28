@@ -14,6 +14,8 @@
 // False with a reason (NULL: nothing to say). Nothing has changed then.
 bool drawer_open(int page, const char **error);
 bool drawer_active(void);
+bool drawer_credits(void);
+void drawer_cancel_resume(void);          // the player's sleep timer expired
 extern const drawer_ops_t *drawer;          // NULL: closed
 bool drawer_close(bool anyway);             // false: a page could not be saved
 // The timer or the alarm is due: opens the desk if it really rings.

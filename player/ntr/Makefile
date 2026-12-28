@@ -26,8 +26,8 @@ COMMON := $(addprefix formats.twl/,common/tags.c common/sjis.c pcm/pcm.c)
 SRC9_C := $(sort $(filter-out ntr/arm9/retro.c ntr/arm9/wav.c,$(wildcard ntr/arm9/*.c))) ntr/skin.c \
           codecs/kjmp2/mp2.c codecs/plmpeg/mpeg1.c arm9/source/typing.c arm9/source/picture.c arm9/source/view_stream.c arm9/source/movie_dpg.c arm9/source/movie_avc.c arm9/source/lyrics.c codecs/tjpgd/tjpgd.c $(ENGINE) \
           $(sort $(wildcard codecs/helix/*.c))
-SRC9_S := ntr/skins.s engine/memory_arm.s engine/src_dot16_arm.s codecs/helix_arm/asmpoly_gcc.s
-FONT := arm9/data/font12.bin
+SRC9_S := ntr/entry.s ntr/skins.s engine/memory_arm.s engine/src_dot16_arm.s codecs/helix_arm/asmpoly_gcc.s
+FONT := $(B)/font/font12.bin
 OBJ9 := $(addprefix $(B)/arm9/,$(SRC9_C:=.o) $(SRC9_S:=.o)) $(B)/arm9/font12.bin.o
 # Without the ".twl" in their names, which means the DSi's memory to the linker script
 F := $(B)/formats
@@ -36,7 +36,7 @@ OBJ9 += $(COMMON:formats.twl/%=$(F)/%.o) $(addprefix $(B)/engine/,formats.c.o ha
 INC9 := -Intr -Intr/arm9 -Icodecs/tjpgd -Iengine -Icodecs/helix -Icodecs/drflac -I$(B)/arm9 \
         -I$(BLOCKSDS)/libs/libnds/include
 SPECS9 := $(BLOCKSDS)/sys/crts/ds_arm9.specs
-DEF9 := -D__NDS__ -D__BLOCKSDS__ -DARM9 -DARM -DMUSIC_NTR -DNTR_VERSION=\"$(VERSION)\"
+DEF9 := -D__NDS__ -D__BLOCKSDS__ -DARM9 -DARM -DMUSIC_NTR -DMUSIC_LANGUAGES -DNTR_VERSION=\"$(VERSION)\"
 # ARM state everywhere: the decoders and filter are multiply heavy, and
 # Helix's inline assembly (SMULL) needs ARM state.
 CFLAGS9 := -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare $(DEF9) $(INC9) \
@@ -50,22 +50,38 @@ QUEUE_LIB := $(QUEUE_DIR)/armv5te-none-eabi/release/libmusic_queue.a
 # much inside the ARM9 binary for the driver a launcher patches in, and the
 # stub advertises it (allocated size 2^15), so larger standard drivers fit.
 DLDI_SIZE := 32768
+# A locked launcher can leave the DSi BIOS active even for unit code 0.
+# ndstool omits .twl, so the SDK startup must copy zero bytes for ARM9i.
 LDFLAGS9 := -mthumb -mcpu=arm946e-s+nofp -L$(BLOCKSDS)/libs/libnds/lib -Wl,-Map,$(B)/arm9.map \
-            -Wl,--defsym=__dldi_size=$(DLDI_SIZE) \
+            -Wl,--wrap=__arm9i_size__,--defsym=__wrap___arm9i_size__=0,--wrap=initSystem \
+            -Wl,--defsym=__dldi_size=$(DLDI_SIZE),--wrap=dldiGetInternal,-e,ntr_entry \
             -Wl,--start-group $(QUEUE_LIB) -lnds9 -lstdc++ -lm -lc -Wl,--end-group -specs=$(SPECS9)
 
 # --- ARM7 -----------------------------------------------------------------
-SRC7_C := ntr/arm7/main.c arm7/source/pen.c
+SRC7_C := ntr/arm7/main.c ntr/arm7/sd.c arm7/source/pen.c
 OBJ7 := $(addprefix $(B)/arm7/,$(SRC7_C:=.o))
-SPECS7 := $(BLOCKSDS)/sys/crts/ds_arm7.specs
+# The SD driver is also used by a DS-mode launch with nds-bootstrap's
+# DSID interface. That loader loads no .twl sections. Link the SDK card
+# protocol in normal ARM7 memory and use our polled transfer routine.
+CARD7 := $(B)/arm7/sdmmc.o $(B)/arm7/tmio.o
+OBJ7 += $(CARD7)
+# Native DS entry in private IWRAM, independent of shared WRAM mapping.
+# Paired with entry.s this tells TWiLight to supply a DLDI in DS mode.
+SPECS7 := $(BLOCKSDS)/sys/crts/ds_arm7_iwram.specs
 CFLAGS7 := -Wall -Wextra -Wno-unused-parameter -D__NDS__ -D__BLOCKSDS__ -DARM7 -Intr -Icommon -Iarm7/source \
            -I$(BLOCKSDS)/libs/libnds/include -mthumb -mcpu=arm7tdmi -O2 \
            -ffunction-sections -fdata-sections -fstack-usage -specs=$(SPECS7)
 LDFLAGS7 := -mthumb -mcpu=arm7tdmi -L$(BLOCKSDS)/libs/libnds/lib -Wl,-Map,$(B)/arm7.map \
+            -Wl,--defsym=__shared_wram_size=0,--wrap=check_device_list,--wrap=TMIO_sendCommand \
             -Wl,--start-group -lnds7 -lc -Wl,--end-group -specs=$(SPECS7)
 
 .PHONY: all clean
 all: $(ROM)
+
+$(CARD7): $(B)/arm7/%.o: $(BLOCKSDS)/libs/libnds/lib/libnds7.a
+	@mkdir -p $(@D)
+	$(PREFIX)ar p $< $*.twl.c.o > $@.tmp
+	@test -s $@.tmp && mv $@.tmp $@
 
 $(B)/arm9/arm9/source/picture.c.o: CFLAGS9 += -Os -mthumb
 $(B)/arm9/ntr/arm9/notes.c.o: CFLAGS9 += -Os -mthumb -Iarm9/source
@@ -89,21 +105,21 @@ $(F)/%.cpp.o: formats.twl/%.cpp
 
 # --- Codec files ----------------------------------------------------------
 # NAME: directories of formats.twl, then the decoders for ntr/codec_table.c.
-CODECS := mpa ogg opus ape mp4 tta wv wma midi nds xmp chip gsf sid
-DIRS_mpa := mpa
-OPS_mpa := mpa_ops
+CODECS := mpa ogg opus ape mp4 tta wv wma midi nds xmp chip gsf sid speex hvl mpc
+DIRS_mpa := mpa qoa
+OPS_mpa := mpa_ops qoa_ops
 DIRS_ogg := ogg
 OPS_ogg := ogg_ops
-DIRS_opus := ogg
-OPS_opus := ogg_ops
+DIRS_opus := ogg web
+OPS_opus := ogg_ops web_ops
 EXTRA_opus := $(sort $(shell find codecs/opus -name '*.c'))
 DIRS_ape := ape
 OPS_ape := ape_ops
 DIRS_mp4 := m4a aac alac
 OPS_mp4 := m4a_ops adts_ops
 EXTRA_mp4 := $(addprefix codecs/helix_aac/,aactabs.c hufftabs.c trigtabs.c)
-DIRS_tta := tta
-OPS_tta := tta_ops
+DIRS_tta := tta shn
+OPS_tta := tta_ops shn_ops
 DIRS_wv := wv
 OPS_wv := wv_ops
 DIRS_wma := wma
@@ -120,6 +136,12 @@ DIRS_gsf := gsf
 OPS_gsf := gsf_ops
 DIRS_sid := sid
 OPS_sid := sid_ops
+DIRS_speex := speex
+OPS_speex := speex_ops
+DIRS_hvl := hvl
+OPS_hvl := hvl_ops
+DIRS_mpc := mpc
+OPS_mpc := mpc_ops
 PARTS_gsf := psf/container.c psf/unpack.c
 CODECS := $(filter-out $(SKIP),$(CODECS))
 CODEC_FILES := $(CODECS:%=$(B)/nitro/codecs/%.bin)
@@ -129,9 +151,9 @@ SHARED := $(filter-out $(COMMON),$(call sources,common))
 MAKE_CODEC := NM=$(PREFIX)nm OBJCOPY=$(PREFIX)objcopy python3 ntr/tools/make_codec.py
 define CODEC
 CODEC_OBJ_$(1) := $$(B)/tables/$(1).o $$(patsubst formats.twl/%,$$(F)/%.o,$$(call sources,$$(DIRS_$(1))) $$(SHARED)) $$(PARTS_$(1):%=$$(F)/%.o) $$(EXTRA_$(1):%=$$(B)/arm9/%.o)
-$$(B)/tables/$(1).o: ntr/codec_table.c
+$$(B)/tables/$(1).o: ntr/codec_table.c ntr/codec_api.h formats.twl/ogg/opus_state.h engine/decoder.h ntr/Makefile
 	@mkdir -p $$(@D)
-	$$(CC) $$(CFLAGS9) -DFIRST=$$(word 1,$$(OPS_$(1))) $$(if $$(word 2,$$(OPS_$(1))),-DSECOND=$$(word 2,$$(OPS_$(1)))) -c -o $$@ $$<
+	$$(CC) $$(CFLAGS9) $$(if $$(filter opus,$(1)),-DEXPORT_OPUS) -DFIRST=$$(word 1,$$(OPS_$(1))) $$(if $$(word 2,$$(OPS_$(1))),-DSECOND=$$(word 2,$$(OPS_$(1)))) -c -o $$@ $$<
 $$(B)/nitro/codecs/$(1).bin: $$(B)/arm9.elf $$(CODEC_OBJ_$(1)) $$(B)/stubs.o ntr/codec.ld ntr/tools/make_codec.py
 	@mkdir -p $$(@D) $$(B)/link
 	$$(MAKE_CODEC) link $$(B)/arm9.elf $$(B)/link/$(1).bin $$(CC) -mcpu=arm946e-s+nofp -marm -nostdlib -nostartfiles \
@@ -151,6 +173,10 @@ $(B)/stubs.s: $(B)/arm9.elf
 	$(MAKE_CODEC) stubs $< $@
 $(B)/stubs.o: $(B)/stubs.s
 	$(CC) -mcpu=arm946e-s+nofp -marm -c -o $@ $<
+
+# Identical 12 px bitmaps, indexed in halves like the DSi. No RAM cache.
+$(FONT): arm9/data/font12.bin tools/pack_font.py
+	python3 tools/pack_font.py $< $@
 
 # Both files come from the same recipe; do not race bin2c in parallel builds.
 $(B)/arm9/font12.bin.o $(B)/arm9/font12_bin.h &: $(FONT)
@@ -177,7 +203,7 @@ $(B)/arm7/%.c.o: %.c
 
 # Same crate and lock file as the DSi build, separate target directory.
 # --offline: the build never fetches; the locked dependency must be cached.
-$(QUEUE_LIB): rust/queue/Cargo.toml rust/queue/Cargo.lock $(wildcard rust/queue/src/*.rs)
+$(QUEUE_LIB): rust/queue/Cargo.toml rust/queue/Cargo.lock $(wildcard rust/queue/src/*.rs) rust/queue/src/han.bin
 	cd rust/queue && cargo +nightly-2026-12-04 build --features ntr --offline --locked -Z build-std=core \
 		--release --target armv5te-none-eabi --target-dir ../../$(QUEUE_DIR)
 
@@ -188,8 +214,12 @@ $(B)/arm9.elf: $(OBJ9) $(QUEUE_LIB) $(B)/keep.ld ntr/Makefile
 $(B)/arm7.elf: $(OBJ7) ntr/Makefile
 	$(CC) -o $@ $(OBJ7) $(LDFLAGS7)
 
+$(B)/nitro/languages.bin: ntr/data/languages.bin
+	@mkdir -p $(@D)
+	cp $< $@
+
 # -uc 0: DS-only header. A DSi runs it in DS mode; no TWL sections exist.
-$(ROM): $(B)/arm9.elf $(B)/arm7.elf $(CODEC_FILES) $(DRAWER_FILES) $(GAME_ICON) ntr/Makefile
+$(ROM): $(B)/arm9.elf $(B)/arm7.elf $(CODEC_FILES) $(DRAWER_FILES) $(B)/nitro/languages.bin $(GAME_ICON) ntr/Makefile
 	@mkdir -p $(OUTDIR)
 	$(BLOCKSDS)/tools/ndstool/ndstool -c $@ -7 $(B)/arm7.elf -9 $(B)/arm9.elf \
 		-b $(GAME_ICON) "$(GAME_TITLE);$(GAME_SUBTITLE);v$(VERSION)" -uc 0 -d $(B)/nitro

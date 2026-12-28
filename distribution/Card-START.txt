@@ -1,0 +1,59 @@
+Fliptune 1.1.0  ·  DS / DSi
+
+한 카드에서 DS판과 DSi판을 실행합니다. ZIP을 풀고 roms, _dsimusic,
+_dsmusic 폴더를 카드의 루트에 합쳐 복사하세요. 기존 BOOT.NDS와 음악,
+설정, Drawer 폴더는 그대로 두세요. 직접 수정한 테마는 먼저 백업하세요.
+
+  DSi 모드                roms/dsi_music.nds
+  DS / DS Lite / DS 모드  roms/ds_music.nds
+
+DSi 모드에서는 언어와 장난감을 ROM에서 직접 읽습니다.
+DS 모드에서는 _dsmusic/codecs와 _dsmusic/languages.bin을
+ROM과 함께 갱신하세요.
+
+처음 실행하면 언어 선택 화면이 열립니다. 기본 선택은 영어이며 업데이트하면 저장한 언어를 유지합니다. DS는 설정 → 언어,
+DSi는 설정 → 조작 → 언어에서 좌우로 변경하거나 언어 이름 또는 A로 58개 목록을 엽니다.
+
+DS · DS Lite  ·  설정 → 크레딧 룸
+두 화면을 따라 올라가는 자막과 작은 오르골로 같은 선율을 즐겨 보세요.
+A 재생·멈춤   Y 처음부터   ↑·↓ 음량   ←·→ 탐색   B 또는 START 복귀
+평소에는 폴더 이름의 ≡를 누르면 검색, 대기열, 음소거, 취침 예약 등을 쓸 수 있습니다.
+
+DSi  ·  설정 → 기기 → 크레딧 룸
+처음 만났던 오르골이 〈불이 꺼진 뒤에도〉를 연주합니다.
+왼쪽 태엽을 감고, 뚜껑을 여닫고, 은색 빗살을 손끝으로 훑어 보세요.
+금빛 실린더를 밀면 연주 위치가 바뀝니다. 바닥을 끌면 방향이 바뀝니다.
+A 재생·멈춤   X 뚜껑   Y 처음부터   ↑ 태엽   L·R 회전   ←·→ 제작 정보
+B 또는 START로 설정에 돌아갑니다. 터치스크린 왼쪽 아래도 같은 역할을 합니다.
+
+자세한 사용법은 DSi-START.txt와 DS-START.txt, 제작 정보는 CREDITS.md에 있습니다.
+
+Fliptune  ·  DS and DSi on one card
+
+Extract the ZIP. Merge roms, _dsimusic and _dsmusic into the root of your
+card. Keep your BOOT.NDS, music, settings and Drawer folder. Back up any
+themes you have customized first.
+
+  DSi mode                 roms/dsi_music.nds
+  DS / DS Lite / DS mode   roms/ds_music.nds
+
+The DSi ROM contains its languages and toys. Keep _dsimusic/themes on the card.
+For DS mode, update _dsmusic/codecs and _dsmusic/languages.bin with the ROM.
+
+On first launch, choose your language. English is highlighted by default. Updates keep your selection. Go to Settings →
+Language on DS or Settings → Input → Language on DSi. Left/right changes
+language. Tap the name or press A to browse all 58.
+
+DS · DS Lite  ·  Settings → Credits Room
+Watch the credits roll over both screens to a lighter music-box arrangement.
+A Play/pause    Y Restart    Up/down Volume    Left/right Seek    B or START Back
+Tap ≡ or the folder name for search, queue, mute, sleep timer and more.
+
+DSi  ·  Settings → Device → Credits Room
+The box from the opening plays “A Light Left On”. Wind the key on the left,
+lift the lid or brush the silver teeth. Drag the cylinder to seek or the
+floor to turn the box.
+A Play/pause    X Lid    Y Restart    Up Wind    L/R Turn    Left/right Pages
+Return to Settings with B, START or the bottom left corner of the touch screen.
+
+See DSi-START.txt, DS-START.txt and CREDITS.md for details.

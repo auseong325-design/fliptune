@@ -1,0 +1,1968 @@
+key	English	el
+493943aa	  Gapless	  Gapless
+5ef603de	 · Album RG	 · Album RG
+c84cdac6	 · Track RG	 · Track RG
+36b9b7f9	%c	%c
+37b9b98c	%d	%d
+acdf7caa	%d / 4 on	%d / 4 έως
+cf833a7e	%d added	%d προστέθηκε
+bee88980	%d added, no room for %d	%d προστέθηκε, δεν υπάρχει χώρος για %d
+445fbb26	%d beats a minute	%d κτύποι ανά λεπτό
+eb327864	%d cm hang out	%d εκατοστά κρέμονται έξω
+26ae1dc2	%d days, %lu plays	%d ημέρες, %lu ακροάσεις
+45eb1235	%d flakes in the water	%d νιφάδες στο νερό
+ab92a9e5	%d left	Απομένουν %d
+3c1929f8	%d min	%d λ.
+b2b17079	%d min left	Απομένουν %d λεπτά
+88f700a8	%d not on this card	%d όχι σε αυτή την κάρτα
+1606b839	%d notes	%d σημειώσεις
+ced04661	%d of %d lines	%d από %d γραμμές
+71a61b1b	%d of %d · %d more	%d από %d · %d περισσότερα
+1c503581	%d of %d · %s/s · %s s	%d από %d · %s/s · %s Κ
+803f49da	%d of 24 coils touch	%d από την αφή 24 σπειρών
+9096b524	%d of mine	%d της δικής μου
+04faee1f	%d on the pegs	%d στα καρφιά
+392fceae	%d on their way down	%d στο δρόμο τους προς τα κάτω
+e5a6ec84	%d pages	%d σελίδες
+b1216e88	%d pictures left	Απομένουν %d φωτογραφίες
+7c31c0a0	%d pins	%d ακίδες
+4c010b15	%d s	%d Κ
+0383f71d	%d songs in the queue	%d τραγούδια στην ουρά
+1a4e95bf	%d steps	Τα %d βήματα
+a7add81a	%d steps, the most was %u	%d βήματα, το περισσότερο ήταν %u
+0d6a05d1	%d strokes	%d κτυπήματα
+33f67362	%d to-dos in it	%d εκκρεμότητες σε αυτό
+29468a1d	%d turns a minute	%d στροφές ανά λεπτό
+31a56408	%d year ago	%d έτος πριν
+4387d05b	%d years ago	%d χρόνια πριν
+aac64246	%d,%03d won	%d,%03d γουόν
+b16a4e51	%d.%d cm long	%d.%d εκ. μήκος
+f2131ce2	%d.%d s	%d.%d Κ
+ff9eb00f	%d.%d s to the turn	%d.%d δευτερόλεπτα μέχρι τη στροφή
+b8ac278b	%d.%d turns	%d.%d στροφές
+a5720d8c	%d.%d turns a second	%d.%d περιστροφές το δευτερόλεπτο
+fa156811	%d.%d/s	%d.%d/s
+53eb515e	%d/s	%d/s
+2efa1322	%d:%02d left	%d:%02d απέμεινε
+ad5fbb1c	%dx	%dx
+a2733183	%lu	%lu
+c4641610	%lu.%lu · max %lu.%lu ms	%lu.%lu · μέγιστο %lu.%lu ms
+00370df5	%lu×	%lu×
+34ba876d	%s  %u  Skip %u  Errors %u	%s  %u  Παράλ. %u  Σφάλ. %u
+bdef24ea	%s %d o'clock	%s %d ώρες
+200201f2	%s left	Απομένουν %s
+85eb230d	%s playlist	%s λίστα αναπαραγωγής
+74d3744a	%s track list	%s λίστα κομματιών
+8c36ea07	%u pages	%u σελίδες
+92556a40	%u pages   %u a second	%u σελίδες   %u το δευτερόλεπτο
+d59a4135	%u pages   %u a second   first drawn by %s	%u σελίδες   %u το δευτερόλεπτο   Πρώτα τραβήχτηκε από %s
+f77058b5	%u pages   one in two seconds	%u σελίδες   ένα σε δύο δευτερόλεπτα
+8ec0d5ba	%u sec	%u δευτ
+f1acc2be	+0.1 s	+0.1 s
+e37afe84	+0.5 s R	+0.5 s R
+c09ec7f0	+10s	+10s
+dc81dea8	-0.1 s	-0.1 s
+c620b4f6	-10s	-10s
+3cd21a2f	0.1 s earlier	0.1 δευτ. νωρίτερα
+8765bfbd	0.1 s later	0,1 δευτ. αργότερα
+d2386f93	0.5 s earlier	0,5 δευτ. νωρίτερα
+e4172951	0.5 s later	0,5 δευτ. αργότερα
+3c24a12a	1 Keys: %s	1 Ήχος: %s
+6db5d69f	1 missed call	1 αναπάντητη κλήση
+4430d8c0	1 note	1 σημείωση
+e8e58c55	1 song	1 τραγούδι
+da481aa9	1-7 notes	1-7 νότες
+6f0e2fa5	1.44 MB, 2 × 80 tracks	1.44 MB, 2 × 80 ίχνη
+b0abdae9	116 Speaking clock	116 Μιλώντας ρολόι
+376a9db3	12 cm wide, 1.2 mm thick	12 εκ. πλάτος, 1,2 χιλ. πάχος
+202ca912	15m	15m
+322cc568	15s	15s
+32148185	16 notes wait to be saved	16 σημειώσεις περιμένουν να αποθηκευτούν
+60eb96e3	1m	1m
+f7bcf0bd	200 at most	200 το πολύ
+60f252a8	2m	2m
+41d176ef	3 MP3s, 128k	3 MP3, 128k
+90516be7	3 sec	3 δευτ
+8fd69a56	300 pages at most	300 σελίδες το πολύ
+50ae6a57	300 turns a minute	300 στροφές το λεπτό
+1a4fad81	30m	30m
+044f8adf	30s	30s
+0c49d6a6	4 matches  ·  No PC reference	4 αντιστοιχίες · Χωρίς αναφορά PC
+960d79c3	4.76 cm a second	4,76 εκατοστά το δευτερόλεπτο
+dad5c6f9	45 rpm jukebox	Τζούκερ 45 στροφών
+f15619a9	48 kHz   /   16 bit   /   gaps %u	48 kHz   /   16 bit   /   κενά %u
+62960e3f	48 kHz · 16 bit	48 kHz · 16 bit
+6f68aaf8	5 s to the turn	5 δευτερόλεπτα για τη στροφή
+577893d6	50 laps at most	50 γύροι το πολύ
+5431687b	60 min	60 λ.
+d39c4d62	60m	60m
+6339fda9	8-bit	8-bit
+0d735909	80 min	80 λεπτά
+98b9f7b8	90 min	90 λ.
+4763b0d0	90s PC audio	Ήχος PC δεκαετίας 90
+c40bf6cc	A	A
+1a2a0fc7	A / B Close	A / B Κλείσιμο
+fe8f1570	A Add   Y Folder   X Add all	A Προσθήκη   Y Φάκελος   X Προσθήκη όλων
+0bb3e798	A Again	A Ξανά
+c34e2aa8	A Apply	A Εφαρμογή
+c3cb1506	A Cancel	A Ακύρωση
+8f627074	A Change	A Αλλαγή
+c50fcad8	A Check again	A Ελέγξτε ξανά
+3f712a5a	A Connect	A  Σύνδεση
+60d489be	A Edit cycle	A Επεξεργασία κύκλου
+c4cbdf22	A Go	A Πήγαινε
+6c3752e4	A Join	A Σύνδεση
+ddd53426	A Light Left On	Ένα φως έμεινε αναμμένο
+d047017d	A Mute	A Σίγαση
+ce077871	A On/Off   X Preset   Y Mode   B Back	A Εντός/εκτός  X Προφίλ  Y Λειτουργία  B Πίσω
+034043e4	A Open	A Άνοιγμα
+9c362435	A Open    Y Find    X Menu	A Άνοιγμα    Y Εύρεση    X Μενού
+e324a22e	A Pause	A Παύση
+df92767f	A Pause   L/R Browse	A Παύση  L/R Περιήγηση
+be0d0da8	A Pause   X Label	A Παύση   X Ετικέτα
+784b1a3c	A Pause   Y Turn over   X Label	A Παύση  Y Άλλη όψη  X Ετικέτα
+167ac5ce	A Play	A Έναρξη
+884b9467	A Play    B Back	A Έναρξη    B Πίσω
+8c768063	A Play    B Edit search    X Menu	A Αναπαραγωγή  B Αλλαγή όρου  X Μενού
+9045a0cb	A Play    X Menu    Y Find	A Έναρξη    X Μενού    Y Εύρεση
+ad34b65f	A Play   L/R Browse	A Αναπαραγωγή  L/R Περιήγηση
+dd342ec8	A Play   X Label	A Έναρξη   X Ετικέτα
+1a1099dc	A Play   Y Turn over   X Label	A Αναπαραγωγή  Y Άλλη όψη  X Ετικέτα
+fbb7d940	A Play/Pause   X Restart   Y Mute	A Έναρξη/παύση   X Επανεκκίνηση   Y Σίγαση
+55cc7c40	A Preview	A Προβολή
+fc9fd0ce	A Retry	A Ξανά
+06fd7f74	A Retry   /   B Release	A Ξανά / B Εξαγωγή
+1c13c99a	A Scan    X Menu	A Σάρωση    X Μενού
+bf1f318f	A Scan    Y Find	A Σάρωση    Y Εύρεση
+4e0d0af8	A Select    B Back    X Reset	A Επιλογή    B Πίσω    X Μηδέν
+a0f16f0c	A Set	A Εφαρμογή
+71ee76a8	A Start	A Αρχή
+821f819f	A Take out   X New   Y Bin	A Αφαίρεση  X Νέο  Y Κάδος
+08d63f4d	A Toggle    X All on    B Back	A Εναλλαγή  X Όλα ενεργά  B Πίσω
+f4ca939e	A Unmute	A Επαναφορά ήχου
+37e6e63f	A X Y|flip, drive, shutter	A X Y|αναστροφή, μονάδα, κλείστρο
+8a8838eb	A X Y|lid, disc, spin	A X Y|καπάκι, δίσκος, περιστροφή
+623aa60b	A X Y|next, slap it, last one	A X Y|επόμενο, χτύπημα, τελευταίο
+cb02359d	A Y X|flip, pencil, play	A Y X|αναστροφή, μολύβι, ακρόαση
+86faa64b	A Y X|turn, lid, pins	A Y X|περιστροφή, καπάκι, πείροι
+68bd9a6a	A Y|wind it, turn it over	A Y|κούρδισμα, αναστροφή
+37a86947	A as a line begins	A στην αρχή κάθε στίχου
+7f36ba4e	A blank tape	A Άδεια κασέτα
+6b61b8de	A card with a cover	Μια κάρτα με ένα κάλυμμα
+0dfb9ee8	A console timer is in use	Το χρονόμετρο της κονσόλας είναι σε χρήση
+1b119c54	A data cable is required	Απαιτείται καλώδιο δεδομένων
+173a5559	A date first is fine: 12/24 dentist	Πρώτα η ημερομηνία: 12/24 οδοντίατρος
+7f806641	A date, or who it is for	Ημερομηνία ή παραλήπτης
+6ada6f8b	A few words	Λίγα λόγια
+8b824592	A folded note	Ένα διπλωμένο σημείωμα
+4b74094a	A little closer	Λίγο πιο κοντά
+6510fd93	A month ago	Ένα μήνα πριν
+d58ee45a	A note for the label	Μια σημείωση για την ετικέτα
+4536e680	A note from the PC	Μια σημείωση από τον υπολογιστή
+3a897b7f	A or tap again to open	A ή πατήστε ξανά για να ανοίξετε
+e1b10fc9	A or tap again to play	A ή νέο άγγιγμα για αναπαραγωγή
+d3dff7bd	A photo as the picture	Μια φωτογραφία όπως η εικόνα
+8335fe33	A photo for a stamp	Μια φωτογραφία για μια σφραγίδα
+cd07794f	A photo for the cover	Μια φωτογραφία για το εξώφυλλο
+aab579c7	A photo for the diary	Μια φωτογραφία για το ημερολόγιο
+a5285c90	A photo for the note	Μια φωτογραφία για τη σημείωση
+bad67f18	A photo to trace	Φωτογραφία για ξεπατίκωμα
+8ef9e198	A quiet moment, no music	Λίγη ησυχία χωρίς μουσική
+9518f1a4	A set. Tap again at the end.	Ορίστηκε το A. Άγγιξε ξανά στο τέλος.
+23016ee4	A single one	Μόνο ένα
+8768afd5	A slow card	Αργή κάρτα μνήμης
+f63f1b9d	A song counts after 30 seconds	Ένα τραγούδι μετρά μετά από 30 δευτερόλεπτα
+231c21cb	A sticker from the drawer	Ένα αυτοκόλλητο από το συρτάρι
+0c66e3e4	A sticker of yours	Δικό σου αυτοκόλλητο
+54bffb9e	A title for the tape	Τίτλος για την κασέτα
+cd9ae103	A · Y|fold · step back	A · Y|δίπλωμα · βήμα πίσω
+8dd5ba3d	A#	A#
+ae51dde3	A-B	A-B
+d93c4657	A-B loop	Βρόχος A-B
+b8c4ba7f	A-B loop active	Επανάληψη A-B ενεργή
+5c842f6b	ABC	ABC
+1fd50d13	AM	AM
+30a11f10	ARM9  ·  DSP unavailable	ARM9  ·  Χωρίς DSP
+9dc3aa14	Add	Προσθήκη
+f4a6ca83	Add a photo	Κόλλημα φωτό
+08d8b027	Add all	Προσθήκη όλων
+83a0f1a4	Add bookmark	Προσθήκη σελιδοδείκτη
+d400696d	Add empty	Προσθήκη κενού
+90314554	Add lyrics	Προσθήκη στίχων
+3e3e186a	Add songs	+ Τραγούδια
+cf1d1846	Add to queue	Προσθήκη στην ουρά
+d3a66531	Add to-do	Προσθήκη εργασίας
+0806000b	Added as next track	Προστέθηκε ως επόμενο κομμάτι
+36880693	Added to favorites	Προστέθηκε στα αγαπημένα
+421cf959	Added to queue	Προστέθηκε στην ουρά
+700560f3	Address	Διεύθυνση
+40aca9c5	Advanced 4-6   /   WPA2-AES	Για προχωρημένους 4-6   /   WPA2-AES
+5a87d709	After the PC connection	Μετά την αποσύνδεση από το PC
+58fb56ef	Again	Ξανά
+1eeb6f83	Again in %d min	Πάλι σε %d λεπτά
+0f36c784	Again in 5 minutes	Και πάλι σε 5 λεπτά
+c221c77a	Alarm	Συναγερμός
+6899b8ab	Alarm off	Συναγερμός Όχι
+21544887	Alarm on	Συναγερμός Ναι
+0ab69a0c	Album	Άλμπουμ
+b9acdd12	Album keeps relative track levels.	Το άλμπουμ διατηρεί διαφορές έντασης.
+5c7535ed	Albums	Άλμπουμ
+1a446a3b	Align time	Ευθυγράμμιση ώρας
+75afe364	All	Όλα
+87e2c40c	All 	Όλα
+3c74f9fe	All 27 are taken	Και τα 27 έχουν ληφθεί
+acf37fce	All 3 starts since power-on used	Όλες οι 3 αρχές από τη δύναμη-που χρησιμοποιείται
+fbdd468f	All black	Όλα τα μαύρα
+14b4e30d	All different	Όλα διαφορετικά
+2ae6a9c8	All of it inside the square	Όλα μέσα στην πλατεία
+e5cba2bc	All pages	Όλες οι σελίδες
+a1fbb27a	All songs	Τραγούδια
+b42531a1	All the snow lies	Όλο το χιόνι κρύβεται
+f79a3770	All tracks	Τραγούδια
+d42eb409	All white	Όλα τα λευκά
+0cef48e2	Allow writing	Να επιτρέπεται η γραφή
+cb3e18fc	Already on this tape	Ήδη σε αυτή την ταινία
+1f5359b4	Already saved	Έχει ήδη αποθηκευτεί
+593d926a	An end|take it over to the side	Ένα τέλος|Πήγαινε το στο πλάι
+a3677331	Analog	Με δείκτες
+c4563d7d	Animate the theme and tab changes.	Κίνηση θεμάτων και καρτελών.
+90ff850e	Animated memo	Κινούμενο υπόμνημα
+eac477f5	Animated memo by %s	Κινούμενο υπόμνημα από %s
+23783cc8	Another camera can read it now	Άλλη κάμερα μπορεί να το διαβάσει τώρα
+ad312070	Another photo	Μια άλλη φωτογραφία
+e1e7f292	Another port   /   a data cable	Ένα άλλο λιμάνι   /   καλώδιο δεδομένων
+f94ea0ff	Answer	Απάντηση
+13849eb0	Antenna	Κεραία
+387f4caf	Antenna in	Η κεραία μέσα
+52f79494	Antenna out	Η κεραία έξω
+913311a6	Arcade pixels	Εικονοκύτταρα στοών
+10324237	Arrows move in the text	Τα βέλη κινούνται στο κείμενο
+c5b66239	Arrows pick letters	Βέλη επιλέξτε γράμματα
+91fb442a	Art	Εξώφ.
+441552f7	Artists	Καλλιτέχνες
+bd9fd997	As new	Σαν καινούργιο
+366429ee	Assign actions for the player.	Ορισμός ενεργειών κουμπιών.
+38b1dca7	Audio IRQ	Ήχος IRQ
+540e58f7	Audio output is busy	Η έξοδος ήχου είναι απασχολημένη
+126befb6	Auto	Αυτ.
+4fac09ee	Auto adapts to the storage device.	Αυτόματη προσαρμογή στην κάρτα.
+fd833f2f	Auto number	Αριθμός αυτοκινήτου
+b416d431	Auto turn	Αυτόματη στροφή
+881a85ce	Auto · Tools	Αυτόμ. · Εργαλεία
+d09ed450	Automatic retry %u of 3	Αυτόματη επανάληψη %u από 3
+2f0a0eee	A|middle key: TENA	A|Μεσαίο κλειδί: ΤΕΝΑ
+c70bfb85	B	B
+bf4bc273	B  Edit search	B Αλλαγή αναζήτησης
+ba2686c2	B & W	Α/Μ
+c5370dd8	B Back	B Πίσω
+5c351e19	B Cancel	B Ακύρωση
+83675605	B Close	B Κλείσιμο
+342ebdf4	B Release	B Εξαγωγή
+96ba2b14	B Release. After Wi-Fi, relaunch	B Εξαγωγή. Μετά το Wi-Fi άνοιξε ξανά
+827f55e7	B Stop	B Στοπ
+a830bc9c	B stops	B Στοπ
+c2954bc2	Back	Πίσω
+89059523	Back 5 s  Y	Πίσω 5 δ.  Y
+d7296bcc	Back B	Πίσω B
+a5a016e4	Back in its place	Πίσω στη θέση του
+56aa12ea	Back into its case	Πίσω στη θήκη του
+58257381	Back to that song	Πίσω σε αυτό το τραγούδι
+66723fa7	Back to the theme's own	Επιστροφή στην αρχική σελίδα
+ceda04ab	Back to the theme's own.	Πίσω στο θέμα.
+8a389e17	Backdrop	Φόντο
+2958a1fd	Beat bubbles: off	Χτυπήστε τις φυσαλίδες: εκτός λειτουργίας
+b2dd54e1	Beat bubbles: on	Χτυπήστε τις φυσαλίδες: επάνω
+1292303b	Behind the player now	Τώρα πίσω από τη συσκευή ήχου
+e94dad58	Bell	Καμπάνα
+5f2154d0	Berry phone charm	Τηλέφωνο γούρι
+bfd16c5e	Bin	Κάδος
+c80a2a07	Bin it	Στον κάδο
+c150b74c	Birthday	Γενέθλια
+2b043744	Black	Μαύρο
+b3ca767e	Black dial	Μαύρο καντράν
+6960127e	Black paper	Το μαύρο χαρτί
+ca086d0c	Blackboard	Μαυροπίνακας
+223440e3	Block all keys while closed, even L/R.	Κλειδώστε όλα τα κουμπιά όταν κλείνουν.
+5a67f29b	Blow at the microphone	Φύσηξε στο μικρόφωνο
+01f9fab7	Blow|at the microphone	Φύσηξε|στο μικρόφωνο
+e9dd1fed	Blue	Μπλε
+2e9c2e27	Blue taskbar	Μπλε γραμμή εργασιών
+e5a0f27e	Bookmarks	Σελιδοδείκτες
+b3b50333	Bookmarks full	Οι σελιδοδείκτες γεμάτοι
+516318c2	Both	Και τα δύο
+6989c1df	Bottom drawer	Κατώτατο συρτάρι
+2df3bf8e	Bouncy ball	Αναπηδώντας μπάλα
+f884324a	Brightness	Φωτεινότητα
+ba924d32	Bring in	Φέρε μέσα
+cc1778d7	Bring some tofu.	Φέρε λίγο τόφου.
+0eac1f07	Browse	Αρχεία
+3cd8f897	Browse SD and cartridge folders.	Προβολή φακέλων SD και κασέτας.
+138f40b0	Browse files	Περιήγηση σε αρχεία
+8df5852f	Browser	Περιηγητής
+ccbef093	Brush	Βούρτσα
+c185d795	Buffer %u ms	Ενδιάμεση μνήμη %u μs
+70f76efd	Buffering	Προφόρτωση
+f2df36c3	Buffering the cart track	Αποθήκευση της διαδρομής του κάρρου
+2a368226	Button A|click; bolt: flash	Κουμπί A|Κάντε κλικ; μπουλόνι: φλας
+014251c6	Buttons	Χειρισμός
+00a1d60f	Buttons|press hard or long	Χειρισμός|πιέστε σκληρά ή μακριά
+d748cd1d	By hand	Με το χέρι
+c60bf9f2	C	C
+95da4403	C#	C#
+cc4aeb7f	CD and its case	CD και θήκη
+5bd65103	CRC error	Σφάλμα CRC
+3d1ddef4	Calc	Αριθμός
+57219b6d	Calculator	Αριθμομηχανή
+9e52653f	Calendar	Ημερολόγιο
+341dd0c9	Call	Κλήση
+9c1fc362	Call time	Χρόνος κλήσης
+83916517	Calling	Κλήση σε εξέλιξη
+e74c7b6e	Camera	Κάμερα
+dd982899	Can be written	Μπορεί να γραφτεί
+35afca3b	Cancel	Ακύρωση
+9b297f01	Cancel indexing	Ακύρωση ευρετηρίασης
+f8463bba	Canceled	Ακυρώθηκε
+a62b09bc	Cancelled	Ακυρώθηκε
+084b8088	Cannot add track.	Αδυναμία προσθήκης κομματιού.
+89f66ab7	Cannot change favorites.	Δεν είναι δυνατή η αλλαγή αγαπημένων.
+20d18665	Cannot change queue.	Αδυναμία αλλαγής ουράς.
+4f1dcf1b	Cannot decode video	Αδυναμία αποκωδικοποίησης βίντεο
+9a948872	Cannot divide by zero	Δεν μπορεί να διαιρεθεί με το μηδέν
+7357c32b	Cannot open document.	Αδυναμία ανοίγματος εγγράφου.
+3ffc40bc	Cannot open file	Αδυναμία ανοίγματος αρχείου
+89f37662	Cannot open folder	Αδυναμία ανοίγματος φακέλου
+c1a3fadb	Cannot open it now.	Δεν μπορώ να το ανοίξω τώρα.
+b6959e5f	Cannot open the folder	Δεν μπορώ να ανοίξω το φάκελο
+4f8c0793	Cannot open the picture	Δεν μπορώ να ανοίξω την εικόνα
+4f62e4e5	Cannot open this page	Δεν μπορώ να ανοίξω αυτή τη σελίδα
+9a756f84	Cannot open this picture	Δεν μπορώ να ανοίξω αυτή την εικόνα
+134b2aed	Cannot open video.	Αδυναμία ανοίγματος βίντεο.
+1547a93d	Cannot play it	Αδύνατη αναπαραγωγή
+493bbdd8	Cannot read language data	Δεν είναι δυνατή η ανάγνωση δεδομένων γλώσσας
+d76503a9	Cannot read page	Δεν μπορώ να διαβάσω τη σελίδα
+b61b32fe	Cannot read the cart track	Αδυναμία ανάγνωσης της διαδρομής καλαθιού
+27adaded	Cannot read the file	Αδυναμία ανάγνωσης του αρχείου
+18204927	Cannot read this song	Δε μπορώ να διαβάσω αυτό το τραγούδι
+802d2781	Cannot read. L/R to skip	Δεν είναι δυνατή η ανάγνωση. Αριστερά για παράλειψη
+93c7ee8c	Cannot save logs.	Αδυναμία αποθήκευσης αρχείων καταγραφής.
+36e24a62	Cannot save the read test.	Αδυναμία αποθήκευσης της δοκιμής ανάγνωσης.
+c0caa9cf	Cannot save.	Δεν μπορεί να αποθηκευτεί.
+3f0a0a43	Cannot start scan.	Δεν είναι δυνατή η έναρξη σάρωσης.
+c188d754	Cannot update card seed	Δεν μπορώ να ενημερώσω τον σπόρο καρτών
+27271669	Cannot use this picture.	Δεν μπορώ να χρησιμοποιήσω αυτή την εικόνα.
+31b11269	Capsule machine	Μηχανή της κάψας
+0cfd64eb	Capsule|twist the lid open	Κάψουλα|στρέψτε το καπάκι ανοιχτό
+0855387f	Card	Κάρτα
+25dc0097	Card pairing missing	Λείπει ζεύξη καρτών
+1f83c6b8	Card speed	Ταχύτητα
+61f05ef3	Card verification failed	Η επαλήθευση κάρτας απέτυχε
+2a273ae4	Cards	Κάρτες
+c15ce909	Cart files rest until released	Αρχεία κασέτας διαθέσιμα μετά την εξαγωγή
+95211e41	Cart files rest until then	Τα αρχεία καλαθιού ξεκουράζονται μέχρι τότε
+d3691e35	Cart track too large	Διαδρομή καροτσακιών πάρα πολύ μεγάλη
+508dd413	Cart track: buffered, repeats	Διαδρομή κάρρων: αποθηκευμένος, επαναλήψεις
+07efa996	Cartridge	Φυσίγγιο
+1366c7a6	Cartridge + SD	Κασέτα + SD
+78ed7582	Cartridge removed or off	Η κασέτα αφαιρείται ή απενεργοποιείται
+4a1711ef	Case open	Ανοικτή περίπτωση
+2b037e49	Case shut	Η υπόθεση έκλεισε
+713fd3d9	Cassette	Κασέτα
+68fef3a7	Cat	Γάτα
+91107bc0	Ch.	Τζ.
+e5e38b98	Chalk	Κιμωλία
+5269149a	Change both backlights together.	Αλλάξτε και τα δύο φώτα μαζί.
+74be9304	Change menus and hints.	Γλώσσα μενού.
+37085ca4	Changes after the PC connection	Αλλαγές μετά την αποσύνδεση από το PC
+c408ac68	Charge the flash	Φόρτιση του φλας
+95ef539c	Charges apply.	Ισχύουν χρεώσεις.
+e4c7a67e	Charm: heart	Γούρι: καρδιά από ασημί
+a786e5a0	Charm: none	Γοητεία: καμία
+87fa9242	Charm: star	Γούρι: το αστέρι
+592c8de7	Check	Έλεγχος
+bc229c8f	Check PC listener and firewall	Έλεγξε υπηρεσία ακρόασης και τείχος προστασίας στο PC
+9722e9b2	Check box	Πλαίσιο ελέγχου
+569c4fa2	Check comic or use DSPG.	Ελέγξτε κόμικ ή χρησιμοποιήστε DSPG.
+5b8d6a5a	Check encoding or memory.	Έλεγχος κωδικοποίησης ή μνήμης.
+62fd4ff2	Check file name	Όνομα αρχείου ελέγχου
+ecee49c6	Check format or encoding.	Έλεγχος μορφής ή κωδικοποίησης.
+665857df	Check picture or use DSPG.	Έλεγξε την εικόνα ή βάλε DSPG.
+8b2a337d	Check the card on a PC	Ελέγξτε την κάρτα σε έναν υπολογιστή
+89c12f8d	Check the card on the PC	Ελέγξτε την κάρτα στον υπολογιστή
+89a4c0c2	Check the list and the file.	Ελέγξτε τη λίστα και το αρχείο.
+c3da306d	Check the saved file on PC	Ελέγξτε το αποθηκευμένο αρχείο στον υπολογιστή
+d320c97c	Check the theme files.	Ελέγξτε τα αρχεία θέματος.
+39ebf0ce	Check wireless settings	Έλεγχος ασύρματων ρυθμίσεων
+74d5a515	Checking PC certificate	Έλεγχος πιστοποιητικού υπολογιστή
+aadcb615	Checking card	Κάρτα ελέγχου
+57605fef	Checking for changes	Έλεγχος για αλλαγές
+9208cb98	Cherry	Κεράσι
+1ea6d796	Children's Day	Ημέρα του Παιδιού
+73c66160	Choose	Επιλογή
+4fe7ebbc	Choose Steady if the sound breaks up	Αν κόβεται ο ήχος, επίλεξε Σταθερή
+7dbf917d	Choose a picture	Επιλέξτε μια εικόνα
+eeb9f946	Choose a picture of a code	Επιλέξτε μια εικόνα ενός κώδικα
+14975c1e	Choose a saved network	Επιλογή αποθηκευμένου δικτύου
+a7ad74c8	Choose a track in Files	Επιλέξτε κομμάτι στα Αρχεία
+31a4ecb1	Choose a track to build a queue.	Επιλέξτε ένα κομμάτι για τη δημιουργία μιας ουράς.
+cc7b83b7	Choose a tune	Επιλέξτε μια μελωδία
+cbd80f78	Choose drive	Επιλέξτε αποθήκευση
+97bf807a	Choose drive  ▶	Επιλέξτε αποθήκευση  ▶
+f1c20b64	Choose one	Διαλέξτε ένα
+91d34b64	Choose several	Επιλέξτε αρκετά
+b3cbc028	Choose switches	Επιλέξτε τους διακόπτες
+e73ca569	Choose which views to cycle with Y.	Επιλογή προβολών για Υ.
+bd3243be	Choose with left and right	Επιλέξτε με αριστερά και δεξιά
+a9bd7d9b	Christmas	Χριστούγεννα
+812746a9	Circle	Κύκλος
+04a57fc2	Clear	Άδειασμα
+1dde574e	Clear A-B	Διαγραφή A-B
+797a9445	Clear all	Καταργήστε όλα
+58d69dc7	Clear all times	Απαλοιφή όλων των χρόνων
+2c968dae	Clear done	Σβήσιμο έτοιμων
+d7b9c72b	Clear it	Καθαρίστε το
+04b4828b	Clear layer	Σαφές στρώμα
+3b6534c6	Clear the decorations	Καθαρίστε τις διακοσμήσεις
+68e77ddd	Clear the times of all lines?	Καθαρίστε τις ώρες όλων των γραμμών;
+e96a56ab	Clear this time	Καθαρίστε αυτή τη φορά
+6a22af72	Clear writing	Σαφές γράψιμο
+49428aa4	Click wheel	Κάντε κλικ στο τροχό
+bbf85ae1	Click, %d teeth to go	Κλικ, %d δόντια για να πάει
+cd86acc3	Close	Κλείσιμο
+40414025	Close the document or video	Κλείσιμο του εγγράφου ή βίντεο
+39e5bd34	Close without saving?	Κλείσιμο χωρίς αποθήκευση;
+79d12c97	Clouds	Σύννεφα
+2ecca61d	Colour	Χρώμα
+c2061642	Colours: rainbow	Χρώματα: ουράνιο τόξο
+a1b7945d	Colours: the song's cover	Το εξώφυλλο του τραγουδιού
+39bb4191	Comb|run along the teeth	Χτένα|τρέχει κατά μήκος των δοντιών
+7fc0ad62	Comic	Κόμικ
+c1bf0f5c	Company	Εταιρεία
+c45a945b	Compare one file, or time the card.	Ελέγξτε ένα αρχείο ή την κάρτα.
+628ea1a2	Complete	Πλήρης
+3d2c12b6	Connected to PC	Συνδεμένος με τον υπολογιστή
+209b9da7	Connected to the PC	Συνδεμένος με τον υπολογιστή
+544be6d5	Connecting to PC	Σύνδεση με υπολογιστή
+050913a9	Connection ended	Η σύνδεση έληξε
+f728d840	Constitution Day	Ημέρα του Συντάγματος
+73ac94c3	Contact	Επαφή
+871f67c3	Contents	Περιεχόμενα
+ab43d664	Continue	Συνέχεια
+bf6b71aa	Controls PC playback and volume	Έλεγχος αναπαραγωγής και έντασης ήχου υπολογιστή
+76cb1274	Controls the PC. Songs need the PC app	Ελέγχει τον υπολογιστή. Τα τραγούδια χρειάζονται την εφαρμογή υπολογιστή
+5381c91e	Convert on PC	Μετατροπή σε υπολογιστή
+4b73ecd1	Convert to DSPG on PC.	Μετατροπή σε DSPG στο PC.
+dce5543e	Convert to MD on PC.	Μετατροπή σε ΜΔ στον υπολογιστή.
+d98b7ab9	Convert video on PC.	Μετατροπή βίντεο σε υπολογιστή.
+8dc21305	Copied	Αντιγράφηκε
+2c423e76	Copied: %d	Αντιγραφή: %d
+658f3664	Copy	Αντιγραφή
+69b2a2a1	Copy and send	Αντιγραφή και αποστολή
+455e16e6	Copy, send	Αντιγραφή, αποστολή
+14803181	Could not add it	Δεν μπόρεσε να προστεθεί
+a6fb25ba	Could not change it	Δεν μπορούσα να το αλλάξω
+f2dd3eab	Could not join access point	Αδυναμία σύνδεσης με σημείο πρόσβασης
+a766429d	Could not move it.	Δεν μπορούσε να το μετακινήσει.
+e1e12e03	Could not play	Αποτυχία αναπαραγωγής
+a776887d	Could not read the draft	Δεν ήταν δυνατή η ανάγνωση του σχεδίου
+e9946cad	Could not read this tape	Δεν μπόρεσε να διαβάσει αυτήν την ταινία
+05631be8	Could not save	Δεν μπόρεσε να αποθηκευτεί
+62015a5c	Could not save the screens.	Δεν μπόρεσε να αποθηκεύσει τις οθόνες.
+f5ec06cb	Counting: off	Μετρώντας: μακριά
+ca6a1527	Counting: on	Μετρώντας: επάνω
+63047220	Cover	Εξώφυλλο
+00e5ede5	Cover art	Τέχνη εξωφύλλου
+1a5d5c4a	Cover: %s	Εξώφυλλο: %s
+32fff8a9	Covers	Εξώφυλλο
+7335a69f	Crank|the tune follows the hand	Στρόφαλος|Η μελωδία ακολουθεί το χέρι
+b2414c57	Crayon	Κραγιόν
+cd381515	Creaking, it gives way	Τρίζει, δίνει τη θέση του
+824699f5	Cream	Κρεμ
+09843980	Created by	Δημιουργία
+0ddb8d68	Credits Room	Αίθουσα συντελεστών
+44a43a82	Cross · X|choose, press a key	Σταυρός · X|επιλέξτε, πατήστε ένα πλήκτρο
+bd25c6af	Current theme    %s	Θέμα    %s
+9525b78e	Custom	Δικό μου
+58e25863	Cut	Κόψτε
+bb1e285a	Cut from a photo	Αποκοπή από μια φωτογραφία
+cd8fa493	Cut out	Κόψτε το
+7530c0ce	Cycle through the enabled views.	Εναλλαγή στις ενεργοποιημένες προβολές.
+c10bf213	D	D
+15ce4190	D#	D#
+cdbb8dbb	D-pad Move    A Apply    B Cancel	D-pad Κίνηση    A Εφαρμογή    B Ακύρωση
+ab94f52c	D-pad selects and adjusts. B returns.	Τα βέλη ρυθμίζουν.
+73dce01b	DSpico not responding	Δεν ανταποκρίνεται
+bc817fd9	Daisy	Νταίζη
+45570065	Dark	Σκούρο
+3f5279c5	Data	Δεδομένα
+3b527379	Date	Ημ/νία
+ddd92645	Date and song	Ημέρα και τραγούδι
+4ac0fa9d	Date or name	Ημερομηνία ή όνομα
+34046a44	Date, song, photo	Ημερομηνία, τραγούδι, φωτογραφία
+a5cb7279	Date:	Ημ/νία:
+5d72fcaa	Days	Ημέρες
+a31b2d6f	Decode	Αποκωδικοποίηση
+18ce2786	Decorate	Στόλισμα
+19dc307e	Default	Προεπιλογή
+345e8eea	Del	Σβήσε
+20cc7478	Delay	Καθυστέρηση
+5797ea6a	Delete	Σβήσιμο
+6f42fcbe	Delete for good	Οριστική διαγραφή
+8adfbb71	Delete this file?	Διαγράψτε αυτό το αρχείο;
+f225740a	Deleted	Διαγραφή
+3b860451	Deleted: %d	Διαγραφή: %d
+f1e2a3d8	Desk	Γραφείο
+0ec24245	Details	Λεπτομέρεια
+bdcbb413	Device	Συσκευή
+e9a81397	Diagnostics	Διαγνωστικά
+d805512c	Diary	Ημερολόγιο
+bedd669b	Digital	Ρολόι
+eb653212	Dinner is ready.	Το δείπνο είναι έτοιμο.
+1e706c21	Discard	Απόρριψη
+004b6533	Discard the unsaved tune?	Να απορριφθεί η μη αποθηκευμένη μελωδία;
+a270314d	Disconnecting	Αποσύνδεση
+c13adc05	Disc|turn to wind, its hub frees it	Δίσκος|γυρίζει στον άνεμο, η κεντρική του ράβδος τον ελευθερώνει
+5a05d9b5	Display	Οθόνη
+f843faf4	Document	Έγγραφο
+8dd31791	Done	Τέλος
+4c1d19bd	Dots 25%	Κουκκίδες 25%
+8d35b8a1	Dots 50%	Κουκκίδες 50%
+8e464c28	Double	Διπλό
+ffcdf535	Double it	Το διπλασιάζω
+affac210	Double or clear	Διπλός ή σαφής
+a4995035	Down	Κάτω
+2a2f4868	Drag it out	Τραβήξτε το έξω
+0f6d1e33	Draw	Σχέδιο
+3d466534	Draw a line around it	Σχεδιάστε μια γραμμή γύρω του
+95910799	Draw on lower	Σχεδιάστε στο κατώτερο
+09238020	Draw on upper	Σχεδιάστε στο ανώτερο
+02e1ec30	Drawer	Συρτάρι
+4949cab8	Drawer X	Συρτάρι X
+4c6e809b	Drawer tools	Εργαλεία συρταριών
+75394665	Drawing	Σχέδιο
+4a047209	Drawing on the lower layer	Σχεδίαση στο κάτω στρώμα
+205b2b64	Drawing on the upper layer	Σχεδίαση στο ανώτερο στρώμα
+5ba0f0e1	Drawn without a song	Σχεδιασμένη χωρίς τραγούδι
+108524ac	Drop	Πτώση
+efbba12f	Drop the word times	Ρίξτε τις ώρες λέξης
+c00bf080	E	E
+8fde6be2	E-book	Ψηφιακό βιβλίο
+42c8eff6	END, END!	Τέλος, τέλος!
+23cc1903	EQ	EQ
+6046417e	EQ off	EQ Όχι
+fab72bc4	EQ on	EQ Ναι
+c50cd8bb	Earlier	Νωρίτερα
+c2c76cb1	Edit	Αλλαγή
+24aa6281	Edit X	Αλλαγή X
+3198e66a	Edit buttons  ▶	Ρυθμίσεις κουμπιών  ▶
+bef0d662	Edit queue	Επεξεργασία ουράς
+6325e5e4	Edit text	Επεξεργασία κειμένου
+6e0b855b	Edit this line	Επεξεργασία αυτής της γραμμής
+739e2c14	Eight at most	Οκτώ το πολύ
+339b905f	Eject it	Εξαγωγή
+a0f62cba	Electric blue	Το ηλεκτρικό μπλε
+43352167	Email	Ηλ. ταχυδρομείο
+773827e0	Emergency numbers	Αριθμοί έκτακτης ανάγκης
+d1571f8e	Empty	Άδειο
+5fa5633c	Empty for a pause	Άδειο για μια παύση
+cf93764a	End	Τέλος
+d0bdad94	End B	Τέλος B
+75fa6c9c	End the PC connection first	Διακόψτε πρώτα τη σύνδεση με το PC
+20078669	End the preview	Τέλος της προεπισκόπησης
+7ffe8cb9	Ends with the PC connection.	Λήγει με την αποσύνδεση από το PC.
+aff863ad	Enter	Εισαγωγή
+524abbbe	Enter PC address	Εισαγωγή διεύθυνσης PC
+c9c960fe	Enter a local PC address	Πληκτρολογήστε μια τοπική διεύθυνση υπολογιστή
+111014e2	Enterprise	Εταιρεία
+0e3c6075	Erase	Διαγραφή
+700b2b05	Eraser	Γόμα
+d02b533f	Event	Συμβάν
+4050f67c	Every year: off	Κάθε χρόνο: εκτός
+5a0e3a0a	Every year: on	Κάθε χρόνο
+c30bf539	F	F
+25d2d7ee	F#	F#
+1550acf5	Faded	Ξεθωριασμένο
+853ab7cf	Fast	Γρήγορα
+616156cf	Fast enough for 24-bit music and video	Αρκετά γρήγορη για μουσική και βίντεο 24-Μοντέλο
+96ba2041	Fast enough for music	Αρκετά γρήγορο για μουσική
+46c8243a	Fastest way out	Γρηγορότερος τρόπος έξω
+7c6c19ed	Favorite	Αγαπημένο
+6fcec5a4	Favorite +/-	Αγαπημένο +/-
+7c2c53ba	Favorites	Αγαπημένα
+2b183663	File	Αρχείο
+e71d1b30	Files	Αρχεία
+49c8b101	Files & remote control	Αρχεία & τηλεχειρισμός
+4d3364d7	Files menu	Το μενού Αρχεία
+32184168	Fill	Ζουμ
+c9f59afd	Fill the picture	Γέμισε την εικόνα
+331842fb	Film	Φιλμ
+7e48eaca	Film camera	Κάμερα ταινιών
+3e1cd17a	Find	Εύρεση
+8bcff7e6	Find "%s"	Βρείτε το "%s
+7d4b34d5	Find Y	Εύρεση Y
+ce184d4b	Find in the drawer	Βρείτε στο συρτάρι
+bdc60a15	Find music	Βρείτε μουσική
+e08dc2c1	Finder Y|to the eye	Εύρεση Y|στο μάτι
+48eef07a	Finding music  ·  B Cancel	Εύρεση μουσικής  ·  B Ακύρωση
+3834d1a2	Finding saved WPA2 networks	Αναζήτηση γνωστών δικτύων WPA2
+cf42acd0	Finding the position	Βρίσκοντας τη θέση
+560c1b62	Finding your PC	Αναζήτηση PC
+396b29de	Fine for MP3, FLAC may skip	MP3 ΟΚ, FLAC με πιθανές διακοπές
+e4b958bc	Finger	Δάχτυλο
+b96d582c	Finger gives you larger targets.	Δάχτυλο σας δίνει μεγαλύτερους στόχους.
+89f72088	Finish scanning or indexing first	Ολοκλήρωση σάρωσης ή ευρετηρίασης πρώτα
+bf9d5f84	Finish this one first	Τελειώστε αυτό πρώτα
+6024cb99	First line	Πρώτη γραμμή
+3af62ed8	Five gonggi stones	Πέντε πέτρες γκόνγκι
+c9e9d98a	Flash is charging	Το φλας φορτίζεται
+ac2a8ce2	Flash is off	Το φλας είναι σβηστό
+491ecbc8	Flash off	Φλας ανενεργό
+672afcf2	Flash ready	Φλας έτοιμο
+3b036886	Flip	Καθρέφτης
+5eccac5e	Flip and clear	Γυρίστε και καθαρίστε
+31e1db2b	Flipbook	Κίνηση
+bda48aa7	Floor: %s	Όροφος: %s
+fcb67a38	Floppy disk	Δισκέτα
+e5b18593	Fold it	Διπλώστε το
+06357afd	Folder	Φάκελος
+66edb98e	Folder cover	Κάλυμμα φακέλου
+5a0120ba	Folder cover, photo	Κάλυμμα φακέλου, φωτογραφία
+542fed8a	Folders	Φάκελοι
+44b9baa2	Folding phone	Πτυσσόμενο τηλέφωνο
+68a32cf9	Fonts	Γραμματοσειρές
+11cb80d5	Foot X|its other tune	Πόδι X|Η άλλη του μελωδία
+19cd1dd3	Forbid writing	Απαγόρευση γραφής
+4ae4fc76	Force play	Αναπαραγωγή ούτως ή άλλως
+3c380724	Force play   ◀▶ Seek   B Files	Αναγκ. αναπαραγωγή  ◀▶ Μετάβαση  B Αρχεία
+fb85ccdf	Force play · No audio   B Files	Αναγκ. αναπαραγωγή · Χωρίς ήχο  B Αρχεία
+d3ab9c75	Found %u songs	Βρέθηκαν %u τραγούδια
+7a04cf88	Found it	Το βρήκα
+c0edf046	Foundation Day	Ημέρα ίδρυσης
+af9641c5	Four	Τέσσερις
+da421e80	Four of them	Τέσσερα
+5e7ac146	Frame	Πλαίσιο
+1a5607a7	Frame %d / %d	Πλαίσιο %d / %d
+2663fbe8	Fri	Παρ
+bc09cf52	Friday	Παρασκευή
+18743595	From	Από
+cbce790f	From a note or file	Από μια σημείωση ή αρχείο
+832351f8	From before	Από το πριν
+1219df05	From start	Από την αρχή
+2a76488b	From the PC	Από τον υπολογιστή
+4da48f76	From the PC · %u:%02u	Από τον υπολογιστή · %u:%02u
+c236898c	From the PC · %u:%02u:%02u	Από τον υπολογιστή · %u:%02u:%02u
+37e190ac	From the card	Από την κάρτα
+2e77457f	From the drawer	Από το συρτάρι
+deec840e	From the start	Από την αρχή
+330ab658	From today	Από σήμερα
+7fa5ff5c	Full	Πλήρης
+c20bf3a6	G	G
+fdd05a5f	G#	G#
+b8966714	Gaps	Διακοπές
+7038ca8a	Gaps %u	Διακοπές %u
+be974b8f	Gel	Έλα
+65d70ee9	Genres	Είδη
+db8da720	Get it	Πάρε το
+b9bb1c87	Getting an IP address	Λήψη μιας διεύθυνσης ΙΡ
+a8a69bd1	Glass keys	Κλειδιά από γυαλί
+2e7e4f44	Glass marble	Γυάλινο μάρμαρο
+080eb1f6	Glitter	Γκλίτερ
+b68d20dc	Go on	Συνέχισε
+d9b9e9e0	Go on %u:%02u	Πήγαινε %u:%02u
+ca7f9c70	Go on without	Συνέχισε χωρίς
+b74eb9b0	Go to	Μετάβαση σε
+52243e14	Go to folder	Άνοιγμα φακέλου
+787b9108	Goes into the drawer after the connection	Πηγαίνει στο συρτάρι μετά τη σύνδεση
+68011d3c	Going in	Μπαίνουμε μέσα
+9f8ef6ce	Gone	Έφυγε
+5dc8029f	Green LCD MiniDisc	Πράσινος μίνι δίσκος
+2fb366b1	Grid	Πλέγμα
+e905aea0	Grid off	Πλέγμα ανενεργό
+2a53471e	Grid on	Πλέγμα ενεργό
+3a61baf5	Grooves 1.6 µm apart	Αυλάκια 1,6 μm μεταξύ τους
+44e67b40	Hand	Στο χέρι
+3d9fcefb	Handle|one full turn	Λαβή|μία πλήρης στροφή
+29b02b2e	Hang up	Κλείσε
+c25f7e72	Hangul Day	Ημέρα των Χανγκούλ
+ed662bc1	Hangul document	Έγγραφο Χανγκουλ
+bcaf64ca	Having a closer look	Έχοντας μια πιο στενή ματιά
+7e77b654	Headroom	Περιθώριο
+b6e00083	Heart	Καρδιά
+d2a179d0	Hearts	Κούπα
+b421d99c	Hello?	Γεια σας.
+9b181d80	Here and there	Εδώ κι εκεί
+9e13a743	Hidden network	Το κρυφό δίκτυο
+52b09edc	Hide lower	Απόκρυψη κάτω
+cd577cde	Hide password	Απόκρυψη κωδικού πρόσβασης
+8aa77c8c	Hide the tips	Κρύψτε τις συμβουλές
+ba68f196	Hide tools	Απόκρυψη εργαλείων
+969de901	Hide upper	Απόκρυψη άνω μέρους
+361987ac	High quality	Υψηλή ποιότητα υλικών
+e9d11bd6	Hold # to unlock	Κρατήστε # για να ξεκλειδώσετε
+1ec1d682	Hold A and move to draw	Κρατήστε και μετακινήστε για να σχεδιάσετε
+36b6d860	Hold B|put it down	Αναμονή B|Βάλε το κάτω
+5fef8fce	Hold L and use the D-pad to select	Κράτα πατημένο το L και διάλεξε με το D-pad
+52f50eae	Home	Σπίτι
+52b276f8	Hope you’ll keep listening :)	Συνεχίστε να ακούτε :)
+6331a486	How to touch it	Πώς να το αγγίξεις
+6cbb2391	Hub|turn it round and round	Κόμβος|Το γυρίζω γύρω γύρω
+45aa17b3	Idle	Παύση
+0d91e86c	Idle plays only when music is stopped.	Αδράνεια: μόνο όταν σταματά η μουσική.
+b4c64ccc	In %d d %d h	Σε %d η %d ώρες
+14db0469	In %d day	Σε %d ημέρες
+eec774ee	In %d days	Σε %d ημέρες
+fb7c9e64	In %d h %d min	Σε %d ώρες %d λεπτά
+0243d6cb	In %d min	Σε %d λεπτά
+5c724dd9	In a folder, Y changes the view.	Σε ένα φάκελο, το Υ αλλάζει την προβολή.
+96edd2b9	In a row	Στη σειρά
+a9453962	In the drawer	Στο συρτάρι
+4773e11d	In use	Σε χρήση
+b8adfdd9	Included	Περιλαμβάνεται
+6927a8fb	Incoming call	Εισερχόμενη κλήση
+117eb265	Independence Day	Ημέρα της Ανεξαρτησίας
+4c1a45b1	Index failed. Standard seek active.	Αποτυχία ευρετηρίου. Τυπική αναζήτηση ενεργή.
+70919b34	Index for seek	Ευρετήριο μετάβασης
+ad43cc0a	Indexed	Δείκτης
+826c9daf	Indexing unavailable now.	Η ευρετηρίαση δεν είναι διαθέσιμη τώρα.
+8fe1e625	Info	Πληρ.
+7e9b6ec7	Inner	Μέσα
+20e6562e	Inner camera	Εσωτερική κάμερα
+9f93e11b	Input	Πλήκτρα
+0f317948	Insert	Εισαγωγή
+008cd99d	Internal SD music still plays	Η μουσική της εσωτερικής SD συνεχίζεται
+a7a882da	Internal SD queue as it plays	Τρέχουσα ουρά SD της κονσόλας
+6a49e701	Into the bin	Μέσα στον κάδο
+33891347	Into the drawer: %s	Στο συρτάρι: %s
+1fcc7240	Into the drive	Μέσα στην κίνηση
+76940c4b	Invalid page file.	Μη έγκυρο αρχείο σελίδας.
+5edc2051	It has only one side	Έχει μόνο μια πλευρά
+1be8ee3a	It is behind the player now.	Είναι πλέον πίσω από τη συσκευή ήχου.
+6a03a543	It is with the drawer's photos	Είναι με τις φωτογραφίες του συρταριού
+62d9a629	It lies behind the flap	Βρίσκεται πίσω από το πτερύγιο
+aeed118b	It opens after the PC connection	Ανοίγει μετά την αποσύνδεση από το PC
+7608e982	It takes two pages	Παίρνει δύο σελίδες
+e5ab410e	It will ring	Θα χτυπήσει
+a61732cf	It will vibrate	Θα δονηθεί
+ebe7a280	Its file is damaged	Το αρχείο του έχει καταστραφεί
+19469782	Its file is from another version	Το αρχείο είναι από άλλη έκδοση
+64174a4b	Its file is missing	Το αρχείο λείπει
+c0cfb680	Its name	Το όνομά του
+7784edd0	Its note is gone	Η σημείωσή του έχει φύγει
+4e097412	Its song	Το τραγούδι του
+f2758f8e	Jewel ring	Δαχτυλίδι με κόσμημα
+ecfa8256	Jingle Bells (1857)	Η Ωραία Ελένη (1857)
+42d9307c	Job	Εργασία
+fdfbb6f0	Join the same private LAN	Συμμετοχή στο ίδιο ιδιωτικό δίκτυο
+6220908d	Joining access point	Σύνδεση σημείου πρόσβασης
+48a275db	Just close	Απλά κλείσε
+21eea81f	KO	KO
+50e33dfd	Karaoke	Καραόκε
+555cbe68	Keep	Διατήρηση
+bbd9bc34	Keep at least one view on.	Κρατήστε τουλάχιστον μία προβολή ενεργοποιημένη.
+475a0f06	Keep drawing	Συνέχισε να σχεδιάζεις
+a987c2f5	Keep it	Αποθήκευσέ το
+35b90956	Keep it on, with the volume up	Κρατήστε το ανοιχτό, με την ένταση του ήχου ψηλά
+feec69b5	Keep listening	Συνέχισε να ακούς
+870ddd43	Keep the cable in until done	Μην αποσυνδέσεις το καλώδιο πριν το τέλος
+97dd60d8	Keep the original too	Κρατήστε και το πρωτότυπο
+e8c7a850	Keep writing	Συνέχισε να γράφεις
+4352a42f	Kept for the next time	Κρατήθηκε για την επόμενη φορά
+595bc56c	Kept in the drawer	Κρατημένη στο συρτάρι
+2799d369	Kept in the stamp box	Διατηρείται στο κουτί γραμματοσήμων
+074f1a9e	Key ring	Μπρελόκ με κλειδί
+5572c854	Key tone	Ήχος
+72401941	Keys locked	Κλειδωμένο
+4e2f7aae	Keys unlocked	Ξεκλείδωτο
+e5c17bd7	Keys: %s	Ήχος: %s
+57448d2a	Keys: full	Πληκτρολόγιο (45)
+8cc8496d	Keys: phone	Πληκτρολόγιο (12)
+70ac6a58	Keys: phone pad	Πληκτρολόγιο (12)
+009cf274	Keys|a sound at every depth	Κλειδιά|Ένας ήχος σε κάθε βάθος
+03df49d2	Keys|tap or hold	Κλειδιά|πατήστε ή κρατήστε
+17db4a79	Kraft	Κραφτ
+f2769c25	L + and R + mean hold for 0.5 sec.	L + και R +: κράτημα για 0.5 δευτ.
+7121a0e8	L -0.5 s	L -0.5 s
+87359dfc	L Prev	L Προηγ.
+711141db	L/R Browse   Drag after zoom	L/R Αρχεία   Σύρετε μετά το ζουμ
+a33d17cd	L/R Pages   Drag after zoom	L/R Σελίδες   Σύρετε μετά το ζουμ
+16160e5b	L/R Previous / Next	L/R Προηγούμενο / Επόμενο
+61b50c85	L/R skip   /   START play or pause	L/R Παράλειψη / START Αναπαραγωγή ή παύση
+9eccf29d	Label	Ετικέτα
+1abd4bdb	Label|tap it for a note	Ετικέτα|πατήστε το για μια σημείωση
+90950f6c	Labour Day	Ημέρα της Εργασίας
+54b01559	Laid beside the machine	Τοποθετημένος δίπλα στη μηχανή
+9a73db9b	Language	Γλώσσα
+b6eb148a	Lap	Φύλλο
+a55538df	Lap %d	Σελίδα %d
+3b16f474	Laps are written here	Οι γύροι γράφονται εδώ
+711e8fe4	Large videos may stutter	Τα μεγάλα βίντεο ενδέχεται να τραβούν
+64cb88d2	Larger	Μεγαλύτερο
+f557b1a6	Last 64 tracks played	Τα 64 τελευταία κομμάτια
+e4d1270b	Last: %s	Τελευταία σελίδα: %s
+f7f62b49	Later	Αργότερα
+655116eb	Lay down	Ξάπλωσε
+c4befc32	Layer %d/2	Στρώμα %d/2
+bc7fe97f	Layers	Στρώσεις
+bebd8872	Layers and photo	Στρώματα και φωτογραφία
+92af1ae5	Layers, photo	Στρώματα, φωτογραφία
+3fe1dab2	Least sound ready	Ελάχιστος διαθέσιμος ήχος
+a95b27a0	Leave a message	Αφήστε ένα μήνυμα
+2b5c2684	Leave empty for auto name	Αφήστε κενό για αυτόματο όνομα
+fb3e2fed	Leave it	Άφησέ το
+4034eed1	Leave one on to keep a single view.	Αφήστε ένα για να διατηρήσετε μια ενιαία προβολή.
+0dd32fba	Leave room for signal peaks.	Αφήστε χώρο για αιχμές σήματος.
+e7df26fc	Leave the first page while a song plays	Έξοδος από την πρώτη σελίδα κατά την αναπαραγωγή τραγουδιού
+a48c401c	Leave the music on for the card speed.	Δοκιμή ενώ παίζει μουσική.
+432d7c62	Leave them	Αφήστε τους
+49f46e5c	Leave without	Αφήστε χωρίς
+ad94ade2	Leave without saving	Αφήστε χωρίς αποταμίευση
+2ef713a1	Left hand	Το αριστερό χέρι
+9b6c3df9	Left/right · Up/down · L/R 10	Αριστερά / δεξιά · Πάνω / κάτω · L/R 10
+1b9d20f9	Length: %d steps	Μήκος: %d βήματα
+9015b095	Length: %d steps now	Μήκος: %d βήματα τώρα
+5ebb132f	Let it ring	Άσε το να χτυπάει
+d688bb3a	Liberation Day	Ημέρα της Απελευθέρωση
+a8532270	Library	Συλλογή
+a0398cd9	Library / Playlists / %s	Μουσική / Λίστες / %s
+ee6063e2	Library full at %u tracks.	Βιβλιοθήκη γεμάτη σε %u κομμάτια.
+e9ea49e9	Library is empty	Η βιβλιοθήκη είναι κενή
+8c1b5c97	Library menu	Μενού βιβλιοθήκης
+858e11cf	Library updated	Η βιβλιοθήκη ενημερώθηκε
+92d75426	Lid	Μέλος
+12b6047d	Lid lock	Κλείδωμα
+db178ffe	Lid|lift its right side	Μέλος|Σηκώστε τη δεξιά πλευρά του
+8ad2f8cf	Light	Φως
+0824ee02	Light off	Σβήσε το φως
+38ccafe8	Light on	Το φως επάνω
+f65d7c84	Lighter	Αναπτήρας
+9808f547	Line	Γραμμή
+7919e619	Lined	Επένδυση
+8d2937a1	List	Λίστα
+d551eade	List available storage devices.	Λίστα διαθέσιμων συσκευών αποθήκευσης.
+8cec5755	Loading lyrics	Φορτώνονται οι στίχοι
+71b42d62	Lock	Κλείδωμα
+406a5eb3	Locked	Κλειδωμένη
+70b9c49e	Locked  ·  Hold SELECT 1s to unlock	Κλειδωμένη  ·  Hold SELECT 1s to unlock
+4a2c7862	Locked  ·  Tap to wake	Κλειδωμένη  ·  Πατήστε για αφύπνιση
+7c6c5346	Long distance	Μεγάλη απόσταση
+7a2023a0	Look at it	Κοίτα το
+21ba5950	Look at the last one	Κοίτα το τελευταίο
+2f715c1a	Looking	Ψάχνω
+0415e00f	Looking %d	Ψάχνω για %d
+26e675b6	Looking for music: %u	Ψάχνει για μουσική: %u
+6095fd8b	Loop	Επαν.
+e5e71668	Loop all	Επανάληψη όλων
+d11dab67	Loop cleared	Η επανάληψη ακυρώθηκε
+e3570fdb	Loop one	Επανάληψη κομματιού
+a810fbcd	Low %u    Late IRQ %u    Clip %lu	Χαμηλό %u    Αργά IRQ %u    Κλιπ %lu
+69eb0584	Lower brightness saves power.	Οι χαμηλές οθόνες εξοικονομούν ενέργεια.
+daf1e183	Lower it	Χαμήλωσε το
+337da0e1	Lying-screen phone	Τηλέφωνο με ξαπλωμένη οθόνη
+9e1f0405	Lyrics	Στίχ.
+c80bfd18	M	M
+3d5db2ee	Make a ringtone	Δημιουργία ήχου κλήσης
+a310424e	Make it 60 min	Κάνε το 60 λεπτά
+2bc2c69d	Make it 90 min	Κάνε το 90 λεπτά
+7e81f3d6	Make it a CD	Κάνε το CD
+3f97a2c1	Make it a tape	Κάνε το κασέτα
+42bc8f1d	Making the GIF	Κάνοντας την εικόνα
+a5536eb7	Marker	Δείκτης
+c7d3cfc0	Match levels with ReplayGain tags.	Ρύθμιση έντασης με ετικέτες ReplayGain.
+7d13d32d	Matte hi-fi	Ματ υψηλής ακρίβειας
+a36ea663	Max ms	Μέγιστο
+06c84f63	Memo	Σημ.
+fc0a9a2b	Memo sent	Υπόμνημα που εστάλη
+22caef41	Memorial Day	Ημέρα μνήμης
+00c6075a	Menu	Μενού
+23bda662	Menu X	Μενού X
+3191a182	Merge both	Συγχώνευση των δύο
+7749d228	Merge the photo	Συγχώνευση της φωτογραφίας
+ae0ed984	Message	SMS
+e0a79fec	Mic unavailable. Try Record again.	Μικρόφωνο μη διαθέσιμο. Δοκίμασε ξανά εγγραφή.
+80d4cd68	Microphone off	Το μικρόφωνο απενεργοποιημένο
+43ff0330	Microphone: dull	Μικρόφωνο: χαμηλή ευαισθησία
+4e110740	Microphone: keen	Μικρόφωνο: υψηλή ευαισθησία
+ba6ea054	Microphone: normal	Μικρόφωνο: κανονική ευαισθησία
+2702a628	Microphone: off	Μικρόφωνο κλειστό
+9a1aa389	Min %u ms	Ελάχιστο %u μs
+f2281abf	Min --	Μου
+1d247ee2	Mirror	Καθρέφτης
+3c945c01	Mix	Μίξη
+7e8d07f3	Mix 	Τυχαία
+dcb3a0b0	Mix off	Τυχαία όχι
+bab1178e	Mix on	Τυχαία ναι
+ff5f8dbb	Mix songs	Ανακάτεμα τραγουδιών
+cb992a70	Mixing desk	Κονσόλα μίξης
+177ec731	Mixtape	Μίξερ
+3e93ace6	Mixtapes	Μίκυ Μάους
+3e0ba797	Mobile	Κινητό
+534e7732	Mode	Τρόπος
+4ea382e1	Mon	Δευ
+3a56e759	Monday	Δευτέρα
+d2cc604e	More (%d/%d)	Περισσότερα (%d/%d)
+cc37c914	More than 12 digits	Περισσότερα από 12 ψηφία
+aad07647	Motion	Κίνηση
+7f2c2a34	Move	Κίνηση
+1f9f281c	Move all lines	Μεταφορά όλων των γραμμών
+818d5d17	Move back	Μετακίνηση πίσω
+29b622dc	Move it with the D-pad, A puts it	Κίνηση με D-pad, A για επικόλληση
+d04f8085	Move on	Προχώρα
+8028df8e	Move to next	Μεταφορά στην επόμενη θέση
+35ca7347	Move to side A	Μετακίνηση στο πλάι A
+36ca74da	Move to side B	Μετακίνηση στο πλάι B
+4f1c4f4b	Move to the bin	Μεταφορά στον κάδο
+84c6720f	Move with the line	Μετακίνηση με τη γραμμή
+befeb2f6	Move ▶	Κίνηση ▶
+c9f6bd12	Moved to next	Μεταφέρθηκε στην επόμενη θέση
+3432ac13	Moved to side A	Μετακινήθηκε στο πλάι A
+3532ada6	Moved to side B	Μετακινήθηκε στο πλάι B
+6974a567	Moved to the bin	Μεταφέρθηκε στον κάδο
+c34f063e	Moved to the drawer's bin.	Μετακινήθηκε στον κάδο συρταριού.
+584a1d74	Music	Μουσική
+283dc6d5	Music box	Το μουσικό κουτί
+73ae9c88	Music keeps playing	Η μουσική συνεχίζει να παίζει
+c1e09952	Music keeps playing.	Η μουσική συνεχίζει να παίζει.
+50a4f8e7	Music library	Μουσική
+b5ceb0df	Music may skip on this card	Η μουσική μπορεί να παραλείψει αυτή την κάρτα
+61f4e894	Music output stays unchanged.	Η μουσική έξοδος παραμένει αμετάβλητη.
+bbbc5f3f	Music pauses while transferring	Η μουσική παύει κατά τη μεταφορά
+6cabc441	Music tiles	Πλακάκια μουσικής
+88fbd4bb	Music waits where it stopped	Η μουσική περιμένει εκεί που σταμάτησε
+3f609f74	Mute	Σίγαση
+7ddaae25	Mute / unmute	Σίγαση / επαναφορά ήχου
+0237c7c7	Mute A	Σίγαση A
+d51a6630	Muted	Σίγαση
+99e01bb0	My games	Τα παιχνίδια μου
+0fe07306	Name	Όνομα
+f69da080	Neon waveform	Κυματομορφή νέον
+8b242db1	New	Νέο
+b11d900a	New Year's Day	Ημέρα Πρωτοχρονιάς
+05930b95	New flipbook	Νέα κίνηση
+788c7123	New note	Νέα σημείωση
+ea6b15f8	New page	Νέα σελίδα
+414394dd	New photo	Νέα φωτογραφία
+5b36e65b	New picture	Νέα εικόνα
+ad92b88e	New recording	Νέα ηχογράφηση
+381953b3	New tape	Νέα κασέτα
+c9be52fd	New tune	Η νέα μελωδία
+70067b95	New without saving	Νέα χωρίς αποθήκευση
+3555f04a	Newer	Νεότερο
+dce2da08	Next	Επόμενο
+1b15eb62	Next line	Επόμενη γραμμή
+cab7c8b6	Next tune	Επόμενη μουσική
+e26b93fa	Next ▶	Επόμενο ▶
+8c9a1101	Night	Νύχτα
+99e85715	No IPv4 address	Καμία διεύθυνση ΙΡv4
+79afcd22	No answer.	Καμία απάντηση.
+5e5f47ad	No camera (%d-%X)	Χωρίς κάμερα (%d-%X)
+5b399bd7	No card to write to.	Δεν υπάρχει κάρτα για να γράψω.
+a03aa663	No code found	Δεν βρέθηκε κωδικός
+7abbaece	No data	Χωρίς δεδομένα
+7ebbb51a	No date	Χωρίς ημ/νία
+470ebe1b	No days yet	Δεν υπάρχουν μέρες ακόμα
+d05ccc39	No draft: too many are left	Χωρίς σχέδιο: πάρα πολλά έχουν μείνει
+50e12a53	No favorites	Χωρίς αγαπημένα
+23af0de6	No history	Κενό ιστορικό
+48e943fa	No items	Άδειο
+9304c2b6	No line has a time yet	Καμία γραμμή δεν έχει ώρα ακόμα
+fe6bb08c	No longer counting	Δεν μετράω πια
+769720d4	No loop	Χωρίς
+640e2b6a	No lyrics	Χωρίς στίχους
+59cac116	No lyrics for this song yet	Δεν υπάρχουν στίχοι για αυτό το τραγούδι ακόμα
+d29421ef	No matches	Κανένα εύρημα
+37c35c43	No memory for the microphone	Ανεπαρκής μνήμη για το μικρόφωνο
+7470051e	No memory for the toys now	Καμία μνήμη για τα παιχνίδια τώρα
+98a0ddce	No more USB starts	Εξαντλήθηκαν οι εκκινήσεις USB
+0ec22dff	No music found yet	Δεν υπάρχουν τραγούδια ακόμα
+833614c1	No music was on	Δεν υπήρχε μουσική
+19b5d4d8	No pictures in the drawer	Καμία εικόνα στο συρτάρι
+bb92509c	No pictures in this folder	Δεν υπάρχουν εικόνες σε αυτό το φάκελο
+00bbaf7e	No playable tracks.	Δεν υπάρχουν κομμάτια.
+efcd3281	No playlists	Χωρίς λίστες
+3aa2ecbc	No reply from the console	Καμία απάντηση από την κονσόλα
+6463e8a7	No result	Δεν βρέθηκε αποτέλεσμα
+ffa17353	No room for it	Δεν υπάρχει χώρος γι' αυτό
+f4013d7f	No room for more	Δεν υπάρχει χώρος για περισσότερα
+127ca672	No room on side A	Δεν υπάρχει δωμάτιο στο πλάι A
+117ca4df	No room on side B	Δεν υπάρχει δωμάτιο στο πλάι B
+8ae6a7bd	No saved WPA2 network in range	Καμία γνωστή WPA2 εντός εμβέλειας
+283f7124	No saved networks	Κανένα αποθηκευμένο δίκτυο
+1f1e815f	No song	Χωρίς τραγούδι
+37db005b	No song is playing	Δεν ακούγεται τραγούδι
+09e7c88b	No song with this one	Κανένα τραγούδι με αυτό
+c78ee97d	No song yet	Κανένα τραγούδι ακόμα
+885df4ba	No songs here	Κανένα τραγούδι εδώ
+69c5bd9e	No songs yet	Δεν υπάρχουν τραγούδια
+38017498	No sound from the microphone	Δεν ακούγεται ήχος από το μικρόφωνο
+9e6d0d4b	No supported files	Δεν υποστηρίζονται αρχεία
+bc19005d	No tapes yet	Δεν υπάρχουν ταινίες ακόμα
+435957e1	No text files here and no notes	Δεν υπάρχουν αρχεία κειμένου εδώ και καμία σημείωση
+2a99e06b	No track playing	Δεν παίζει κάτι
+39cdef4a	No tracks	Χωρίς τραγούδια
+304ff7fb	None	Καμία
+e6c7b419	None of them is on this card	Κανένα από αυτά δεν είναι σε αυτή την κάρτα
+58de2772	Normal	Μεσαίο
+4e7874b3	Normal quality	Κανονική ποιότητα
+a8062fa9	Not a flipbook	Δεν είναι ένα βιβλίο
+4e6387ed	Not enough memory	Λίγη μνήμη
+66d1107a	Not found	Δεν βρέθηκε
+04c65a3b	Not ready yet	Δεν είναι έτοιμο ακόμα
+a1fc49de	Not scanned	Δεν έχει σαρωθεί
+f5536f5e	Not while the PC plays	Όχι κατά την αναπαραγωγή στο PC
+1440c15d	Note	Σημ.
+975cdbec	Note · %s	Σημ. · %s
+4a065f47	Note: %s	Σημ.: %s
+9db5b440	Notebook	Σημειωματάριο
+0ff01b6a	Notes	Σημείωση
+b50b0c00	Notes not in the drawer yet: %u	Εκκρεμείς σημειώσεις: %u
+36817a65	Notes put into the drawer: %u	Σημειώσεις στο συρτάρι: %u
+32c90ed2	Notes still in memory: %u	Σημειώσεις ακόμα στη μνήμη: %u
+60d60190	Notes that wait for it: %u	Σημειώσεις που το περιμένουν: %u
+23edc642	Nothing copied	Τίποτα δεν αντιγράφηκε
+c652a1ba	Nothing here yet	Τίποτα εδώ
+c6cc6e81	Nothing in the drawer from this month	Τίποτα στο συρτάρι από αυτό το μήνα
+6fc2f840	Nothing is playing	Τίποτα δεν παίζει
+a3980ce8	Nothing new	Τίποτα καινούργιο
+44709dae	Nothing on this layer there	Τίποτα σε αυτό το στρώμα εκεί
+ca33e78e	Nothing plays on the PC	Δεν παίζει τίποτα στο PC
+f0bf3650	Nothing there	Τίποτα εκεί
+173dd238	Nothing to do	Τίποτα να κάνω
+f2571234	Nothing to paste	Τίποτα να επικολλήσετε
+7850f32f	Nothing to play	Δεν υπάρχει υλικό για αναπαραγωγή
+c94a5a73	Nothing to read there	Τίποτα να διαβάσετε εκεί
+0bc023f3	Nothing written yet	Τίποτα γραμμένο ακόμα
+8b3dc597	Now	Τώρα
+988afe05	Now Playing	Τώρα παίζει
+6aa26665	Now playing	Τώρα παίζει
+61e9eac0	Number	Αριθμός
+a83c6c89	OK: use it	Εντάξει: Χρησιμοποιήστε το
+b75c4c72	Ocean blue CD	Θαλασσί CD
+0dc6b4aa	Off	Όχι
+25af4d83	Off shows the picture in silence.	Σβήσιμο: αθόρυβο άνοιγμα.
+31119886	Off the hub	Εκτός του κόμβου
+3744ec41	Off. It never appears by itself.	Ποτέ δεν εμφανίζεται από μόνη της.
+9219bd15	Offline after 5 min idle	Εκτός σύνδεσης μετά από 5 λεπτά αδράνεια
+a6ead101	Older	Παλαιότερο
+60e47df0	On	Ναι
+e7eca8a0	On side A	Στο πλάι A
+eaecad59	On side B	Στο πλάι B
+ed046395	Once more	Άλλη μία φορά
+080422d4	Once more: open it	Για άλλη μια φορά: άνοιξέ το
+1cb1b18f	One	Ένα
+dabab67d	One 	Ένα
+666c80a3	One full turn of the handle	Μια πλήρης στροφή της λαβής
+449f8e14	One lies in the hole	Ο ένας βρίσκεται στην τρύπα
+0163ceef	One line	Μία γραμμή
+07c5ccb5	One moment	Μια στιγμή
+fb1c03a3	One phrase a line	Μια φράση ανά γραμμή
+5ef16f47	Only for the sound of the PC	Μόνο για τον ήχο του υπολογιστή
+d960f052	Only reads. Nothing is written.	Μόνο διαβάζει. Τίποτα δεν γράφει.
+7df50e02	Only the PC plays	Αναπαραγωγή μόνο στο PC
+91f7eb9d	Only the clicks	Μόνο τα κλικ
+538b10e9	Open	Άνοιγμα
+9c85df05	Open file	Άνοιγμα αρχείου
+0e0c8616	Open it	Άνοιξέ το
+49e4b497	Open it in the drawer	Ανοίξτε το στο συρτάρι
+0cddc760	Open page	Άνοιγμα σελίδας
+6855939a	Open queue	Ανοικτή ουρά αναμονής
+719b8797	Open the bin	Άνοιγμα κάδου
+95b561f5	Open the capsule	Ανοίξτε την κάψουλα
+8e93f39f	Open the lid	Ανοίξτε το καπάκι
+ab1591bf	Open the lid to restore manual lock.	Το άνοιγμα αποκαθιστά την κλειδαριά.
+93297596	Open the note	Ανοίξτε τη σημείωση
+015825b7	Opening	Έναρξη
+f28d472c	Opening cancelled	Το άνοιγμα ακυρώθηκε
+fe30a9b1	Opening the drawer	Άνοιγμα του συρταριού
+14c53148	Opens after the PC connection	Ανοίγει όταν αποσυνδεθεί το PC
+269d1cac	Opens without the PC remote	Ανοίγει με κλειστό τηλεχειρισμό PC
+c551d9c1	Orientation	Προσανατολισμός
+a2fe7692	Original	Αρχικό
+59af43d0	Other words	Με άλλες λέξεις
+f9561f87	Out again	Έξω και πάλι
+e47c5a23	Out of memory	Από τη μνήμη
+2e7a8214	Outer	Έξω
+0f56f12b	Outer camera	Εξωτερική κάμερα
+899cae30	Over by %s	Πάνω από %s
+6a494fba	Overview	Επισκόπηση
+9c6c403a	PC asleep or cable out	PC σε αναστολή ή καλώδιο εκτός
+d1d202b2	PC audio over USB	Ήχος PC μέσω USB
+b4692eb5	PC match	Αντιστοιχία με PC
+19ba95a9	PC not found	Δεν βρέθηκε PC
+e2632e0a	PC remote	Χειριστήριο PC
+6e9bdeb3	PC sound	Ήχος υπολογιστή
+2ec3ac05	PC sound is paused	Ήχος PC σε παύση
+c1046e4f	PC to DSPG	PC σε DSPG
+e199c1f6	PC to MD	Υπολογιστής σε ΜΔ
+71356ec2	PC unreachable	Ο υπολογιστής είναι απρόσιτος
+4763ab34	PC verification failed	Η επαλήθευση υπολογιστή απέτυχε
+ad422fd9	PC vol.	Ένταση PC
+23fff466	PM	PM
+d5459660	Packing the toys	Συσκευασία των παιχνιδιών
+e83d9196	Page	Σελίδα
+3dcb1db0	Page %u	Σελίδα %u
+385b1565	Page %u of %u	Σελίδα %u από %u
+88ba4144	Page file	Αρχείο σελίδας
+1b09e5dc	Page ▶	Σελίδα ▶
+7decab7f	Pages	Σελίδες
+36b37bd3	Paint	Σχέδιο
+30b54bac	Pair the SD in Connection	Σύζευξη SD στη «Σύνδεση»
+fea8bfd9	Paper	Χαρτί
+6c2602d0	Paper and ink	Χαρτί και μελάνι
+bf853146	Paper glider	Ανεμόπτερο από χαρτί
+adf977f7	Paper star	Το χαρτί αστέρι
+78ff74ab	Paper: %s	Χαρτί: %s
+ca2872e6	Paper: lines	Χαρτί: γραμμές
+a1846a5d	Paper: plain	Χαρτί: απλό χαρτί
+fea24b75	Paper: squares	Χαρτί: τετράγωνα
+f3d35cff	Part %d of %d	Μέρος %d από %d
+2cc30838	Password	Κωδικός
+b34a0288	Paste	Επικόλληση
+44f9bf2d	Pause	Παύση
+991f5157	Pause  X	Παύση  X
+287ff003	Pause music and turn off both screens.	Παύση και σβήσιμο των δύο οθονών.
+de281feb	Paused	Σε παύση
+ec3e9980	Peak decode	Αποκωδικοποίηση αιχμής
+1059e620	Peak draw	Μέγιστη κατανάλωση
+6291ea2e	Peak read	Μέγιστη ανάγνωση
+e4cd725a	Peel off	Ξεκόλλημα
+d4509490	Pen	Στιλό
+4eeb6b24	Pencil	Μολύβι
+4930944f	Phone	Τηλ.
+3ade6bf8	Phone number	Αριθμός τηλεφώνου
+53219983	Photo	Φωτό
+cfc73f2b	Photo as picture	Φωτογραφία ως εικόνα
+7d3485d0	Photo kept, but not shown	Φωτογραφία κρατήθηκε, αλλά δεν εμφανίζεται
+639bee18	Pick	Επιλέξτε χρώμα
+b98dd249	Pick a day	Διαλέξτε μια μέρα
+c1250993	Pick a position. A to finish.	Επιλέξτε μια θέση. Α για να τελειώσει.
+808eea72	Pick action	Επιλογή δράσης
+269fd6dc	Pick button	Κουμπί επιλογής
+4921c451	Pick from a folder	Επιλογή από ένα φάκελο
+37102314	Pick from the queue	Επιλογή από την ουρά αναμονής
+c2b90f6a	Pick it up	Σήκωσε το
+5f186b29	Picture	Εικόνα
+31a9dbfb	Pinwheel	Ανεμόμυλος
+99a3727e	Pixels 32 × 32	Εικονοκύτταρα 32 × 32
+28b95156	Pixels 64 × 64	Εικονοκύτταρα 64 × 64
+9ad2489c	Place	Προσθήκη
+3fdfa72e	Place: %s	Θέση: %sη θέση
+a5b8c207	Plain	Απλό
+29ab6f83	Play	Έναρξη
+c30a39d9	Play  X	Έναρξη  X
+cec47867	Play PC sound on the DSi	Αναπαραγωγή ήχου PC στο DSi
+48915b67	Play a song first	Βάλε πρώτα ένα τραγούδι
+a19a1499	Play a song to stick it there	Βάλε τραγούδι για να το κολλήσεις εκεί
+d3e7a8c9	Play a track first	Βάλε πρώτα ένα κομμάτι
+2047d96d	Play at least 0.25s between A and B.	Άφησε τουλάχιστον 0.25 δευτ. μεταξύ A και B.
+f6a65e3d	Play from here	Από εδώ
+f0fbc20a	Play from the start	Αναπαραγωγή από την αρχή
+2ca2b024	Play next	Αναπαραγωγή αμέσως μετά
+9644d450	Play something on the PC	Βάλε κάτι να παίξει στο PC
+53bbeaf0	Play song	Αναπαραγωγή τραγουδιού
+12e3455a	Play the ringtone	Αναπαραγωγή του ήχου κλήσης
+f6ab4798	Playback info	Πληροφορίες αναπαραγωγής
+1c70fc20	Player	Μουσική
+e2e38607	Player menu	Μενού αναπαραγωγής
+1e1a69ec	Player menu  ·  Save logs	Μενού αναπαραγωγής · Αποθήκευση αρχείων καταγραφής
+fe3c8812	Player only	Μόνο αναπαραγωγή
+9bd0d541	Playing  %s	Αναπαραγωγή  %s
+f01ce77d	Playing PC sound	Αναπαραγωγή ήχου υπολογιστή
+9daf8ca7	Playing back then	Τότε έπαιζε
+e6f887ea	Playlist name	Όνομα λίστας
+3c235368	Playlists	Λίστες
+9e86fc8a	Plays after the PC connection	Παίζει μετά την αποσύνδεση του PC
+28be2da0	Plug the DSpico into the PC	Συνδέστε το στον υπολογιστή
+506afad9	Pocket cassette	Κασέτα τσέπης
+ae180e54	Pocket radio	Ραδιόφωνο τσέπης
+4fc71c18	Point a phone's camera at the screen above	Στρέψτε την κάμερα του τηλεφώνου στην παραπάνω οθόνη
+bbd32450	Polka dots	Πουά με πουά
+2546d646	Portrait L	Πορτρέτο L
+3f46ff34	Portrait R	Πορτρέτο R
+9ac70a05	Pos.	Ταχυδρομείο.
+06656504	Possible after the PC connection	Διαθέσιμο μετά την αποσύνδεση του PC
+605cc5de	Postage	Ταχυδρομικά τέλη
+7a3062bf	Power save	Οικονομία
+b6acc51d	Power save pauses decorations.	Καμία κίνηση στην οικολογική λειτουργία.
+61245df5	Presets, ten bands, sound modes.	Προφίλ, δέκα ζώνες και λειτουργίες ήχου.
+b993f343	Press Y during PC search	Πατήστε κατά την αναζήτηση υπολογιστή
+ff81b147	Press Y to enter PC address	Πατήστε για να εισάγετε τη διεύθυνση του υπολογιστή
+7cf0e672	Press a button to stop	Πιέστε ένα κουμπί για να σταματήσετε
+9ca78472	Press slowly	Πιέστε αργά
+85b018d5	Press while it plays	Πατήστε ενώ παίζει
+b8880942	Press with a tap	Πιέστε με ένα άγγιγμα
+76bb3d8a	Prev line	Επόμενη γραμμή
+fdda4cf7	Preview	Προβολή
+ead1fb48	Previous	Προηγ.
+47e70708	Private LAN required	Απαιτείται ιδιωτικό δίκτυο
+aa02cb3c	Pull all pins out?	Να βγάλω όλες τις καρφίτσες;
+9d3fa1c1	Push|they knock together	Σπρώξε|χτυπάνε μαζί
+2a420865	Put a sticker in	Βάλτε ένα αυτοκόλλητο
+8eff4799	Put back	Βάλτε πίσω
+cb209268	Put into the drawer	Βάλτε στο συρτάρι
+8c9939e8	Put it down, next one	Πέτα το κάτω, το επόμενο
+4f694655	Put on side A	Βάλτε στο πλάι A
+4c69419c	Put on side B	Βάλτε στο πλάι B
+da893dad	Put the disc back	Τοποθετήστε ξανά το δίσκο
+be031561	Put the pencil in	Βάλε το μολύβι μέσα
+1e126483	Putting the photo into the drawer	Βάζοντας τη φωτογραφία στο συρτάρι
+ba6c61c3	QR code	Κωδικός QR
+9a9b2a58	Queue	Ουρά
+2f3d6f19	Queue   X Menu   Save M3U8	Ουρά   X Μενού   Αποθήκευση M3U8
+bde66919	Queue  %d	Ουρά  %d
+9cf5355c	Quick	Γρήγορα
+617e661c	Quick plays the sound a little sooner	Η επιλογή Γρήγορα μειώνει την καθυστέρηση ήχου
+18c80d8e	R Next	R Επόμενο
+5675f954	Radio	Ράδιο
+5c15be49	Rainbow	Ουράνιο τόξο
+c6dfaf42	Rainbow spring	Άνοιξη ουράνιων τόξων
+a311e772	Range	Εύρος
+4f0befe5	Read	Ανάγνωση
+4740f8cb	Read %d.%d cm from the middle	Διαβάστε %d.%d εκ. από το κέντρο
+6fa911f7	Read KiB	Διάβ. KiB
+3995e236	Read a QR code	Σάρωση κωδικού QR
+ef32b58e	Read another	Διαβάστε ένα άλλο
+fc788f0f	Read error	Σφάλμα ανάγνωσης
+081beb8c	Read four times and compare CRCs.	Διαβάστε τέσσερις φορές και συγκρίνετε τα CRC.
+f2a2e00a	Read from a picture	Ανάγνωση από μια εικόνα
+dfb5bbe9	Read now	Διαβάστε τώρα »
+60c591e1	Read only	Μόνο για ανάγνωση
+ec972fa6	Read or CRC error	Διαβάστε ή λάθος
+baec30f2	Read size  %u KiB	Διαβάστε το μέγεθος  %u KiB
+730a29f3	Read size takes effect on next open.	Ισχύει για το επόμενο κομμάτι.
+dd6035cb	Read test	Ανάγνωση
+5ee7339b	Reading	Ανάγνωση
+efb1eec5	Reading   B Cancel	Ανάγνωση   B Ακύρωση
+f8ae2584	Reading here and there	Διαβάζοντας εδώ και εκεί
+2388684d	Reading in a row	Σειριακή ανάγνωση
+38268bf0	Reading tools	Εργαλεία ανάγνωσης
+f2c43f6b	Reading, track %d	Ανάγνωση κομματιού %d
+de003348	Receiving from PC	Λήψη από PC
+310e7c1c	Recently played	Πρόσφατα
+3830c6e4	Reconnect to continue	Επανασύνδεση για να συνεχίσετε
+ba0d9891	Reconnecting to the PC	Επανασύνδεση στον υπολογιστή
+9f4565ec	Record	Ηχογράφηση
+e75cf20c	Recording	Ηχογράφηση σε εξέλιξη
+3a2e265e	Recording: %s	Ηχογράφηση: %s
+7412e5e9	Redo	Επανάληψη
+e83f513e	Reduce redraws and cover preloading.	Λιγότερες ενημερώσεις και καλύμματα.
+51445e35	Register WPS in System Settings	Εγγραφή στις Ρυθμίσεις Συστήματος
+cb4844e6	Reject	Απόρριψη
+4cebd535	Released. Safe to unplug.	Έγινε εξαγωγή. Αφαίρεσε το καλώδιο με ασφάλεια.
+11a8890b	Releasing USB	Αποσύνδεση USB
+07809065	Remote and song info	Πληροφορίες τηλεχειρισμού και τραγουδιού
+d9d1c983	Remote only	Μόνο τηλεχειρισμός
+9c1911d6	Remote: off	Τηλεχειρισμός ανενεργός
+21a5901d	Remove	Αφαίρεση
+c294837d	Remove backdrop	Αφαίρεση φόντου
+e6d79ceb	Remove bookmark	Αφαίρεση σελιδοδείκτη
+f335408e	Remove the photo	Αφαιρέστε τη φωτογραφία
+eea0e270	Removed from favorites	Αφαιρέθηκε από τα αγαπημένα
+e3cc5c0a	Removed from queue	Αφαιρέθηκε από την ουρά
+c80631f3	Rename	Νέο όνομα
+3ee197e8	Reorder	Αναδιάταξη
+1af307e0	Reordering	Αλλαγή σειράς
+06626d4a	Repeat	Επανάληψη
+ff9139f2	Replay	Ξανά
+7066c995	ReplayGain	ReplayGain
+cd5cccee	Rescan all	Νέα σάρωση
+0ac8a560	Reset	Μηδέν
+6ae989b7	Rest	Ξεκούραση
+0e52cd9a	Rewinding, then a new film	Επανάληψη, μετά μια νέα ταινία
+61726fb6	Right hand	Το δεξί χέρι
+8b907a5b	Rim|hold it to lean it	Ρώμη|Κρατήστε το για να το γείρετε
+21f64b68	Rings	Δακτύλιοι
+f16eb007	Ringtone	Ήχος κλήσης
+73d1357f	Robot	Ρομπότ
+7ac433c6	Roll the cylinder up	Κυλίστε τον κύλινδρο επάνω
+8956b53e	Rolling down	Κυλάει προς τα κάτω
+2b9ee353	Room for %lu.%lu MiB at present	Τώρα ελεύθερα: %lu.%lu MiB
+4210f9a9	Room for %u h %u min	Χώρος για %u ώρες %u λεπτά
+86f49705	Room for %u min	Χώρος για %u λεπτά
+69bb427a	Room for a day and more	Χώρος για τουλάχιστον μία μέρα
+029643ed	Room left %s	Ελεύθερος χώρος: %s
+ec0a0a2a	Rotate	Περιστροφή
+0f184d30	Row size	Ύψος
+d60c1322	S	S
+1bb258af	SD card of the console	Κάρτα SD της κονσόλας
+1616f8e9	SRC	SRC
+03fde3d8	START Reading tools	START Εργαλεία ανάγνωσης
+5be61419	START Span	START Εύρος
+e0c352c1	START Subtitles   ▲▼ Volume   ◀▶ Seek	START Υπότιτλοι   ▲▼ Όγκος   ◀▶ Ψάξε
+5f2474a4	START Tools	START Εργαλεία
+3601d84c	START settings. SELECT screen / lock.	START Ρυθμίσεις  SELECT Οθόνη/κλείδωμα
+46dd06b2	START wakes the PC	START αφυπνίζει τον υπολογιστή
+0fca27c6	Same router   /   2.4 GHz	Ίδιο δρομολογητή   /   2,4 GHz
+38a72a77	Sat	Σάβ
+0e68b936	Saturday	Σάββατο
+4d2d5d68	Save	Αποθ.
+b844ae3e	Save GIF	Αποθήκευση GIF
+80901991	Save M3U8	Αποθήκευση M3U8
+599f0993	Save Y	Αποθήκευση Y
+eb863114	Save again	Αποθήκευση ξανά
+03c2d7d9	Save and close	Αποθήκευση και κλείσιμο
+cc8d3b76	Save and go on	Αποθήκευση και συνέχιση
+7a72aa86	Save and leave	Αποθήκευση και έξοδο
+9b7858c9	Save as a note	Αποθήκευση ως σημείωσης
+0d8b3ae3	Save as it is	Αποθήκευση ως έχει
+0685388d	Save failed	Αποτυχία αποθήκευσης
+ff48a851	Save failed. Retrying.	Η αποθήκευση απέτυχε.
+1ad9342c	Save it as HWPX first.	Αποθηκεύστε το ως πρώτα.
+3bf607db	Save logs	Αποθήκευση αρχείων καταγραφής
+172778b6	Save playlist	Αποθήκ. λίστας
+bd6ebaca	Save the lyrics?	Αποθήκευση των στίχων;
+39971922	Save, then a new one	Αποθήκευση, στη συνέχεια ένα νέο
+8a6979e4	Saved	Σώθηκε
+390e0355	Saved WPA2 settings only	Μόνο αποθηκευμένες ρυθμίσεις WPA2
+39f3d841	Saved afterwards	Αποθηκεύτηκε αργότερα
+5456a35f	Saved as UTF-8 for the new letters	Αποθήκευση σε UTF-8 για νέα γράμματα
+24d5e4c9	Saved as a new one	Αποθηκεύτηκε ως νέο
+63710e85	Saved as a note	Αποθηκεύτηκε ως σημείωση
+312890cd	Saved in Drawer/GIF	Αποθηκευμένο στο Συρτάρι/Κατάλογος
+5fbbbd13	Saved networks only	Μόνο αποθηκευμένα δίκτυα
+a6906af1	Saved · the old one is .bak	Σώθηκε · το παλιό είναι .μπακ
+98698fee	Saver	Προστασία
+a088ceae	Saver in %ds    Screen off  %s	Προφύλαξη σε %d δευτ.  Σβήσιμο %s
+6908a7ba	Saver is off. Turn it on in Settings.	Προφύλαξη οθόνης ανενεργή. Άνοιξέ τη στις Ρυθμίσεις.
+d52892c3	Saving	Αποταμίευση
+10459f6c	Scan done. Cannot save index.	Δεν είναι δυνατή η αποθήκευση του ευρετηρίου.
+8fce9522	Scan done. Folders not read: %u	Φάκελοι που δεν έχουν διαβαστεί: %u
+d9324c2d	Scan failed	Η σάρωση απέτυχε
+145a537e	Scan failed. Check the card.	Η σάρωση απέτυχε.Ελέγξτε την κάρτα.
+bceacbd8	Scan failed. Library kept.	Η σάρωση απέτυχε. Η βιβλιοθήκη διατηρείται.
+20d4809c	Scan folder	Σάρωση φακέλου
+be82e351	Scan stopped	Η σάρωση διακόπηκε
+4b94e2ac	Scan stopped. Library kept.	Η βιβλιοθήκη διατηρήθηκε.
+96ca474e	Scanning	Σάρωση
+76e82962	Scanning folder and subfolders	Σάρωση φακέλου και υποφακέλων
+8130f0eb	Scanning storage for music	Σάρωση αποθήκευσης για μουσική
+63e6658b	Scope	Συχν.
+9bd8c631	Screen	Οθόνη
+b4018620	Screen off	Σβήσιμο
+cf4db742	Screen size	Μέγεθος της οθόνης
+d51a9351	Screenshot	Στιγμιότυπο οθόνης
+29efc854	Screen|push it round	Οθόνη|σπρώξε κυκλικά
+c646a2c9	Search	Αναζήτηση
+94f50c43	Search results	Αναζήτηση
+46d7183b	Search tracks	Αναζήτηση κομματιών
+8c5ceb17	Searching	Αναζήτηση
+a889b573	Searching...	Αναζήτηση για...
+c2fe21db	Security	Ασφάλεια
+17b183e0	See	Βλέπε
+e6faffd8	See PC for details	Λεπτομέρειες στο PC
+ccfe07c1	See it drawn	Δες το σχεδιασμένο
+7dea374d	See its back	Δείτε την πλάτη του
+4ae755f9	See its front	Δείτε το μέτωπό του
+69547488	See list	Δείτε τη λίστα
+34ce6462	See picture	Δείτε την εικόνα
+d77213d1	Seek	Μετάβαση
+fab327db	Seek index  %d%%  ·  B Stop	Δείκτης αναζήτησης  %d%%  ·  B Στοπ
+402bfce0	Seek index already available.	Ευρετήριο αναζήτησης ήδη διαθέσιμο.
+0c41c0c2	Seek index ready	Ευρετήριο μετάβασης έτοιμο
+3e892b4d	Select	Επιλογή
+b5f6f094	Select a file in the browser first.	Επιλέξτε πρώτα ένα αρχείο στο πρόγραμμα περιήγησης.
+ebc37195	Select a music file.	Επιλέξτε ένα αρχείο μουσικής.
+4eed8214	Select a song   X   Favorite +/-	Επιλογή τραγουδιού  X  Αγαπημένο +/-
+6f22e9bf	Select a track first.	Επιλέξτε πρώτα ένα κομμάτι.
+6af21072	Select all	Επιλογή όλων
+3d2347db	Select this device as PC output	Επιλέξτε αυτή τη συσκευή ως έξοδο υπολογιστή
+f28e14cf	Send	Αποστολή
+60629057	Send DSi sound to the PC	Αποστολή ήχου DSi στο PC
+9bd85148	Send as QR	Αποστολή ως QR
+2cd6c3f4	Send on PC · L/R skip	Αποστολή στο PC · L/R Παράλειψη
+83fd00e9	Sending	Αποστολή
+658d587f	Sending to PC	Αποστολή σε PC
+b3e13d9e	Sending to the PC	Αποστολή στον υπολογιστή
+28292527	Seoul	Σεούλ
+cb4fc169	Sepia	Σέπια
+476ad9a1	Set B	Ορισμός B
+1668eb97	Set a time first	Ορίστε πρώτα μια ώρα
+ec91e5cc	Set it by the pips	Ρυθμίστε το από τα σπόρια
+ed93852a	Set point A	Σημείο ρύθμισης A
+ec938397	Set point B	Σημείο ρύθμισης B
+c547d07e	Set the clock	Ρυθμίστε το ρολόι
+61ce0e20	Set the clock first	Ρυθμίστε πρώτα το ρολόι
+abd160ff	Set the console's clock first	Ορίστε πρώτα το ρολόι της κονσόλας
+e73b1b77	Set the height of each list entry.	Ορίστε το ύψος γραμμής.
+4b058728	Settings	Ρυθμίσεις
+79d0f19c	Shake|snow flies and settles	Κούνα|Το χιόνι πετά και εγκαθίσταται
+995771c8	Shake|the hubs rattle	Κούνα|Οι πλήμνες κουδουνίζουν
+59d10810	Shoot	Λήψη
+8fd78d2f	Show another	Δείξε ένα άλλο
+a9f1b99f	Show as QR	Εμφάνιση ως QR
+3484e353	Show cover art or file names.	Εμφάνιση εξώφυλλου ή ονόματα αρχείων.
+231071f7	Show it a code	Δείξε του έναν κωδικό
+e96d0921	Show lower	Εμφάνιση πιο κάτω
+500e3555	Show password	Εμφάνιση κωδικού πρόσβασης
+1cfe72a3	Show the photo	Δείτε τη φωτογραφία
+633b9907	Show tools	Δείξε τα εργαλεία
+800954c8	Show upper	Εμφάνιση άνω άκρου
+7bc563b7	Shown in the drawer	Εμφανίζεται στο συρτάρι
+dc2d5c18	Shown in the file list	Εμφανίζεται στη λίστα αρχείων
+79d00594	Shown on this page	Εμφανίζεται σε αυτή τη σελίδα
+f7f6e5b4	Shown with this picture	Εμφανίζεται με αυτή την εικόνα
+92e2b8ee	Shuffle	Τυχαία
+8bae9e5d	Shut the lid	Κλείστε το καπάκι
+6a558a19	Shutter %d mm open	Κλείστρο ανοιχτό κατά %d mm
+537e1314	Shutter shut	Κλείστρο κλειστό
+ef6917de	Shutter|push it aside, let go	Κλείδωμα|Σπρώξε το στην άκρη, άσε να φύγει
+fa00e0f5	Side %c  %s / %s	Σελίδα %c  %s / %s
+70c75a61	Side A	Όψη A
+6b95604b	Side A is over   Y Turn over	Η πλευρά Α τελείωσε   Y Γύρνα
+6dc755a8	Side B	Όψη B
+72b40fe6	Side B is over   Y Turn over	Η πλευρά Β τελείωσε   Y Γύρνα
+d8bf2c24	Silent	Σιωπή
+b1509af1	Silent Night (1818)	Σιωπηλή νύχτα (1818)
+a37defef	Silent mode	Λειτουργία σιωπής
+fc524e7e	Silver jukebox	Ασημένιο τζούκερ
+f1776509	Single	Μία
+48ce514d	Size of the stamp	Μέγεθος της σφραγίδας
+d0d936c7	Size ×%d	Μέγεθος ×%d
+32d7a557	Skipped	Παράλειψη
+6c08444d	Sky blue flip phone	Ουρανός μπλε τηλέφωνο κτυπήματος
+f494f6cd	Slap the machine	Δώσε ένα χτύπημα στη μηχανή
+2fa62ca8	Sleep	Ύπνος
+9c74c1af	Slides	Διαφάνειες
+edc18ed8	Slow	Αργά
+316d4841	Small, left	Μικρό, αριστερά
+cb7a5fe2	Small, right	Μικρό, δεξιά
+3dfa3cdb	Smaller	Μικρότερο
+5b61147b	Snow globe	Σφαίρα χιονιού
+92ba04a5	So that the drawer stays with you	Για να μείνει το συρτάρι μαζί σου
+7477a3d5	Soft	Σιγά
+1c7dbf6b	Soft and On also play over music.	Επίσης κατά την αναπαραγωγή.
+41b7b642	Some lines begin too early	Μερικές γραμμές ξεκινούν πολύ νωρίς
+d0178040	Something rattles	Κάτι κουδουνίζει
+dc2f19a7	Song cover	Εξώφυλλο τραγουδιού
+eebf1e7d	Song cover, photo	Τραγούδι εξώφυλλο, φωτογραφία
+00ed4df2	Song notes: corner	Σημειώσεις τραγουδιού: γωνία
+f2f825c3	Song notes: hide	Σημειώσεις τραγουδιού: απόκρυψη
+d09684bf	Song notes: open	Σημειώσεις τραγουδιού: ανοιχτό
+a3a69a8e	Song playing now	Τραγούδι που παίζει τώρα
+0c121880	Song search	Αναζήτηση
+166425e6	Songs count after 30 seconds	Τα τραγούδια μετρά μετά από 30 δευτερόλεπτα
+bd9290b3	Songs of the month	Τραγούδια αυτό το μήνα
+505c75bb	Sort by time	Ταξινόμηση ανά ώρα
+afaef1ef	Sorting	Διαλογή
+b3ca9a34	Sound	Ήχος
+38ae5707	Sound A	Ήχος A
+bc5128a1	Sound off	Σβήσε τον ήχο
+a30a5085	Sound on	Ήχος επάνω
+7a0de5eb	Sound only, no control of the PC	Ήχος μόνο, κανένας έλεγχος του υπολογιστή
+82e377d6	Sound: %s	Αριθμός ήχου: %s
+c1c43225	Space	Κενό
+8777939e	Spacing	Διάστιχο
+aba837e1	Span	Εύρος
+284d5ead	Speaking clock	Ρολόι που μιλάει
+72fb1a0a	Spectrum	Φάσμα
+8c1c75a5	Spectrum  ·  Channels	Φάσμα  ·  Κανάλια
+b838a97d	Spectrum  ·  Stereo	Φάσμα  ·  Στερεόφωνο
+dbab4966	Spin it	Γύρνα το
+0d61c0a0	Spinning top	Σβούρα
+8bd7d6f4	Spinning up	Ανεβάζει στροφές
+c805050a	Spray	Σπρέι
+4e4f9879	Spreadsheet	Υπολογιστικό φύλλο
+fac98c66	Square	Τετράγωνο
+1cfdec24	Stamp	Σφραγίδα
+a49e01e5	Stamp box	Κιβώτιο γραμματοσήμων
+fabb0cf5	Stamps	Γραμματόσημα
+54da3f8a	Stamps have no paper	Τα γραμματόσημα δεν έχουν χαρτί
+51677b91	Star	Αστέρι
+e8b4058c	Starred tracks	Αγαπημένα
+07e804c6	Stars	Αστέρια
+0ae8097f	Start	Αρχή
+240e6185	Start listening on the PC	Έναρξη ακρόασης στον υπολογιστή
+e30ed26c	Start sound	Εκκίνηση
+4344c203	Start the USB monitor on the PC	Άνοιξε την οθόνη USB στο PC
+7f632fdb	Starting USB	Εκκίνηση του USB
+541c6a43	Starting Wi-Fi	Έναρξη Wi-Fi
+f33a66c9	Starting the camera	Εκκίνηση της κάμερας
+3df3caf9	Starts in %ds. Pick Off to stop it.	Ξεκινάει σε %d δευτερόλεπτα.
+488c5c7e	Stay here	Μείνε εδώ
+cd945433	Steady	Σταθερή
+104d41aa	Step back	Ένα βήμα πίσω
+8ea3eee7	Stick	Κόλλημα
+0d05ab39	Stick a note on	Κολλήστε μια σημείωση
+492b48fc	Stick: straw	Ραβδί: από άχυρο
+28818be8	Stick: wood	Μπαστούνι: ξύλο
+735832a7	Sticker %d of %d	Αποτελέσματα %d από %d
+f7a88ce8	Sticker photo	Φωτό
+2a10a2ba	Sticky	Χαρτάκια
+bbb21e33	Sticky hand	Το κολλώδες χέρι
+145c600a	Sticky note	Χαρτάκι
+283742f8	Sticky note on this page	Κολλώδης σημείωση σε αυτήν τη σελίδα
+9bffd6ca	Still on the finger	Ακόμα στο δάχτυλο
+4b7f7705	Stop	Στοπ
+f732a035	Stop A-B	Διακοπή A-B
+8ebe1666	Stop scan	Διακοπή σάρωσης
+5e228694	Stop the ringtone	Διακοπή του ήχου κλήσης
+0d9421bb	Stop the spring	Σταμάτα την άνοιξη
+863f19ee	Stopped	Διακοπή
+4eeb8290	Stopped, the card is full	Διακοπή, η κάρτα είναι γεμάτη
+5ba58168	Stopwatch	Χρονόμετρο
+34eddf06	Storage	Μνήμη
+ef05e796	Storage read test	Διαβάστε τη δοκιμή αποθήκευσης
+c70b28d4	Stroke %d / %d	Γροθιά %d / %d
+22368e02	Stroke down to lower it	Κτύπημα κάτω για να το χαμηλώσει
+f632a7d6	Stuck in the drawer	Κολλημένος στο συρτάρι
+d4460444	Stuck to the book	Κολλημένος στο βιβλίο
+fcd7d67d	Stuck to the list	Κολλημένο στη λίστα
+8f8cd8c5	Stuck to the picture	Κολλημένος στην εικόνα
+2dd27901	Stuck to this book	Κολλήθηκε σε αυτό το βιβλίο
+d6748e38	Stuck to this moment	Κολλημένος σε αυτή τη στιγμή
+f27de347	Stuck to this page	Κολλήθηκε σε αυτή τη σελίδα
+3b8667fe	Stuck to this picture	Κολλημένος σε αυτή την εικόνα
+af437662	Stuck to this playlist	Κολλήθηκε σε αυτή τη λίστα
+7c3f9b4d	Stuck to this song	Κολλήθηκε σε αυτό το τραγούδι
+e4717c6f	Stylus	Στυλό
+a07924ef	Subject	Θέμα
+e83d0abb	Subtitles %c%d.%d s	Υπότιτλοι %c%d.%d δευτ
+02aa14f7	Subtitles off	Οι υπότιτλοι απενεργοποιημένοι
+ac104153	Subtitles on	Υπότιτλοι σε αγγλικά
+32d31457	Summer beach	Παραλία το καλοκαίρι
+42d8d701	Sun	Κυρ
+d0f065f9	Sunday	Κυριακή
+73281b6e	Symmetry and grid	Συμμετρία και πλέγμα
+78cb8f6e	Symmetry off	Συμμετρία εκτός λειτουργίας
+6a611c94	Symmetry on	Συμμετρία επάνω
+c5d77a1b	Symmetry, grid	Συμμετρία, πλέγμα
+8f3184bc	System	Σύστημα
+d10c0b43	T	T
+7a6de0a2	TENA off	TENA ανενεργό
+c4ea1708	TENA on	TENA ενεργό
+8cdbd876	Take	Λήψη
+bba89bbd	Take a picture first	Τραβήξτε μια φωτογραφία πρώτα
+dca8954d	Take another one	Νέα λήψη
+7079ae32	Take it off	Βγάλε το
+5e080abf	Take off	Απογειώσου
+7a8981b6	Take the capsule out	Βγάλτε την κάψουλα
+0a76035a	Take the disc out	Αφαιρέστε το δίσκο
+7c73a9ea	Take the pencil out	Βγάλε το μολύβι
+a4bb9193	Take this off	Βγάλε το
+b2851c43	Takes the screen above %s	Λήψη επάνω οθόνης %s
+bce14d7d	Tall sheet	Το ψηλό φύλλο
+9ec9ba74	Tap Return  ·  X Turn saver off	Άγγιγμα πίσω · X Προφύλαξη εκτός
+f92c4fa9	Tap a cover to switch themes.	Αγγίξτε ένα εξώφυλλο για εναλλαγή θεμάτων.
+170c18d8	Tap it to spin	Πατήστε το για να γυρίσετε
+d2ab2f36	Tap it: back, and off	Αγγίξτε το: πίσω, και μακριά
+23f29840	Tap it: it hops	Αγγίξτε το: πηδάει
+feee49f5	Tap it: it hops and rolls	Αγγίξτε το: πηδάει και κυλάει
+fa9acbdb	Tap it: it twirls	Αγγίξτε το: περιστρέφεται
+cceb7d9a	Tap it: slap!	Αγγίξτε το: χαστούκι!
+498587fd	Tap it: up it goes	Άγγιξε για να πηδήξει
+f88e73e6	Tap the brush to draw here	Πατήστε το πινέλο για να σχεδιάσετε εδώ
+883a02c5	Tap the glass	Πατήστε το γυαλί
+7d96b855	Tap the name to browse themes.	Αγγίξτε για να περιηγηθείτε στα θέματα.
+ee6ab8c2	Tap the photo to put it there	Πατήστε τη φωτογραφία για να την βάλετε εκεί
+79bd5204	Tap the print to see all photos	Πατήστε την εκτύπωση για να δείτε όλες τις φωτογραφίες
+5ca6657b	Tap to return	Πατήστε για επιστροφή
+fdf07c68	Tap to return    X Off	Πατήστε για επιστροφή    X Όχι
+f391f291	Tap to throw and catch	Πατήστε για να ρίξει και να πιάσει
+abbf28d5	Tap to unfold	Πατήστε για να ξετυλίξετε
+45325475	Tap where to stamp	Πατήστε όπου θέλετε να σφραγίσετε
+6cf16c65	Tape	Κασέτα
+d70831c1	Tap|pick it up	Βρείτε|Σήκωσε το
+ebaa8c90	Tear off	Κόψιμο
+d94186be	Tempo: %d beats	Τέμπο: %d μπιτς
+134a5afa	Tempo: %d beats now	Τέμπο: %d μπιτς τώρα
+e6ca7f90	Test canceled	Δοκιμή ακυρώθηκε
+8992f779	Test the connection and retry	Ελέγξτε τη σύνδεση και δοκιμάστε ξανά
+0535d93b	Testing	Δοκιμές
+3e142d5e	Text	Κείμενο
+3abd6e67	Text / Scan / DSPG	Κείμενο / Σάρωση / DSPG
+e13ae781	Text limit is 2 MiB.	Το όριο κειμένου είναι 2 ΜΒ.
+3ded129c	Thank you for listening.	Ευχαριστούμε που ακούσατε.
+f1a67bb4	That name cannot be used	Αυτό το όνομα δεν μπορεί να χρησιμοποιηθεί
+a5bec11c	That name is already taken.	Αυτό το όνομα έχει ήδη ληφθεί.
+86165d02	That name is not allowed.	Αυτό το όνομα δεν επιτρέπεται.
+82d6cbce	That name is taken	Αυτό το όνομα έχει ληφθεί
+09d98ae6	That song is not on the card	Αυτό το τραγούδι δεν είναι στην κάρτα
+cd56fc31	That song is playing now.	Αυτό το τραγούδι παίζει τώρα.
+261f4372	That song left the queue	Αυτό το τραγούδι άφησε την ουρά
+bd729860	That was the last line	Αυτή ήταν η τελευταία γραμμή
+1ac42096	The PC did not recognize it	Το PC δεν αναγνώρισε τη συσκευή
+09842e0f	The PC has the cartridge	Το PC χρησιμοποιεί την κασέτα
+5c36124a	The PC is gone	Χάθηκε η σύνδεση με το PC
+64f84786	The PC is reading the device	Ο υπολογιστής διαβάζει τη συσκευή
+0908fca0	The USB connection is lost	Χάθηκε η σύνδεση USB
+25c0d961	The bell if the queue is empty	Το κουδούνι αν η ουρά είναι άδεια
+7833330d	The bin	Ο κάδος
+d66c15da	The bin is empty	Ο κάδος είναι άδειος
+4a9aaf80	The call has ended	Η κλήση τελείωσε
+a79ed977	The camera is starting	Η κάμερα ξεκινά
+0edb221d	The capsule is out	Η κάψουλα είναι έξω
+1bde0d0a	The card	Η κάρτα
+fc565cff	The card is full	Η κάρτα είναι γεμάτη
+2b64c2c2	The cartridge cannot be written now	Η κασέτα δεν μπορεί να γραφεί τώρα
+26af8bdd	The cartridge did not answer	Η κασέτα δεν ανταποκρίθηκε
+71386a1c	The cartridge is silent	Η κασέτα είναι αθόρυβη
+8e573217	The coin has dropped	Το νόμισμα έπεσε
+6fed5e73	The console plays along	Η κονσόλα παίζει μαζί
+ec688830	The date	Η ημερομηνία
+6d969d23	The disk is write-protected	Ο δίσκος προστατεύεται από εγγραφή
+9d77a973	The drawer opens after the connection	Το συρτάρι ανοίγει μετά τη σύνδεση
+ed2131e8	The drawer pays the coin	Το συρτάρι πληρώνει το νόμισμα
+aa3f28c9	The file could not be read	Το αρχείο δεν μπόρεσε να διαβαστεί
+8cc25ca9	The file is gone	Το αρχείο έχει χαθεί
+3c65bffd	The folding one	Το πτυσσόμενο
+d423454e	The game is simply there, no bill	Το παιχνίδι είναι απλά εκεί, χωρίς λογαριασμό
+d29b5474	The key in the middle calls it	Το κλειδί στη μέση το καλεί
+fc1ff1c0	The keys	Τα κλειδιά
+943835a8	The keys are locked	Κλειδωμένο
+a6f9d912	The label	Η ετικέτα
+95d49a0f	The line is full.	Η σειρά είναι γεμάτη.
+042814b9	The list is full	Η λίστα είναι πλήρης
+9cb0865d	The lying one	Ο ψευδής ένας
+1851edc7	The making was not kept	Η κατασκευή δεν κρατήθηκε
+7d64fc3f	The music box from the intro.	Το μουσικό κουτί της εισαγωγής.
+908fede0	The note	Το σημείωμα
+8e4060c7	The note is gone	Το σημείωμα έχει φύγει
+65bf4dc1	The other camera	Η άλλη κάμερα
+f1ef43e2	The page is full	Η σελίδα είναι γεμάτη
+1a595156	The photo could not be saved	Η φωτογραφία δεν μπορεί να αποθηκευτεί
+0ebf0c09	The photo is in the drawer	Η φωτό είναι στο συρτάρι
+8019ad4a	The photos taken	Οι φωτογραφίες που λήφθηκαν
+e9137227	The picture is too large	Η εικόνα είναι πολύ μεγάλη
+fea83065	The printed side	Η τυπωμένη πλευρά
+d7a54b10	The queue is empty	Η ουρά είναι κενή
+0928ace4	The rest cannot be read.	Το υπόλοιπο δεν μπορεί να διαβαστεί.
+95133620	The side that is read	Η πλευρά που διαβάζεται
+a1a20469	The snowman	Ο χιονάνθρωπος
+f86bdbd5	The song has changed	Το τραγούδι έχει αλλάξει
+b22bc392	The song is gone	Το τραγούδι έχει φύγει
+75746d1d	The sound broke up during the test	Ο ήχος έσπασε κατά τη διάρκεια της δοκιμής
+b07b6e8d	The sound of the opening picture.	Παίζει έναν ήχο κατά την εκκίνηση.
+8d8000b6	The test was not finished	Η δοκιμή δεν ολοκληρώθηκε
+cdccad46	The text is damaged. Only the preview is left.	Το κείμενο είναι κατεστραμμένο. Απομένει μόνο η προεπισκόπηση.
+25b7209c	The timer is up	Το χρονόμετρο είναι επάνω
+43d5145d	The timer lasts for this session.	Χρονόμετρο μίας χρήσης.
+c3f7ff58	The whole queue	Όλη η ουρά
+4eaf7c92	Theme	Θέμα
+ff9ed844	Then turn the console off and on	Στη συνέχεια, απενεργοποιήστε την κονσόλα
+343144df	There is a small gap	Υπάρχει ένα μικρό χάσμα
+e1c51761	There is no text here.	Δεν υπάρχει κείμενο εδώ.
+a6493878	There is text here	Υπάρχει κείμενο εδώ
+c944ddfd	This PDF is encrypted.	Το αρχείο είναι κρυπτογραφημένο.
+c57a3f34	This cannot be undone	Αυτό δεν μπορεί να αναιρεθεί
+cdc0b082	This card cannot be written	Αυτή η κάρτα δεν μπορεί να γραφεί
+f4d203ce	This distribution copy is locked.	Αυτό το αντίγραφο διανομής είναι κλειδωμένο.
+e6fb7e70	This document has a password.	Αυτό το έγγραφο έχει κωδικό.
+0425290a	This ink: black	Αυτό το μελάνι: μαύρο
+7f9ca637	This ink: blue	Αυτό το μελάνι: μπλε
+5f15b462	This ink: red	Αυτό το μελάνι: κόκκινο
+203af7ec	This ink: white	Αυτό το μελάνι: λευκό
+d9b03025	This is the first page	Αυτή είναι η πρώτη σελίδα
+b7324c7c	This lap	Αυτός ο γύρος
+b4812f9f	This line has no time yet	Αυτή η γραμμή δεν έχει χρόνο ακόμα
+923612c2	This memo is damaged.	Αυτό το υπόμνημα έχει καταστραφεί.
+e28b5db7	This month	Αυτό το μήνα
+a494e528	This note cannot be edited	Αυτή η σημείωση δεν μπορεί να τροποποιηθεί
+455aaf34	This note is not kept	Αυτή η σημείωση δεν διατηρείται
+e8a0d5a5	This one came with the box	Αυτό ήρθε με το κουτί
+6ecf6b46	This one was just read	Αυτό μόλις διαβάστηκε
+5b2b00a8	This page	Αυτή η σελίδα
+0e512529	This page has no readable text. Convert it to DSPG on a PC to see it.	Χωρίς αναγνώσιμο κείμενο. Για προβολή μετέτρεψε τη σελίδα σε DSPG στο PC.
+8fe9ff1d	This page is empty.	Αυτή η σελίδα είναι κενή.
+28340ace	This page is new	Αυτή η σελίδα είναι νέα
+e2f6c547	This recording cannot be opened	Αυτή η εγγραφή δεν μπορεί να ανοίξει
+c428b4e1	This side is empty	Αυτή η σελίδα είναι κενή
+15f59f6a	This song	Το τραγούδι
+b4af5fc8	This song fits on it	Αυτό το τραγούδι ταιριάζει σ' αυτό
+1109aa05	This song takes %d disks	Αυτό το τραγούδι διαρκεί %d δίσκους
+78ea2e55	This text cannot be edited here	Αυτό το κείμενο δεν μπορεί να επεξεργαστεί εδώ
+1c31ad73	This tune cannot be read	Αυτή η μελωδία δεν μπορεί να διαβαστεί
+02e429c3	Throw away	Στον κάδο
+0699308c	Thu	Πέμ
+99eb4fd7	Thursday	Πέμπτη
+eff64655	Tidy	Οργάνωση
+b5f34e7a	Tidy up	Τακτοποιήστε το
+4e958d08	Time %s	Ώρα %s
+aca008f1	Time is up	Ο χρόνος τελείωσε
+1c9a3d84	Time lyrics	Χρονισμός στίχων
+ad6e573d	Time the lyrics	Συγχρονισμός στίχων
+63e3c62e	Time to get up	Ώρα να σηκωθώ
+eb53a5c2	Timer	Χρονόμετρο
+f206a165	Tiny car	Αμαξάκι
+24d471a9	Title	Τίτλος
+78dbde24	Title, artist or album	Τίτλος, καλλιτέχνης ή άλμπουμ
+aeed8209	Titles and lyrics stay as written.	Τίτλοι και στίχοι αμετάβλητοι.
+41f59644	To	Προς
+61899fc0	To end: B Release, then unplug	Τέλος: B Εξαγωγή, μετά βγάλε το καλώδιο
+a5a4a78c	To tape	Σε κασέτα
+082e6fd6	To-do	Εκκρεμές
+453eabf7	To-do · %s	Εκκρεμές · %s
+e7c0775e	Today	Σήμερα
+6142a61d	Today's drawer	Το σημερινό συρτάρι
+4d56d846	Tomorrow	Αύριο
+dc9f2da1	Tone	Τόνος
+ec8d23f4	Tones, Hz	Ήχοι, Hz
+7c6efcc6	Too blurred to read	Πολύ θολή για να διαβαστεί
+5bd74845	Too long (up to 64 KB)	Πολύ μεγάλο (έως 64 KB)
+0f73f72b	Too long. Select a part with L	Πολύ μακρύ. Επιλέξτε ένα μέρος με L
+308b3688	Too short, not kept	Πολύ μικρό, δεν κρατήθηκε
+d02a481c	Too soon for a photo. The frame is still there	Πολύ νωρίς για φωτογραφία. Το πλαίσιο είναι ακόμα εκεί
+5842d2d4	Took the screen above instead	Καταγράφηκε η επάνω οθόνη αντί αυτού
+950196fc	Tools	Εργαλεία
+76e2f860	Top screen	Επάνω
+b6e2919e	Top ▶	Επάνω ▶
+20e0d8c5	Touch it	Άγγιξέ το
+be535b52	Toy box	Κουτί παιχνιδιών
+bece5c9c	Toys	Παιχνίδια
+26f8e74e	Trace	Ίχνη
+ae3d4081	Trace 1	Ιχνη 1
+ab3d3bc8	Trace 2	Ίχνη 2
+a7101c3d	Trace a photo	Ξεπατίκωσε φωτογραφία
+20f8dddc	Track	Τραγούδι
+8f6e8163	Transfer failed	Η μεταφορά απέτυχε
+46b0499a	Try -3dB when boosting bass.	Δοκιμάστε -3όταν ενισχύετε τα μπάσα.
+d9f0b888	Try the camera again	Δοκιμάστε ξανά την κάμερα
+fab4f425	Tue	Τρί
+fe18fbb0	Tuesday	Τρίτη
+eae94cb3	Tune	Μελωδία
+8d43d240	Tunes	Μελωδίες
+99b4e017	Turn both screens off after inactivity.	Σβήσιμο και των δύο οθονών σε αδράνεια.
+0b62f22b	Turn it over	Γύρνα το
+8b7bf5a0	Turn on counting to begin	Ενεργοποίηση καταμέτρησης για έναρξη
+9c4e4e6e	Turn over, rings off	Γυρίστε γύρω, δαχτυλίδια μακριά
+4005de3b	Turn the case over	Γυρίστε την θήκη
+b7e63e06	Turn the disc	Γυρίστε το δίσκο
+7c40e4c1	Turn the handle	Γυρίστε τη λαβή
+7e4fe7da	Twist the lid	Στρίψτε το καπάκι
+7f2e89b8	Two inks a page	Δύο μελάνια ανά σελίδα
+d155d06d	Type	Τύπος
+92084c34	Type here, read above	Γράψτε εδώ, διαβάστε παραπάνω
+0470282d	Type them	Πληκτρολογήστε τα
+f86e1c91	UI sounds	Ήχοι μενού
+40935c9a	USB  48 kHz  16 bit	USB  48 kHz  16 bit
+f58fbff7	USB link	Σύνδεση USB
+f7c41ccd	USB session lost	Χάθηκε η συνεδρία USB
+da4baaa9	Unavailable	Μη διαθέσιμο
+71fd4acf	Undo	Αναίρεση
+69fd5e77	Unfinished page found	Βρέθηκε η ημιτελής σελίδα
+cc200e59	Unknown	Άγνωστο
+61e1cbff	Unplug and plug the cable again	Αποσυνδέστε και συνδέστε ξανά το καλώδιο
+3aa43670	Unplug the USB cable first	Βγάλε πρώτα το καλώδιο USB
+4118ef5d	Unplug, then power off and on	Αποσυνδέστε, κατόπιν σβήστε και ενεργοποιήστε
+036fe008	Unroll the cylinder	Ξετυλίξτε τον κύλινδρο
+5c25f281	Until %s	Μέχρι %s
+2e35a678	Untitled	Χωρίς τίτλο
+42f35940	Up	Πάνω
+4b0f2111	Up Next	Επόμενο τραγούδι »
+3df2979f	Up to 1,024 lines	Μέχρι 1.024 γραμμές
+558e0286	Up to 64 KB	Έως 64 KB
+81bbd842	Up, down: move   ← → other side	Πάνω, κάτω: κίνηση   ← → Η άλλη πλευρά
+be216e7d	Up, down: move the song	Πάνω, κάτω: μετακινήστε το τραγούδι
+e8480547	Up/down PC volume   /   A mute	Πάνω/κάτω ένταση PC / A Σίγαση
+8bcadacc	Up/down volume   /   A mute	Πάνω / κάτω όγκος   /   A Σίγαση
+9ec68864	Up/down volume   /   Left/right 10 s	Πάνω / κάτω όγκος   /   Αριστερά/δεξιά 10 δευτ
+ca3117b5	Up/down, volume keys: PC   /   A mute	Up/down, volume keys: PC   /   A Σίγαση
+54479dc1	Upside down	Ανάποδα
+ba1c5c94	Use	Χρήση
+9b860aa9	Use a picture	Χρήση εικόνας
+4929fff6	Use an .lrc file with the same name.	Χρησιμοποιήστε ένα αρχείο .με το ίδιο όνομα.
+83ebe5fd	Use arrows or tap a view to show it.	Χρησιμοποιήστε τα βέλη ή την αφή.
+7c6d9c79	Use arrows. Tap name to preview.	Πατήστε για προεπισκόπηση.
+45268d26	Use as backdrop	Χρήση ως φόντο
+1e77da81	Use it	Χρησιμοποίησέ το
+d257b09c	Use the arrows to apply directly.	Τα βέλη το εφαρμόζουν τώρα.
+9f05fab6	Use the camera	Χρήση της κάμερας
+f75f7345	Use the same Windows account	Χρήση του ίδιου λογαριασμού
+030689e8	Vanes|flick them or wave it	Φτερά|Κουνήστε τα ή χτυπήστε το
+cc9e5846	Vib	Ζωηρό
+5b67c80c	Video	Βίντεο
+0e380afe	Video only	Μόνο βίντεο
+5e4baa18	View	Επάνω
+a997f3e3	View Y	Πάνω οθόνη Y
+c1ad8fb6	View cycle	Προβολή κύκλου
+9cc5bf1f	Vinyl	Βινύλιο
+27d1a499	Voice	Ηχογράφηση
+b746061f	Vol +	Vol +
+b54602f9	Vol -	Vol -
+18a85161	Volume   /   Seek 10 s   /   L/R skip	Όγκος   /   Αναζήτηση 10 δευτ   /   L/R πλοίο
+d384d726	Volume %ddB	Ένταση %d dB
+7535d4f9	Volume %u%%	Τόμος %u%%
+951facd1	Volume 0dB	Ένταση 0 dB
+d20c0cd6	W	W
+e94b6415	WPA2 only   /   AES   /   2.4 GHz	Μόνο WPA2   /   AES   /   2,4 GHz
+98d080b1	Wait a moment after starting.	Περιμένετε λίγο μετά την έναρξη.
+871799f9	Waiting for audio	Αναμονή για ήχο
+7031021d	Waiting for the PC	Περιμένοντας τον υπολογιστή
+ec266ec8	Watch	Παρακολούθηση
+566a8f9b	Water rings	Πέτα δαχτυλίδι
+66eab633	Weather	Καιρός
+72645431	Web	Διαδίκτυο
+8ea5eff1	Web address	Διεύθυνση ιστού
+74645757	Wed	Τετ
+e8239b77	Wednesday	Τετάρτη
+aaba2715	What you shot is in the drawer	Ό,τι πυροβόλησες είναι στο συρτάρι
+b1bc63c9	Wheel X|wind to the end	Τροχός X|Ο άνεμος στο τέλος
+e819bb9a	Where are you?	Που είσαι;
+e7864414	Which day	Σε ποια μέρα
+899b9d44	While on the PC no photo is kept	Δεν αποθηκεύονται φωτογραφίες με σύνδεση PC
+6ceb2d06	White	Λευκό
+fb396c84	White paper	Η Λευκή Βίβλος
+40e66e5d	Whole song	Όλο το τραγούδι
+49e40ec1	Wi-Fi	Wi-Fi
+2d477e81	Wi-Fi startup failed	Αποτυχία εκκίνησης Wi-Fi
+77501a0a	Wide	Ευρύ
+4c56a665	Wind the key on the left to play.	Γύρισε το κλειδί στα αριστερά.
+41454f11	Wind the spring	Κούρδισε το ελατήριο
+baa0fefb	Wind the wheel	Γύρισε τον τροχό
+785ff5e7	Winding, %d teeth to go	Τύλιγμα, %d δόντια για να πάει
+93413b94	Wine	Μπορντό
+6eba5763	With songs: quiet	Με τραγούδια: ήσυχο
+ccd5faac	With songs: wait	Με τραγούδια: περίμενε
+7d970743	With the song	Με το τραγούδι
+552cd6f8	Without a camera it takes this screen	Χωρίς κάμερα καταγράφεται αυτή η οθόνη
+f76531bb	Without a name	Χωρίς τίτλο
+0274af2a	Words	Λέξεις
+65f433f0	Words have times, too	Οι λέξεις έχουν και χρόνους
+67872ad8	Words on the photo	Λέξεις στη φωτογραφία
+0ab5f196	Words on the picture	Λέξεις στην εικόνα
+8e28a006	Words to find	Λέξεις για να βρεις
+a049fe50	Words to use	Λέξεις για χρήση
+e9e2db80	Words, title or artist	Λέξεις, τίτλος ή καλλιτέχνης
+fd0de908	Work the music	Δούλεψε τη μουσική
+49949c7d	Works without a camera	Λειτουργεί χωρίς κάμερα
+23739fa7	Wound, ready to shoot	Πληγωμένο, έτοιμο να πυροβολήσει
+899cb52b	Write a memo	Γράψτε ένα μήνυμα
+0db59bb9	Write a new one	Γράψτε ένα νέο άρθρο
+bcc5a9a1	Write here with the stylus	Γράψτε εδώ με τη γραφίδα
+be04fe4e	Write something first	Γράψτε κάτι πρώτα
+34405e6a	Write the words	Γράψε τις λέξεις
+3c4e7def	Writing	Εγγραφή
+9e027bca	X  Edit text	X  Επεξεργασία κειμένου
+f469edd5	X All on	X Όλα ενεργά
+de30892a	X Del	X Διαγραφή
+dd0a87b0	X Force play or convert	X Αναγκ. αναπαραγωγή ή μετατροπή
+b688518c	X Menu  ·  Details / Save logs	X Μενού  ·  Λεπτομέρεια / Save logs
+06179273	X New tape	X Νέα κασέτα
+c55962f2	X Next tab    B Back    START Close	X Επόμενη καρτέλα  B Πίσω  START Κλείσιμο
+83ce9600	X Next tab   Y View cycle   B Back	X Επόμενη  Y Αλλαγή προβολής  B Πίσω
+8d866bca	X PC remote	X Χειριστήριο PC
+b66e5ea0	X Reset	X Μηδέν
+62b986a8	X Save	X Αποθήκευση
+1d00fbcf	X Y|flick, paper	X Y|τίναγμα, χαρτί
+7fd91de7	X Zoom   Y Invert	X Ζουμ   Y Αντιστροφή
+ae74d275	X resets the selected button only.	X Επαναφέρει μόνο το επιλεγμένο κουμπί.
+c7c4e93e	X · Y|lay down · come near	X · Y|Ξαπλώστε · Έλα κοντά μου
+2a739548	X, up|another place, lift it	Χ, επάνω|Σε άλλο μέρος, σήκωσέ το
+8786711b	X|bump the drawer	X|Χτυπήστε το συρτάρι
+d394364e	Y A X|two buttons, shake	Y A X|δύο κουμπιά, κούνημα
+e4e03389	Y A|pour it left, right	Y A|Χύστε το αριστερά, δεξιά
+19d696a5	Y Console	Y Κονσόλα
+de3a6376	Y Day	Y Ημέρα
+b95d988f	Y Find	Y Εύρεση
+00f48c17	Y Go on	Y Συνέχισε
+16a6cf8d	Y IP	Y IP
+37e0e1c0	Y Invert	Y Αντιστροφή
+fe9a818f	Y Languages	Y Γλώσσα
+b20a14e2	Y Night	Y Νύχτα
+aae20c93	Y PC Link	Y Σύνδεση PC
+98734c72	Y Raw	Y Ακατέργαστο
+cbdf81e8	Y Read test  ·  X Menu	Y Read test  ·  X Μενού
+133fa72b	Y Rotate	Y Περιστροφή
+4ce19c91	Y Style	Y Στυλ
+a57c1e6a	Y X B A|the four, left to right	Y X B A|οι τέσσερις, από αριστερά προς τα δεξιά
+e99d463a	You heard it on the PC	Το άκουσες στον υπολογιστή
+7fb2ea9c	Z%d 	Ζ%d
+62399752	Zoom	Ζουμ
+47bf4f67	Zoom / Rotate / Browse	Ζουμ / Περιστροφή / Αρχεία
+a3985109	a tap	Μια βρύση
+1a47e90b	abc	abc
+55337483	after the song	μετά το τραγούδι
+cce8c264	after the tone.	μετά τον τόνο.
+21047f49	are not called	Δεν καλούνται
+45ae647c	at %s	στο %s
+ff14ed04	bar %d, beat %d	μέτρο %d, ρυθμό %d
+a45b6f9d	beep	μπιπ
+85891190	best %d.%d a second	καλύτερο %d.%d ένα δευτερόλεπτο
+7eed431b	between two hands	ανάμεσα σε δύο χέρια
+1f34232e	calls	κλήσεις
+b3711c47	check	ελέγξτε
+5c7ea86f	click	κλικ
+df5c91f2	click both ways	κάντε κλικ και στους δύο τρόπους
+b1629aa2	clicky	κλικ
+c70a073f	closes at %s mm	Κλείνει στα %s χιλ
+5a172136	colours from the cover	χρώματα από το εξώφυλλο
+97604d61	cutting mat	Χαλί κοπής χαλιού
+8b030cb8	desk	γραφείο
+20b2cfa9	dots	Κουκκίδες
+b3b066ba	drums	Τύμπανα
+2b48bc07	edits go to a copy	Οι επεξεργασίες πάνε σε ένα αντίγραφο
+b8f0c7ac	end of the tape	τέλος της ταινίας
+68cc9af4	four colours	σε τέσσερα χρώματα
+a20832bc	from the left hand to the right	από το αριστερό χέρι στο δεξί
+8cad376e	from the right hand to the left	από το δεξί χέρι στο αριστερό
+f55334b0	fully wound	πλήρως τυλιγμένο
+57a2ed8e	held by one end	κρατημένος από μια άκρη
+4f3acf3f	hr	hr
+3246ed81	it hangs	Κρέμεται
+af9ee094	it is still moving	Κινείται ακόμα
+732379a0	it stands as a bow	στέκεται σαν τόξο
+18b57ccf	it stands closed	στέκεται κλειστή
+6b18c841	its own tempo: %d	Το δικό του ρυθμό: %d
+d00594c0	linear	γραμμική
+c9b18210	lining	επένδυση
+4f516a81	low	χαμηλή
+c98f4557	min	λ.
+28999611	new	νέο
+5cb68de8	next	Επόμενο
+e68b9c52	normal	Μεσαίο
+6b5d154b	not saved yet	Δεν έχει αποθηκευτεί ακόμα
+f74c6c4f	note %s	Σημείωση %s
+8bb7d8cf	of its time	της εποχής του
+ab3a8a0a	off	όχι
+617eb240	over to the left	προς τα αριστερά
+d84b6e75	over to the right	προς τα δεξιά
+45e7afde	piano	Πιάνο
+3cbf75b7	play, pause	Παιχνίδι, παύση
+40bbb6cc	pressed %d%%	πίεση %d%%
+f45be528	previous	Προηγούμενο
+ec467e5e	quilt	πάπλωμα
+39f431b8	rainbow colours	Χρώματα του ουράνιου τόξου
+2e8928b0	rainbow: this song has no cover	Αυτό το τραγούδι δεν έχει εξώφυλλο
+08124a06	run down	τρέχει κάτω
+bb26f5b2	sec	sec
+a9b449dd	shown %d times slower	Εμφανίζεται %d φορές πιο αργά
+63f23804	silent	σιωπηλό
+1ab97f1f	slowly	Σιγά σιγά
+438d3c7e	spring %d:%02d	άνοιξη %d:%02d
+ffd47faf	stairs	Σκάλες
+764aa2fd	stripes	ρίγες
+8a91f1ab	tactile	Αφής
+07429627	taut	ταύτιση
+f40531c2	that is all of them	Αυτό είναι όλο τους
+db3c9be3	the lid is shut	το καπάκι είναι κλειστό
+f9c0d2df	the others lie still	οι άλλοι κάθονται ακίνητοι
+4233c0d7	the water is still	Το νερό είναι ακόμα
+0699930e	to TENA	Πηγαίνετε στην ΤΕΝΑ
+785f46f6	tones	ήχοι
+32ed4824	turning backwards	Γυρίζοντας προς τα πίσω
+62c84fe3	two hands	με τα δύο χέρια
+3a5b6e54	walking down	Περπατώντας κάτω
+c61c46c1	water %d cm/s	νερό %d εκατοστά/δευτερόλεπτο
+6d72e804	while the PC has the cartridge	όσο το PC χρησιμοποιεί την κασέτα
+365dfc72	wind %d.%d m/s	άνεμος %d.%d μ/δ
+3cffe23a	wind it the other way	Το τυλίγω από την άλλη μεριά
+4f07a971	winding	περιέλιξη
+31e7ff4f	winding the spring	τυλίγοντας την άνοιξη
+561799c4	wooden desk	Ένα ξύλινο γραφείο
+6098da3f	worn	φθαρμένα
+f27a6375	write a note	Γράψτε μια σημείωση
+938a58f7	yellow floor	Το κίτρινο πάτωμα
+608be493	← → choose, A done	← → επιλέξτε, Α έγινε
+bb4fccb8	→ 47.6kHz  TPDF  Peak %s%s	→ 47.6kHz  TPDF  ΠΕΡΙΟΔΙΚΟ %s%s
+02bf23c9	≡ List	≡ Λίστα
+970fa787	▣ Art	▣ Εξώφ.
+ca2127a6	▲ Up	▲ Πάνω
+1a28f41d	▲▼ Volume   ◀▶ Seek   B Files	▲▼ Όγκος   ◀▶ Ψάξε   B Αρχεία
+29cd762e	▲▼ Volume   ◀▶ Turn pages   B Files	▲▼ Όγκος   ◀▶ Γυρίστε σελίδες   B Αρχεία
+d60afe15	◀ Back	◀ Πίσω
+eb008d69	◀ File   ▶ Speed	◀ Αρχείο   ▶ Ταχύτητα
+db33ddb3	◀ Move	◀ Κίνηση
+2c49ed8d	◀ Page	◀ Σελίδα
+a30174fb	◀ Prev	◀ Προηγ.
+42ad0aef	◀ ▶ Change    A Set	◀ ▶   A Εφαρμογή
+e74d2c74	◀ ▶ Languages   B Back	◀ ▶ Γλώσσα  B Πίσω
+1d5753a4	◀ ▶ Page   A Apply   B Cancel	◀ ▶ Σελίδα   A Εφαρμογή   B Ακύρωση
+83677515	★ Favorite    A Play	★ Αγαπημένα    A Έναρξη
+86473874	♪ Ringtone	♪ Ήχος κλήσης

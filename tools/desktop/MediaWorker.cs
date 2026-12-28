@@ -16,8 +16,9 @@ internal static class MediaWorker
 
     public static Task<string[]> ConvertAsync(string engine, string[] files, string outputDirectory,
         string preset, int minutes, IProgress<string> progress, CancellationToken cancellationToken,
-        bool english = false, Action<string, string>? onOutput = null)
+        bool english = false, Action<string, string>? onOutput = null, Func<string, string>? translate = null)
     {
+        translate ??= static text => text;
         ArgumentException.ThrowIfNullOrWhiteSpace(engine);
         ArgumentNullException.ThrowIfNull(files);
         ArgumentException.ThrowIfNullOrWhiteSpace(outputDirectory);
@@ -30,7 +31,7 @@ internal static class MediaWorker
             throw new ArgumentException("Empty file path", nameof(files));
         string enginePath = Path.GetFullPath(engine);
         if (!File.Exists(enginePath))
-            throw new FileNotFoundException(english ? "Converter not found." : "변환 엔진을 찾을 수 없습니다.", enginePath);
+            throw new FileNotFoundException(english ? translate("Converter not found.") : "변환 엔진을 찾을 수 없습니다.", enginePath);
         string output = Path.GetFullPath(outputDirectory);
         string[] inputs = Array.ConvertAll(files, f => Path.GetFullPath(f));
         cancellationToken.ThrowIfCancellationRequested();
@@ -45,7 +46,7 @@ internal static class MediaWorker
             {
                 runtime = Directory.CreateTempSubdirectory("DSiWorker-").FullName;
                 return await RunAsync(enginePath, inputs, output, scratch, runtime, preset, minutes, progress,
-                    cancellationToken, english, onOutput).ConfigureAwait(false);
+                    cancellationToken, english, onOutput, translate).ConfigureAwait(false);
             }
             finally
             {
@@ -57,7 +58,7 @@ internal static class MediaWorker
 
     private static async Task<string[]> RunAsync(string engine, string[] inputs, string output, string scratch, string runtime,
         string preset, int minutes, IProgress<string> progress, CancellationToken token, bool english,
-        Action<string, string>? onOutput)
+        Action<string, string>? onOutput, Func<string, string> translate)
     {
         var info = new ProcessStartInfo(engine)
         {
@@ -127,8 +128,8 @@ internal static class MediaWorker
             else
             {
                 string? reason = msg.TryGetProperty("exists", out _) ?
-                    (english ? "File exists, skipped." : "같은 이름이 있어 건너뜁니다.") : msg.GetProperty("error").GetString();
-                string description = (english ? "  Failed  " : "  실패  ") + name + ": " + reason;
+                    (english ? translate("File exists, skipped.") : "같은 이름이 있어 건너뜁니다.") : msg.GetProperty("error").GetString();
+                string description = (english ? "  " + translate("Failed") + "  " : "  실패  ") + name + ": " + reason;
                 failures.Add(description);
                 progress.Report(description);
             }
@@ -151,7 +152,7 @@ internal static class MediaWorker
             await process.WaitForExitAsync(token).ConfigureAwait(false);
             await stderr.WaitAsync(token).ConfigureAwait(false);
             if (process.ExitCode != 0 || index != inputs.Length || inFile)
-                throw new IOException((english ? "Conversion stopped. " : "변환 엔진이 중단되었습니다. ") + error);
+                throw new IOException((english ? translate("Conversion stopped.") + " " : "변환 엔진이 중단되었습니다. ") + error);
         }
         catch
         {
@@ -160,12 +161,12 @@ internal static class MediaWorker
             catch (Exception) { /* Preserve the original cancellation or protocol error. */ }
             if (token.IsCancellationRequested)
             {
-                progress.Report((english ? "  Cancelled  " : "  취소됨  ") + Path.GetFileName(inputs[Math.Min(index, inputs.Length - 1)]));
+                progress.Report((english ? "  " + translate("Cancelled") + "  " : "  취소됨  ") + Path.GetFileName(inputs[Math.Min(index, inputs.Length - 1)]));
                 token.ThrowIfCancellationRequested();
             }
             throw;
         }
-        progress.Report(english ? $"Converted {inputs.Length - failures.Count}   Failed {failures.Count}" :
+        progress.Report(english ? string.Format(translate("Converted {0}   Failed {1}"), inputs.Length - failures.Count, failures.Count) :
             $"완료 {inputs.Length - failures.Count}개   실패 {failures.Count}개");
         return outputs.ToArray();
     }

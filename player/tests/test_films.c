@@ -7,6 +7,7 @@
 #include "audio_out.h"
 #include "resampler.h"
 #include "player.h"
+#include "preferences.h"
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -16,6 +17,11 @@ static uint64_t written, played, spent; // spent: decoding, in samples
 static bool running, eos;
 static unsigned cost;
 static FILE *pcm;
+
+// This harness only needs the English diagnostic text. Loading a language
+// pack would also link the drawer, its screens and the hardware callbacks.
+bool language_en = true;
+const char *language_text(const char *english) { return english; }
 
 uint32_t audio_fifo_level(void) { return written-played; }
 uint32_t audio_fifo_space(void) { return PCM_FIFO_FRAMES-audio_fifo_level(); }

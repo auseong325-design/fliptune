@@ -69,5 +69,8 @@ enum { SMF_NONE, SMF_OK, SMF_BAD };
 // Parsers of a whole file in memory. SMF_NONE: some other format.
 int smf_parse(const uint8_t *p, uint32_t size, seq_t *q, track_info_t *info);
 int rcp_parse(const uint8_t *p, uint32_t size, seq_t *q, track_info_t *info);
+// Reads just the selected sequence of an XMIDI catalogue, or one DOS score.
+int dos_read(decoder_t *d, seq_t *q, track_info_t *info);
+bool xmi_select(decoder_t *d, track_info_t *info, uint32_t *at, uint32_t *bytes);
 
 #endif

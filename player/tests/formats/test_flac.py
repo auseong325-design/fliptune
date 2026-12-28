@@ -51,6 +51,24 @@ def cheap(name, rate, bits, seconds, filt, *args):
     return str(got)
 
 
+def sync_in_pcm():
+    # A legal stereo frame prefix with matching CRC-8, but it claims a block
+    # of 16,384 samples inside a file with a 4,608-sample maximum.
+    raw = np.random.default_rng(4).integers(-32768, 32768, (44100 * 40, 2), dtype=np.int16)
+    prefix = bytes.fromhex("ff f8 e0 80 38 5a")
+    for i, x in enumerate(np.frombuffer(prefix, dtype=">i2")):
+        raw[512 + i::4608, 0] = x
+    path = WORK / "sync-inside-pcm.flac"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", "44100", "-ac", "2",
+                    "-i", "-", "-compression_level", "0", "-frame_size", "4608", "-c:a", "flac", path],
+                   check=True, input=raw.astype("<i2", copy=False).tobytes())
+    check(path.read_bytes().count(prefix) >= 300, "missing verbatim subframes")
+    out = subprocess.check_output([SAN.removesuffix("-san"), "seeks", path, "1500"], text=True)
+    got = {k: int(v) for k, v in re.findall(r"(\w+)=(\d+)", out)}
+    check(got["lost"] == 0 and got["worst"] < 160000, str(got))
+    return out.strip()
+
+
 def table(kind):
     """Seek tables: a good one, one of another file, one with bytes that say nothing."""
     path = WORK / f"table-{kind}.flac"
@@ -127,6 +145,7 @@ def cases():
         ("speakers in a comment", tag_mask),
         ("tags of 5.1", probe),
         ("seeks in noise", partial(cheap, "pink.flac", 44100, 16, 240, pink)),
+        ("sync inside PCM", sync_in_pcm),
         ("seeks in tones at 24/96", partial(cheap, "tone.flac", 96000, 24, 110, tone)),
         ("seeks in uneven music", partial(cheap, "uneven.flac", 44100, 16, 240, uneven)),
         ("seeks with large blocks", partial(cheap, "large.flac", 96000, 24, 60, tone, "-frame_size", "16384")),

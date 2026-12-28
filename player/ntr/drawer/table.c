@@ -17,6 +17,9 @@ void clock_leave(host_away_t *a);
 bool clock_come(const host_away_t *a, uint32_t away_ms, bool alarm_due);
 const app_model_t *link_model(void);
 void diary_finish(void);
+void roll_rest(void);
+static bool credits;
+_Static_assert((int)DRAWER_PAGE_CREDITS == STUDIO_CREDITS, "credits page");
 
 // The rest of song.twl.c: the note over the play page is the player's here.
 void studio_refresh(void) {}
@@ -45,11 +48,12 @@ static void begin(void)
     port_model();
     store_set_pump(pump);
     gfx_set_buffer(BOT, host_screen(BOT));
-    studio_begin("fat:/");
+    if (!credits) studio_begin("fat:/");
 }
 
 static bool open_page(int page, const char *arg)
 {
+    credits = page == STUDIO_CREDITS;
     begin();
     port_model();
     return studio_open(link_model(), page, arg);
@@ -72,7 +76,7 @@ static int tick(void)
 {
     port_model();
     bool dirty = studio_tick();
-    if (desk_tick()) dirty |= open_page(STUDIO_DESK, NULL);
+    if (!credits && desk_tick()) dirty |= open_page(STUDIO_DESK, NULL);
     return dirty * DRAWER_DRAW | studio_busy() * DRAWER_BUSY | studio_done() * DRAWER_DONE;
 }
 
@@ -87,7 +91,7 @@ static void draw(int rows[4])
 static bool close(bool anyway)
 {
     const bool ok = studio_close(anyway);
-    if (ok) diary_finish();
+    if (ok && !credits) diary_finish();
     if (ok) utext_clip(0, 0, 256, 192);
     return ok;
 }
@@ -99,5 +103,11 @@ static void leave(host_away_t *a)
     notes_close();
 }
 
-static const drawer_ops_t ops = {open_page, come, close, input, tick, draw, studio_rest, toast, leave, pins_make};
+static void rest(void)
+{
+    studio_rest();
+    if (credits) roll_rest();
+}
+
+static const drawer_ops_t ops = {open_page, come, close, input, tick, draw, rest, toast, leave, pins_make};
 __attribute__((section(".codec"), used)) const drawer_ops_t *const drawer_table[1] = {&ops};

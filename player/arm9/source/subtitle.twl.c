@@ -21,6 +21,7 @@ typedef struct {
 } info_t;
 extern int music_subtitle(const void *, size_t, int, void *, size_t, const uint16_t *, info_t *,
                           void (*)(void));
+extern uint8_t music_subtitle_tag(const char *tag, size_t n);
 extern const uint16_t cp949_table[126 * 190];
 
 static struct {
@@ -56,15 +57,22 @@ void subtitle_close(void)
 
 // ---- The file -----------------------------------------------------------
 
+static int preferred_code(void)
+{
+#ifdef MUSIC_LANGUAGES
+    if (language_id > LANG_EN && language_id < LANGUAGE_COUNT) return (int)language_id + 1;
+#endif
+    return language_en ? 2 : 1;
+}
+
 static int tag_language(const char *s, size_t n)
 {
     static const struct { char name[10]; uint8_t code; } tags[] = {
-        {"ko", 1}, {"kor", 1}, {"kr", 1}, {"korean", 1}, {"한국어", 1}, {"한글", 1},
-        {"en", 2}, {"eng", 2}, {"us", 2}, {"english", 2}, {"영어", 2},
+        {"한국어", 1}, {"한글", 1}, {"영어", 2},
     };
     for (unsigned i = 0; i < sizeof(tags) / sizeof(*tags); i++)
         if (strlen(tags[i].name) == n && !strncasecmp(s, tags[i].name, n)) return tags[i].code;
-    return 0;
+    return music_subtitle_tag(s, n);
 }
 
 // How well a file name suits the film. 0: another file. The kind of format
@@ -95,13 +103,20 @@ static int rate(const char *name, const char *film, size_t base, int *kind)
     {
         size_t n = strcspn(++p, "._- ()[]");
         if (p + n > dot) break;
-        if (n && !code) code = tag_language(p, n);
+        if (n && !code)
+        {
+            // Keep region and script subtags together (pt-BR, zh_Hant).
+            size_t length = strcspn(p, " ()[]");
+            if (length > (size_t)(dot - p)) length = dot - p;
+            code = tag_language(p, length);
+            if (!code && n != length) code = tag_language(p, n);
+        }
         if (n) words++;
         for (size_t i = 0; i < n; i++) plain &= (p[i] | 32) >= 'a' && (p[i] | 32) <= 'z';
         p += n;
     }
     if (words < 1 || words > 2 || (!code && !plain)) return 0;
-    return (code == (language_en ? 2 : 1) ? 4 : code ? 2 : 1) * 8 + rank;
+    return (code == preferred_code() ? 4 : code ? 2 : 1) * 8 + rank;
 }
 
 // The best file below a rating: 0 when there is none.
@@ -195,7 +210,7 @@ bool subtitle_open(const char *movie_path, void (*pump)(void))
         load(path, kind, pump);
     }
     if (!sub.text) return false;
-    int want = language_en ? 2 : 1;
+    int want = preferred_code();
     for (int i = (int)sub.info.count - 1; i >= 0; i--)
         if (sub.info.code[i] == want) sub.lang = i;
     return true;

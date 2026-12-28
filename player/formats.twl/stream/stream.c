@@ -1,5 +1,6 @@
 // Console streams with loops: Nintendo RSTM/CSTM/FSTM, RWAV/CWAV/FWAV, BWAV,
-// GameCube DSP, DS STRM and SWAV, CRI ADX and PlayStation VAG.
+// GameCube DSP, DS STRM and SWAV, CRI ADX and PlayStation VAG. Additional
+// DSP, PS ADPCM and PCM containers are in console.h.
 //
 // A loop plays SYNTH_LOOPS times and fades in the next pass. The state of the
 // ADPCM filter at the loop start comes from the file, or from the first pass.
@@ -34,6 +35,14 @@ typedef struct {
     stream_hist_t *mark;
 } channel_t;
 
+// HALPST blocks may differ in length, padding and starting filter state.
+// Only HPS allocates this sparse list of (first sample, file offset).
+typedef struct { uint32_t sample, at; } hps_key_t;
+typedef struct {
+    hps_key_t key[MARKS];
+    uint32_t count, first, end, next, span;
+} hps_t;
+
 typedef struct {
     code_t code;
     bool big;
@@ -55,9 +64,13 @@ typedef struct {
     uint32_t side_size;
     uint8_t swap;               // 1: the side file is the left channel
     uint8_t adx_type;
+    bool vgs;                   // VGS uses PS ADPCM flags for channel IDs
+    hps_t *hps;
     int16_t adx[4][2];          // Filters, one unless adx_type is 2
     channel_t ch[2];
 } stream_t;
+
+static bool hps_move(decoder_t *d, stream_t *s, uint32_t sample);
 
 const int16_t stream_ima_step[89] = {
     7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31, 34, 37, 41, 45, 50, 55, 60, 66,
@@ -185,6 +198,26 @@ static bool refill(decoder_t *d, stream_t *s, int c, uint32_t v)
     {
         uint32_t group = v / s->block, n = GATHER / s->block, whole = s->block * s->in + s->gap, made = 0;
         uint8_t scratch[256];
+        // Stereo PCM16 in a single interleaved run. Read up to 64 pairs at
+        // once instead of seeking and asking for a view for every sample.
+        if (s->code == PCM16 && s->block == 2 && s->in == 2 && !s->gap &&
+            s->out == 2 && s->ch[0].slot == 0 && s->ch[1].slot == 1)
+        {
+            uint64_t at = (uint64_t)s->start + 4ull * group;
+            if (at >= s->limit || dio_seek(d, at, SEEK_SET)) return false;
+            n = least(n, (s->limit - at) / 4);
+            while (made < n)
+            {
+                uint32_t count = least(n - made, sizeof(scratch) / 4);
+                const uint8_t *p = dio_view(d, 4 * count, scratch);
+                if (!p) return false;
+                for (uint32_t j = 0; j < count; j++, made++, p += 4)
+                {
+                    memcpy(s->ch[0].buf + 2 * made, p, 2);
+                    memcpy(s->ch[1].buf + 2 * made, p + 2, 2);
+                }
+            }
+        }
         for (; made < n; made++)
         {
             uint32_t pad = group + made == s->last ? s->last_pad : s->block;
@@ -195,12 +228,18 @@ static bool refill(decoder_t *d, stream_t *s, int c, uint32_t v)
             // Contiguous in the file buffer nearly always.
             const uint8_t *p = NULL;
             if (!dio_seek(d, at, SEEK_SET) && bytes <= sizeof(scratch)) p = dio_view(d, bytes, scratch);
+            if (s->vgs)
+            {
+                if (!p || bytes != whole) return false;
+                for (unsigned k = 0; k < s->in; k++)
+                    if ((p[16 * k + 1] & 0x7f) != k) return false;
+            }
             for (int k = 0; k < s->out; k++)
             {
                 uint8_t *to = s->ch[k].buf + made * s->block;
                 uint32_t from = s->ch[k].slot * pad, have = from < bytes ? least(bytes - from, s->block) : 0;
-                if (p) memcpy(to, p + from, have);
-                else if (dio_seek(d, at + from, SEEK_SET) || dio_read(d, to, have) != have) return false;
+                if (have && p) memcpy(to, p + from, have);
+                else if (have && (dio_seek(d, at + from, SEEK_SET) || dio_read(d, to, have) != have)) return false;
                 if (have < s->block) memset(to + have, 0, s->block - have);
             }
             if (d->io_failed) return false;
@@ -217,6 +256,7 @@ static bool refill(decoder_t *d, stream_t *s, int c, uint32_t v)
     uint32_t end = in_side(s, c) ? s->side_size : s->limit;
     if (at >= end) return false;
     uint32_t n = least(s->room, end - at);
+    if (s->hps) n = least(n, s->hps->span - v);
     if (s->block) n = least(n, s->block - v % s->block);
     ch->at = v;
     ch->held = 0;
@@ -331,7 +371,7 @@ static bool channel_run(decoder_t *d, stream_t *s, int c, uint32_t pos, int n, i
     return true;
 }
 
-static bool has_history(const stream_t *s) { return s->code >= DSP && s->code != IMA_BLOCK; }
+static bool has_history(const stream_t *s) { return s->code >= DSP && s->code != IMA_BLOCK && !s->hps; }
 
 // Decodes n frames from s->pos, without crossing the loop end. Remembers the
 // filter state at every mark on the way.
@@ -340,7 +380,14 @@ static bool run(decoder_t *d, stream_t *s, int n, int16_t *out)
     while (n > 0)
     {
         int take = n;
-        if (has_history(s))
+        uint32_t local = s->pos;
+        if (s->hps)
+        {
+            if ((local < s->hps->first || local >= s->hps->end) && !hps_move(d, s, local)) return false;
+            take = least(take, s->hps->end - local);
+            local -= s->hps->first;
+        }
+        else if (has_history(s))
         {
             uint32_t k = s->pos / s->interval, into = s->pos - k * s->interval;
             if (!into && k == s->marked && k < MARKS)
@@ -351,7 +398,7 @@ static bool run(decoder_t *d, stream_t *s, int n, int16_t *out)
             take = least(take, s->interval - into);
         }
         for (int c = 0; c < s->out; c++)
-            if (!channel_run(d, s, c, s->pos, take, out + (c ^ s->swap))) return false;
+            if (!channel_run(d, s, c, local, take, out + (c ^ s->swap))) return false;
         s->pos += take;
         out += take * s->out;
         n -= take;
@@ -362,7 +409,16 @@ static bool run(decoder_t *d, stream_t *s, int n, int16_t *out)
 // Moves to a sample of the file with the exact filter state.
 static bool go(decoder_t *d, stream_t *s, uint32_t to)
 {
-    if (s->code == IMA_BLOCK)
+    if (s->hps)
+    {
+        if (to == s->total) s->pos = to;
+        else if (to < s->pos || to >= s->hps->end)
+        {
+            if (!hps_move(d, s, to)) return false;
+            s->pos = s->hps->first;
+        }
+    }
+    else if (s->code == IMA_BLOCK)
     {
         uint32_t from = to - to % s->spb;
         if (s->pos < from || s->pos > to) s->pos = from;
@@ -463,6 +519,7 @@ static void close_stream(decoder_t *d)
         free(s->ch[c].mark);
     }
     if (s->side) fclose(s->side);
+    free(s->hps);
     free(s);
     d->priv = NULL;
 }
@@ -1049,6 +1106,18 @@ static bool open_ast(decoder_t *d, stream_t *s, uint32_t base, const uint8_t *h)
     return true;
 }
 
+// DS loads the whole codec into RAM. Keep the additional header readers
+// and HPS block lookup compact. Sample loops and ARM kernels stay in ARM.
+#if defined(MUSIC_NTR) && defined(__arm__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC push_options
+#pragma GCC target("thumb")
+#pragma GCC optimize("Os")
+#endif
+#include "console.h"
+#if defined(MUSIC_NTR) && defined(__arm__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC pop_options
+#endif
+
 // --- Open ------------------------------------------------------------------
 
 static uint32_t frame_bytes(const stream_t *s, uint32_t pos)
@@ -1088,7 +1157,7 @@ static bool finish(decoder_t *d, track_info_t *info, stream_t *s, const char *na
     }
     if (!s->total || s->total > 0x40000000 || rate < 1000 || rate > 200000) return fail(d, "No audio data");
     if (s->block && s->last != UINT32_MAX && s->last != (s->total - 1) / s->spb) s->last = (s->total - 1) / s->spb;
-    if (!present(s, s->total - 1))
+    if (!s->hps && !present(s, s->total - 1))
     {
         // Cut short: play what is there.
         uint32_t low = 0, high = s->total - 1;
@@ -1118,7 +1187,7 @@ static bool finish(decoder_t *d, track_info_t *info, stream_t *s, const char *na
     info->kbps = (uint64_t)rate * s->out * s->frame * 8 / s->samples / 1000;
     if (d->probing) return true;
 
-    s->room = !s->block ? s->out > 1 ? 2 * NEAR : NEAR : s->block < FINE ? GATHER : s->block <= NEAR ? s->block : 2 * NEAR;
+    s->room = s->hps ? NEAR : !s->block ? s->out > 1 ? 2 * NEAR : NEAR : s->block < FINE ? GATHER : s->block <= NEAR ? s->block : 2 * NEAR;
     s->interval = (s->total / MARKS / s->samples + 1) * s->samples;
     if (s->table_step < 14 || s->table_step % 14 || s->table_step > 0x1000000) s->table = 0;
     for (int c = 0; c < s->out; c++)
@@ -1142,8 +1211,9 @@ bool stream_open_at(decoder_t *d, track_info_t *info, uint32_t base, uint32_t si
     if (!s) return fail(d, "Out of memory");
     d->ops = &stream_ops;
     uint32_t file = d->file_size;
-    if (base >= file || file - base < 48 || !grab(d, base, h, least(sizeof(h), file - base))) return fail(d, "No audio data");
+    if (base >= file) return fail(d, "No audio data");
     s->limit = size && size < file - base ? base + size : file;
+    if (s->limit - base < 48 || !grab(d, base, h, least(sizeof(h), s->limit - base))) return fail(d, "No audio data");
     s->last = UINT32_MAX;
     s->big = be16(h + 4) == 0xfeff;
     const char *name = "";
@@ -1158,6 +1228,16 @@ bool stream_open_at(decoder_t *d, track_info_t *info, uint32_t base, uint32_t si
     else if (!memcmp(h, "STRM", 4) && !memcmp(h + 16, "HEAD", 4)) s->big = false, name = "STRM", ok = open_strm(d, s, base);
     else if (!memcmp(h, "STRM", 4) || !memcmp(h, "MRTS", 4)) name = "AST", ok = open_ast(d, s, base, h);
     else if (!memcmp(h, "SWAV", 4)) s->big = false, name = "SWAV", ok = open_swav(d, s, base);
+    else if (!memcmp(h, "IDSP", 4)) name = "IDSP", ok = open_idsp(d, s, base, h);
+    else if (!memcmp(h, " HALPST\0", 8)) name = "HPS", ok = open_hps(d, s, base, h);
+    else if (!memcmp(h, "BNS ", 4)) name = "BNS", ok = open_wave_pair(d, s, base, h, true);
+    else if (!memcmp(h, "RWSD", 4)) name = "RWSD", ok = open_wave_pair(d, s, base, h, false);
+    else if (!memcmp(h, "MADP", 4)) name = "MCA", ok = open_mca(d, s, base, h);
+    else if (!memcmp(h, "KTSS", 4)) name = "KTSS", ok = open_ktss(d, s, base, h);
+    else if (!memcmp(h, "SShd", 4)) name = "ADS", ok = open_ads(d, s, base, h);
+    else if (!memcmp(h, "VgS!", 4)) name = "VGS", ok = open_vgs(d, s, base, h);
+    else if (!memcmp(h, "MSF", 3)) name = "MSF", ok = open_msf(d, s, base, h);
+    else if (!memcmp(h, "XVAG", 4)) name = "XVAG", ok = open_xvag(d, s, base, h);
     else if (!memcmp(h, "VAG", 3)) name = "VAG", ok = open_vag(d, s, base, h);
     else if (h[0] == 0x80 && !h[1]) name = "ADX", ok = open_adx(d, s, base, h);
     else name = "DSP", ok = open_dsp(d, s, base);

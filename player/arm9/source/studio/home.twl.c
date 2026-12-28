@@ -128,7 +128,7 @@ static void draw(bool all)
     for (int i = 0; i < TILES; i++)
     {
         btn_dim(pico_usb_closed(tile[i].page) != NULL);
-        btn_icon(i, 6 + 83 * (i % 3), 27 + 47 * (i / 3), 78, 43, false, language_en ? tile[i].en : tile[i].ko, tile[i].icon);
+        btn_icon(i, 6 + 83 * (i % 3), 27 + 47 * (i / 3), 78, 43, false, TX(tile[i].ko, tile[i].en), tile[i].icon);
     }
     if (!ON_DSI)
     {

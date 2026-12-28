@@ -194,6 +194,35 @@ def cart():
     print("Cart PASS: RAM playback, seek, pause, resume, storage exclusion, next track after release")
 
 
+def banked():
+    """Two ADPCM voices, both outside the score and in different RAM parts."""
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"formats"))
+    from test_mdx import fixtures, bank, sample
+    card=Card("cache","banked",song="B.flac")
+    (card.root/"A.flac").unlink()
+    (card.root/"A.mdx").write_bytes(fixtures(26)["PCM2.MDX"])
+    data=bank({1:sample(512),3:bytes(131072),2:sample(896)})
+    (card.root/"MDXTEST.PDX").write_bytes(data)
+    s=Sequence(1080)
+    s.press(120,A)
+    open_page(s,200)
+    s.press(900,B)
+    card.run("banked",s,{320:"before",545:"usb-bank",950:"released"})
+    counters(card,129)
+    # Each note includes a deliberate rest. Check the carrier of each
+    # channel before and after the host reattaches at 4.3 seconds.
+    pcm=np.fromfile(card.path/"usb.s16","<i2").reshape(-1,2)
+    for start in (500,4800):
+        a=pcm[start*48:(start+2400)*48]
+        assert len(a)==2400*48 and np.min(np.ptp(a.astype(np.int32),axis=0))>1000
+        spectrum=np.fft.rfft(a*np.hanning(len(a))[:,None],axis=0)
+        measured=abs(spectrum).argmax(axis=0)*(48000/len(a))
+        assert np.max(abs(measured-[512,896]))<4,measured
+        print(f"USB MDX {start} ms: {measured.round(2)} Hz")
+    assert (card.root/"MDXTEST.PDX").read_bytes()==data
+    print("Cart MDX PASS: stereo PDX across parts, reattach, storage exclusion and release")
+
+
 def too_big():
     card=Card("cache","toobig",song="B.flac")
     with (card.root/"A.flac").open("ab") as f:
@@ -209,9 +238,19 @@ def too_big():
     print("Cart PASS: a song larger than the free memory refused without stopping music or claiming the slot")
 
 
-def limit():
+def limit(localized=False):
     # Close to all the memory that is left for a song, in many parts.
-    card=Card("cache","limit",song="C.flac")
+    card=Card("cache","locale-limit" if localized else "limit",song="C.flac")
+    if localized:
+        # Load the largest translation pack from the running cartridge.
+        # The original 7.5 MiB test and the USB timing limits are unchanged.
+        player = Path(__file__).resolve().parents[2]
+        codes = [line.split('\t')[0] for line in
+                 (player/'lang/languages.tsv').read_text(encoding='utf8').splitlines()[1:]]
+        code = max((player/'assets/lang').glob('*.bin'), key=lambda p: p.stat().st_size).stem
+        (card.root/'roms').mkdir()
+        shutil.copyfile(HERE/'dsi_music.nds', card.root/'roms/dsi_music.nds')
+        settings(card,english=1,language=codes.index(code),theme_id="crystal",effects=0,path="fat:/A.flac")
     with (card.root/"A.flac").open("ab") as f:
         assert f.tell()<HELD
         f.truncate(HELD)
@@ -222,6 +261,9 @@ def limit():
     s.press(1150,Y)         # and the PC alone again
     s.press(1380,B)
     card.run("limit",s,{345:"usb-buffer",600:"usb-load",1100:"usb-both",1300:"usb-flac",1440:"usb-released"})
+    if localized:
+        assert card.config()["language"] == str(codes.index(code))
+        print("Cartridge with extra menu language:", code)
     counters(card,129)
     card.signal(160,440,[601,1103])
     card.silence(490,670)
@@ -692,6 +734,13 @@ def long(seed):
     stats,log=linked(card)
     got={R:stats["next"],L:stats["prev"],START:stats["play"],A:stats["mutes"],UP:stats["louder"],DOWN:stats["softer"]}
     assert got==want and stats["slider"]==mixer.pc,(got,want,stats["slider"],mixer.pc)
+    if quick:
+        # A premature fade in the SPU ring can pump the gain without
+        # ever losing a USB packet. Between settling and the first key
+        # the two test tones must have steady peaks in every 4 ms window.
+        a=abs(card.pcm[card.frames[450]:card.frames[520]].astype(np.int32))
+        peaks=a[:len(a)//192*192].reshape(-1,192,2).max(axis=(1,2))
+        assert peaks.min() > peaks.max()*.95,(peaks.min(),peaks.max())
     # Not one gap between the first packet and the end, except where a key asked for it.
     at,heard=420,0
     for begin,end in [*quiet,(frames-250,0)]:
@@ -955,7 +1004,7 @@ CASES={**{f"long{n}":partial(long,n) for n in range(1,7)},
        "link":link,"alone":alone,"knob":knob,"pocket":partial(pocket,False),"locked":partial(pocket,True),"rest":rest,"rouse":rouse,"resets":resets,"lost":lost,"switch":switch,"again":again,
        "song":song,"desk":desk,"keys":keys_only,
        "lent":lent,"cut":cut,"ten":ten,"month":month,
-       "toobig":too_big,"limit":limit,"cart":cart,"speaker":speaker,"monitor":monitor,
+       "toobig":too_big,"limit":limit,"locale-limit":partial(limit,True),"cart":cart,"banked":banked,"speaker":speaker,"monitor":monitor,
        "broken":broken,"spent":spent,"twice":twice}
 
 

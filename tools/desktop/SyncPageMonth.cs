@@ -72,22 +72,23 @@ internal sealed class MonthSheet : IDisposable
         return m;
     }
 
-    internal string Title(bool english) => english ? new DateTime(Year, Month, 1).ToString("MMMM yyyy", CultureInfo.InvariantCulture) : $"{Year}년 {Month}월";
+    internal string Title(UiLanguage ui) => ui.Code != "ko" ? new DateTime(Year, Month, 1).ToString("MMMM yyyy", ui.Culture) : $"{Year}년 {Month}월";
 
     /// <summary>The page. Its own paper and ink, so that it looks the same with every skin.</summary>
-    internal Bitmap Draw(Skin skin, Typefaces fonts, bool english)
+    internal Bitmap Draw(Skin skin, Typefaces fonts, UiLanguage ui)
     {
         var page = new Bitmap(Width, Height);
         using var g = Graphics.FromImage(page);
         var c = new Canvas(g, skin, fonts, 1, null, null, null);
-        string T(string ko, string en) => english ? en : ko;
+        string T(string ko, string en) => ui.Text(ko, en);
+        string TF(string ko, FormattableString en) => ui.Format(ko, en);
         c.Fill(R(0, 0, Width, Height), edge);
         c.Fill(R(6, 6, Width - 12, Height - 12), paper);
         for (int y = 118; y < Height - 24; y += 30) c.Fill(R(6, y, Width - 12, 1), Mix(paper, Color.FromArgb(150, 180, 200), .34));
         c.Fill(R(52, 6, 1, Height - 12), rule);
-        c.Text(Title(english), R(70, 28, 420, 44), ink, 30, true);
+        c.Text(Title(ui), R(70, 28, 420, 44), ink, 30, true);
         c.Text(T("이달의 노래", "Songs of the month"), R(70, 72, 420, 30), edge, 18, true);
-        c.Right(T($"들은 노래 {Heard}곡  ·  적은 것 {Notes}개", $"{Heard} songs heard  ·  {Notes} notes"), R(400, 76, Width - 434, 24), faint, 14);
+        c.Right(TF($"들은 노래 {Heard}곡  ·  적은 것 {Notes}개", $"{Heard} songs heard  ·  {Notes} notes"), R(400, 76, Width - 434, 24), faint, 14);
         c.Fill(R(70, 108, Width - 104, 2), rule);
 
         float at = 122;
@@ -112,7 +113,7 @@ internal sealed class MonthSheet : IDisposable
             string title = t.Song.Title.Length > 0 ? t.Song.Title : Path.GetFileNameWithoutExtension(t.Song.Path);
             c.Text(title, R(148, at - 2, Width - 148 - 120, 28), ink, 19, true);
             c.Text(t.Song.Artist, R(148, at + 25, Width - 148 - 120, 20), faint, 14);
-            c.Right(T($"{t.Count}번", t.Count == 1 ? "once" : $"{t.Count} times"), R(Width - 150, at + 2, 116, 26), edge, 18, true);
+            c.Right(TF($"{t.Count}번", t.Count == 1 ? (FormattableString)$"once" : $"{t.Count} times"), R(Width - 150, at + 2, 116, 26), edge, 18, true);
             // The days it was heard on, as in a calendar strip.
             float cell = (Width - 148 - 34) / (float)days;
             for (int d = 0; d < days; d++)
@@ -144,7 +145,7 @@ internal sealed class MonthSheet : IDisposable
                 c.Fill(place, Color.White);
                 c.Image(b, place, pixel: whole >= 1);
                 c.Frame(In(place, -.5f), edge);
-                c.Mid(Day(note, english), R(cell.X, cell.Bottom + 2, cw, 18), faint, 12);
+                c.Mid(Day(note, ui), R(cell.X, cell.Bottom + 2, cw, 18), faint, 12);
             }
             at += down * (ch + 26) + 4;
         }
@@ -172,19 +173,19 @@ internal sealed class MonthSheet : IDisposable
                         rest = rest[n..];
                     } while (rest.Length > 0);
                 }
-                c.Right(Day(note, english), R(card.X, card.Bottom - 21, cw - 8, 18), faint, 12);
+                c.Right(Day(note, ui), R(card.X, card.Bottom - 21, cw - 8, 18), faint, 12);
             }
         }
         return page;
     }
-    private static string Day(Note n, bool english) => n.When is { } d ? english ? d.ToString("MMM d", CultureInfo.InvariantCulture) : $"{d.Month}월 {d.Day}일" : "";
+    private static string Day(Note n, UiLanguage ui) => n.When is { } d ? ui.Code != "ko" ? d.ToString("MMM d", ui.Culture) : $"{d.Month}월 {d.Day}일" : "";
 
     /// <summary>A mixtape of the songs that are on the card, as tape_list.h reads it.</summary>
-    internal byte[]? Tape(bool english)
+    internal byte[]? Tape(UiLanguage ui)
     {
         var songs = Top.Where(t => t.Top.Song.Path.Length > 0).Select(t => t.Top.Song).ToArray();
         if (songs.Length == 0) return null;
-        var text = new StringBuilder("#EXTM3U\n#PLAYLIST:").Append(english ? "Songs of " + Title(true) : Title(false) + "의 노래").Append('\n');
+        var text = new StringBuilder("#EXTM3U\n#PLAYLIST:").Append(ui.Format(Title(ui) + "의 노래", $"Songs of {Title(ui)}")).Append('\n');
         text.Append(CultureInfo.InvariantCulture, $"#DSI-TAPE:kind=C60,side=A,color={Month % 4},date={Year}-{Month:00}\n");
         uint used = 0;
         bool turned = false;
@@ -207,13 +208,13 @@ internal sealed partial class StudioForm
     private Bitmap? monthPicture;
     private CancellationTokenSource? monthReading;
     private Skin? monthSkin;
-    private bool monthEnglish;
+    private UiLanguage? monthLanguage;
 
     private string MonthText()
     {
         if (SyncFolder is not { } folder) return "—";
         var last = HeardMonth.Months(folder).DefaultIfEmpty().Max();
-        return last.Item1 == 0 ? T("합친 기록 없음", "Nothing merged yet") : T($"{last.Item1}년 {last.Item2}월까지", $"Up to {last.Item1}-{last.Item2:00}");
+        return last.Item1 == 0 ? T("합친 기록 없음", "Nothing merged yet") : TF($"{last.Item1}년 {last.Item2}월까지", $"Up to {last.Item1}-{last.Item2:00}");
     }
     private void OpenMonth()
     {
@@ -285,10 +286,10 @@ internal sealed partial class StudioForm
     private Bitmap? MonthPicture()
     {
         if (monthSheet == null) return null;
-        if (monthPicture != null && monthSkin == skin && monthEnglish == prefs.English) return monthPicture;
+        if (monthPicture != null && monthSkin == skin && monthLanguage == prefs.Ui) return monthPicture;
         monthPicture?.Dispose();
-        (monthSkin, monthEnglish) = (skin, prefs.English);
-        return monthPicture = monthSheet.Draw(skin, fonts, prefs.English);
+        (monthSkin, monthLanguage) = (skin, prefs.Ui);
+        return monthPicture = monthSheet.Draw(skin, fonts, prefs.Ui);
     }
 
     private void SaveMonth()
@@ -307,8 +308,8 @@ internal sealed partial class StudioForm
     }
     internal void TapeMonth()
     {
-        if (monthSheet?.Tape(prefs.English) is not { } tape) return;
-        string name = "Drawer/Mixtapes/" + T($"{monthYear}년 {monthNumber}월의 노래", $"Songs of {monthYear}-{monthNumber:00}") + ".m3u8";
+        if (monthSheet?.Tape(prefs.Ui) is not { } tape) return;
+        string name = "Drawer/Mixtapes/" + TF($"{monthYear}년 {monthNumber}월의 노래", $"Songs of {monthYear}-{monthNumber:00}") + ".m3u8";
         _ = WorkSync(T("믹스테이프를 만드는 중", "Making a mixtape"), (card, _, _) =>
         {
             card.Put(tape, name, true, true);
@@ -335,7 +336,7 @@ internal sealed partial class StudioForm
         var now = new DateTime(monthYear, monthNumber, 1);
         c.Key("month.back", "◀", R(x, at.Y, 32, 28), () => MonthTurn(-1), false, monthYear > 2000);
         c.Key("month.next", "▶", R(at.Right - 32, at.Y, 32, 28), () => MonthTurn(1), false, now.AddMonths(1) <= DateTime.Now);
-        c.Mid(prefs.English ? now.ToString("MMM yyyy", CultureInfo.InvariantCulture) : $"{monthYear}. {monthNumber}.", R(x + 34, at.Y, keys - 68, 28), s.Ink, 13, true);
+        c.Mid(prefs.English ? now.ToString("MMM yyyy", prefs.Ui.Culture) : $"{monthYear}. {monthNumber}.", R(x + 34, at.Y, keys - 68, 28), s.Ink, 13, true);
         bool any = monthSheet is { Top.Count: > 0 };
         c.Key("month.save", T("그림으로 저장", "Save picture"), R(x, at.Y + 40, keys, 32), SaveMonth, true, monthSheet != null);
         c.Key("month.tape", T("믹스테이프로", "Make a mixtape"), R(x, at.Y + 78, keys, 32), TapeMonth, false, ready && any && monthSheet!.Top.Any(t => t.Top.Song.Path.Length > 0),

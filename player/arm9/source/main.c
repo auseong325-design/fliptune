@@ -4,8 +4,10 @@
 // main.c: boot, the main loop and the key mapping. Keys and touches become
 // actions (app.h); the UI (ui.h) draws from the app model.
 
+#include <dirent.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include <fat.h>
 #include <nds.h>
@@ -18,6 +20,7 @@
 #include "movie.h"
 #include "opening.h"
 #include "ui_text.h"
+#include "utext.h"
 #include "effects.h"
 #include "audio_out.h"
 #include "player.h"
@@ -111,6 +114,55 @@ static __attribute__((noinline)) void start_audio(void)
     if (!audio_init(err, sizeof(err))) ui_fatal(err);
 }
 
+// libnds 1.23's fatInit is one-shot. Register both FAT volumes lazily
+// (FatFs opt=0). chdir and the root probe initialise the selected device.
+// Do not let a missing SD prevent registration of a patched slot driver.
+static bool sd_only;
+extern int __real_libnds_f_mount(void *fs, const char *path, uint8_t opt);
+int __wrap_libnds_f_mount(void *fs, const char *path, uint8_t opt)
+{
+    if (fs && opt && (!strcmp(path, "sd:/") || !strcmp(path, "fat:/")))
+    {
+        if (sd_only && path[0] == 'f') return 0; // leave the slot unregistered
+        opt = 0;
+    }
+    return __real_libnds_f_mount(fs, path, opt);
+}
+
+static volatile unsigned boot_frames;
+static void boot_vblank(void)
+{
+    // No text flash on a normal fast launch, even on a silent start.
+    if (boot_frames < 30 && ++boot_frames == 30) setBrightness(2, 0);
+}
+
+static void boot_stage(const char *text)
+{
+    utext_line(0, 1, 16, 91, 224, text, UTEXT_WHITE);
+}
+
+static bool mount_music(void)
+{
+    const bool from_sd = sd_only || strcmp(fatGetDefaultDrive(), "fat:/");
+    const char *roots[] = {from_sd ? "sd:/" : "fat:/", from_sd ? "fat:/" : "sd:/"};
+    boot_stage(from_sd ? "2  Opening SD card" : "2  Opening slot card");
+    if (!fatInitDefault()) return false;
+    for (int i = 0; i < (sd_only ? 1 : 2); ++i)
+    {
+        boot_stage(roots[i][0] == 's' ? "3  Reading SD card" : "3  Reading slot card");
+        for (int attempt = 0; attempt < 2; ++attempt)
+        {
+            if (attempt) for (int f = 0; f < 6; f++) swiWaitForVBlank();
+            DIR *root = opendir(roots[i]);
+            if (!root) continue;
+            closedir(root);
+            app_launch_drive = roots[i];
+            return true;
+        }
+    }
+    return false;
+}
+
 int main(int argc, char **argv)
 {
     static const char source_notice[] =
@@ -137,12 +189,22 @@ int main(int argc, char **argv)
 
     // No USB question at launch. A DSpico is only addressed from the PC
     // panel (X, then Y), and never unless the user starts a USB session.
-    irqSet(IRQ_VBLANK, opening_vblank);
+    sd_only = !(REG_KEYINPUT & KEY_L);
+    setBrightness(3, -16);
+    utext_line(0, 0, 16, 68, 224, "DSi Fliptune", UTEXT_CYAN);
+    boot_stage("1  Starting audio");
+    utext_line(0, 2, 16, 118, 224, sd_only ? "L: SD only / CPU" : "If stuck, restart holding L", UTEXT_WHITE);
+    if (sd_only) setBrightness(2, 0);
+    irqSet(IRQ_VBLANK, boot_vblank);
     irqEnable(IRQ_VBLANK);
     audio_power();
-    bool fat_ok = fatInitDefault();
-    app_launch_drive = fatGetDefaultDrive();
-    opening_begin(APP_VERSION, uit_top, app_start_sound());
+    if (!mount_music())
+        ui_fatal(sd_only ? "L: Cannot read sd:/\nRestart without L for slot." :
+                           "Cannot read sd:/ or fat:/\nFor internal SD, restart\nholding L in DSi mode.");
+    boot_stage("4  Reading settings");
+    const bool sound = app_start_sound();
+    irqSet(IRQ_VBLANK, opening_vblank);
+    opening_begin(APP_VERSION, uit_top, sound);
 
     // The bus cycle counter (timers 0 + 1) runs from here on: the SPU
     // output counts its play position with it.
@@ -152,7 +214,7 @@ int main(int argc, char **argv)
     player_init();
     disableSleep();   // Keep playing with the lid closed (screens go dark)
 
-    if (!app_init(fat_ok))
+    if (!app_init())
         ui_fatal("No storage found\n(fat:/ or sd:/).");
     static app_model_t m;
     app_restore();

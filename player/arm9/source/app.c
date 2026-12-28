@@ -90,6 +90,8 @@ static bool diagnostics_detail;
 static int battery = -1;
 static bool charging;
 static int theme, theme_cursor = -1;
+static int language_cursor = -1;
+static bool first_language;
 static bool list_flow = true;
 static int unmuted_db;              // Volume before mute
 static bool exit_requested;
@@ -129,7 +131,7 @@ static bool settings_dirty;
 static int save_timer, retry_delay;
 static bool power_changed;
 static bool economy, save_failed, collection_failed;
-static preferences_t prefs = { .effects = FX_IDLE, .top_cycle = ALL_VIEWS, .start_sound = 1 };
+static preferences_t prefs = { .english = 1, .effects = FX_IDLE, .top_cycle = ALL_VIEWS, .start_sound = 1 };
 static int settings_page, saver;
 static int bind_slot = -1, bind_choice = -1, cycle_row = -1;
 static int settings_row, idle, idle_elapsed;
@@ -141,39 +143,34 @@ static const int32_t headroom_steps[] = { 32768, 29205, 23198 };  // 0, -1, -3 d
 
 const char *app_launch_drive;
 
-static const char *settings_drive(int turn)
+static const char *settings_drive(void)
 {
     // Settings and themes live on the drive the player was started from:
     // the internal SD for a homebrew menu there, the cartridge otherwise.
     const bool internal = app_launch_drive && !strncmp(app_launch_drive, "sd:", 3);
-    return internal == !turn ? "sd:/" : "fat:/";
+    return internal ? "sd:/" : "fat:/";
 }
 
 bool app_start_sound(void)
 {
-    bool found = false;
-    for (int i = 0; i < 2 && !found; i++)
-    {
-        config_set_root(settings_drive(i));
-        found = config_load(&saved);
-    }
-    config_set_root("fat:/");
+    // The boot probe has already chosen a readable drive. Missing settings
+    // mean defaults, not permission to start an unrelated cartridge driver.
+    config_set_root(settings_drive());
+    config_load(&saved);
     return saved.prefs.start_sound;
 }
 
-bool app_init(bool fat_ok)
+bool app_init(void)
 {
     // Start from the brightness the system is set to.
     int bl = audio_backlight_level();
     if (bl >= 0)
         brightness = bl + 1 > 5 ? 5 : bl + 1;
-    const char *first = settings_drive(0), *second = settings_drive(1);
-    if (browser_open(&br, first))
-        config_set_root(first);
-    else if (browser_open(&br, second))
-        config_set_root(second);
-    else if (!browser_open(&br, "") && !fat_ok)
-        return false;
+    // If the card disappears during the opening, never redirect the
+    // settings and subsequent saves to a different card.
+    const char *drive = settings_drive();
+    if (!browser_open(&br, drive)) return false;
+    config_set_root(drive);
     char data_dir[48];
     snprintf(data_dir, sizeof(data_dir), "%s_dsimusic", config_root());
     mkdir(data_dir, 0777);
@@ -353,11 +350,23 @@ static bool file_exists(const char *path)
 // Applies saved settings and reopens the last track, paused where it was.
 void app_restore(void)
 {
-    if (!config_load(&saved))
+    first_language = !config_load(&saved);
+    if (first_language)
+    {
+        language_select(LANG_EN);
+        prev_mode = MODE_BROWSER;
+        mode = MODE_SETTINGS;
+        settings_page = PAGE_INPUT;
+        settings_row = ROW_LANGUAGE % PREF_ROWS;
+        language_cursor = language_row(LANG_EN);
         return;
+    }
     const config_t *c = &saved;
     prefs = c->prefs;
-    language_en = prefs.english;
+    // Keep the saved choice if its data is temporarily unavailable. The
+    // old flag is also what a previous release will see on this card.
+    if (!language_select(prefs.language ? prefs.language : prefs.english))
+        language_select(prefs.english);
     set_volume(c->vol_db);
     player_set_replaygain(c->replaygain);
     if (c->headroom_step != headroom_step())
@@ -415,7 +424,7 @@ void app_restore(void)
 // 15 s while playing (the resume point). force: at exit.
 void app_save(bool force)
 {
-    if (mode == MODE_MOVIE) return;
+    if (mode == MODE_MOVIE || first_language) return;
 #ifdef MUSIC_USB
     // Slot-1 serves USB: nothing on the cartridge can be written until the
     // session is released. Not a failure, so no retry and no notice.
@@ -734,7 +743,11 @@ static void setting_change(int dir, int option)
         if (option == SAVER_COUNT || (!dir && option < 0)) app_do(ACT_SAVER_PREVIEW, 0);
         else app_do(ACT_SAVER, PICK(prefs.saver, SAVER_COUNT));
         break;
-    case ROW_LANGUAGE: app_do(ACT_LANGUAGE, PICK(prefs.english, 2)); break;
+    case ROW_LANGUAGE:
+        if (option >= 0) dir = option - 1;
+        if (dir) app_do(ACT_LANGUAGE, language_neighbor(dir));
+        else app_do(ACT_LANGUAGE_PICKER, 1);
+        break;
     case ROW_KEYS: if (!dir) app_do(ACT_BIND_OPEN, 0); break;
     case ROW_LOCK: app_do(ACT_LID_LOCK, PICK(prefs.lid_lock, 2)); break;
     case ROW_BROWSER: app_do(ACT_LIST_VIEW, !PICK(!list_flow, 2)); break;
@@ -742,6 +755,7 @@ static void setting_change(int dir, int option)
     case ROW_ECONOMY: app_do(ACT_ECONOMY, PICK(economy, 2)); break;
     case ROW_TIMEOUT: app_do(ACT_IDLE, PICK(idle, 5)); break;
     case ROW_DRIVES: if (!dir) app_do(ACT_DRIVES, 0); break;
+    case ROW_CREDITS: if (!dir) app_do(ACT_STUDIO, STUDIO_CREDITS); break;
     case ROW_BLOCK: app_do(ACT_BLOCK, PICK(decoder_get_block(), 5)); break;
     case ROW_CHECK: app_do(option == 1 || dir > 0 ? ACT_CARD_TEST : ACT_READ_CHECK, 0); break;
     }
@@ -897,6 +911,9 @@ DRAWER_CODE static void card_test(void)
 }
 static app_mode_t drawer_from = MODE_PLAYER;
 static bool shot, leaving;
+static app_model_t drawer_entry __attribute__((section(".twl.bss.drawer")));
+static bool credits_resume;
+static uint32_t credits_queue;
 
 DRAWER_CODE static bool cursor_file(char *path, size_t size)
 {
@@ -977,25 +994,33 @@ DRAWER_CODE static bool drawer_ready(void)
 
 DRAWER_CODE static void drawer_open(int page, const char *path)
 {
-    static app_model_t now __attribute__((section(".twl.bss.drawer")));
     if (mode == MODE_STUDIO || mode == MODE_MOVIE) return;
+    if (page == STUDIO_CREDITS && mode != MODE_SETTINGS) return;
 #ifdef MUSIC_USB
     const char *closed = pico_usb_closed(page);
     if (closed) { notice(closed); return; }
     if (!pico_usb_shut())       // a page that needs no card
 #endif
-    if (!drawer_ready()) return;
-    app_model(&now, false);
+    if (page != STUDIO_CREDITS && !drawer_ready()) return;
+    app_model(&drawer_entry, false);
     menu_count = notice_time = 0;
     queue_edit = false;
     // A button of the screen may answer when the stylus has left it.
     const uint32_t by = keysHeld();
     letters_pressed((by & KEY_TOUCH) || !(by & 0xfff) ? KEY_TOUCH : by);
-    if (!studio_open(&now, page, path))
+    if (!studio_open(&drawer_entry, page, path))
     {
         notice(TX("지금은 열 수 없어요","Cannot open it now."));
         ui_repaint();
         return;
+    }
+    // Only the credits take the stage alone. A failed open must leave
+    // playback untouched. Keep the decoder, FIFO and pause position intact.
+    credits_resume = page == STUDIO_CREDITS && player_playing();
+    if (credits_resume)
+    {
+        credits_queue = player_queue_revision();
+        player_toggle_pause();
     }
     ui_cancel_touch();
     drawer_from = mode;
@@ -1041,6 +1066,12 @@ DRAWER_CODE static bool drawer_close(void)
     // again, it is left anyway.
     if (!studio_close(leaving)) { leaving = true; return false; }
     mode = drawer_from;
+    if (credits_resume && credits_queue == player_queue_revision())
+    {
+        player_now(&drawer_entry.np);
+        if (drawer_entry.np.state == PS_PAUSED) player_toggle_pause();
+    }
+    credits_resume = false;
     if (*show_path) { show_file(); *show_path = 0; }
     ui_repaint();
     return true;
@@ -1241,6 +1272,17 @@ void app_wifi_refresh(void)
 
 void app_do(action_t act, int32_t arg)
 {
+    if (first_language)
+    {
+        // The setup screen owns the input until a language loads successfully.
+        if ((act == ACT_LANGUAGE_PICKER && !arg) || (act == ACT_SHOW_SETTINGS && arg <= 0))
+        {
+            act = ACT_LANGUAGE;
+            arg = LANG_EN;
+        }
+        else if (act != ACT_LANGUAGE && act != ACT_LANGUAGE_MOVE && act != ACT_WAKE && act != ACT_EXIT)
+            return;
+    }
 #ifdef MUSIC_USB
     if (pico_usb_act(act, arg)) return;     // the PC's music, while this console is its speaker
 #endif
@@ -1510,7 +1552,7 @@ void app_do(action_t act, int32_t arg)
         set_volume(vol_db + arg);
         break;
     case ACT_SETTINGS_PAGE:
-        theme_cursor = bind_slot = bind_choice = cycle_row = -1;
+        language_cursor = theme_cursor = bind_slot = bind_choice = cycle_row = -1;
         settings_page = (unsigned)arg < PAGE_COUNT ? arg : PAGE_SOUND;
         settings_row = 0;
         break;
@@ -1608,11 +1650,54 @@ void app_do(action_t act, int32_t arg)
         if (bind_choice >= 0) bind_choice = -1;
         else bind_slot = -1;
         break;
+    case ACT_LANGUAGE_PICKER:
+        language_cursor = -1;
+        if (arg && mode == MODE_SETTINGS && settings_page == PAGE_INPUT)
+        {
+            settings_row = ROW_LANGUAGE % PREF_ROWS;
+            language_cursor = language_row(language_id);
+        }
+        break;
+    case ACT_LANGUAGE_MOVE:
+        if (language_cursor < 0) break;
+        if (arg == LANGUAGE_ROWS || arg == -LANGUAGE_ROWS)
+        {
+            int pages = (LANGUAGE_COUNT + LANGUAGE_ROWS - 1) / LANGUAGE_ROWS;
+            int page = step(language_cursor / LANGUAGE_ROWS, arg, pages);
+            language_cursor = page * LANGUAGE_ROWS + language_cursor % LANGUAGE_ROWS;
+            if (language_cursor >= LANGUAGE_COUNT) language_cursor = LANGUAGE_COUNT - 1;
+        }
+        else language_cursor = step(language_cursor, arg, LANGUAGE_COUNT);
+        break;
     case ACT_LANGUAGE:
-        prefs.english = arg != 0;
-        language_en = prefs.english;
+        if ((unsigned)arg >= LANGUAGE_COUNT) break;
+#ifdef MUSIC_USB
+        // The PC owns the cartridge during USB streaming, including
+        // the executable that holds the language packs.
+        if (arg > LANG_EN && (unsigned)arg != language_id && pico_usb_reserved())
+        {
+            notice(TX("PC 연결을 먼저 끝내세요","End the PC connection first"));
+            break;
+        }
+#endif
+        if (!language_select(arg))
+        {
+            notice(language_low_memory() ? TX("메모리가 모자라요","Not enough memory") :
+                   TX("언어 파일을 읽지 못했습니다", "Cannot read language data"));
+            break;
+        }
+        menu_count = 0;  // Menu entries borrow labels until the next switch.
+        prefs.english = language_en;
+        prefs.language = arg > LANG_EN ? arg : 0;
+        language_cursor = -1;
         notice_time = 0;
         settings_dirty = true;
+        if (first_language)
+        {
+            first_language = false;
+            mode = MODE_BROWSER;
+            app_save(true);
+        }
         ui_repaint();
         break;
     case ACT_MOTION:
@@ -1734,7 +1819,7 @@ void app_do(action_t act, int32_t arg)
             prev_mode = mode;
             settings_page = PAGE_SOUND;
             bind_slot = bind_choice = cycle_row = -1;
-            theme_cursor = -1;
+            language_cursor = theme_cursor = -1;
             settings_row = 0;
             mode = MODE_SETTINGS;
         }
@@ -1874,6 +1959,7 @@ void app_do(action_t act, int32_t arg)
             set_volume(unmuted_db);
         break;
     case ACT_EXIT:
+        credits_resume = false;
         if (mode == MODE_STUDIO && !drawer_close()) break;
         if (mode == MODE_READER || mode == MODE_MOVIE) app_do(ACT_VIEW_CLOSE,0);
         exit_requested = true;
@@ -1954,6 +2040,7 @@ void app_stats(uint32_t span, uint32_t ui_ticks)
     // Sleep timer: pause, then screens off.
     if (sleep_deadline && time(NULL) >= sleep_deadline)
     {
+        credits_resume = false;
         sleep_deadline = 0;
         sleep_min = 0;
         if (mode == MODE_MOVIE) movie_pause();
@@ -2085,6 +2172,8 @@ void app_model(app_model_t *m, bool with_status)
     m->settings_page = settings_page;
     m->prefs = prefs;
     m->cycle_row = mode == MODE_SETTINGS && settings_page == PAGE_DISPLAY ? cycle_row : -1;
+    m->language_cursor = mode == MODE_SETTINGS && settings_page == PAGE_INPUT ? language_cursor : -1;
+    m->first_language = first_language;
     m->bind_slot = mode == MODE_SETTINGS ? bind_slot : -1;
     m->bind_choice = mode == MODE_SETTINGS ? bind_choice : -1;
     m->saver = saver;

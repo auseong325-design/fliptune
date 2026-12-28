@@ -10,9 +10,22 @@
 enum { CH = 2, HALF = MIC_WORDS / 2, BLOCK = 8 };
 
 static mic_ring_t *ring;
-static mic_ring_t *volatile wanted;
+static mic_ring_t *volatile wanted, *volatile release;
 static unsigned wait, half, at;
-static bool runs;
+static bool runs, legacy;
+
+// Some TWL launches leave the codec in DS touch-controller mode. Only on
+// that path use libnds' SPI microphone, at a quarter of the output rate.
+// Timer 0 is shared with USB. Never take it from a running session.
+static void sample_tsc(void)
+{
+    if (!runs || !legacy) return;
+    const uint32_t pair = (uint16_t)micReadData16() * 0x10001u;
+    ring->data[at] = pair;
+    ring->data[at + 1] = pair;
+    at = (at + 2) & (MIC_WORDS - 1);
+    if (!(at & (HALF - 1))) ring->halves++;
+}
 
 static void fifo_start(void)
 {
@@ -44,14 +57,16 @@ static void copy_half(void)
         REG_NDMA_LENGTH(CH) = left;
         REG_NDMA_CR(CH) = NDMA_SRC_FIX | NDMA_DST_INC | NDMA_BLOCK_SCALER(3) | NDMA_START_MIC | NDMA_IRQ_REQ |
                           NDMA_ENABLE;
-        if (!(REG_MICCNT & MICCNT_NOT_EMPTY)) return;
+        // Never disarm the last attempt: there would be no completion
+        // interrupt to schedule another copy.
+        if (tries == 3 || !(REG_MICCNT & MICCNT_NOT_EMPTY)) return;
         REG_NDMA_CR(CH) = 0;    // it arrived in between
     }
 }
 
 static void half_done(void)
 {
-    if (!runs) return;
+    if (!runs || ring->mode != MIC_BY_NDMA) return;
     half ^= 1;
     ring->halves++;
     // A late interrupt let the FIFO run over: it has to start again.
@@ -65,7 +80,7 @@ static void half_done(void)
 
 static void fifo_ready(void)
 {
-    if (!runs) return;
+    if (!runs || ring->mode != MIC_BY_IRQ) return;
     for (int i = 0; i < 16 && !(REG_MICCNT & MICCNT_EMPTY); i++)
     {
         ring->data[at] = REG_MICDATA;
@@ -89,14 +104,29 @@ static void stop(void)
 {
     runs = false;
     wait = 0;
-    irqDisable(IRQ_NDMA(CH));
-    irqDisableAUX(IRQ_MICEXT);
-    REG_NDMA_CR(CH) = 0;
-    REG_MICCNT = 0;
     if (!ring) return;
-    cdcWriteReg(CDC_CONTROL, CDC_CONTROL_ADC_VOL_FINE, 0x80);
-    cdcWriteReg(CDC_CONTROL, CDC_CONTROL_ADC_MIC, 0);
-    cdcWriteReg(CDC_SOUND, CDC_SOUND_MIC_BIAS, 0);
+    if (legacy)
+    {
+        timerStop(0);
+        irqClear(IRQ_TIMER(0));
+        micOff();
+        legacy = false;
+    }
+    else if (ring->state != MIC_NONE)
+    {
+        if (ring->mode == MIC_BY_NDMA)
+        {
+            irqDisable(IRQ_NDMA(CH));
+            REG_NDMA_CR(CH) = 0;
+            REG_IF = IRQ_NDMA(CH);
+        }
+        irqDisableAUX(IRQ_MICEXT);
+        REG_MICCNT = 0;
+        REG_AUXIF = IRQ_MICEXT;
+        cdcWriteReg(CDC_CONTROL, CDC_CONTROL_ADC_VOL_FINE, 0x80);
+        cdcWriteReg(CDC_CONTROL, CDC_CONTROL_ADC_MIC, 0);
+        cdcWriteReg(CDC_SOUND, CDC_SOUND_MIC_BIAS, 0);
+    }
     ring->state = MIC_OFF;
     ring = NULL;
 }
@@ -105,13 +135,32 @@ static void stop(void)
 // touch panel, so the two never meet on the SPI bus.
 void mic_frame(void)
 {
+    if (release)
+    {
+        mic_ring_t *done = release;
+        release = NULL;
+        if (ring == done) stop();
+        done->released = 1;
+    }
     mic_ring_t *w = wanted;
     if (w != ring)
     {
         stop();
         if (!w) return;
         ring = w;
-        if (!isDSiMode() || !cdcIsAvailable()) { w->state = MIC_NONE; return; }
+        if (!isDSiMode()) { w->state = MIC_NONE; return; }
+        w->lost = w->halves = 0;
+        if (!cdcIsAvailable())
+        {
+            if (TIMER_CR(0) & TIMER_ENABLE) { w->state = MIC_NONE; return; }
+            micSetAmp(PM_AMP_ON, w->gain >= 55 ? PM_GAIN_80 : PM_GAIN_40);
+            w->mode = MIC_BY_TSC;
+            at = 0;
+            legacy = runs = true;
+            timerStart(0, ClockDivider_1, (u16)(-8 * SPU_TIMER_47K), sample_tsc);
+            w->state = MIC_RUNS;
+            return;
+        }
         uint32_t ext = REG_SCFG_EXT;
         if (ext & SCFG_EXT_SCFG_MBK_REG)
         {
@@ -120,14 +169,13 @@ void mic_frame(void)
             ext = REG_SCFG_EXT;
         }
         if (!(ext & SCFG_EXT_NDMA)) w->mode = MIC_BY_IRQ;
-        w->lost = w->halves = 0;
         w->state = MIC_WARM;
         cdcWriteReg(CDC_SOUND, CDC_SOUND_MIC_BIAS, 0x03);
         cdcWriteReg(CDC_CONTROL, CDC_CONTROL_ADC_MIC, 0x80);
         wait = 3;               // the converter needs 20 ms
         return;
     }
-    if (runs && (REG_MICCNT & MICCNT_OVERRUN)) revive();
+    if (runs && !legacy && (REG_MICCNT & MICCNT_OVERRUN)) revive();
     if (!ring || !wait || --wait) return;
     cdcWriteReg(CDC_CONTROL, CDC_CONTROL_ADC_VOL_FINE, 0);
     cdcWriteReg(CDC_SOUND, CDC_SOUND_MIC_GAIN, ring->gain > 119 ? 119 : ring->gain);
@@ -151,7 +199,14 @@ void mic_frame(void)
 static void message(u32 value, void *userdata)
 {
     (void)userdata;
-    wanted = value && mic_ring_valid(value) ? (mic_ring_t *)value : NULL;
+    if (!mic_ring_valid(value & ~1u)) return;
+    mic_ring_t *r = (mic_ring_t *)(value & ~1u);
+    if (value & 1)
+    {
+        if (wanted == r) wanted = NULL;
+        release = r;
+    }
+    else wanted = r;
 }
 
 static void play(int bytes, void *userdata)
@@ -182,9 +237,7 @@ void mic_halt(void)
     SCHANNEL_CR(VOICE_CH_LEFT) = 0;
     SCHANNEL_CR(VOICE_CH_RIGHT) = 0;
     wanted = NULL;
-    runs = false;
-    REG_NDMA_CR(CH) = 0;
-    REG_MICCNT = 0;
+    stop();
 }
 
 void mic_init(void)

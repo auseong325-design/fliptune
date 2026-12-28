@@ -1,4 +1,8 @@
+#include <stdlib.h>
+#include <string.h>
 #include "lang.h"
+#include "resource.h"
+#include "../../arm9/source/keycaps.h"
 
 static const char *const ko[T_COUNT] = {
     [T_FAVORITES] = "즐겨찾기",
@@ -102,17 +106,125 @@ static const char *const en[T_COUNT] = {
     [T_SEEKING] = "Finding the position. A button stops it",
 };
 
-static int lang_en;
+typedef struct {
+    const char *code, *name, *english;
+    uint32_t location, crc;
+    uint16_t packed, bytes;
+} language_t;
 
-void lang_set(int english)
+#include "locale_data.inc"
+
+_Static_assert(sizeof(languages) / sizeof(*languages) == LANGUAGE_COUNT, "language IDs");
+enum { WORDS = sizeof(word_keys) / sizeof(*word_keys) };
+bool language_en;
+unsigned language_id;
+static bool low_memory;
+// Permanent storage keeps outstanding UI references in bounds. Only the
+// selected language is resident. Scratch space is returned before drawing.
+static uint8_t data[LANGUAGE_BYTES] __attribute__((aligned(32)));
+
+#include "../../arm9/source/key_layout.inc"
+
+static unsigned offset(const uint8_t *table, unsigned index)
 {
-    lang_en = english != 0;
+    uint16_t pos;
+    memcpy(&pos, table + 2 * index, sizeof(pos));
+    return pos;
+}
+
+#include "../../arm9/source/language_lookup.inc"
+
+const char *language_name(unsigned id) { return languages[id < LANGUAGE_COUNT ? id : LANG_EN].name; }
+const char *language_description(unsigned id) { return languages[id < LANGUAGE_COUNT ? id : LANG_EN].english; }
+const char *language_code(unsigned id) { return languages[id < LANGUAGE_COUNT ? id : LANG_EN].code; }
+bool language_low_memory(void) { return low_memory; }
+
+// LZ10 flags and references, without the four-byte header. Sizes and CRC
+// come from the ROM, never the SD card. Check both ends of every copy.
+static bool expand(const uint8_t *src, unsigned length, uint8_t *out, unsigned size)
+{
+    unsigned at = 0, n = 0;
+    while (at < length && n < size)
+    {
+        unsigned flags = src[at++];
+        for (unsigned bit = 128; bit && n < size; bit >>= 1)
+        {
+            if (at == length) return false;
+            unsigned b = src[at++];
+            if (!(flags & bit)) { out[n++] = b; continue; }
+            if (at == length) return false;
+            unsigned count = 3 + (b >> 4), distance = 1 + ((b & 15) << 8) + src[at++];
+            if (distance > n || count > size - n) return false;
+            for (unsigned j = 0; j < count; j++, n++) out[n] = out[n - distance];
+        }
+    }
+    if (at != length || n != size || size <= 2 * WORDS || out[size - 1]) return false;
+    for (unsigned i = 0; i < WORDS; i++)
+    {
+        unsigned pos = offset(out, i);
+        if (pos && (pos < 2 * WORDS || pos >= size || !out[pos] ||
+                    (pos > 2 * WORDS && out[pos - 1]))) return false;
+    }
+    return true;
+}
+
+static bool load_table(const language_t *lang, void (*pump)(void))
+{
+    if (!lang->packed || !lang->bytes || lang->bytes > sizeof(data)) return false;
+    // Keep the current language until a whole replacement passes all checks.
+    uint8_t *raw = malloc(lang->packed + lang->bytes);
+    if (!raw) { low_memory = true; return false; }
+    uint8_t *next = raw + lang->packed;
+    bool ok = false;
+    for (int source = 0; source < 2 && !ok; source++)
+    {
+        if (pump) pump();
+        FILE *file = resource_open("languages", source);
+        if (!file) continue;
+        setvbuf(file, NULL, _IONBF, 0);
+        unsigned at = 0;
+        if (!fseek(file, lang->location, SEEK_SET))
+            while (at < lang->packed)
+            {
+                unsigned part = lang->packed - at;
+                if (part > 4096) part = 4096;
+                if (fread(raw + at, 1, part, file) != part) break;
+                at += part;
+                if (pump) pump();
+            }
+        fclose(file);
+        ok = at == lang->packed && expand(raw, at, next, lang->bytes) &&
+             ~resource_crc(~0u, next, lang->bytes) == lang->crc;
+    }
+    if (ok) memcpy(data, next, lang->bytes);
+    free(raw);
+    return ok;
+}
+
+bool lang_set(unsigned id, void (*pump)(void))
+{
+    low_memory = false;
+    if (id >= LANGUAGE_COUNT) return false;
+    if (language_id != id && id > LANG_EN && !load_table(&languages[id], pump)) return false;
+    language_id = id;
+    language_en = id != LANG_KO;
+    return true;
 }
 
 const char *T(text_id_t id)
 {
-    if ((unsigned)id >= T_COUNT)
-        return "";
-    const char *s = (lang_en ? en : ko)[id];
-    return s ? s : "";
+    if ((unsigned)id >= T_COUNT) return "";
+    if (id == T_V_LANGUAGE) return language_name(language_id);
+    return TX(ko[id], en[id]);
+}
+
+const char *lang_saver(unsigned index)
+{
+    switch (index)
+    {
+    case 1: return TX("벽시계", "Station clock");
+    case 2: return TX("레코드", "Vinyl");
+    case 3: return TX("별밤", "Starlight");
+    default: return T(T_V_OFF);
+    }
 }

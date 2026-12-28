@@ -110,7 +110,12 @@ internal sealed partial class StudioForm
         }
         c.Sprite("bot_play", Low(0, 0, 256, 192));
         PeriodPanel(c,Low(0,0,256,192));
-        string[] tabs = prefs.English ? ["PC", "Wi-Fi", "USB", "Skins"] : ["내 PC", "Wi-Fi", "USB", "테마"];
+        string[] tabs = [
+            T("내 PC", "PC"),
+            "Wi-Fi",
+            "USB",
+            T("테마", "Skins")
+        ];
         for (int i = 0; i < 4; i++)
         {
             int tab = i;
@@ -185,7 +190,9 @@ internal sealed partial class StudioForm
             var action = i == 0 ? Transport.Previous : i == 1 ? Transport.Toggle : Transport.Next;
             c.Hit(id, usb ? T("USB 음소거", "Mute USB") : controls[i], r, () => TransportKey(action));
         }
-        c.Text(T("음량", "Vol"), Low(11, 137, 31, 16), s.Ink, 10.4f * k);
+        string volumeLabel = T("음량", "Vol");
+        if (fonts.Measure(volumeLabel, 10.4f * k, false) > 31 * k) volumeLabel = "Vol";
+        c.Text(volumeLabel, Low(11, 137, 31, 16), s.Ink, 10.4f * k);
         c.Slider("volume", T("음량 조절", "Volume"), Low(43, 137, 148, 16), DisplayVolume,
                  SliderVolume, CanVolume, compact: true);
         c.Right(level, Low(196, 137, 51, 16), s.Ink, 10.1f * k, true);
@@ -197,15 +204,18 @@ internal sealed partial class StudioForm
             int button = i;
             bool lit = !usb && (i == 0 && loop > 0 || i == 1 && random) || c.Held("mode." + i);
             var r = Low(8 + 61 * i, 154, 58, 32);
+            string buttonLabel = titles[i];
+            if (i >= 2 && fonts.Measure(buttonLabel, 10.5f*k, lit) > r.Width - 3)
+                buttonLabel = volumeLabel + (i == 2 ? " −" : " +");
             if(Luna.For(s) is {} xp)
             {
                 xp.Button(c,r,lit,c.Over("mode."+i));
-                c.Mid(titles[i],r,Color.Black,10.5f*k,lit);
+                c.Mid(buttonLabel,r,Color.Black,10.5f*k,lit);
             }
             else
             {
                 if(!PeriodButton(c,r,lit)) c.Sprite(lit ? "btn4_on" : "btn4_off", r);
-                c.Mid(titles[i], r, lit ? s.Pressed : s.Button, 10.5f * k, lit);
+                c.Mid(buttonLabel, r, lit ? s.Pressed : s.Button, 10.5f * k, lit);
             }
             c.Hit("mode." + i, titles[i], r, () =>
             {

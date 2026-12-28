@@ -102,7 +102,8 @@ internal static partial class Tests
         Thread.Sleep(2500);
         Check(air.Turns == before && air.Up, "not asked all the time");
         air.Up = air.Full = false;
-        Thread.Sleep(50);
+        // The idle mock link polls every 60 ms. Reconnect only after it reports the disconnect.
+        Check(Until(() => link.State == SongLinkState.Searching), "disconnect after full");
         air.Up = true;
         Check(Until(() => air.Ask(d => d.Has(4))), "there is room again");
 

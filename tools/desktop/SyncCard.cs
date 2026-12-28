@@ -10,6 +10,9 @@ namespace DsiMusic.Desktop;
 internal sealed class CardError(string ko, string en, bool gone = false, bool full = false) : IOException(ko)
 {
     public string English { get; } = en;
+    public FormattableString? Detail { get; private init; }
+    internal static CardError Format(string ko, FormattableString en) =>
+        new(ko, en.ToString()) { Detail = en };
     public bool Gone { get; } = gone;
     public bool Full { get; } = full;
 }

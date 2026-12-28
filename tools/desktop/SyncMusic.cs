@@ -134,7 +134,8 @@ internal sealed record SyncItem(SyncWhat What, string Pc, string Card, long Size
 internal sealed class SyncPlan
 {
     public readonly List<SyncItem> Send = [], Gone = [];
-    public readonly List<(string File, string Ko, string En)> Left = [];
+    internal readonly record struct Skipped(string File, string Ko, string En, int Missing = 0);
+    public readonly List<Skipped> Left = [];
     // Playlists for the card, written when their songs are there. Replace: as this PC wrote it the last time.
     public readonly List<(string Card, byte[] Text, bool Replace, SyncList List)> Lists = [];
     // Folders below music with files on the card, and whose they were
@@ -237,7 +238,7 @@ internal static class SyncMusic
             var files = d.EnumerateFiles().Where(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0 && Belongs(f)).OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase).ToList();
             // Pictures alone are an album of photos, not a cover.
             if (files.Any(f => TransferPaths.Classify(f.Name) == "music")) found.AddRange(files);
-            if (found.Count > MaxFiles) throw new CardError($"폴더에 파일이 {MaxFiles:N0}개보다 많아요.", $"The folder has more than {MaxFiles:N0} files.");
+            if (found.Count > MaxFiles) throw CardError.Format($"폴더에 파일이 {MaxFiles:N0}개보다 많아요.", $"The folder has more than {MaxFiles:N0} files.");
             if (depth < MaxDepth) foreach (var sub in d.EnumerateDirectories().Where(s => (s.Attributes & (FileAttributes.Hidden | FileAttributes.System | FileAttributes.ReparsePoint)) == 0).OrderBy(s => s.Name, StringComparer.OrdinalIgnoreCase)) In(sub, depth + 1);
         }
         In(new DirectoryInfo(folder), 0);
@@ -313,7 +314,7 @@ internal static class SyncMusic
                     var order = ReadPlaylist(list.Path);
                     var there = order.Where(File.Exists).ToArray();
                     int missing = order.Count - there.Length;
-                    if (missing > 0) plan.Left.Add((list.Path, $"PC에 없는 곡 {missing}개", missing == 1 ? "1 song is not on this PC" : $"{missing} songs are not on this PC"));
+                    if (missing > 0) plan.Left.Add(new(list.Path, $"PC에 없는 곡 {missing}개", "1 song is not on this PC", missing));
                     else whole.Add(list);
                     orders.Add((list, order));
                     foreach (string f in there)
@@ -339,7 +340,7 @@ internal static class SyncMusic
             }
             // A drive that is not there now is no reason to clear the card.
             catch (Exception e) when (e is IOException or UnauthorizedAccessException && e is not CardError)
-            { plan.Left.Add((list.Path, "PC에서 찾을 수 없음", "Not found on this PC")); }
+            { plan.Left.Add(new(list.Path, "PC에서 찾을 수 없음", "Not found on this PC")); }
         }
         // Whatever cannot be read here keeps its place there.
         foreach (var (at, e) in book.Files) if (!whole.Any(l => Same(l, e.List)) && lists.Any(l => Same(l, e.List))) claimed.Add(at);
@@ -356,8 +357,8 @@ internal static class SyncMusic
             if (known) byPc.Remove(f.FullName);
             long size, written;
             try { size = f.Length; written = f.LastWriteTimeUtc.Ticks; }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { plan.Left.Add((f.FullName, "파일을 읽을 수 없음", "Cannot be read")); continue; }
-            if (size > int.MaxValue) { plan.Left.Add((f.FullName, "2 GB보다 큼", "Larger than 2 GB")); continue; }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { plan.Left.Add(new(f.FullName, "파일을 읽을 수 없음", "Cannot be read")); continue; }
+            if (size > int.MaxValue) { plan.Left.Add(new(f.FullName, "2 GB보다 큼", "Larger than 2 GB")); continue; }
             SyncBook.Entry Now(CardItem item, string sha) => new() { Pc = f.FullName, Size = size, Written = written, Sha = sha, CardSize = item.Size, CardTime = item.Time, List = list.Path };
             try
             {
@@ -380,7 +381,7 @@ internal static class SyncMusic
                     places.Remove(f.FullName);
                     book.Files.Remove(at);
                 }
-                if (wish == null || Encoding.UTF8.GetByteCount(wish) > MaxPath + 100) { plan.Left.Add((f.FullName, "폴더가 너무 깊음", "Too many folders deep")); continue; }
+                if (wish == null || Encoding.UTF8.GetByteCount(wish) > MaxPath + 100) { plan.Left.Add(new(f.FullName, "폴더가 너무 깊음", "Too many folders deep")); continue; }
                 // It may be there already, put by hand or by another PC.
                 string? found = null;
                 foreach (string at in on.Same[(Path.GetFileName(wish).ToLowerInvariant(), size)].Prepend(wish).Distinct(StringComparer.OrdinalIgnoreCase))
@@ -397,12 +398,12 @@ internal static class SyncMusic
                 // unless it is the song of a different folder.
                 bool replace = on.All.ContainsKey(wish) && !claimed.Contains(wish) && !book.Files.ContainsKey(wish);
                 string? place = replace ? on.All[wish].Path : Place(wish, p => claimed.Contains(p) || on.All.ContainsKey(p));
-                if (place == null) { plan.Left.Add((f.FullName, "이름이 너무 김", "The name is too long")); continue; }
+                if (place == null) { plan.Left.Add(new(f.FullName, "이름이 너무 김", "The name is too long")); continue; }
                 places[f.FullName] = place;
                 claimed.Add(place);
                 plan.Send.Add(new(replace ? SyncWhat.Changed : SyncWhat.New, f.FullName, place, size, replace, list));
             }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException && e is not CardError) { plan.Left.Add((f.FullName, "파일을 읽을 수 없음", "Cannot be read")); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException && e is not CardError) { plan.Left.Add(new(f.FullName, "파일을 읽을 수 없음", "Cannot be read")); }
         }
 
         foreach (var (list, order) in orders)
@@ -426,7 +427,7 @@ internal static class SyncMusic
             // One that somebody made there keeps its name. The same one is found again without the book.
             at ??= on.All.Keys.Where(p => p.StartsWith(wish[..^5], StringComparison.OrdinalIgnoreCase) && p.EndsWith(".m3u8", StringComparison.OrdinalIgnoreCase) && p.IndexOf('/', 6) < 0 && !claimed.Contains(p))
                 .Order(StringComparer.OrdinalIgnoreCase).FirstOrDefault(Is) is { } same ? on.All[same].Path : Place(wish, p => claimed.Contains(p) || on.All.ContainsKey(p));
-            if (at == null) { plan.Left.Add((list.Path, "이름이 너무 김", "The name is too long")); continue; }
+            if (at == null) { plan.Left.Add(new(list.Path, "이름이 너무 김", "The name is too long")); continue; }
             claimed.Add(at);
             if (Is(at)) book.Lists[at] = new() { Pc = list.Path, Sha = sha, CardSize = on.All[at].Item.Size, CardTime = on.All[at].Item.Time };
             else plan.Lists.Add((at, data, ours, list));

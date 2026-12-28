@@ -68,7 +68,7 @@ static void ear_step(void)
     if (!listens)
     {
         if (again > 0) { again--; return; }
-        if (!mic_start(BLOW_GAIN)) { ear_shut(EAR_NO_ROOM, 240); return; }
+        if (!mic_start(BLOW_GAIN)) { ear_shut(mic_dead() ? EAR_DEAF : EAR_NO_ROOM, 240); return; }
         ear = (blow_t){.keen = keep.keen};
         listens = true;
         if (ear_is != EAR_DEAF) ear_is = EAR_OPEN;      // that is to be heard first
@@ -407,8 +407,8 @@ static char line[3][40];
 static int menu(const char *items[3])
 {
     static const char *const ko[] = {"마이크: 보통", "마이크: 민감하게", "마이크: 둔하게"}, *const en[] = {"Microphone: normal", "Microphone: keen", "Microphone: dull"};
-    snprintf(line[0], sizeof(line[0]), "%s", !wanted ? TX("마이크: 끔", "Microphone: off") : (language_en ? en : ko)[keep.keen]);
-    snprintf(line[1], sizeof(line[1]), TX("종이: %s", "Paper: %s"), language_en ? paper[keep.paper].en : paper[keep.paper].ko);
+    snprintf(line[0], sizeof(line[0]), "%s", !wanted ? TX("마이크: 끔", "Microphone: off") : TX(ko[keep.keen], en[keep.keen]));
+    snprintf(line[1], sizeof(line[1]), TX("종이: %s", "Paper: %s"), TX(paper[keep.paper].ko, paper[keep.paper].en));
     snprintf(line[2], sizeof(line[2]), "%s", keep.straw ? TX("대: 빨대", "Stick: straw") : TX("대: 나무", "Stick: wood"));
     for (int i = 0; i < 3; i++) items[i] = line[i];
     return 3;

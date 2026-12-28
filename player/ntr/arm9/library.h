@@ -22,11 +22,8 @@
 #define LIB_HEAP_RESERVE    (640u * 1024)   // kept free for the decoders and their codec files
 
 typedef enum { LIST_FOLDER = UI_LIST_FOLDER, LIST_FAVORITES = UI_LIST_FAVORITES,
-               LIST_SETTINGS = UI_LIST_SETTINGS, LIST_PLAYLIST = UI_LIST_PLAYLIST } list_kind_t;
-
-// Settings page rows (order as shown).
-enum { SET_LANGUAGE, SET_RESUME, SET_LID, SET_SOUND, SET_SCREEN, SET_PALETTE, SET_SHUFFLE,
-       SET_REPEAT, SET_SAVER, SET_VISUAL, SET_START, SET_FIND, SET_INFO_CPU, SET_INFO_MEMORY, SET_INFO_VERSION, SET_ROWS };
+               LIST_SETTINGS = UI_LIST_SETTINGS, LIST_PLAYLIST = UI_LIST_PLAYLIST,
+               LIST_LANGUAGES = UI_LIST_LANGUAGES } list_kind_t;
 
 enum { ROOT_FAVORITES, ROOT_SETTINGS, ROOT_DRAWER, ROOT_ROWS };
 
@@ -57,6 +54,7 @@ int lib_total(void);
 bool lib_open_folder(const char *path, const char *select);
 void lib_open_favorites(const char *select);
 void lib_open_settings(void);
+void lib_open_languages(void);
 bool lib_playlist(const char *path, char *text);
 const char *lib_playlist_name(void);
 // Opens the folder 'dir', or the favourites, with the cursor on the file
@@ -88,6 +86,6 @@ bool fav_save(void);
 int fav_count(void);
 
 // Diagnostics text for the settings info rows (set by main).
-extern char lib_info_cpu[64], lib_info_memory[64];
+extern char lib_info_cpu[96], lib_info_memory[96];
 
 #endif // NTR_LIBRARY_H__

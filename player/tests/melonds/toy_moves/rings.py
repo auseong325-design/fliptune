@@ -1,9 +1,21 @@
+from PIL import Image
+
 from test_rom import A, DOWN, LEFT, RIGHT, START, UP, X, Y
 
 TOY = "rings"
 # As it was put away: two rings on the left peg, one on each of the others, four on the floor (x, y, z, peg).
 DATA = {TOY: bytes(v & 255 for r in ((0, 0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 1), (0, 0, 0, 2), (-70, 4, 0, -1), (-20, 4, 20, -1), (30, 4, -20, -1), (80, 4, 10, -1)) for v in r) + bytes([1, 0, 0, 0])}
 WATER, LEFT_B, RIGHT_B = (126, 80), (92, 158), (160, 158)
+
+
+def check(card):
+    # Inside the top and left lips of the still tank. A backwards wall
+    # reveals the darker dotted backing here, even through the glass.
+    with Image.open(card.out / "calm.png") as image:
+        for x, y, width, height in ((108, 34, 41, 6), (80, 55, 3, 39)):
+            rim = image.crop((x, 192 + y, x + width, 192 + y + height))
+            blue = rim.getextrema()[2]
+            assert blue[0] >= 205, ("water tank wall", x, y, blue)
 
 
 def moves(t):

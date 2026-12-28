@@ -506,6 +506,7 @@ ARM_MAIN = r"""
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #include "decoder.h"
 
@@ -527,6 +528,20 @@ ssize_t write(int f, const void *p, size_t n) { return os(4, f, (long)p, n); }
 off_t lseek(int f, off_t at, int whence) { return os(19, f, at, whence); }
 static uint64_t tls[64];
 void *__aeabi_read_tp(void) { return tls; }
+// The bare-metal test runtime only opens ordinary fixtures. Keep the
+// descriptor position intact when a decoder asks about a companion bank.
+int fstat(int fd, struct stat *st)
+{
+    off_t saved = lseek(fd, 0, SEEK_CUR);
+    if (saved < 0) return -1;
+    off_t end = lseek(fd, 0, SEEK_END);
+    if (lseek(fd, saved, SEEK_SET) != saved || end < 0) return -1;
+    memset(st, 0, sizeof(*st));
+    st->st_size = end;
+    st->st_mode = S_IFREG;
+    return 0;
+}
+
 static uint8_t arena[16 << 20] __attribute__((aligned(32)));
 static size_t used;
 void *sbrk(ptrdiff_t n) { void *p = arena + used; return n > (ptrdiff_t)(sizeof(arena) - used) ? (void *)-1 : (used += n, p); }
@@ -539,8 +554,8 @@ size_t dio_read(decoder_t *d, void *dst, size_t n)
 {
     size_t left = d->file_size - d->io_pos;
     if (n > left) n = left;
-    lseek(file, d->io_pos, SEEK_SET);
-    n = read(file, dst, n);
+    lseek(d->fd, d->io_pos, SEEK_SET);
+    n = read(d->fd, dst, n);
     d->io_pos += n;
     return n;
 }
@@ -562,6 +577,7 @@ static int run(int argc, char **argv)
     static decoder_t d;
     static track_info_t info;
     if (argc < 3 || (file = open(argv[1], O_RDONLY)) < 0) return 1;
+    d.fd = file;
     d.file_size = lseek(file, 0, SEEK_END);
     d.path = argv[1];
     d.ops = &OPS;
@@ -586,6 +602,10 @@ def arm_program(name, ops, folders, split=""):
         return None
     player = HERE.resolve().parents[1]
     formats = player / "formats.twl"
+    # Match the reference program's oscillator rate, limits and memory model.
+    target = subprocess.check_output([DECODE, "--target"], text=True).strip()
+    check(target in ("twl", "ntr"), f"unknown decoder target {target}")
+    name = f"{name}-{target}"
     program, main = WORK / f"{name}.arm", WORK / f"{name}_arm.c"
     with open(WORK / f"{name}.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -596,6 +616,8 @@ def arm_program(name, ops, folders, split=""):
             args = [gcc, "-mcpu=arm946e-s+nofp", "-marm", "-O2", "-std=gnu11", "-fwrapv", "-fno-strict-aliasing", "-fshort-enums",
                     f"-I{formats}/common", f"-I{formats}/stream", f"-I{player}/engine", f"-I{player}/codecs/helix",
                     f"-I{player}/common", "-nostdlib", "-Wl,-e,_start,-Ttext=0x10000,--gc-sections,-z,noexecstack", main]
+            if target == "ntr":
+                args.append("-DMUSIC_NTR")
             for p in watch:
                 args += [p] if p.suffix == ".c" else ["-x", "assembler-with-cpp", p, "-x", "none"] if p.suffix == ".s" else []
             run = subprocess.run([*map(str, args), str(lib / "libc.a"), "-lgcc", "-o", str(program)], capture_output=True, text=True)

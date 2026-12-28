@@ -1,0 +1,1968 @@
+key	English	ru
+493943aa	  Gapless	  Gapless
+5ef603de	 · Album RG	 · Album RG
+c84cdac6	 · Track RG	 · Track RG
+36b9b7f9	%c	%c
+37b9b98c	%d	%d
+acdf7caa	%d / 4 on	%d / 4 дня
+cf833a7e	%d added	%d добавлены
+bee88980	%d added, no room for %d	Добавлено %d, нет места для %d
+445fbb26	%d beats a minute	%d удара в минуту
+eb327864	%d cm hang out	%d см повеселиться
+26ae1dc2	%d days, %lu plays	Дней: %d, прослушиваний: %lu
+45eb1235	%d flakes in the water	%d хлопья в воде
+ab92a9e5	%d left	Осталось %d
+3c1929f8	%d min	%d мин
+b2b17079	%d min left	Осталось %d мин
+88f700a8	%d not on this card	%d не на этой карте
+1606b839	%d notes	%d записки
+ced04661	%d of %d lines	%d из %d строк
+71a61b1b	%d of %d · %d more	%d из %d · Еще %d
+1c503581	%d of %d · %s/s · %s s	%d из %d · %s/s · %s В
+803f49da	%d of 24 coils touch	%d из 24 катушки касаются
+9096b524	%d of mine	%d из моих
+04faee1f	%d on the pegs	%d на петлях
+392fceae	%d on their way down	%d на пути вниз
+e5a6ec84	%d pages	%d страницы
+b1216e88	%d pictures left	%d картинки осталось
+7c31c0a0	%d pins	%d вывода
+4c010b15	%d s	%d В
+0383f71d	%d songs in the queue	%d песни в очереди
+1a4e95bf	%d steps	%d ступеньки
+a7add81a	%d steps, the most was %u	%d шага, максимум %u
+0d6a05d1	%d strokes	%d удара
+33f67362	%d to-dos in it	%d задачи в нем
+29468a1d	%d turns a minute	%d оборота в минуту
+31a56408	%d year ago	%d год назад
+4387d05b	%d years ago	%d года назад
+aac64246	%d,%03d won	%d %03d вон
+b16a4e51	%d.%d cm long	%d,%d см длиной
+f2131ce2	%d.%d s	%d.%d В
+ff9eb00f	%d.%d s to the turn	%d.%d с до поворота
+b8ac278b	%d.%d turns	%d.%d поворота
+a5720d8c	%d.%d turns a second	%d.%d оборотов в секунду
+fa156811	%d.%d/s	%d.%d/s
+53eb515e	%d/s	%d/s
+2efa1322	%d:%02d left	%d:%02d осталось
+ad5fbb1c	%dx	%dx
+a2733183	%lu	%lu
+c4641610	%lu.%lu · max %lu.%lu ms	%lu.%lu · макс. %lu.%lu мс
+00370df5	%lu×	%lu×
+34ba876d	%s  %u  Skip %u  Errors %u	%s  %u  Проп. %u  Ошибки %u
+bdef24ea	%s %d o'clock	%s %d часа
+200201f2	%s left	Осталось %s
+85eb230d	%s playlist	%s плейлиста
+74d3744a	%s track list	Список песен %s
+8c36ea07	%u pages	%u страницы
+92556a40	%u pages   %u a second	%u страницы   %u в секунду
+d59a4135	%u pages   %u a second   first drawn by %s	%u страницы   %u в секунду   впервые %s
+f77058b5	%u pages   one in two seconds	%u страницы   один в две секунды
+8ec0d5ba	%u sec	%u сек
+f1acc2be	+0.1 s	+0.1 s
+e37afe84	+0.5 s R	+0.5 s R
+c09ec7f0	+10s	+10s
+dc81dea8	-0.1 s	-0.1 s
+c620b4f6	-10s	-10s
+3cd21a2f	0.1 s earlier	0,1 с раньше
+8765bfbd	0.1 s later	0,1 с позже
+d2386f93	0.5 s earlier	0,5 с раньше
+e4172951	0.5 s later	0,5 с позже
+3c24a12a	1 Keys: %s	1 Звук: %s
+6db5d69f	1 missed call	1 пропущенный вызов
+4430d8c0	1 note	1 записка
+e8e58c55	1 song	1 песня
+da481aa9	1-7 notes	1-7 ноты
+6f0e2fa5	1.44 MB, 2 × 80 tracks	1.44 MB, 2 × 80 дорожек
+b0abdae9	116 Speaking clock	116 Говорящие часы
+376a9db3	12 cm wide, 1.2 mm thick	Ширина 12 см, толщина 1,2 мм
+202ca912	15m	15m
+322cc568	15s	15s
+32148185	16 notes wait to be saved	16 заметок ждут сохранения
+60eb96e3	1m	1m
+f7bcf0bd	200 at most	Не более 200
+60f252a8	2m	2m
+41d176ef	3 MP3s, 128k	3 MP3, 128к
+90516be7	3 sec	3 сек
+8fd69a56	300 pages at most	Максимум 300 страниц
+50ae6a57	300 turns a minute	300 оборотов в минуту
+1a4fad81	30m	30m
+044f8adf	30s	30s
+0c49d6a6	4 matches  ·  No PC reference	4 совпадения · Нет эталона ПК
+960d79c3	4.76 cm a second	4,76 см в секунду
+dad5c6f9	45 rpm jukebox	Джукбокс 45 об/мин
+f15619a9	48 kHz   /   16 bit   /   gaps %u	48 kHz   /   16 bit   /   пробелы %u
+62960e3f	48 kHz · 16 bit	48 kHz · 16 bit
+6f68aaf8	5 s to the turn	5 с до поворота
+577893d6	50 laps at most	Не более 50 кругов
+5431687b	60 min	60 мин
+d39c4d62	60m	60m
+6339fda9	8-bit	8-bit
+0d735909	80 min	80 мин
+98b9f7b8	90 min	90 мин
+4763b0d0	90s PC audio	Звук ПК 90-х
+c40bf6cc	A	A
+1a2a0fc7	A / B Close	A / B Закрыть
+fe8f1570	A Add   Y Folder   X Add all	A +   Y Папка   X + Все
+0bb3e798	A Again	A Еще раз
+c34e2aa8	A Apply	A Применить
+c3cb1506	A Cancel	A Отмена
+8f627074	A Change	A Изменить
+c50fcad8	A Check again	A Проверьте снова
+3f712a5a	A Connect	A  Подключить
+60d489be	A Edit cycle	A Изменить цикл
+c4cbdf22	A Go	A Иди
+6c3752e4	A Join	A Подключиться
+ddd53426	A Light Left On	Огонёк в темноте
+d047017d	A Mute	A Без звука
+ce077871	A On/Off   X Preset   Y Mode   B Back	A Вкл/выкл  X Набор  Y Режим  B Назад
+034043e4	A Open	A Открыть
+9c362435	A Open    Y Find    X Menu	A Открыть    Y Поиск    X Меню
+e324a22e	A Pause	A Пауза
+df92767f	A Pause   L/R Browse	A Пауза   L/R Листать
+be0d0da8	A Pause   X Label	A Пауза   X Наклейка
+784b1a3c	A Pause   Y Turn over   X Label	A Пауза  Y Перевернуть  X Наклейка
+167ac5ce	A Play	A Пуск
+884b9467	A Play    B Back	A Пуск    B Назад
+8c768063	A Play    B Edit search    X Menu	A Пуск  B Изм. запрос  X Меню
+9045a0cb	A Play    X Menu    Y Find	A Пуск    X Меню    Y Поиск
+ad34b65f	A Play   L/R Browse	A Пуск   L/R Листать
+dd342ec8	A Play   X Label	A Пуск   X Наклейка
+1a1099dc	A Play   Y Turn over   X Label	A Пуск  Y Перевернуть  X Наклейка
+fbb7d940	A Play/Pause   X Restart   Y Mute	A Пуск/пауза   X Перезапуск   Y Без звука
+55cc7c40	A Preview	A Просмотр
+fc9fd0ce	A Retry	A Еще раз
+06fd7f74	A Retry   /   B Release	A Повторить   B Отключить
+1c13c99a	A Scan    X Menu	A Скан    X Меню
+bf1f318f	A Scan    Y Find	A Скан    Y Поиск
+4e0d0af8	A Select    B Back    X Reset	A Выбрать    B Назад    X Сброс
+a0f16f0c	A Set	A Применить
+71ee76a8	A Start	A Пуск
+821f819f	A Take out   X New   Y Bin	A Извлечь  X Новая  Y В корзину
+08d63f4d	A Toggle    X All on    B Back	A Вкл/выкл  X Включить всё  B Назад
+f4ca939e	A Unmute	A Включить звук
+37e6e63f	A X Y|flip, drive, shutter	A X Y|перевернуть, дисковод, шторка
+8a8838eb	A X Y|lid, disc, spin	A X Y|крышка, диск, раскрутить
+623aa60b	A X Y|next, slap it, last one	A X Y|дальше, стукнуть, последняя
+cb02359d	A Y X|flip, pencil, play	A Y X|перевернуть, карандаш, пуск
+86faa64b	A Y X|turn, lid, pins	A Y X|крутить, крышка, штифты
+68bd9a6a	A Y|wind it, turn it over	A Y|завести, перевернуть
+37a86947	A as a line begins	A в начале строки
+7f36ba4e	A blank tape	A Пустая кассета
+6b61b8de	A card with a cover	Карта с обложкой
+0dfb9ee8	A console timer is in use	Таймер консоли уже занят
+1b119c54	A data cable is required	Нужен кабель для передачи данных
+173a5559	A date first is fine: 12/24 dentist	Можно начать с даты: 12/24 стоматолог
+7f806641	A date, or who it is for	Дата или имя получателя
+6ada6f8b	A few words	Несколько слов
+8b824592	A folded note	Сложенная записка
+4b74094a	A little closer	Немного ближе
+6510fd93	A month ago	Месяц назад
+d58ee45a	A note for the label	Текст для наклейки
+4536e680	A note from the PC	Записка от PC
+3a897b7f	A or tap again to open	A или нажмите снова, чтобы открыть
+e1b10fc9	A or tap again to play	A или коснитесь ещё раз для запуска
+d3dff7bd	A photo as the picture	Фото как изображение
+8335fe33	A photo for a stamp	Фото для марки
+cd07794f	A photo for the cover	Фото для обложки
+aab579c7	A photo for the diary	Фото для дневника
+a5285c90	A photo for the note	Фото для заметки
+bad67f18	A photo to trace	Фото для обводки
+8ef9e198	A quiet moment, no music	Минута тишины без музыки
+9518f1a4	A set. Tap again at the end.	Точка A задана. В конце нажмите ещё раз.
+23016ee4	A single one	Один снимок
+8768afd5	A slow card	Медленная карта памяти
+f63f1b9d	A song counts after 30 seconds	Песня считается после 30 секунд
+231c21cb	A sticker from the drawer	Наклейка из ящика
+0c66e3e4	A sticker of yours	Ваша наклейка
+54bffb9e	A title for the tape	Название кассеты
+cd9ae103	A · Y|fold · step back	A · Y|сложить · шаг назад
+8dd5ba3d	A#	A#
+ae51dde3	A-B	A-B
+d93c4657	A-B loop	Повтор A-B
+b8c4ba7f	A-B loop active	Повтор A-B включён
+5c842f6b	ABC	ABC
+1fd50d13	AM	AM
+30a11f10	ARM9  ·  DSP unavailable	ARM9  ·  DSP недоступно
+9dc3aa14	Add	+
+f4a6ca83	Add a photo	Вклеить фото
+08d8b027	Add all	+ Все
+83a0f1a4	Add bookmark	Добавить закладку
+d400696d	Add empty	Добавить пустое
+90314554	Add lyrics	Добавить текст
+3e3e186a	Add songs	+ Песни
+cf1d1846	Add to queue	Добавить в очередь
+d3a66531	Add to-do	Добавить задачу
+0806000b	Added as next track	Добавлено как следующий трек
+36880693	Added to favorites	Добавить в избранное
+421cf959	Added to queue	Добавить в очередь
+700560f3	Address	Адрес
+40aca9c5	Advanced 4-6   /   WPA2-AES	Продвинутый 4-6   /   WPA2-AES
+5a87d709	After the PC connection	После отключения от ПК
+58fb56ef	Again	Еще раз
+1eeb6f83	Again in %d min	Снова через %d мин
+0f36c784	Again in 5 minutes	Снова через 5 минут
+c221c77a	Alarm	Тревога
+6899b8ab	Alarm off	Тревога Выкл.
+21544887	Alarm on	Тревога Вкл.
+0ab69a0c	Album	Альбом
+b9acdd12	Album keeps relative track levels.	Альбом сохраняет динамику.
+5c7535ed	Albums	Альбомы
+1a446a3b	Align time	Выравнить время
+75afe364	All	Все
+87e2c40c	All 	Все
+3c74f9fe	All 27 are taken	Все 27 заняты
+acf37fce	All 3 starts since power-on used	Все 3 старта с момента включения использовали
+fbdd468f	All black	Все черные
+14b4e30d	All different	Все разные
+2ae6a9c8	All of it inside the square	Все внутри площади
+e5cba2bc	All pages	Все страницы
+a1fbb27a	All songs	Песни
+b42531a1	All the snow lies	Весь снег лежит
+f79a3770	All tracks	Песни
+d42eb409	All white	Все белые
+0cef48e2	Allow writing	Разрешить запись
+cb3e18fc	Already on this tape	Уже на этой ленте
+1f5359b4	Already saved	Уже сохранено
+593d926a	An end|take it over to the side	Конец|возьмите его в сторону
+a3677331	Analog	Стрелки
+c4563d7d	Animate the theme and tab changes.	Анимация темы и изменения вкладок.
+90ff850e	Animated memo	Анимированная запись
+eac477f5	Animated memo by %s	Анимированная записка %s
+23783cc8	Another camera can read it now	Другая камера может читать его теперь
+ad312070	Another photo	Другое фото
+e1e7f292	Another port   /   a data cable	Другой порт   /   кабель данных
+f94ea0ff	Answer	Ответ
+13849eb0	Antenna	Антенна
+387f4caf	Antenna in	Антенна в
+52f79494	Antenna out	Антенна вне
+913311a6	Arcade pixels	Аркадные пиксели
+10324237	Arrows move in the text	Стрелки перемещаются в тексте
+c5b66239	Arrows pick letters	Стрелки выбрать буквы
+91fb442a	Art	Обл.
+441552f7	Artists	Артисты
+bd9fd997	As new	Как новый
+366429ee	Assign actions for the player.	Установить действия кнопок.
+38b1dca7	Audio IRQ	Аудио IRQ
+540e58f7	Audio output is busy	Аудио выход занят
+126befb6	Auto	Авто
+4fac09ee	Auto adapts to the storage device.	Авто адаптирует к устройству хранения.
+fd833f2f	Auto number	Авто номер
+b416d431	Auto turn	Автоповорот
+881a85ce	Auto · Tools	Авто · Инструменты
+d09ed450	Automatic retry %u of 3	Автоматическое повторение %u из 3
+2f0a0eee	A|middle key: TENA	A|средний ключ: TENA
+c70bfb85	B	B
+bf4bc273	B  Edit search	B  Изменить запрос
+ba2686c2	B & W	Ч/б
+c5370dd8	B Back	B Назад
+5c351e19	B Cancel	B Отмена
+83675605	B Close	B Закрыть
+342ebdf4	B Release	B Отключить
+96ba2b14	B Release. After Wi-Fi, relaunch	B Отключить. После Wi-Fi перезапустите
+827f55e7	B Stop	B Стоп
+a830bc9c	B stops	B Стоп
+c2954bc2	Back	Назад
+89059523	Back 5 s  Y	На 5 с назад  Y
+d7296bcc	Back B	Назад B
+a5a016e4	Back in its place	Вернуться на место
+56aa12ea	Back into its case	Вернуться в свой случай
+58257381	Back to that song	Вернись к той песне
+66723fa7	Back to the theme's own	Вернуться к теме
+ceda04ab	Back to the theme's own.	Вернёмся к теме.
+8a389e17	Backdrop	Фон
+2958a1fd	Beat bubbles: off	Побить пузыри: выключено
+b2dd54e1	Beat bubbles: on	Побить пузырьки: на
+1292303b	Behind the player now	Фон плеера установлен
+e94dad58	Bell	Белл
+5f2154d0	Berry phone charm	Берри телефон очарование
+bfd16c5e	Bin	Корзина
+c80a2a07	Bin it	В корзину
+c150b74c	Birthday	День рождения
+2b043744	Black	Черная
+b3ca767e	Black dial	Черный циферблат
+6960127e	Black paper	Черная бумага
+ca086d0c	Blackboard	Доска
+223440e3	Block all keys while closed, even L/R.	Блокировка всех кнопок при закрытии.
+5a67f29b	Blow at the microphone	Подуйте в микрофон
+01f9fab7	Blow|at the microphone	Подуйте|в микрофон
+e9dd1fed	Blue	Синий
+2e9c2e27	Blue taskbar	Синяя панель задач
+e5a0f27e	Bookmarks	Закладки
+b3b50333	Bookmarks full	Закладки полные
+516318c2	Both	Оба
+6989c1df	Bottom drawer	Нижний ящик
+2df3bf8e	Bouncy ball	Прыгучий мяч
+f884324a	Brightness	Яркость
+ba924d32	Bring in	Принеси
+cc1778d7	Bring some tofu.	Принеси тофу.
+0eac1f07	Browse	Файлы
+3cd8f897	Browse SD and cartridge folders.	Обзор SD и картридж папки.
+138f40b0	Browse files	Обзор файлов
+8df5852f	Browser	Браузер
+ccbef093	Brush	Кисть
+c185d795	Buffer %u ms	Буфер %u мс
+70f76efd	Buffering	Буферизация
+f2df36c3	Buffering the cart track	Буферизация следа тележки
+2a368226	Button A|click; bolt: flash	Кнопка A|нажмите; болт: вспышка
+014251c6	Buttons	Кнопки
+00a1d60f	Buttons|press hard or long	Кнопки|нажмите жесткий или длинный
+d748cd1d	By hand	Вручную
+c60bf9f2	C	C
+95da4403	C#	C#
+cc4aeb7f	CD and its case	Диск CD и футляр
+5bd65103	CRC error	Ошибка CRC
+3d1ddef4	Calc	Калк
+57219b6d	Calculator	Калькулятор
+9e52653f	Calendar	Календарь
+341dd0c9	Call	Позвонить
+9c1fc362	Call time	Время звонка
+83916517	Calling	Идёт вызов
+e74c7b6e	Camera	Камера
+dd982899	Can be written	Можно написать
+35afca3b	Cancel	Отмена
+9b297f01	Cancel indexing	Отмена индексации
+f8463bba	Canceled	Отменено
+a62b09bc	Cancelled	Отменено
+084b8088	Cannot add track.	Не удается добавить трек.
+89f66ab7	Cannot change favorites.	Нельзя изменить избранное.
+20d18665	Cannot change queue.	Нельзя изменить очередь.
+4f1dcf1b	Cannot decode video	Не удается декодировать видео
+9a948872	Cannot divide by zero	Нельзя делить на ноль
+7357c32b	Cannot open document.	Не удалось открыть документ.
+3ffc40bc	Cannot open file	Нельзя открыть файл
+89f37662	Cannot open folder	Нельзя открыть папку
+c1a3fadb	Cannot open it now.	Сейчас нельзя открыть.
+b6959e5f	Cannot open the folder	Нельзя открыть папку
+4f8c0793	Cannot open the picture	Нельзя открыть картинку
+4f62e4e5	Cannot open this page	Нельзя открыть эту страницу
+9a756f84	Cannot open this picture	Нельзя открыть эту картинку
+134b2aed	Cannot open video.	Не удается открыть видео.
+1547a93d	Cannot play it	Не удаётся воспроизвести
+493bbdd8	Cannot read language data	Нельзя прочитать языковые данные
+d76503a9	Cannot read page	Нельзя прочитать страницу
+b61b32fe	Cannot read the cart track	Не удается прочитать трек корзины
+27adaded	Cannot read the file	Не удается прочитать файл
+18204927	Cannot read this song	Не могу прочитать эту песню
+802d2781	Cannot read. L/R to skip	Не удается прочитать. L/R для пропуска
+93c7ee8c	Cannot save logs.	Не удается сохранить журналы.
+36e24a62	Cannot save the read test.	Не удается сохранить тест чтения.
+c0caa9cf	Cannot save.	Нельзя сохранить.
+3f0a0a43	Cannot start scan.	Не удается начать сканирование.
+c188d754	Cannot update card seed	Не удается обновить карту
+27271669	Cannot use this picture.	Нельзя использовать эту картинку.
+31b11269	Capsule machine	Капсульная машина
+0cfd64eb	Capsule|twist the lid open	Капсула|откройте крышку
+0855387f	Card	Карта
+25dc0097	Card pairing missing	Отсутствие пары карт
+1f83c6b8	Card speed	Скорость
+61f05ef3	Card verification failed	Проверка карты не удалась
+2a273ae4	Cards	Карты
+c15ce909	Cart files rest until released	Файлы картриджа недоступны до отключения
+95211e41	Cart files rest until then	Корзина файлов отдых до тех пор
+d3691e35	Cart track too large	Слишком большая колея тележки
+508dd413	Cart track: buffered, repeats	Трек тележки: буферизованный, повторы
+07efa996	Cartridge	Игровая карта
+1366c7a6	Cartridge + SD	Картридж + SD
+78ed7582	Cartridge removed or off	Картридж снят или выключен
+4a1711ef	Case open	Дело открыто
+2b037e49	Case shut	Дела закрыты
+713fd3d9	Cassette	Кассета
+68fef3a7	Cat	Кот
+91107bc0	Ch.	Ч.
+e5e38b98	Chalk	Мел
+5269149a	Change both backlights together.	Измените обе подсветки вместе.
+74be9304	Change menus and hints.	Язык меню.
+37085ca4	Changes after the PC connection	Изменить можно после отключения от ПК
+c408ac68	Charge the flash	Зарядка вспышки
+95ef539c	Charges apply.	Взимается плата.
+e4c7a67e	Charm: heart	Шарм: сердце
+a786e5a0	Charm: none	Шарм: нет
+87fa9242	Charm: star	Шарм: звезда
+592c8de7	Check	Проверка
+bc229c8f	Check PC listener and firewall	Проверьте приёмник на ПК и брандмауэр
+9722e9b2	Check box	Флажок
+569c4fa2	Check comic or use DSPG.	Проверьте комикс или используйте DSPG.
+5b8d6a5a	Check encoding or memory.	Проверьте кодировку или память.
+62fd4ff2	Check file name	Проверить имя файла
+ecee49c6	Check format or encoding.	Проверьте формат или кодировку.
+665857df	Check picture or use DSPG.	Проверьте картину или используйте DSPG.
+8b2a337d	Check the card on a PC	Проверка карты на ПК
+89c12f8d	Check the card on the PC	Проверка карты на ПК
+89a4c0c2	Check the list and the file.	Проверьте список и файл.
+c3da306d	Check the saved file on PC	Проверьте сохраненный файл на ПК
+d320c97c	Check the theme files.	Проверьте файлы темы.
+39ebf0ce	Check wireless settings	Проверка настроек беспроводной сети
+74d5a515	Checking PC certificate	Проверка сертификата PC
+aadcb615	Checking card	Чек-карта
+57605fef	Checking for changes	Проверка изменений
+9208cb98	Cherry	Вишня
+1ea6d796	Children's Day	День ребенка
+73c66160	Choose	Выбрать
+4fe7ebbc	Choose Steady if the sound breaks up	Если звук прерывается, выберите стабильный режим
+7dbf917d	Choose a picture	Выберите изображение
+eeb9f946	Choose a picture of a code	Выберите изображение кода
+14975c1e	Choose a saved network	Выберите сохраненную сеть
+a7ad74c8	Choose a track in Files	Выберите трек в «Файлах»
+31a4ecb1	Choose a track to build a queue.	Выберите трек для создания очереди.
+cc7b83b7	Choose a tune	Выбери мелодию
+cbd80f78	Choose drive	Выберите хранение
+97bf807a	Choose drive  ▶	Выберите хранение  ▶
+f1c20b64	Choose one	Выберите один
+91d34b64	Choose several	Выбрать несколько
+b3cbc028	Choose switches	Выбор коммутаторов
+e73ca569	Choose which views to cycle with Y.	Выберите представления для Y.
+bd3243be	Choose with left and right	Выберите слева и справа
+a9bd7d9b	Christmas	Рождество
+812746a9	Circle	Круг
+04a57fc2	Clear	Сброс
+1dde574e	Clear A-B	Сбросить A-B
+797a9445	Clear all	Очистить все
+58d69dc7	Clear all times	Очистить все часы
+2c968dae	Clear done	Убрать выполненные
+d7b9c72b	Clear it	Очистить
+04b4828b	Clear layer	Чистый слой
+3b6534c6	Clear the decorations	Очистить украшения
+68e77ddd	Clear the times of all lines?	Очистить время всех линий?
+e96a56ab	Clear this time	Очистить этот раз
+6a22af72	Clear writing	Ясное письмо
+49428aa4	Click wheel	Клик колесо
+bbf85ae1	Click, %d teeth to go	Нажмите, %d зубов идти
+cd86acc3	Close	Закрыть
+40414025	Close the document or video	Закрыть документ или видео
+39e5bd34	Close without saving?	Закрыть без сохранения?
+79d12c97	Clouds	Облака
+2ecca61d	Colour	Цвет
+c2061642	Colours: rainbow	Цвета: радуга
+a1b7945d	Colours: the song's cover	Цвета: обложка песни
+39bb4191	Comb|run along the teeth	Гребень|бежать вдоль зубов
+7fc0ad62	Comic	Комиксы
+c1bf0f5c	Company	Компания
+c45a945b	Compare one file, or time the card.	Сравнить один файл или время карты.
+628ea1a2	Complete	Завершено
+3d2c12b6	Connected to PC	Подключен к ПК
+209b9da7	Connected to the PC	Подключен к ПК
+544be6d5	Connecting to PC	Подключение к ПК
+050913a9	Connection ended	Соединение прекращено
+f728d840	Constitution Day	День Конституции
+73ac94c3	Contact	Контакт
+871f67c3	Contents	Оглавление
+ab43d664	Continue	Продолжить
+bf6b71aa	Controls PC playback and volume	Управление воспроизведением и громкостью ПК
+76cb1274	Controls the PC. Songs need the PC app	Управляет ПК. Песням нужно приложение для ПК
+5381c91e	Convert on PC	Конвертировать на PC
+4b73ecd1	Convert to DSPG on PC.	Конвертировать в DSPG на PC.
+dce5543e	Convert to MD on PC.	Конвертировать в MD на PC.
+d98b7ab9	Convert video on PC.	Конвертировать видео на PC.
+8dc21305	Copied	Скопировано
+2c423e76	Copied: %d	Копии: %d
+658f3664	Copy	Копировать
+69b2a2a1	Copy and send	Копирование и отправка
+455e16e6	Copy, send	Копировать, отправить
+14803181	Could not add it	Нельзя добавить
+a6fb25ba	Could not change it	Не удалось изменить
+f2dd3eab	Could not join access point	Не удалось подключиться к точке доступа
+a766429d	Could not move it.	Не смог его переместить.
+e1e12e03	Could not play	Не удалось воспроизвести
+a776887d	Could not read the draft	Не смог прочитать проект
+e9946cad	Could not read this tape	Не удалось прочитать эту ленту
+05631be8	Could not save	Не удалось сохранить
+62015a5c	Could not save the screens.	Не удалось сохранить экраны.
+f5ec06cb	Counting: off	Счет: отключено
+ca6a1527	Counting: on	Подсчет: на
+63047220	Cover	Обложка
+00e5ede5	Cover art	Обложка
+1a5d5c4a	Cover: %s	Обложка: %s
+32fff8a9	Covers	Обложка
+7335a69f	Crank|the tune follows the hand	Кран|мелодия следует за рукой
+b2414c57	Crayon	Карандаш
+cd381515	Creaking, it gives way	Скрипит, уступает дорогу
+824699f5	Cream	Кремовая
+09843980	Created by	Автор проекта
+0ddb8d68	Credits Room	Зал титров
+44a43a82	Cross · X|choose, press a key	Крест · X|выбрать, нажать клавишу
+bd25c6af	Current theme    %s	Тема    %s
+9525b78e	Custom	Свой
+58e25863	Cut	Срезать
+bb1e285a	Cut from a photo	Вырезать из фотографии
+cd8fa493	Cut out	Вырезать
+7530c0ce	Cycle through the enabled views.	Переход по включенным представлениям.
+c10bf213	D	D
+15ce4190	D#	D#
+cdbb8dbb	D-pad Move    A Apply    B Cancel	D-pad Движение    A Применить    B Отмена
+ab94f52c	D-pad selects and adjusts. B returns.	Стрелки регулируются.
+73dce01b	DSpico not responding	DSpico не отвечает
+bc817fd9	Daisy	Дейзи
+45570065	Dark	Темный
+3f5279c5	Data	Данные
+3b527379	Date	Дата
+ddd92645	Date and song	Дата и песня
+4ac0fa9d	Date or name	Дата или название
+34046a44	Date, song, photo	Дата, песня, фото
+a5cb7279	Date:	Дата:
+5d72fcaa	Days	Дни
+a31b2d6f	Decode	Декодер
+18ce2786	Decorate	Украсить
+19dc307e	Default	Стандарт
+345e8eea	Del	Стереть
+20cc7478	Delay	Задержка
+5797ea6a	Delete	Удалить
+6f42fcbe	Delete for good	Удалить навсегда
+8adfbb71	Delete this file?	Удалить файл?
+f225740a	Deleted	Исключено
+3b860451	Deleted: %d	Удалено: %d
+f1e2a3d8	Desk	Стол
+0ec24245	Details	Детали
+bdcbb413	Device	Система
+e9a81397	Diagnostics	Диагностика
+d805512c	Diary	Журнал
+bedd669b	Digital	Часы
+eb653212	Dinner is ready.	Ужин готов.
+1e706c21	Discard	Отбросить
+004b6533	Discard the unsaved tune?	Отбросить несохраненный трек?
+a270314d	Disconnecting	Отключение
+c13adc05	Disc|turn to wind, its hub frees it	Диск|обратиться к ветру, его центр освобождает его
+5a05d9b5	Display	Экран
+f843faf4	Document	Документ
+8dd31791	Done	Готово
+4c1d19bd	Dots 25%	Точки 25%
+8d35b8a1	Dots 50%	Точки 50%
+8e464c28	Double	Двойной
+ffcdf535	Double it	Удвой
+affac210	Double or clear	Двойной или ясный
+a4995035	Down	Вниз
+2a2f4868	Drag it out	Вытащить
+0f6d1e33	Draw	Рисунок
+3d466534	Draw a line around it	Нарисуйте линию вокруг него
+95910799	Draw on lower	Чертеж на нижней
+09238020	Draw on upper	Чертеж на верхней
+02e1ec30	Drawer	Ящик
+4949cab8	Drawer X	Ящик X
+4c6e809b	Drawer tools	Ящик инструментов
+75394665	Drawing	Рисунок
+4a047209	Drawing on the lower layer	Рисование на нижнем слое
+205b2b64	Drawing on the upper layer	Рисование на верхнем слое
+5ba0f0e1	Drawn without a song	Рисунок без песни
+108524ac	Drop	Капля
+efbba12f	Drop the word times	Сбросить время слов
+c00bf080	E	E
+8fde6be2	E-book	Э-книга
+42c8eff6	END, END!	Конец, конец!
+23cc1903	EQ	EQ
+6046417e	EQ off	EQ Выкл.
+fab72bc4	EQ on	EQ Вкл.
+c50cd8bb	Earlier	Ранее
+c2c76cb1	Edit	Правка
+24aa6281	Edit X	Правка X
+3198e66a	Edit buttons  ▶	Настройки кнопок  ▶
+bef0d662	Edit queue	Редактировать очередь
+6325e5e4	Edit text	Изменить текст
+6e0b855b	Edit this line	Изменить строку
+739e2c14	Eight at most	Не более восьми
+339b905f	Eject it	Извлечь
+a0f62cba	Electric blue	Электрический синий
+43352167	Email	Эл. почта
+773827e0	Emergency numbers	Номера экстренных служб
+d1571f8e	Empty	Пусто
+5fa5633c	Empty for a pause	Пусто для паузы
+cf93764a	End	Конец
+d0bdad94	End B	Конец B
+75fa6c9c	End the PC connection first	Сначала отключитесь от ПК
+20078669	End the preview	Завершить предварительный просмотр
+7ffe8cb9	Ends with the PC connection.	Доступно после отключения от ПК
+aff863ad	Enter	Вход
+524abbbe	Enter PC address	Ввести адрес ПК
+c9c960fe	Enter a local PC address	Введите адрес локального компьютера
+111014e2	Enterprise	Предприятие
+0e3c6075	Erase	Удалить
+700b2b05	Eraser	Гумка
+d02b533f	Event	Событие
+4050f67c	Every year: off	Ежегодно: отключено
+5a0e3a0a	Every year: on	Ежегодно
+c30bf539	F	F
+25d2d7ee	F#	F#
+1550acf5	Faded	Выцветшие
+853ab7cf	Fast	Быстро
+616156cf	Fast enough for 24-bit music and video	Быстро достаточно для 24-битной музыки и видео
+96ba2041	Fast enough for music	Достаточно быстро для музыки
+46c8243a	Fastest way out	Быстрый выход
+7c6c19ed	Favorite	В любимые
+6fcec5a4	Favorite +/-	Избранное +/-
+7c2c53ba	Favorites	Любимые
+2b183663	File	Файл
+e71d1b30	Files	Файлы
+49c8b101	Files & remote control	Файлы и удаленное управление
+4d3364d7	Files menu	Меню Файлы
+32184168	Fill	Зум
+c9f59afd	Fill the picture	Заполнить картину
+331842fb	Film	Плёнка
+7e48eaca	Film camera	Пленка
+3e1cd17a	Find	Поиск
+8bcff7e6	Find "%s"	Найти "%s
+7d4b34d5	Find Y	Поиск Y
+ce184d4b	Find in the drawer	Найти в ящике
+bdc60a15	Find music	Найти музыку
+e08dc2c1	Finder Y|to the eye	Поиск Y|к глазу
+48eef07a	Finding music  ·  B Cancel	Поиск музыки  ·  B Отмена
+3834d1a2	Finding saved WPA2 networks	Поиск сохраненных сетей WPA2
+cf42acd0	Finding the position	Поиск позиции
+560c1b62	Finding your PC	Поиск ПК
+396b29de	Fine for MP3, FLAC may skip	Хорошо для MP3, FLAC может пропустить
+e4b958bc	Finger	Палец
+b96d582c	Finger gives you larger targets.	Палец дает вам больше целей.
+89f72088	Finish scanning or indexing first	Сначала завершить сканирование или индексацию
+bf9d5f84	Finish this one first	Сначала закончи это
+6024cb99	First line	Первая линия
+3af62ed8	Five gonggi stones	Пять камней гонги
+c9e9d98a	Flash is charging	Вспышка заряжается
+ac2a8ce2	Flash is off	Flash выключен
+491ecbc8	Flash off	Вспышка выкл.
+672afcf2	Flash ready	Вспышка готова
+3b036886	Flip	Отразить
+5eccac5e	Flip and clear	Флип и ясно
+31e1db2b	Flipbook	Флипбук
+bda48aa7	Floor: %s	Этаж: %s
+fcb67a38	Floppy disk	Дискета
+e5b18593	Fold it	Сложить
+06357afd	Folder	Папка
+66edb98e	Folder cover	Обложка папки
+5a0120ba	Folder cover, photo	Обложка папки, фото
+542fed8a	Folders	Папки
+44b9baa2	Folding phone	Складной телефон
+68a32cf9	Fonts	Шрифты
+11cb80d5	Foot X|its other tune	Фут X|её другая мелодия
+19cd1dd3	Forbid writing	Запрет писать
+4ae4fc76	Force play	Всё равно запустить
+3c380724	Force play   ◀▶ Seek   B Files	Запустить   ◀▶ Перемотка   B Файлы
+fb85ccdf	Force play · No audio   B Files	Запустить · Без звука   B Файлы
+d3ab9c75	Found %u songs	Найдено %u песни
+7a04cf88	Found it	Найдено
+c0edf046	Foundation Day	День основания
+af9641c5	Four	Четыре
+da421e80	Four of them	Четыре снимка
+5e7ac146	Frame	Рамка
+1a5607a7	Frame %d / %d	Вставка %d / %d
+2663fbe8	Fri	пт
+bc09cf52	Friday	Пятница
+18743595	From	Папка
+cbce790f	From a note or file	Из заметки или файла
+832351f8	From before	Прежде
+1219df05	From start	С начала
+2a76488b	From the PC	С ПК
+4da48f76	From the PC · %u:%02u	С ПК · %u:%02u
+c236898c	From the PC · %u:%02u:%02u	С ПК · %u:%02u:%02u
+37e190ac	From the card	С карты
+2e77457f	From the drawer	Из ящика
+deec840e	From the start	С начала
+330ab658	From today	С сегодняшнего дня
+7fa5ff5c	Full	Полная
+c20bf3a6	G	G
+fdd05a5f	G#	G#
+b8966714	Gaps	Обрывы
+7038ca8a	Gaps %u	Обрывы: %u
+be974b8f	Gel	Гели
+65d70ee9	Genres	Жанры
+db8da720	Get it	Получи
+b9bb1c87	Getting an IP address	Получение IP адреса
+a8a69bd1	Glass keys	Стальные ключи
+2e7e4f44	Glass marble	Стекломрамор
+080eb1f6	Glitter	Блёстки
+b68d20dc	Go on	Давай
+d9b9e9e0	Go on %u:%02u	Начать %u:%02u
+ca7f9c70	Go on without	Продолжайте без
+b74eb9b0	Go to	Перейти к
+52243e14	Go to folder	Открыть папку
+787b9108	Goes into the drawer after the connection	Входит в ящик после подключения
+68011d3c	Going in	Вход
+9f8ef6ce	Gone	Пропало
+5dc8029f	Green LCD MiniDisc	Зеленый ЖК-минидиск
+2fb366b1	Grid	Сетка
+e905aea0	Grid off	Сетка выкл.
+2a53471e	Grid on	Сетка вкл.
+3a61baf5	Grooves 1.6 µm apart	Разрыв каналов 1,6 мкм
+44e67b40	Hand	От руки
+3d9fcefb	Handle|one full turn	Ручка|полный поворот
+29b02b2e	Hang up	Повесить трубку
+c25f7e72	Hangul Day	День хангыля
+ed662bc1	Hangul document	Хангыль
+bcaf64ca	Having a closer look	Взглянем поближе
+7e77b654	Headroom	Запас уровня
+b6e00083	Heart	Сердце
+d2a179d0	Hearts	Черты
+b421d99c	Hello?	Алло?
+9b181d80	Here and there	Здесь и там
+9e13a743	Hidden network	Скрытая сеть
+52b09edc	Hide lower	Скрыть ниже
+cd577cde	Hide password	Скрыть пароль
+8aa77c8c	Hide the tips	Скрыть советы
+ba68f196	Hide tools	Скрыть инструменты
+969de901	Hide upper	Скрыть верхний
+361987ac	High quality	Высокое качество
+e9d11bd6	Hold # to unlock	Удерживайте # для разблокировки
+1ec1d682	Hold A and move to draw	Удерживайте A и двигайтесь, чтобы рисовать
+36b6d860	Hold B|put it down	Подержи B|положить его вниз
+5fef8fce	Hold L and use the D-pad to select	Удерживайте L и выбирайте крестовиной
+52f50eae	Home	Домой
+52b276f8	Hope you’ll keep listening :)	Слушайте и дальше :)
+6331a486	How to touch it	Как её трогать
+6cbb2391	Hub|turn it round and round	Хаб|поворачивая его вокруг и вокруг
+45aa17b3	Idle	Пауза
+0d91e86c	Idle plays only when music is stopped.	Пауза: звуки только без музыки.
+b4c64ccc	In %d d %d h	За %d дня %d часа
+14db0469	In %d day	В %d дня
+eec774ee	In %d days	Через %d дня
+fb7c9e64	In %d h %d min	%d час. %d мин
+0243d6cb	In %d min	В %d мин
+5c724dd9	In a folder, Y changes the view.	В папке Y изменяет вид.
+96edd2b9	In a row	Подряд
+a9453962	In the drawer	В ящике
+4773e11d	In use	Используется
+b8adfdd9	Included	Включено
+6927a8fb	Incoming call	Входящий звонок
+117eb265	Independence Day	День независимости
+4c1a45b1	Index failed. Standard seek active.	Ошибка индексации. Стандартный поиск активен.
+70919b34	Index for seek	Индекс перемотки
+ad43cc0a	Indexed	Индексированные
+826c9daf	Indexing unavailable now.	Индексация сейчас недоступна.
+8fe1e625	Info	Инфо
+7e9b6ec7	Inner	Внутренняя
+20e6562e	Inner camera	Внутренняя камера
+9f93e11b	Input	Ввод
+0f317948	Insert	Вставить
+008cd99d	Internal SD music still plays	Музыка с внутренней SD по-прежнему играет
+a7a882da	Internal SD queue as it plays	Внутренняя SD очередь, как он играет
+6a49e701	Into the bin	В корзину
+33891347	Into the drawer: %s	В ящик: %s
+1fcc7240	Into the drive	В привод
+76940c4b	Invalid page file.	Неверный файл страницы.
+5edc2051	It has only one side	Он имеет только одну сторону
+1be8ee3a	It is behind the player now.	Фон плеера установлен.
+6a03a543	It is with the drawer's photos	Это с фотографиями ящика
+62d9a629	It lies behind the flap	Он лежит за клапаном
+aeed118b	It opens after the PC connection	Откроется после отключения от ПК
+7608e982	It takes two pages	Занимает две страницы
+e5ab410e	It will ring	Позвонит
+a61732cf	It will vibrate	Он будет вибрировать
+ebe7a280	Its file is damaged	Его файл поврежден
+19469782	Its file is from another version	Его файл из другой версии
+64174a4b	Its file is missing	Файл отсутствует
+c0cfb680	Its name	Его имя
+7784edd0	Its note is gone	Ее записка исчезла
+4e097412	Its song	Его песня
+f2758f8e	Jewel ring	Ювелирное кольцо
+ecfa8256	Jingle Bells (1857)	Колокольчики (1857)
+42d9307c	Job	Работа
+fdfbb6f0	Join the same private LAN	Присоединение к одной и той же частной сети
+6220908d	Joining access point	Точка доступа
+48a275db	Just close	Просто закрой
+21eea81f	KO	KO
+50e33dfd	Karaoke	Караоке
+555cbe68	Keep	Оставить
+bbd9bc34	Keep at least one view on.	Сохранить хотя бы одно представление.
+475a0f06	Keep drawing	Продолжай рисовать
+a987c2f5	Keep it	Сохранить
+35b90956	Keep it on, with the volume up	Держи его, с громкостью вверх
+feec69b5	Keep listening	Слушайте
+870ddd43	Keep the cable in until done	Не отключайте кабель до завершения
+97dd60d8	Keep the original too	Сохраните оригинал тоже
+e8c7a850	Keep writing	Продолжай писать
+4352a42f	Kept for the next time	Сохранено для следующего раза
+595bc56c	Kept in the drawer	Хранится в ящике
+2799d369	Kept in the stamp box	Хранится в почтовой коробке
+074f1a9e	Key ring	Брелок
+5572c854	Key tone	Звук
+72401941	Keys locked	Заблокировано
+4e2f7aae	Keys unlocked	Разблокировано
+e5c17bd7	Keys: %s	Звук: %s
+57448d2a	Keys: full	Клавиатура (45)
+8cc8496d	Keys: phone	Клавиатура (12)
+70ac6a58	Keys: phone pad	Клавиатура (12)
+009cf274	Keys|a sound at every depth	Ключи|звук на каждой глубине
+03df49d2	Keys|tap or hold	Ключи|нажмите или задержите
+17db4a79	Kraft	Крафт
+f2769c25	L + and R + mean hold for 0.5 sec.	L + и R + означают удержание 0.5 с
+7121a0e8	L -0.5 s	L -0.5 s
+87359dfc	L Prev	L Назад
+711141db	L/R Browse   Drag after zoom	L/R Файлы   Перетащить после увеличения
+a33d17cd	L/R Pages   Drag after zoom	L/R СТРАНИЦ   Перетащить после увеличения
+16160e5b	L/R Previous / Next	L/R Предыдущая / Следующая
+61b50c85	L/R skip   /   START play or pause	L/R Треки   START Пуск/пауза
+9eccf29d	Label	Этикетка
+1abd4bdb	Label|tap it for a note	Этикетка|нажмите его для заметки
+90950f6c	Labour Day	День труда
+54b01559	Laid beside the machine	Уложенные рядом с машиной
+9a73db9b	Language	Язык
+b6eb148a	Lap	Лап
+a55538df	Lap %d	Стр. %d
+3b16f474	Laps are written here	Круги пишутся здесь
+711e8fe4	Large videos may stutter	Большие видео могут зависать
+64cb88d2	Larger	Больше
+f557b1a6	Last 64 tracks played	Последние 64 проигранных трека
+e4d1270b	Last: %s	Последний: %s
+f7f62b49	Later	Позже
+655116eb	Lay down	Лечь
+c4befc32	Layer %d/2	Слой %d/2
+bc7fe97f	Layers	Слои
+bebd8872	Layers and photo	Слои и фото
+92af1ae5	Layers, photo	Слои, фото
+3fe1dab2	Least sound ready	Мин. запас звука
+a95b27a0	Leave a message	Оставьте сообщение
+2b5c2684	Leave empty for auto name	Пусто — имя автоматически
+fb3e2fed	Leave it	Оставь
+4034eed1	Leave one on to keep a single view.	Оставьте один, чтобы сохранить единый вид.
+0dd32fba	Leave room for signal peaks.	Оставьте место для сигнала пиков.
+e7df26fc	Leave the first page while a song plays	Покинуть первую страницу, пока играет песня
+a48c401c	Leave the music on for the card speed.	Оставить музыку на скорости карты.
+432d7c62	Leave them	Оставь их
+49f46e5c	Leave without	Отпуск без
+ad94ade2	Leave without saving	Отпуск без накоплений
+2ef713a1	Left hand	Левая рука
+9b6c3df9	Left/right · Up/down · L/R 10	Левый/правый · Вверх/вниз · L/R 10
+1b9d20f9	Length: %d steps	Длина: %d ступени
+9015b095	Length: %d steps now	Длина: %d шага сейчас
+5ebb132f	Let it ring	Пусть звонит
+d688bb3a	Liberation Day	День освобождения
+a8532270	Library	Музыка
+a0398cd9	Library / Playlists / %s	Музыка / Списки / %s
+ee6063e2	Library full at %u tracks.	Библиотека полна на %u трека.
+e9ea49e9	Library is empty	Библиотека пуста
+8c1b5c97	Library menu	Меню библиотеки
+858e11cf	Library updated	Библиотека обновлена
+92d75426	Lid	Лид
+12b6047d	Lid lock	При закрыт.
+db178ffe	Lid|lift its right side	Лид|поднять правую сторону
+8ad2f8cf	Light	Свет
+0824ee02	Light off	Экран выключен
+38ccafe8	Light on	Свет на
+f65d7c84	Lighter	Зажигалка
+9808f547	Line	Линия
+7919e619	Lined	Линейный
+8d2937a1	List	Списком
+d551eade	List available storage devices.	Список доступных устройств хранения.
+8cec5755	Loading lyrics	Загрузка текста песни
+71b42d62	Lock	Замок
+406a5eb3	Locked	Заблокировано
+70b9c49e	Locked  ·  Hold SELECT 1s to unlock	Для разблокировки держите SELECT 1 с
+4a2c7862	Locked  ·  Tap to wake	Заблокировано  ·  Нажмите, чтобы пробудить
+7c6c5346	Long distance	Дальние перевозки
+7a2023a0	Look at it	Посмотри на это
+21ba5950	Look at the last one	Посмотри на последнюю
+2f715c1a	Looking	Поиск
+0415e00f	Looking %d	Поиск %d
+26e675b6	Looking for music: %u	Ищу музыку: %u
+6095fd8b	Loop	Повтор
+e5e71668	Loop all	Повторять всё
+d11dab67	Loop cleared	Повтор отменён
+e3570fdb	Loop one	Повтор трека
+a810fbcd	Low %u    Late IRQ %u    Clip %lu	Низкая %u    Поздний IRQ %u    Клип %lu
+69eb0584	Lower brightness saves power.	Темные экраны экономит энергию.
+daf1e183	Lower it	Опусти
+337da0e1	Lying-screen phone	Телефон с лежащим экраном
+9e1f0405	Lyrics	Текст
+c80bfd18	M	M
+3d5db2ee	Make a ringtone	Сделать рингтон
+a310424e	Make it 60 min	Сделать это 60 мин
+2bc2c69d	Make it 90 min	90 мин
+7e81f3d6	Make it a CD	Сделать CD
+3f97a2c1	Make it a tape	Сделать кассету
+42bc8f1d	Making the GIF	Создание GIF
+a5536eb7	Marker	Маркер
+c7d3cfc0	Match levels with ReplayGain tags.	Громкость по тегам ReplayGain.
+7d13d32d	Matte hi-fi	Матовый Hi-Fi
+a36ea663	Max ms	Макс. мс
+06c84f63	Memo	Заметка
+fc0a9a2b	Memo sent	Направлена записка
+22caef41	Memorial Day	День памяти
+00c6075a	Menu	Меню
+23bda662	Menu X	Меню X
+3191a182	Merge both	Объединить оба
+7749d228	Merge the photo	Объединить фотографию
+ae0ed984	Message	СМС
+e0a79fec	Mic unavailable. Try Record again.	Микрофон недоступен. Повторите запись.
+80d4cd68	Microphone off	Микрофон выключен
+43ff0330	Microphone: dull	Микр.: низкая чувств.
+4e110740	Microphone: keen	Микр.: высокая чувств.
+ba6ea054	Microphone: normal	Микр.: обычная чувств.
+2702a628	Microphone: off	Микрофон: выкл.
+9a1aa389	Min %u ms	Мин. %u мс
+f2281abf	Min --	Мин. --
+1d247ee2	Mirror	Зеркало
+3c945c01	Mix	Наугад
+7e8d07f3	Mix 	Вразброс
+dcb3a0b0	Mix off	Случ. выкл.
+bab1178e	Mix on	Случ. вкл.
+ff5f8dbb	Mix songs	Перемешать песни
+cb992a70	Mixing desk	Микшерный пульт
+177ec731	Mixtape	Микстейп
+3e93ace6	Mixtapes	Микстейпы
+3e0ba797	Mobile	Мобильные
+534e7732	Mode	Режим
+4ea382e1	Mon	пн
+3a56e759	Monday	Понедельник
+d2cc604e	More (%d/%d)	Больше (%d/%d)
+cc37c914	More than 12 digits	Более 12 цифр
+aad07647	Motion	Анимация
+7f2c2a34	Move	Курсор
+1f9f281c	Move all lines	Перенести все линии
+818d5d17	Move back	Перейти назад
+29b622dc	Move it with the D-pad, A puts it	Переместить его с помощью D-pad, A ставит его
+d04f8085	Move on	Продолжай
+8028df8e	Move to next	Следующим в очереди
+35ca7347	Move to side A	Перейти на страницу A
+36ca74da	Move to side B	Перейти на страницу B
+4f1c4f4b	Move to the bin	Переместить в корзину
+84c6720f	Move with the line	Движение с линией
+befeb2f6	Move ▶	Движение ▶
+c9f6bd12	Moved to next	Трек будет следующим
+3432ac13	Moved to side A	Перенесено в сторону A
+3532ada6	Moved to side B	Перенесено в сторону B
+6974a567	Moved to the bin	Перемещено в корзину
+c34f063e	Moved to the drawer's bin.	Перенесли в ящик.
+584a1d74	Music	Музыка
+283dc6d5	Music box	Игровая коробка
+73ae9c88	Music keeps playing	Музыка играет
+c1e09952	Music keeps playing.	Музыка продолжает играть.
+50a4f8e7	Music library	Музыка
+b5ceb0df	Music may skip on this card	Музыка может пропустить на этой карте
+61f4e894	Music output stays unchanged.	Выход музыки остается неизменным.
+bbbc5f3f	Music pauses while transferring	Музыка паузы во время передачи
+6cabc441	Music tiles	Музыкальные плитки
+88fbd4bb	Music waits where it stopped	Музыка ждет там, где остановилась
+3f609f74	Mute	Тихо
+7ddaae25	Mute / unmute	Выкл./вкл. звук
+0237c7c7	Mute A	Без звука A
+d51a6630	Muted	Звук выключен
+99e01bb0	My games	Мои игры
+0fe07306	Name	Имя
+f69da080	Neon waveform	Неоновая волна
+8b242db1	New	Создать
+b11d900a	New Year's Day	Новый год
+05930b95	New flipbook	Новый флипбук
+788c7123	New note	Новая записка
+ea6b15f8	New page	Новая страница
+414394dd	New photo	Новое фото
+5b36e65b	New picture	Новая картина
+ad92b88e	New recording	Новая запись
+381953b3	New tape	Новая кассета
+c9be52fd	New tune	Новая мелодия
+70067b95	New without saving	Новый без сохранения
+3555f04a	Newer	Новые
+dce2da08	Next	Далее
+1b15eb62	Next line	Следующая строка
+cab7c8b6	Next tune	Следующий трек
+e26b93fa	Next ▶	Следующая ▶
+8c9a1101	Night	Ночь
+99e85715	No IPv4 address	Нет IPv4-адреса
+79afcd22	No answer.	Нет ответа.
+5e5f47ad	No camera (%d-%X)	Без камеры (%d-%X)
+5b399bd7	No card to write to.	Нет карты для записи.
+a03aa663	No code found	Код не найден
+7abbaece	No data	Нет данных
+7ebbb51a	No date	Без даты
+470ebe1b	No days yet	Еще нет дней
+d05ccc39	No draft: too many are left	Нет проекта: осталось слишком много
+50e12a53	No favorites	Нет любимых песен
+23af0de6	No history	Нет недавних песен
+48e943fa	No items	Пусто
+9304c2b6	No line has a time yet	Ни одна линия еще не имеет времени
+fe6bb08c	No longer counting	Больше не учитывается
+769720d4	No loop	Выкл.
+640e2b6a	No lyrics	Нет текста
+59cac116	No lyrics for this song yet	Еще нет текста для этой песни
+d29421ef	No matches	Не найдено
+37c35c43	No memory for the microphone	Не хватает памяти для микрофона
+7470051e	No memory for the toys now	Нет памяти для игрушек теперь
+98a0ddce	No more USB starts	Повторный запуск USB невозможен
+0ec22dff	No music found yet	Еще нет песен
+833614c1	No music was on	Не было музыки
+19b5d4d8	No pictures in the drawer	Никаких фотографий в ящике
+bb92509c	No pictures in this folder	Нет картинок в этой папке
+00bbaf7e	No playable tracks.	Нет воспроизводимых треков.
+efcd3281	No playlists	Нет плейлистов
+3aa2ecbc	No reply from the console	Нет ответа от консоли
+6463e8a7	No result	Результатов нет
+ffa17353	No room for it	Нет места для него
+f4013d7f	No room for more	Нет места большему
+127ca672	No room on side A	Нет места на стороне A
+117ca4df	No room on side B	Нет места на стороне B
+8ae6a7bd	No saved WPA2 network in range	Нет сохраненной сети WPA2 в диапазоне
+283f7124	No saved networks	Нет сохраненных сетей
+1f1e815f	No song	Нет песни
+37db005b	No song is playing	Музыка не играет
+09e7c88b	No song with this one	Нет песни с этим
+c78ee97d	No song yet	Еще нет песни
+885df4ba	No songs here	Здесь нет песен
+69c5bd9e	No songs yet	Еще нет песен
+38017498	No sound from the microphone	Нет сигнала с микрофона
+9e6d0d4b	No supported files	Не поддерживаемые файлы
+bc19005d	No tapes yet	Пока нет пленок
+435957e1	No text files here and no notes	Здесь нет текстовых файлов и записок
+2a99e06b	No track playing	Ничего не играет
+39cdef4a	No tracks	Нет песен
+304ff7fb	None	Нет
+e6c7b419	None of them is on this card	Никто из них не на этой карте
+58de2772	Normal	Обычный
+4e7874b3	Normal quality	Нормальное качество
+a8062fa9	Not a flipbook	Не флипбук
+4e6387ed	Not enough memory	Недостаточно памяти
+66d1107a	Not found	Не найдено
+04c65a3b	Not ready yet	Еще не готов
+a1fc49de	Not scanned	Не сканировано
+f5536f5e	Not while the PC plays	Недоступно при воспроизведении с ПК
+1440c15d	Note	Заметка
+975cdbec	Note · %s	Заметка · %s
+4a065f47	Note: %s	Примечание: %s
+9db5b440	Notebook	Ноутбук
+0ff01b6a	Notes	Примечания
+b50b0c00	Notes not in the drawer yet: %u	Нерассмотренные записки: %u
+36817a65	Notes put into the drawer: %u	Банкноты, помещенные в ящик: %u
+32c90ed2	Notes still in memory: %u	Заметки в памяти: %u
+60d60190	Notes that wait for it: %u	Заметки, которые ждут его: %u
+23edc642	Nothing copied	Ничего не копировано
+c652a1ba	Nothing here yet	Здесь ничего нет
+c6cc6e81	Nothing in the drawer from this month	Ничего в ящике с этого месяца
+6fc2f840	Nothing is playing	Ничего не играет
+a3980ce8	Nothing new	Ничего нового
+44709dae	Nothing on this layer there	Ничего на этом слое там
+ca33e78e	Nothing plays on the PC	На ПК ничего не играет
+f0bf3650	Nothing there	Ничего там нет
+173dd238	Nothing to do	Нечего делать
+f2571234	Nothing to paste	Нечего вставлять
+7850f32f	Nothing to play	Нечего воспроизводить
+c94a5a73	Nothing to read there	Ничего не читать там
+0bc023f3	Nothing written yet	Ничего не написано
+8b3dc597	Now	Сейчас
+988afe05	Now Playing	Сейчас играет
+6aa26665	Now playing	Сейчас играет
+61e9eac0	Number	Число
+a83c6c89	OK: use it	ОК: используйте его
+b75c4c72	Ocean blue CD	Синий океан CD
+0dc6b4aa	Off	Выкл
+25af4d83	Off shows the picture in silence.	Выкл.: бесшумное открывание.
+31119886	Off the hub	Вне узла
+3744ec41	Off. It never appears by itself.	Это никогда не появляется само по себе.
+9219bd15	Offline after 5 min idle	Офлайн после 5 минут простоя
+a6ead101	Older	Пожилые
+60e47df0	On	Вкл
+e7eca8a0	On side A	Сбоку A
+eaecad59	On side B	Сбоку B
+ed046395	Once more	Еще раз
+080422d4	Once more: open it	Еще раз: откройте его
+1cb1b18f	One	Одна
+dabab67d	One 	Одна
+666c80a3	One full turn of the handle	Один полный поворот ручки
+449f8e14	One lies in the hole	Один лежит в дыре
+0163ceef	One line	Одна линия
+07c5ccb5	One moment	Одну минуту
+fb1c03a3	One phrase a line	Одна фраза в строке
+5ef16f47	Only for the sound of the PC	Только для звука ПК
+d960f052	Only reads. Nothing is written.	Только читает, ничего не пишет.
+7df50e02	Only the PC plays	Звук только на ПК
+91f7eb9d	Only the clicks	Только клики
+538b10e9	Open	Открыть
+9c85df05	Open file	Открыть файл
+0e0c8616	Open it	Открой
+49e4b497	Open it in the drawer	Откройте его в ящике
+0cddc760	Open page	Открыть страницу
+6855939a	Open queue	Открытая очередь
+719b8797	Open the bin	Открыть корзину
+95b561f5	Open the capsule	Откройте капсулу
+8e93f39f	Open the lid	Откройте крышку
+ab1591bf	Open the lid to restore manual lock.	Открытие восстанавливает замок.
+93297596	Open the note	Открыть заметку
+015825b7	Opening	ОТКРЫТИЕ
+f28d472c	Opening cancelled	Открытие отменено
+fe30a9b1	Opening the drawer	Открытие ящика
+14c53148	Opens after the PC connection	Откроется после отключения от ПК
+269d1cac	Opens without the PC remote	Откроется без пульта ПК
+c551d9c1	Orientation	Ориентация
+a2fe7692	Original	Оригинал
+59af43d0	Other words	Другие слова
+f9561f87	Out again	Вышел снова
+e47c5a23	Out of memory	Нет памяти
+2e7a8214	Outer	Внешняя
+0f56f12b	Outer camera	Внешняя камера
+899cae30	Over by %s	Более %s
+6a494fba	Overview	Обзор
+9c6c403a	PC asleep or cable out	ПК спит или кабель отключён
+d1d202b2	PC audio over USB	Звук с ПК по USB
+b4692eb5	PC match	Совпадает с ПК
+19ba95a9	PC not found	ПК не найден
+e2632e0a	PC remote	Пульт ПК
+6e9bdeb3	PC sound	Звук ПК
+2ec3ac05	PC sound is paused	Звук с ПК на паузе
+c1046e4f	PC to DSPG	ПК в DSPG
+e199c1f6	PC to MD	ПК в МД
+71356ec2	PC unreachable	ПК недоступен
+4763ab34	PC verification failed	Проверка ПК не удалась
+ad422fd9	PC vol.	Громк. ПК
+23fff466	PM	PM
+d5459660	Packing the toys	Упаковка игрушек
+e83d9196	Page	Стр
+3dcb1db0	Page %u	Стр. %u
+385b1565	Page %u of %u	Стр. %u из %u
+88ba4144	Page file	Файл страницы
+1b09e5dc	Page ▶	Стр ▶
+7decab7f	Pages	СТРАНИЦ
+36b37bd3	Paint	Рисунок
+30b54bac	Pair the SD in Connection	Связать SD в Connection
+fea8bfd9	Paper	Бумага
+6c2602d0	Paper and ink	Бумага и чернила
+bf853146	Paper glider	Бумажный планёр
+adf977f7	Paper star	Бумажная звезда
+78ff74ab	Paper: %s	Бумага: %s
+ca2872e6	Paper: lines	Бумага: линии
+a1846a5d	Paper: plain	Бумага: обычная
+fea24b75	Paper: squares	Бумага: квадраты
+f3d35cff	Part %d of %d	Часть %d из %d
+2cc30838	Password	Пароль
+b34a0288	Paste	Вставить
+44f9bf2d	Pause	Пауза
+991f5157	Pause  X	Пауза  X
+287ff003	Pause music and turn off both screens.	Пауза и отключение обоих экранов.
+de281feb	Paused	Пауза
+ec3e9980	Peak decode	Пиковое декодирование
+1059e620	Peak draw	Пик отрисовки
+6291ea2e	Peak read	Пиковая загрузка
+e4cd725a	Peel off	Отклеить
+d4509490	Pen	Ручка
+4eeb6b24	Pencil	Карандаш
+4930944f	Phone	Телефон
+3ade6bf8	Phone number	Номер телефона
+53219983	Photo	Фото
+cfc73f2b	Photo as picture	Фото как картинка
+7d3485d0	Photo kept, but not shown	Фото сохранено, но не показано
+639bee18	Pick	Выберите цвет
+b98dd249	Pick a day	Выберите день
+c1250993	Pick a position. A to finish.	Выберите позицию.
+808eea72	Pick action	Выбор действия
+269fd6dc	Pick button	Кнопка выбора
+4921c451	Pick from a folder	Выбрать из папки
+37102314	Pick from the queue	Выбрать из очереди
+c2b90f6a	Pick it up	Возьмите
+5f186b29	Picture	Картинка
+31a9dbfb	Pinwheel	Вертушка
+99a3727e	Pixels 32 × 32	пикселей 32 × 32
+28b95156	Pixels 64 × 64	пикселей 64 × 64
+9ad2489c	Place	Вставить
+3fdfa72e	Place: %s	Место: %s
+a5b8c207	Plain	Равнина
+29ab6f83	Play	Пуск
+c30a39d9	Play  X	Пуск  X
+cec47867	Play PC sound on the DSi	Слушать звук с ПК на DSi
+48915b67	Play a song first	Сначала включите песню
+a19a1499	Play a song to stick it there	Включите песню, чтобы прикрепить к ней заметку
+d3e7a8c9	Play a track first	Сначала включите трек
+2047d96d	Play at least 0.25s between A and B.	Между A и B должно пройти не менее 0.25 с.
+f6a65e3d	Play from here	С этого места
+f0fbc20a	Play from the start	Воспроизвести с начала
+2ca2b024	Play next	Включить следующим
+9644d450	Play something on the PC	Включите что-нибудь на ПК
+53bbeaf0	Play song	Включить песню
+12e3455a	Play the ringtone	Воспроизвести мелодию
+f6ab4798	Playback info	Сведения о воспроизведении
+1c70fc20	Player	Плеер
+e2e38607	Player menu	Меню плеера
+1e1a69ec	Player menu  ·  Save logs	Меню плеера · Сохранить журналы
+fe3c8812	Player only	Только плеер
+9bd0d541	Playing  %s	Сейчас играет  %s
+f01ce77d	Playing PC sound	Воспроизведение звука ПК
+9daf8ca7	Playing back then	Что тогда играло
+e6f887ea	Playlist name	Имя плейлиста
+3c235368	Playlists	Списки
+9e86fc8a	Plays after the PC connection	Зазвучит после отключения от ПК
+28be2da0	Plug the DSpico into the PC	Подключите DSpico к ПК
+506afad9	Pocket cassette	Карманная кассета
+ae180e54	Pocket radio	Карманное радио
+4fc71c18	Point a phone's camera at the screen above	Направьте камеру телефона на экран выше
+bbd32450	Polka dots	Горошек
+2546d646	Portrait L	Портрет L
+3f46ff34	Portrait R	Портрет R
+9ac70a05	Pos.	Пост.
+06656504	Possible after the PC connection	Доступно после отключения от ПК
+605cc5de	Postage	Почтовые сборы
+7a3062bf	Power save	Экономия
+b6acc51d	Power save pauses decorations.	Нет движения в экорежиме.
+61245df5	Presets, ten bands, sound modes.	Пресеты, 10 полос и режимы звука.
+b993f343	Press Y during PC search	Нажмите Y во время поиска PC
+ff81b147	Press Y to enter PC address	Нажмите Y, чтобы ввести адрес PC
+7cf0e672	Press a button to stop	Нажмите кнопку, чтобы остановить
+9ca78472	Press slowly	Нажмите медленно
+85b018d5	Press while it plays	Нажмите, пока он играет
+b8880942	Press with a tap	Пресс с краном
+76bb3d8a	Prev line	Прежняя строка
+fdda4cf7	Preview	Просмотр
+ead1fb48	Previous	Назад
+47e70708	Private LAN required	Требуется частная локальная сеть
+aa02cb3c	Pull all pins out?	Вытащить все шпильки?
+9d3fa1c1	Push|they knock together	Пуш|они стучатся вместе
+2a420865	Put a sticker in	Вставить наклейку
+8eff4799	Put back	Отложить
+cb209268	Put into the drawer	Положить в ящик
+8c9939e8	Put it down, next one	Опусти, следующий
+4f694655	Put on side A	Положите в сторону A
+4c69419c	Put on side B	Положите в сторону B
+da893dad	Put the disc back	Положите диск обратно
+be031561	Put the pencil in	Положите карандаш в
+1e126483	Putting the photo into the drawer	Положение фото в ящик
+ba6c61c3	QR code	QR-код
+9a9b2a58	Queue	Очередь
+2f3d6f19	Queue   X Menu   Save M3U8	Очередь   X Меню   Сохранить M3U8
+bde66919	Queue  %d	Очередь  %d
+9cf5355c	Quick	Быстрый
+617e661c	Quick plays the sound a little sooner	В быстром режиме задержка звука меньше
+18c80d8e	R Next	R Следующая
+5675f954	Radio	Радио
+5c15be49	Rainbow	Радуга
+c6dfaf42	Rainbow spring	Радужная весна
+a311e772	Range	Диапазон
+4f0befe5	Read	Чтение
+4740f8cb	Read %d.%d cm from the middle	Читать %d,%d см от середины
+6fa911f7	Read KiB	Чтение KiB
+3995e236	Read a QR code	Считать QR-код
+ef32b58e	Read another	Читать еще
+fc788f0f	Read error	Ошибка чтения
+081beb8c	Read four times and compare CRCs.	Прочитать четыре раза и сравнить CRCs.
+f2a2e00a	Read from a picture	Читать из картинки
+dfb5bbe9	Read now	Читать сейчас
+60c591e1	Read only	Только чтение
+ec972fa6	Read or CRC error	Ошибка чтения или CRC
+baec30f2	Read size  %u KiB	Читать размер  %u KiB
+730a29f3	Read size takes effect on next open.	Применяется к следующему треку.
+dd6035cb	Read test	Тест чтения
+5ee7339b	Reading	Чтение
+efb1eec5	Reading   B Cancel	Чтение   B Отмена
+f8ae2584	Reading here and there	Чтение здесь и там
+2388684d	Reading in a row	Последовательное чтение
+38268bf0	Reading tools	Средства чтения
+f2c43f6b	Reading, track %d	Чтение, трек %d
+de003348	Receiving from PC	Прием с ПК
+310e7c1c	Recently played	Недавно звучали
+3830c6e4	Reconnect to continue	Переподключиться для продолжения
+ba0d9891	Reconnecting to the PC	Повторное подключение к PC
+9f4565ec	Record	Записать
+e75cf20c	Recording	Идёт запись
+3a2e265e	Recording: %s	Идёт запись: %s
+7412e5e9	Redo	Повторить
+e83f513e	Reduce redraws and cover preloading.	Меньше обновлений и обложек.
+51445e35	Register WPS in System Settings	Регистрация WPS в системных настройках
+cb4844e6	Reject	Отклонить
+4cebd535	Released. Safe to unplug.	Отключено. Можно отсоединить кабель.
+11a8890b	Releasing USB	Отключение USB
+07809065	Remote and song info	Информация о пульте и песне
+d9d1c983	Remote only	Только пульт
+9c1911d6	Remote: off	Пульт: выкл.
+21a5901d	Remove	Убрать
+c294837d	Remove backdrop	Удалить фон
+e6d79ceb	Remove bookmark	Удалить закладку
+f335408e	Remove the photo	Удалить фото
+eea0e270	Removed from favorites	Удалено из избранного
+e3cc5c0a	Removed from queue	Убраны из очереди
+c80631f3	Rename	Переименовать
+3ee197e8	Reorder	Изменить порядок
+1af307e0	Reordering	Изменение порядка
+06626d4a	Repeat	Повтор
+ff9139f2	Replay	Повторить
+7066c995	ReplayGain	ReplayGain
+cd5cccee	Rescan all	Сканировать карту
+0ac8a560	Reset	Сброс
+6ae989b7	Rest	Отдых
+0e52cd9a	Rewinding, then a new film	Перематывать, затем новый фильм
+61726fb6	Right hand	Правая рука
+8b907a5b	Rim|hold it to lean it	Рим|держать его, чтобы наклонить его
+21f64b68	Rings	Кольца
+f16eb007	Ringtone	Мелодия звонка
+73d1357f	Robot	Робот
+7ac433c6	Roll the cylinder up	Свернуть цилиндр вверх
+8956b53e	Rolling down	Катится вниз
+2b9ee353	Room for %lu.%lu MiB at present	Сейчас свободно %lu.%lu MiB
+4210f9a9	Room for %u h %u min	Хватит на %u ч %u мин записи
+86f49705	Room for %u min	Хватит на %u мин записи
+69bb427a	Room for a day and more	Хватит больше чем на сутки записи
+029643ed	Room left %s	Осталось места: %s
+ec0a0a2a	Rotate	Вращать
+0f184d30	Row size	Высота
+d60c1322	S	S
+1bb258af	SD card of the console	SD-карта консоли
+1616f8e9	SRC	SRC
+03fde3d8	START Reading tools	START Средства чтения
+5be61419	START Span	START Оба экрана
+e0c352c1	START Subtitles   ▲▼ Volume   ◀▶ Seek	START Титры   ▲▼ Объем   ◀▶ Поиск
+5f2474a4	START Tools	START Инструменты
+3601d84c	START settings. SELECT screen / lock.	START Настройки  SELECT Экран/блок.
+46dd06b2	START wakes the PC	START пробуждает ПК
+0fca27c6	Same router   /   2.4 GHz	Тот же роутер   /   2.4 GHz
+38a72a77	Sat	сб
+0e68b936	Saturday	Суббота
+4d2d5d68	Save	В файл
+b844ae3e	Save GIF	Сохранить GIF
+80901991	Save M3U8	Сохранить M3U8
+599f0993	Save Y	В файл Y
+eb863114	Save again	Сохранить снова
+03c2d7d9	Save and close	Сохранить и закрыть
+cc8d3b76	Save and go on	Сохранить и продолжить
+7a72aa86	Save and leave	Сохранить и уйти
+9b7858c9	Save as a note	Сохранить как заметку
+0d8b3ae3	Save as it is	Сохранить как есть
+0685388d	Save failed	Не удалось сохранить
+ff48a851	Save failed. Retrying.	Не удалось сохранить. Повторная попытка.
+1ad9342c	Save it as HWPX first.	Сначала сохраните его как HWPX.
+3bf607db	Save logs	Сохранить журналы
+172778b6	Save playlist	Сохранить плейлист
+bd6ebaca	Save the lyrics?	Сохранить текст?
+39971922	Save, then a new one	Сохранить, затем новый
+8a6979e4	Saved	Готово
+390e0355	Saved WPA2 settings only	Только сохраненные настройки WPA2
+39f3d841	Saved afterwards	Сохранено позже
+5456a35f	Saved as UTF-8 for the new letters	Сохраняется в UTF-8 для новых букв
+24d5e4c9	Saved as a new one	Сохранено как новое
+63710e85	Saved as a note	Сохранено как заметка
+312890cd	Saved in Drawer/GIF	Сохранено в ящике/GIF
+5fbbbd13	Saved networks only	Только сохраненные сети
+a6906af1	Saved · the old one is .bak	Готово · старый - .bak
+98698fee	Saver	Заставка
+a088ceae	Saver in %ds    Screen off  %s	Заставка через %d с  Экран выкл. %s
+6908a7ba	Saver is off. Turn it on in Settings.	Заставка отключена. Включите её в настройках.
+d52892c3	Saving	Сбережения
+10459f6c	Scan done. Cannot save index.	Сканирование завершено. Не удалось сохранить индекс.
+8fce9522	Scan done. Folders not read: %u	Непрочитанные папки: %u
+d9324c2d	Scan failed	Ошибка сканирования
+145a537e	Scan failed. Check the card.	Не удалось сканировать. Проверьте карту.
+bceacbd8	Scan failed. Library kept.	Не удалось сканировать. Библиотека сохранена.
+20d4809c	Scan folder	Сканировать папку
+be82e351	Scan stopped	Остановка сканирования
+4b94e2ac	Scan stopped. Library kept.	Сканирование прекращено. Библиотека сохранена.
+96ca474e	Scanning	Сканирование
+76e82962	Scanning folder and subfolders	Сканирование папок и подпапок
+8130f0eb	Scanning storage for music	Сканирование памяти для музыки
+63e6658b	Scope	Спектр
+9bd8c631	Screen	Экран
+b4018620	Screen off	Гасить
+cf4db742	Screen size	Размер экрана
+d51a9351	Screenshot	Снимок экрана
+29efc854	Screen|push it round	Экран|поверните сдвигом
+c646a2c9	Search	Поиск
+94f50c43	Search results	Поиск
+46d7183b	Search tracks	Поиск треков
+8c5ceb17	Searching	Поиск
+a889b573	Searching...	Поиск...
+c2fe21db	Security	Безопасность
+17b183e0	See	Озеро
+e6faffd8	See PC for details	Подробности на ПК
+ccfe07c1	See it drawn	Посмотрите на рисунок
+7dea374d	See its back	См. его спину
+4ae755f9	See its front	Смотрите его фронт
+69547488	See list	См. список
+34ce6462	See picture	См. рисунок
+d77213d1	Seek	Поиск
+fab327db	Seek index  %d%%  ·  B Stop	Индекс поиска  %d%%  ·  B Стоп
+402bfce0	Seek index already available.	Индекс поиска уже доступен.
+0c41c0c2	Seek index ready	Индекс перемотки готов
+3e892b4d	Select	Выбрать
+b5f6f094	Select a file in the browser first.	Выберите файл в браузере.
+ebc37195	Select a music file.	Выберите музыкальный файл.
+4eed8214	Select a song   X   Favorite +/-	Выберите песню  X  Избранное +/-
+6f22e9bf	Select a track first.	Сначала выберите трек.
+6af21072	Select all	Выделить всё
+3d2347db	Select this device as PC output	Выберите это устройство в качестве выхода ПК
+f28e14cf	Send	Отправить
+60629057	Send DSi sound to the PC	Передавать звук с DSi на ПК
+9bd85148	Send as QR	Отправить как QR
+2cd6c3f4	Send on PC · L/R skip	Отправьте с ПК · L/R Смена трека
+83fd00e9	Sending	Отправка
+658d587f	Sending to PC	Отправка на ПК
+b3e13d9e	Sending to the PC	Отправка на ПК
+28292527	Seoul	Сеул
+cb4fc169	Sepia	Сепия
+476ad9a1	Set B	Задать B
+1668eb97	Set a time first	Сначала установить время
+ec91e5cc	Set it by the pips	Установите его по пипсам
+ed93852a	Set point A	Заданная точка A
+ec938397	Set point B	Заданная точка B
+c547d07e	Set the clock	Установить часы
+61ce0e20	Set the clock first	Установка часов в первую очередь
+abd160ff	Set the console's clock first	Сначала установить часы консоли
+e73b1b77	Set the height of each list entry.	Установить высоту строки.
+4b058728	Settings	Настройки
+79d0f19c	Shake|snow flies and settles	Встряхни|снег летит и оседает
+995771c8	Shake|the hubs rattle	Встряхни|ступицы грохот
+59d10810	Shoot	Снять
+8fd78d2f	Show another	Показать другой
+a9f1b99f	Show as QR	Показать как QR
+3484e353	Show cover art or file names.	Показать обложку или имена файлов.
+231071f7	Show it a code	Показать код
+e96d0921	Show lower	Показать ниже
+500e3555	Show password	Показать пароль
+1cfe72a3	Show the photo	Показать фото
+633b9907	Show tools	Показать инструменты
+800954c8	Show upper	Показать верхний
+7bc563b7	Shown in the drawer	Показано в ящике
+dc2d5c18	Shown in the file list	Показано в списке файлов
+79d00594	Shown on this page	Показано на этой странице
+f7f6e5b4	Shown with this picture	Показано с этой картинкой
+92e2b8ee	Shuffle	Вразброс
+8bae9e5d	Shut the lid	Закрыть крышку
+6a558a19	Shutter %d mm open	Шторка открыта на %d мм
+537e1314	Shutter shut	Шторка закрыта
+ef6917de	Shutter|push it aside, let go	Затвор|отодвинуть в сторону, отпустить
+fa00e0f5	Side %c  %s / %s	Стр. %c  %s / %s
+70c75a61	Side A	Сторона A
+6b95604b	Side A is over   Y Turn over	Сторона А окончена   Y Оборот
+6dc755a8	Side B	Сторона B
+72b40fe6	Side B is over   Y Turn over	Сторона B закончена   Y Оборот
+d8bf2c24	Silent	Безмолвие
+b1509af1	Silent Night (1818)	Тихая ночь (1818)
+a37defef	Silent mode	Бесшумный режим
+fc524e7e	Silver jukebox	Серебряный джукбокс
+f1776509	Single	Один
+48ce514d	Size of the stamp	Размер печати
+d0d936c7	Size ×%d	Размер ×%d
+32d7a557	Skipped	Пропущен
+6c08444d	Sky blue flip phone	Небо синий флип телефон
+f494f6cd	Slap the machine	Стукнуть по автомату
+2fa62ca8	Sleep	Таймер сна
+9c74c1af	Slides	Слайды
+edc18ed8	Slow	Не спеша
+316d4841	Small, left	Малый, левый
+cb7a5fe2	Small, right	Малый, правый
+3dfa3cdb	Smaller	Меньше
+5b61147b	Snow globe	Снежный шар
+92ba04a5	So that the drawer stays with you	Чтобы ящик оставался с вами
+7477a3d5	Soft	Тихо
+1c7dbf6b	Soft and On also play over music.	Soft и On также играют над музыкой.
+41b7b642	Some lines begin too early	Некоторые строки начинают слишком рано
+d0178040	Something rattles	Что-то дрожит
+dc2f19a7	Song cover	Обложка песни
+eebf1e7d	Song cover, photo	Обложка песни, фото
+00ed4df2	Song notes: corner	Ноты песни: угол
+f2f825c3	Song notes: hide	Ноты песни: hide
+d09684bf	Song notes: open	Ноты песни: открытый
+a3a69a8e	Song playing now	Песня играет сейчас
+0c121880	Song search	Поиск
+166425e6	Songs count after 30 seconds	Песни счет через 30 секунд
+bd9290b3	Songs of the month	Песни месяца
+505c75bb	Sort by time	Сортировка по времени
+afaef1ef	Sorting	Сортировка
+b3ca9a34	Sound	Звук
+38ae5707	Sound A	Звук A
+bc5128a1	Sound off	Звук выключен
+a30a5085	Sound on	Звук включён
+7a0de5eb	Sound only, no control of the PC	Только звук, без управления ПК
+82e377d6	Sound: %s	Звук: %s
+c1c43225	Space	Пробел
+8777939e	Spacing	Интервал
+aba837e1	Span	Спен
+284d5ead	Speaking clock	Говорящие часы
+72fb1a0a	Spectrum	Спектр
+8c1c75a5	Spectrum  ·  Channels	Спектр  ·  Каналы
+b838a97d	Spectrum  ·  Stereo	Спектр  ·  Стерео
+dbab4966	Spin it	Раскрутить
+0d61c0a0	Spinning top	Волчок
+8bd7d6f4	Spinning up	Набирает обороты
+c805050a	Spray	Спрей
+4e4f9879	Spreadsheet	Таблица
+fac98c66	Square	Квадрат
+1cfdec24	Stamp	Штамп
+a49e01e5	Stamp box	Коробка марок
+fabb0cf5	Stamps	Марки
+54da3f8a	Stamps have no paper	Марки не имеют бумаги
+51677b91	Star	Звезда
+e8b4058c	Starred tracks	Любимые
+07e804c6	Stars	Звёзды
+0ae8097f	Start	Начало
+240e6185	Start listening on the PC	Начать прослушивание на ПК
+e30ed26c	Start sound	При запуске
+4344c203	Start the USB monitor on the PC	Запустите USB-монитор на ПК
+7f632fdb	Starting USB	Запуск USB
+541c6a43	Starting Wi-Fi	Запуск Wi-Fi
+f33a66c9	Starting the camera	Запуск камеры
+3df3caf9	Starts in %ds. Pick Off to stop it.	Начинается через %d секунды.
+488c5c7e	Stay here	Оставайся здесь
+cd945433	Steady	Стабильный
+104d41aa	Step back	Шаг назад
+8ea3eee7	Stick	Приклеить
+0d05ab39	Stick a note on	Приклейте записку на
+492b48fc	Stick: straw	Палка: солома
+28818be8	Stick: wood	Палка: дерево
+735832a7	Sticker %d of %d	Стикер %d из %d
+f7a88ce8	Sticker photo	Фото
+2a10a2ba	Sticky	Стикеры
+bbb21e33	Sticky hand	Липкая ладонь
+145c600a	Sticky note	Стикер
+283742f8	Sticky note on this page	Липкая заметка на этой странице
+9bffd6ca	Still on the finger	Все еще на пальце
+4b7f7705	Stop	Стоп
+f732a035	Stop A-B	Снять A-B
+8ebe1666	Stop scan	Остановка сканирования
+5e228694	Stop the ringtone	Остановить рингтон
+0d9421bb	Stop the spring	Остановить весну
+863f19ee	Stopped	Прервано
+4eeb8290	Stopped, the card is full	Остановлено, карта полна
+5ba58168	Stopwatch	Хронометр
+34eddf06	Storage	Память
+ef05e796	Storage read test	Тест чтения памяти
+c70b28d4	Stroke %d / %d	Ход %d / %d
+22368e02	Stroke down to lower it	Нажмите вниз, чтобы снизить его
+f632a7d6	Stuck in the drawer	Застрял в ящике
+d4460444	Stuck to the book	Застрявший в книге
+fcd7d67d	Stuck to the list	Застрял в списке
+8f8cd8c5	Stuck to the picture	Застрял на картине
+2dd27901	Stuck to this book	Прикрепить к этой книге
+d6748e38	Stuck to this moment	Застрявший в этом моменте
+f27de347	Stuck to this page	Прикрепить к этой странице
+3b8667fe	Stuck to this picture	Застрял на этой картине
+af437662	Stuck to this playlist	Прикрепить к этому плейлисту
+7c3f9b4d	Stuck to this song	Прикрепить к этой песне
+e4717c6f	Stylus	Стилус
+a07924ef	Subject	Тема
+e83d0abb	Subtitles %c%d.%d s	Субтитры %c%d.%d с
+02aa14f7	Subtitles off	Субтитры выключены
+ac104153	Subtitles on	Субтитры на
+32d31457	Summer beach	Летний пляж
+42d8d701	Sun	вс
+d0f065f9	Sunday	Воскресенье
+73281b6e	Symmetry and grid	Симметрия и сетка
+78cb8f6e	Symmetry off	Симметрия выключена
+6a611c94	Symmetry on	Симметрия на
+c5d77a1b	Symmetry, grid	Симметрия, сетка
+8f3184bc	System	Система
+d10c0b43	T	T
+7a6de0a2	TENA off	TENA выкл.
+c4ea1708	TENA on	TENA вкл.
+8cdbd876	Take	Добавить
+bba89bbd	Take a picture first	Сначала сделайте фотографию
+dca8954d	Take another one	Прикрепить другую записку
+7079ae32	Take it off	Снимай
+5e080abf	Take off	Взлет
+7a8981b6	Take the capsule out	Возьмите капсулу
+0a76035a	Take the disc out	Вытащить диск
+7c73a9ea	Take the pencil out	Возьмите карандаш
+a4bb9193	Take this off	Сними это
+b2851c43	Takes the screen above %s	Без камеры снимаем верхний экран %s
+bce14d7d	Tall sheet	Высокий лист
+9ec9ba74	Tap Return  ·  X Turn saver off	Касание: назад · X Выкл. заставку
+f92c4fa9	Tap a cover to switch themes.	Нажмите обложку, чтобы переключить темы.
+170c18d8	Tap it to spin	Нажмите, чтобы вращать
+d2ab2f36	Tap it: back, and off	Нажмите его: назад, и выключить
+23f29840	Tap it: it hops	Нажмите его: он прыгает
+feee49f5	Tap it: it hops and rolls	Нажмите его: он прыгает и катится
+fa9acbdb	Tap it: it twirls	Нажмите его: он крутится
+cceb7d9a	Tap it: slap!	Нажмите на нее: пощёчина!
+498587fd	Tap it: up it goes	Коснитесь, и мяч подскочит
+f88e73e6	Tap the brush to draw here	Нажмите кисть, чтобы рисовать здесь
+883a02c5	Tap the glass	Нажмите стекло
+7d96b855	Tap the name to browse themes.	Нажмите для просмотра тем.
+ee6ab8c2	Tap the photo to put it there	Нажмите на фото, чтобы поместить его там
+79bd5204	Tap the print to see all photos	Нажмите печать, чтобы увидеть все фотографии
+5ca6657b	Tap to return	Нажмите, чтобы вернуться
+fdf07c68	Tap to return    X Off	Нажмите, чтобы вернуться    X Выкл.
+f391f291	Tap to throw and catch	Нажмите, чтобы бросить и поймать
+abbf28d5	Tap to unfold	Нажмите, чтобы раскрыть
+45325475	Tap where to stamp	Нажмите, где печать
+6cf16c65	Tape	Кассета
+d70831c1	Tap|pick it up	Тап|поднять его
+ebaa8c90	Tear off	Оторвать
+d94186be	Tempo: %d beats	Темп: %d удара
+134a5afa	Tempo: %d beats now	Темпо: %d удара сейчас
+e6ca7f90	Test canceled	Испытание отменено
+8992f779	Test the connection and retry	Проверка подключения и повторная попытка
+0535d93b	Testing	Тестирование
+3e142d5e	Text	Текст
+3abd6e67	Text / Scan / DSPG	Текст / Скан / DSPG
+e13ae781	Text limit is 2 MiB.	Объем текста ограничен 2 МБ.
+3ded129c	Thank you for listening.	Спасибо, что слушали.
+f1a67bb4	That name cannot be used	Это имя нельзя использовать
+a5bec11c	That name is already taken.	Это имя уже занято.
+86165d02	That name is not allowed.	Это имя не разрешено.
+82d6cbce	That name is taken	Это имя взято
+09d98ae6	That song is not on the card	Эта песня не на карте
+cd56fc31	That song is playing now.	Эта песня сейчас играет.
+261f4372	That song left the queue	Эта песня покинула очередь
+bd729860	That was the last line	Это была последняя строка
+1ac42096	The PC did not recognize it	ПК не распознал устройство
+09842e0f	The PC has the cartridge	Картридж занят ПК
+5c36124a	The PC is gone	Связь с ПК потеряна
+64f84786	The PC is reading the device	ПК считывает устройство
+0908fca0	The USB connection is lost	USB-соединение потеряно
+25c0d961	The bell if the queue is empty	Колокол, если очередь пуста
+7833330d	The bin	Баннер
+d66c15da	The bin is empty	Корзина пуста
+4a9aaf80	The call has ended	Звонок закончился
+a79ed977	The camera is starting	Камера запускается
+0edb221d	The capsule is out	Капсула вышла
+1bde0d0a	The card	Карта
+fc565cff	The card is full	Карта полна
+2b64c2c2	The cartridge cannot be written now	Картридж нельзя записать сейчас
+26af8bdd	The cartridge did not answer	Картридж не отвечает
+71386a1c	The cartridge is silent	Картридж молчит
+8e573217	The coin has dropped	Монета упала
+6fed5e73	The console plays along	Консоль играет вместе
+ec688830	The date	Дата
+6d969d23	The disk is write-protected	Диск защищен от записи
+9d77a973	The drawer opens after the connection	Ящик открывается после соединения
+ed2131e8	The drawer pays the coin	Ящик платит монету
+aa3f28c9	The file could not be read	Не удалось прочитать файл
+8cc25ca9	The file is gone	Файл исчез
+3c65bffd	The folding one	Складной
+d423454e	The game is simply there, no bill	Игра просто там, нет счета
+d29b5474	The key in the middle calls it	Ключ в середине вызывает его
+fc1ff1c0	The keys	Ключи
+943835a8	The keys are locked	Заблокировано
+a6f9d912	The label	Этикетка
+95d49a0f	The line is full.	Линия полна.
+042814b9	The list is full	Список полный
+9cb0865d	The lying one	Лжец
+1851edc7	The making was not kept	Приготовление не было сохранено
+7d64fc3f	The music box from the intro.	Шкатулка из заставки.
+908fede0	The note	Записка
+8e4060c7	The note is gone	Записка исчезла
+65bf4dc1	The other camera	Другая камера
+f1ef43e2	The page is full	Страница полна
+1a595156	The photo could not be saved	Фото не может быть сохранено
+0ebf0c09	The photo is in the drawer	Фото лежит в ящике
+8019ad4a	The photos taken	Сделанные фотографии
+e9137227	The picture is too large	Картинка слишком большая
+fea83065	The printed side	Печатная сторона
+d7a54b10	The queue is empty	Очередь пуста
+0928ace4	The rest cannot be read.	Остальные не читаются.
+95133620	The side that is read	Считываемая сторона
+a1a20469	The snowman	Снежок
+f86bdbd5	The song has changed	Песня изменилась
+b22bc392	The song is gone	Песня исчезла
+75746d1d	The sound broke up during the test	В ходе испытания звук прерывался
+b07b6e8d	The sound of the opening picture.	Играет звук при запуске.
+8d8000b6	The test was not finished	Испытание не завершено
+cdccad46	The text is damaged. Only the preview is left.	Текст поврежден. Остался только предварительный просмотр.
+25b7209c	The timer is up	Таймер закончился
+43d5145d	The timer lasts for this session.	Одноразовый таймер.
+c3f7ff58	The whole queue	Вся очередь
+4eaf7c92	Theme	Тема
+ff9ed844	Then turn the console off and on	Затем выключите и включите консоль
+343144df	There is a small gap	Существует небольшой разрыв
+e1c51761	There is no text here.	Здесь нет текста.
+a6493878	There is text here	Здесь есть текст
+c944ddfd	This PDF is encrypted.	Этот PDF зашифрован.
+c57a3f34	This cannot be undone	Это нельзя отменить
+cdc0b082	This card cannot be written	На эту карту нельзя записывать
+f4d203ce	This distribution copy is locked.	Копия распространения заблокирована.
+e6fb7e70	This document has a password.	Этот документ имеет пароль.
+0425290a	This ink: black	Это чернила: черный
+7f9ca637	This ink: blue	Это чернила: синий
+5f15b462	This ink: red	Это чернила: красный
+203af7ec	This ink: white	Это чернила: белый
+d9b03025	This is the first page	Это первая страница
+b7324c7c	This lap	Этот круг
+b4812f9f	This line has no time yet	Эта строка еще не имеет времени
+923612c2	This memo is damaged.	Эта записка повреждена.
+e28b5db7	This month	В этом месяце
+a494e528	This note cannot be edited	Эта запись не может быть отредактирована
+455aaf34	This note is not kept	Эта записка не хранится
+e8a0d5a5	This one came with the box	Этот пришел с коробкой
+6ecf6b46	This one was just read	Этот только что был прочитан
+5b2b00a8	This page	Эта страница
+0e512529	This page has no readable text. Convert it to DSPG on a PC to see it.	На этой странице нет читаемого текста. Преобразуйте ее в DSPG на ПК, чтобы увидеть ее.
+8fe9ff1d	This page is empty.	Эта страница пуста.
+28340ace	This page is new	Эта страница новая
+e2f6c547	This recording cannot be opened	Эту запись нельзя открыть
+c428b4e1	This side is empty	Эта сторона пуста
+15f59f6a	This song	Эта песня
+b4af5fc8	This song fits on it	Эта песня подходит к нему
+1109aa05	This song takes %d disks	Эта песня занимает %d диска
+78ea2e55	This text cannot be edited here	Этот текст нельзя редактировать здесь
+1c31ad73	This tune cannot be read	Этот трек не может быть прочитан
+02e429c3	Throw away	Удалить
+0699308c	Thu	чт
+99eb4fd7	Thursday	Четверг
+eff64655	Tidy	Организация
+b5f34e7a	Tidy up	Убирайся
+4e958d08	Time %s	Время %s
+aca008f1	Time is up	Время истекло
+1c9a3d84	Time lyrics	Синхр. текста
+ad6e573d	Time the lyrics	Синхронизация текста песни
+63e3c62e	Time to get up	Время вставать
+eb53a5c2	Timer	Таймер
+f206a165	Tiny car	Крошечная машина
+24d471a9	Title	Название
+78dbde24	Title, artist or album	Название, исполнитель или альбом
+aeed8209	Titles and lyrics stay as written.	Названия и тексты не изменились.
+41f59644	To	Кому
+61899fc0	To end: B Release, then unplug	Нажмите B и отсоедините кабель
+a5a4a78c	To tape	На пленку
+082e6fd6	To-do	Задачи
+453eabf7	To-do · %s	Задачи · %s
+e7c0775e	Today	Сегодня
+6142a61d	Today's drawer	Сегодняшний ящик
+4d56d846	Tomorrow	Завтра
+dc9f2da1	Tone	Тон
+ec8d23f4	Tones, Hz	Тоны, Hz
+7c6efcc6	Too blurred to read	Слишком размытым для чтения
+5bd74845	Too long (up to 64 KB)	Слишком длинно (до 64 KB)
+0f73f72b	Too long. Select a part with L	Слишком длинно. Выберите часть с L
+308b3688	Too short, not kept	Слишком короткий, не соблюдается
+d02a481c	Too soon for a photo. The frame is still there	Слишком рано для фото. Рамка все еще там
+5842d2d4	Took the screen above instead	Вместо этого снят верхний экран
+950196fc	Tools	Инструменты
+76e2f860	Top screen	Верх
+b6e2919e	Top ▶	Верх ▶
+20e0d8c5	Touch it	Потрогай
+be535b52	Toy box	Коробка игрушек
+bece5c9c	Toys	Игрушки
+26f8e74e	Trace	След
+ae3d4081	Trace 1	Вариант 1
+ab3d3bc8	Trace 2	Вариант 2
+a7101c3d	Trace a photo	Обвести фото
+20f8dddc	Track	Песня
+8f6e8163	Transfer failed	Передача не удалась
+46b0499a	Try -3dB when boosting bass.	Попробуйте -3dB при усилении басов.
+d9f0b888	Try the camera again	Попробуйте камеру снова
+fab4f425	Tue	вт
+fe18fbb0	Tuesday	Вторник
+eae94cb3	Tune	Мелодия
+8d43d240	Tunes	Песни
+99b4e017	Turn both screens off after inactivity.	Гасить оба экрана при бездействии.
+0b62f22b	Turn it over	Переворачивай
+8b7bf5a0	Turn on counting to begin	Включить подсчет для начала
+9c4e4e6e	Turn over, rings off	Поворачивайся, звонки отключаются
+4005de3b	Turn the case over	Перевернуть дело
+b7e63e06	Turn the disc	Поворот диска
+7c40e4c1	Turn the handle	Поворот ручки
+7e4fe7da	Twist the lid	Поворот крышки
+7f2e89b8	Two inks a page	Два чернила на страницу
+d155d06d	Type	Тип
+92084c34	Type here, read above	Введите здесь, читайте выше
+0470282d	Type them	Введите их
+f86e1c91	UI sounds	Звуки меню
+40935c9a	USB  48 kHz  16 bit	USB  48 kHz  16 bit
+f58fbff7	USB link	USB-связь
+f7c41ccd	USB session lost	USB сеанс потерян
+da4baaa9	Unavailable	Недоступно
+71fd4acf	Undo	Отменить
+69fd5e77	Unfinished page found	Найдена незавершённая страница
+cc200e59	Unknown	Неизвестно
+61e1cbff	Unplug and plug the cable again	Отключите и подключите кабель снова
+3aa43670	Unplug the USB cable first	Отсоедините кабель USB сначала
+4118ef5d	Unplug, then power off and on	Отсоедините, затем выключите и включите
+036fe008	Unroll the cylinder	Развернуть цилиндр
+5c25f281	Until %s	До %s
+2e35a678	Untitled	Без названия
+42f35940	Up	Вверх
+4b0f2111	Up Next	Следующая песня
+3df2979f	Up to 1,024 lines	До 1 024 линий
+558e0286	Up to 64 KB	До 64 KB
+81bbd842	Up, down: move   ← → other side	Вверх, вниз: двигаться   ← → другая сторона
+be216e7d	Up, down: move the song	Вверх, вниз: переместить песню
+e8480547	Up/down PC volume   /   A mute	Вверх/вниз: громкость ПК   A Без звука
+8bcadacc	Up/down volume   /   A mute	Объем вверх/вниз   /   A Без звука
+9ec68864	Up/down volume   /   Left/right 10 s	Объем вверх/вниз   /   Лево/право 10 с
+ca3117b5	Up/down, volume keys: PC   /   A mute	Вверх/вниз, клавиши громкости: PC   /   A Без звука
+54479dc1	Upside down	Вверх дном
+ba1c5c94	Use	Использование
+9b860aa9	Use a picture	Используйте картинку
+4929fff6	Use an .lrc file with the same name.	Используйте .lrc файл с тем же именем.
+83ebe5fd	Use arrows or tap a view to show it.	Используйте стрелки или касание.
+7c6d9c79	Use arrows. Tap name to preview.	Нажмите, чтобы просмотреть.
+45268d26	Use as backdrop	Использовать как фон
+1e77da81	Use it	Используйте его
+d257b09c	Use the arrows to apply directly.	Стрелки применяют его сейчас.
+9f05fab6	Use the camera	Используйте камеру
+f75f7345	Use the same Windows account	Используйте ту же учетную запись Windows
+030689e8	Vanes|flick them or wave it	Вэнс|флип их или махнуть им
+cc9e5846	Vib	Виб
+5b67c80c	Video	Видео
+0e380afe	Video only	Только видео
+5e4baa18	View	Верх
+a997f3e3	View Y	Верхний экран Y
+c1ad8fb6	View cycle	Смена верхнего экрана
+9cc5bf1f	Vinyl	Пластинка
+27d1a499	Voice	Запись
+b746061f	Vol +	Vol +
+b54602f9	Vol -	Vol -
+18a85161	Volume   /   Seek 10 s   /   L/R skip	Объем   /   Поиск 10 с   /   L/R корабль
+d384d726	Volume %ddB	Громкость %d дБ
+7535d4f9	Volume %u%%	Том %u%%
+951facd1	Volume 0dB	Громкость 0 дБ
+d20c0cd6	W	W
+e94b6415	WPA2 only   /   AES   /   2.4 GHz	Только WPA2   /   AES   /   2.4 GHz
+98d080b1	Wait a moment after starting.	Подождите некоторое время после начала.
+871799f9	Waiting for audio	Ожидание аудио
+7031021d	Waiting for the PC	В ожидании PC
+ec266ec8	Watch	Смотрите
+566a8f9b	Water rings	Бросание кольца
+66eab633	Weather	Погода
+72645431	Web	Веб
+8ea5eff1	Web address	Веб-адрес
+74645757	Wed	ср
+e8239b77	Wednesday	Среда
+aaba2715	What you shot is in the drawer	То, что ты застрелил, в ящике
+b1bc63c9	Wheel X|wind to the end	Колесо X|ветер до конца
+e819bb9a	Where are you?	Где ты?
+e7864414	Which day	Какой день
+899b9d44	While on the PC no photo is kept	При подключении к ПК снимки не сохраняются
+6ceb2d06	White	Белая
+fb396c84	White paper	Белая книга
+40e66e5d	Whole song	Целая песня
+49e40ec1	Wi-Fi	Wi-Fi
+2d477e81	Wi-Fi startup failed	Сбой запуска Wi-Fi
+77501a0a	Wide	Большой
+4c56a665	Wind the key on the left to play.	Заведите ключ слева.
+41454f11	Wind the spring	Завести пружину
+baa0fefb	Wind the wheel	Прокрутить колёсико
+785ff5e7	Winding, %d teeth to go	Намотка, %d зубов, чтобы пойти
+93413b94	Wine	Бордовый
+6eba5763	With songs: quiet	С песнями: тихо
+ccd5faac	With songs: wait	С песнями: ждать
+7d970743	With the song	С песней
+552cd6f8	Without a camera it takes this screen	Без камеры снимается этот экран
+f76531bb	Without a name	Без названия
+0274af2a	Words	Слова
+65f433f0	Words have times, too	У слов есть время
+67872ad8	Words on the photo	Слова на фотографии
+0ab5f196	Words on the picture	Слова на картинке
+8e28a006	Words to find	Слова для поиска
+a049fe50	Words to use	Используемые слова
+e9e2db80	Words, title or artist	Слова, название или исполнитель
+fd0de908	Work the music	Работа музыки
+49949c7d	Works without a camera	Работает без камеры
+23739fa7	Wound, ready to shoot	Ранен, готов стрелять
+899cb52b	Write a memo	Написать записку
+0db59bb9	Write a new one	Написать новое
+bcc5a9a1	Write here with the stylus	Напишите здесь стилусом
+be04fe4e	Write something first	Напишите что-то сначала
+34405e6a	Write the words	Напишите слова
+3c4e7def	Writing	Сохранение
+9e027bca	X  Edit text	X  Изменить текст
+f469edd5	X All on	X Включить всё
+de30892a	X Del	X Удалить
+dd0a87b0	X Force play or convert	X Всё равно запустить или преобразовать
+b688518c	X Menu  ·  Details / Save logs	X Меню  ·  Детали / Сохранить журналы
+06179273	X New tape	X Новая кассета
+c55962f2	X Next tab    B Back    START Close	X След. вкладка  B Назад  START Закрыть
+83ce9600	X Next tab   Y View cycle   B Back	X След. вкладка  Y Цикл вверху  B Назад
+8d866bca	X PC remote	X Пульт ПК
+b66e5ea0	X Reset	X Сброс
+62b986a8	X Save	X В файл
+1d00fbcf	X Y|flick, paper	X Y|щелчок, бумага
+7fd91de7	X Zoom   Y Invert	X Увеличить   Y Инверсия
+ae74d275	X resets the selected button only.	X сброс только выбранной кнопки.
+c7c4e93e	X · Y|lay down · come near	X · Y|лечь · приблизиться
+2a739548	X, up|another place, lift it	X, вверх|другое место, поднять его
+8786711b	X|bump the drawer	X|ударить ящик
+d394364e	Y A X|two buttons, shake	Y A X|две кнопки, встряхнуть
+e4e03389	Y A|pour it left, right	Y A|залить его влево, вправо
+19d696a5	Y Console	Y Консоль
+de3a6376	Y Day	Y День
+b95d988f	Y Find	Y Поиск
+00f48c17	Y Go on	Y Давай
+16a6cf8d	Y IP	Y IP
+37e0e1c0	Y Invert	Y Инверсия
+fe9a818f	Y Languages	Y Язык
+b20a14e2	Y Night	Y Ночь
+aae20c93	Y PC Link	Y Связь с ПК
+98734c72	Y Raw	Y Исходник
+cbdf81e8	Y Read test  ·  X Menu	Y Тест скорости чтения  ·  X Меню
+133fa72b	Y Rotate	Y Вращать
+4ce19c91	Y Style	Y Стиль
+a57c1e6a	Y X B A|the four, left to right	Y X B A|четыре, слева направо
+e99d463a	You heard it on the PC	Вы слышали это на PC
+7fb2ea9c	Z%d 	З%d
+62399752	Zoom	Увеличить
+47bf4f67	Zoom / Rotate / Browse	Увеличить / Вращать / Файлы
+a3985109	a tap	краном
+1a47e90b	abc	abc
+55337483	after the song	после песни
+cce8c264	after the tone.	за тоном.
+21047f49	are not called	не вызваны
+45ae647c	at %s	на %s
+ff14ed04	bar %d, beat %d	такт %d, ритм %d
+a45b6f9d	beep	Бип
+85891190	best %d.%d a second	лучшее %d.%d в секунду
+7eed431b	between two hands	между двумя руками
+1f34232e	calls	звонки
+b3711c47	check	проверка
+5c7ea86f	click	нажмите
+df5c91f2	click both ways	нажмите оба пути
+b1629aa2	clicky	клики
+c70a073f	closes at %s mm	закрывается на %s мм
+5a172136	colours from the cover	цвета с обложки
+97604d61	cutting mat	режущий мат
+8b030cb8	desk	стол
+20b2cfa9	dots	Пиксели
+b3b066ba	drums	барабаны
+2b48bc07	edits go to a copy	изменения идут в копию
+b8f0c7ac	end of the tape	конец ленты
+68cc9af4	four colours	четыре цвета
+a20832bc	from the left hand to the right	слева направо
+8cad376e	from the right hand to the left	с правой руки на левую
+f55334b0	fully wound	полностью намотанный
+57a2ed8e	held by one end	удерживаемые одним концом
+4f3acf3f	hr	hr
+3246ed81	it hangs	он висит
+af9ee094	it is still moving	он все еще движется
+732379a0	it stands as a bow	она стоит как лук
+18b57ccf	it stands closed	она стоит закрыта
+6b18c841	its own tempo: %d	темп: %d
+d00594c0	linear	линейный
+c9b18210	lining	подкладка
+4f516a81	low	низкий
+c98f4557	min	мин
+28999611	new	создать
+5cb68de8	next	Следующая
+e68b9c52	normal	Обычный
+6b5d154b	not saved yet	еще не сохранено
+f74c6c4f	note %s	сноска %s
+8bb7d8cf	of its time	своего времени
+ab3a8a0a	off	выкл
+617eb240	over to the left	слева
+d84b6e75	over to the right	направо
+45e7afde	piano	пианино
+3cbf75b7	play, pause	играть, пауза
+40bbb6cc	pressed %d%%	пресс %d%%
+f45be528	previous	Предыдущая
+ec467e5e	quilt	одеяло
+39f431b8	rainbow colours	цвета радуги
+2e8928b0	rainbow: this song has no cover	радуга: у этой песни нет обложки
+08124a06	run down	снижается
+bb26f5b2	sec	sec
+a9b449dd	shown %d times slower	показано в %d раза медленнее
+63f23804	silent	молчание
+1ab97f1f	slowly	медленно
+438d3c7e	spring %d:%02d	весна %d:%02d
+ffd47faf	stairs	лестница
+764aa2fd	stripes	полосы
+8a91f1ab	tactile	тактильная
+07429627	taut	Таут
+f40531c2	that is all of them	это все из них
+db3c9be3	the lid is shut	крышка закрыта
+f9c0d2df	the others lie still	другие лежат неподвижно
+4233c0d7	the water is still	вода стоячая
+0699930e	to TENA	к TENA
+785f46f6	tones	тоны
+32ed4824	turning backwards	поворот назад
+62c84fe3	two hands	две руки
+3a5b6e54	walking down	ходьба вниз
+c61c46c1	water %d cm/s	вода %d см/с
+6d72e804	while the PC has the cartridge	пока ПК использует картридж
+365dfc72	wind %d.%d m/s	ветер %d.%d м/с
+3cffe23a	wind it the other way	оберните его в другую сторону
+4f07a971	winding	обмотка
+31e7ff4f	winding the spring	витая весна
+561799c4	wooden desk	деревянный стол
+6098da3f	worn	носил
+f27a6375	write a note	написать заметку
+938a58f7	yellow floor	желтый пол
+608be493	← → choose, A done	← → выбрать, А сделано
+bb4fccb8	→ 47.6kHz  TPDF  Peak %s%s	→ 47.6kHz  TPDF  Пик %s%s
+02bf23c9	≡ List	Список
+970fa787	▣ Art	▣ Обл.
+ca2127a6	▲ Up	▲ Вверх
+1a28f41d	▲▼ Volume   ◀▶ Seek   B Files	▲▼ Объем   ◀▶ Поиск   B Файлы
+29cd762e	▲▼ Volume   ◀▶ Turn pages   B Files	▲▼ Объем   ◀▶ Переворачивание страниц   B Файлы
+d60afe15	◀ Back	Назад
+eb008d69	◀ File   ▶ Speed	◀ Файл   ▶ Скорость
+db33ddb3	◀ Move	◀ Движение
+2c49ed8d	◀ Page	◀ Стр
+a30174fb	◀ Prev	◀ Назад
+42ad0aef	◀ ▶ Change    A Set	◀ ▶   A Применить
+e74d2c74	◀ ▶ Languages   B Back	◀ ▶ Язык  B Назад
+1d5753a4	◀ ▶ Page   A Apply   B Cancel	◀ ▶ Стр   A Применить   B Отмена
+83677515	★ Favorite    A Play	★ Избранное    A Пуск
+86473874	♪ Ringtone	♪ Звонок

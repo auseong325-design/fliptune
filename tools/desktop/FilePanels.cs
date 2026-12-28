@@ -6,11 +6,16 @@ namespace DsiMusic.Desktop;
 internal sealed partial class StudioForm
 {
     private static readonly string[] Presets = MediaWorker.Presets;
-    private string[] PresetLabels() => prefs.English ?
-        ["Balanced · 256 / 15 fps","Compact · 208 / 15 fps","Light · 192 / 12 fps","Smooth · 192 / 24 fps",
-         "Detail · 256 / 18 fps","H.264 · 256 / 15 fps","MP4 · 224 / 15 fps","Keep video · MKV / AAC"] :
-        ["기본 · 256 / 15 fps","용량 절약 · 208 / 15 fps","저부하 · 192 / 12 fps","부드럽게 · 192 / 24 fps",
-         "고화질 · 256 / 18 fps","H.264 · 256 / 15 fps","MP4 · 224 / 15 fps","원본 영상 유지 · MKV / AAC"];
+    private string[] PresetLabels() => [
+            T("기본", "Balanced") + " · 256 / 15 fps",
+            T("용량 절약", "Compact") + " · 208 / 15 fps",
+            T("저부하", "Light") + " · 192 / 12 fps",
+            T("부드럽게", "Smooth") + " · 192 / 24 fps",
+            T("고화질", "Detail") + " · 256 / 18 fps",
+            "H.264 · 256 / 15 fps",
+            "MP4 · 224 / 15 fps",
+            T("원본 영상 유지", "Keep video") + " · MKV / AAC"
+        ];
     private void DrawFiles(Canvas c)
     {
         bool receive = page == Sheet.Receive, transcode = page == Sheet.Convert;
@@ -48,7 +53,7 @@ internal sealed partial class StudioForm
                 c.Hit("clear.filter",T("검색 해제","Clear search"),close,ClearSearch);
             }
             int count = fileList.Items.Count;
-            c.Right(T($"{count:N0}곡",count == 1 ? "1 track" : $"{count:N0} tracks"),
+            c.Right(TF($"{count:N0}곡",count == 1 ? (FormattableString)$"1 track" : $"{count:N0} tracks"),
                 R(x+112,y+11,w-field-123,29),s.Subtle,12.5f);
         }
         else
@@ -168,7 +173,7 @@ internal sealed partial class StudioForm
         }
         else
         {
-            string info = selected.Length > 0 ? T($"{selected.Length}곡 선택", $"{selected.Length} selected") :
+            string info = selected.Length > 0 ? TF($"{selected.Length}곡 선택", $"{selected.Length} selected") :
                 T("곡을 두 번 누르면 바로 재생합니다.", "Double-click a track to play.");
             c.Text(info,R(x,bottom,w-164,30),s.Subtle,12.5f);
             c.Key("selection.send",T("선택곡 바로 전송","Send selected now"),R(r-156,bottom,156,28),
@@ -252,10 +257,10 @@ internal sealed partial class StudioForm
                 }
                 Invalidate();
             });
-            using var engine = await Task.Run(() => new Engine(), cancel.Token);
+            using var engine = await Task.Run(() => new Engine(T("변환 엔진을 찾을 수 없습니다.", "Converter not found.") + "  ·  Install-Converter.cmd"), cancel.Token);
             var results = await MediaWorker.ConvertAsync(engine.FileName, batch, ExportFolder, prefs.Preset, prefs.Minutes, report, cancel.Token,
-                prefs.English, (src, dst) => finished.Add((src, dst)));
-            string headline = T($"결과 파일 {results.Length}개   ·   변환 기록에서 확인할 수 있습니다.",
+                prefs.English, (src, dst) => finished.Add((src, dst)), prefs.Ui.Translate);
+            string headline = TF($"결과 파일 {results.Length}개   ·   변환 기록에서 확인할 수 있습니다.",
                               $"{results.Length} output files. See Results for details.");
             conversionSummary = headline + "\n\n" + string.Join("\n", messages.TakeLast(25));
             Notify(headline, 9000);

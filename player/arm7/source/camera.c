@@ -204,7 +204,16 @@ static void begin(uint32_t what)
     doing = what;
     job = job_count = at = 0;
     since = frames;
-    if (!isDSiMode() || !(REG_SCFG_EXT & BIT(22))) { answer(CAM_LOCKED, REG_SCFG_EXT >> 16); return; }
+    // A locked SCFG reads as zero even with I2C available. In that case
+    // require a reply to a bounded read before attempting the setup writes.
+    if (!isDSiMode()) { answer(CAM_LOCKED, 0); return; }
+    const uint32_t ext = REG_SCFG_EXT;
+    if ((ext && !(ext & SCFG_EXT_I2C)) ||
+        (!ext && (what >> 16 & 255) == CAM_OPEN && !get(0, I2CREG_APT_RESET_MISC_CNT, &v)))
+    {
+        answer(CAM_LOCKED, ext >> 16);
+        return;
+    }
     switch (what >> 16 & 255)
     {
     case CAM_OPEN:

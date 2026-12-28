@@ -18,6 +18,19 @@ spacing, fits overheight glyphs, resolves missing compatibility forms and
 rasterizes the remaining outlines. Four symbols are drawn for this project.
 The fonts take 563,272 and 730,160 bytes. There is no run-time font engine.
 
+The DSi build runs [pack_font.py](../tools/pack_font.py) on the two UF12
+tables. The packed UFH2 files share repeated halves of glyph bitmaps. The
+original UF12 files remain available to the DS build. Tests compare all
+20,861 entries of each size and check both metadata and bitmap rows.
+
+The extra DSi table `arm9/data/world.twl.bin` holds the missing and
+size-adjusted glyphs for the [menu and keyboard pages](../lang/README.md).
+The generator reads the corresponding 3DS Fliptune faces, using the
+additional Han faces where needed. Notices for the input fonts are
+[WorldFonts](WorldFonts-OFL.txt), [Unifont](Unifont-OFL.txt) and
+[Fusion Pixel](FusionPixel-OFL.txt). See [3DS Fliptune](Fliptune-MIT.txt)
+for its text, keyboard layouts and shaping code.
+
 The toys carry letters as parts of their pictures. The printed ones are
 Galmuri11, and the handwriting is Nanum Pen Script, copyright 2010 NHN
 Corporation, under the same license ([text](NanumPen-OFL.txt)). The font

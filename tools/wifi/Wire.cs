@@ -108,11 +108,14 @@ internal static class TransferPaths
 
     // The player on the console (player/rust/queue/src/formats.rs)
     private static readonly HashSet<string> formats = new(
-        ("mp3 flac mp2 mp1 mpa m2a m1a wav wave aif aiff aifc au snd caf voc ogg oga m4a m4b alac aac adts tta wv " +
-         "wma asf mid midi rmi kar rcp r36 g36 g18 mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx " +
-         "far ptm dbm mmd mmd0 mmd1 mmd2 mmd3 nst wow psm mdl umx rtm liq sfx dsm nsf nsfe gbs spc hes ay sap kss " +
-         "gym sid psid rsid vgm vgz brstm bcstm bfstm brwav bcwav bfwav dsp strm swav adx vag bwav ast sdat sseq w64 opus ape " +
-         "mac mt2 ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf").Split(' '));
+        ("mp3 flac mp2 mp1 mpa m2a m1a wav wave w64 aif aiff aifc au snd caf voc 8svx aud hcom nist sph ogg " +
+         "oga opus spx mpc mpp mp+ m4a m4b alac m4r qoa weba mka lopus nop aac adts shn tta wv ape mac wma " +
+         "asf mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp mod xm s3m it mtm 669 med stm amf gdm ult uni " +
+         "asy imf okt stx far ptm dbm mmd nst wow psm mdl umx rtm liq mmd0 mmd1 mmd2 mmd3 sfx dsm ims digi " +
+         "dtm plm c67 dmf ams gt2 j2b symmod mptm ahx hvl nsf nsfe gbs spc hes ay sap kss gym sid psid rsid " +
+         "vgm vgz s98 dro wlf ym vtx psg cmf mdx pt3 pt2 pt1 stc stp asc psc sqt ftc rad hsc lds rix brstm " +
+         "bcstm bfstm brwav bcwav bfwav dsp strm swav adx vag bwav ast idsp hps bns mca rwsd brwsd ads ss2 " +
+         "vgs msf xvag ktss sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf mt2 psf minipsf").Split(' '));
     internal static bool Playable(string path) => formats.Contains(Path.GetExtension(path).TrimStart('.').ToLowerInvariant());
 
     // Automatic placement mirrors the player's reader extensions. It does
@@ -120,6 +123,8 @@ internal static class TransferPaths
     internal static string Classify(string file) => Playable(file) ? "music" : Path.GetExtension(file).ToLowerInvariant() switch
     {
         ".m3u" or ".m3u8" or ".wpl" or ".asx" or ".pls" or ".lrc" or ".cue" => "music",
+        // Keep companion files next to the score without putting them in the play queue.
+        ".pdx" or ".sf2" or ".ncsflib" or ".2sflib" or ".gsflib" or ".psflib" => "music",
         ".jpg" or ".jpeg" or ".jpe" or ".jfif" or ".mpo" or ".png" or ".apng" or ".gif" or ".bmp" or ".webp" or ".tga" or
         ".icb" or ".vda" or ".vst" or ".qoi" or ".wbmp" or ".ico" or ".cur" or ".tif" or ".tiff" or ".pcx" or ".psd" or
         ".dds" or ".ppm" or ".pgm" or ".pbm" or ".pnm" or ".xbm" or ".xpm" or ".sgi" or ".rgb" or ".rgba" or ".bw" or

@@ -78,15 +78,15 @@ void decoder_cache_only(const char *path, uint8_t *const *parts, long size)
     cached_size=size;
 }
 
-static long cached_read(long base, uint8_t *out, uint32_t bytes)
+static long cached_read(const decoder_t *d, long base, uint8_t *out, uint32_t bytes)
 {
-    if (!cached_parts || base<0 || base>=cached_size) return -1;
-    if (bytes>(uint32_t)(cached_size-base)) bytes=cached_size-base;
+    if (!d->parts || base<0 || base>=d->file_size) return -1;
+    if (bytes>(uint32_t)(d->file_size-base)) bytes=d->file_size-base;
     for (uint32_t done=0; done<bytes;)
     {
         uint32_t at=(base+done)%DECODER_PART, n=DECODER_PART-at;
         if (n>bytes-done) n=bytes-done;
-        memcpy(out+done,cached_parts[(base+done)/DECODER_PART]+at,n);
+        memcpy(out+done,d->parts[(base+done)/DECODER_PART]+at,n);
         done+=n;
     }
     return bytes;
@@ -121,15 +121,17 @@ static decoder_t *file_open(const char *name, char *err, size_t errlen, uint32_t
     {
         d->capacity=capacity>32768?32768:capacity;
         d->iobuf=NULL;
-        if (!cached_parts || cached_size<=0 || strcmp(name,cached_path) || !(d->iobuf=aligned_alloc(32,d->capacity)))
+        bool available = cached_parts && cached_size > 0 && !strcmp(name, cached_path);
+        if (!available || !(d->iobuf=aligned_alloc(32,d->capacity)))
         {
-            snprintf(err,errlen,cached_parts && !strcmp(name,cached_path)?"Out of memory":"Not the buffered song");
+            snprintf(err,errlen,available?"Out of memory":"Not the buffered song");
             free(d);
             return NULL;
         }
         d->fd=-1;
         d->lookup_tried=true;
         d->file_size=cached_size;
+        d->parts=cached_parts;
         return d;
     }
 #endif
@@ -201,10 +203,10 @@ static bool finish_info(decoder_t *d, track_info_t *info)
 static bool open_any(decoder_t *d, track_info_t *info)
 {
     const decoder_ops_t *named = d->ops;
-    uint8_t head[16] = {0};
+    uint8_t head[64] = {0};
     char error[sizeof(d->error)] = "";
     dio_read(d, head, sizeof(head));
-    for (unsigned i = 0; !d->io_failed && (d->ops = format_guess(named, head, i)); i++)
+    for (unsigned i = 0; !d->io_failed && (d->ops = format_guess(named, d->path, head, i)); i++)
     {
         dio_seek(d, 0, SEEK_SET);
         memset(info, 0, sizeof(*info));
@@ -281,7 +283,7 @@ static bool io_fill(decoder_t *d)
 #ifdef MUSIC_USB
     if (d->fd<0)
     {
-        long got=cached_read(base,d->iobuf,d->capacity);
+        long got=cached_read(d,base,d->iobuf,d->capacity);
         d->io_failed=got<=0;
         if (got>0) d->io_len=got;
         return d->io_pos-base<got;
@@ -321,7 +323,7 @@ long dio_scan(decoder_t *d, long base, uint8_t *block, uint32_t bytes)
     if (!d || d->io_failed || !block || ((uintptr_t)block & 31) || base < 0 ||
         (base & SECTOR_MASK) || (bytes & SECTOR_MASK) || bytes < 512) return -1;
 #ifdef MUSIC_USB
-    if (d->fd<0) return cached_read(base,block,bytes);
+    if (d->fd<0) return cached_read(d,base,block,bytes);
 #endif
     // The shared fd can move, but the playback cache, codec state, buffered
     // reads and error flag belong to the foreground decoder alone.

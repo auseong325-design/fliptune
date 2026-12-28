@@ -17,7 +17,8 @@
     <RootNamespace>DsiMusic.Desktop</RootNamespace>
     <AssemblyTitle>DSi Fliptune</AssemblyTitle>
     <Product>DSi Fliptune</Product>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
+    <InformationalVersion>1.1.0+ds.dsi</InformationalVersion>
     <Deterministic>true</Deterministic>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ArtPack>$(MSBuildProjectDirectory)\obj\Art</ArtPack>
@@ -27,6 +28,7 @@
   <ItemGroup>
     <PocketArt Include="../../player/tools/pocket/*.py" />
     <Compile Include="*.cs" />
+    <EmbeddedResource Include="Languages.json" LogicalName="Fliptune.Languages" />
     <EmbeddedResource Include="../../player/arm9/data/font12.bin" LogicalName="UF12.12" />
     <EmbeddedResource Include="../../player/arm9/data/font16.bin" LogicalName="UF12.16" />
     <Using Include="System.IO" />

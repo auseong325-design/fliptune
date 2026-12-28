@@ -575,7 +575,7 @@ static char line[2][44];
 static int menu(const char *items[3])
 {
     static const char *const ko[PLACES] = {"책상", "계단", "두 손"}, *const en[PLACES] = {"desk", "stairs", "two hands"};
-    snprintf(line[0], sizeof(line[0]), TX("자리: %s", "Place: %s"), language_en ? en[keep.place] : ko[keep.place]);
+    snprintf(line[0], sizeof(line[0]), TX("자리: %s", "Place: %s"), TX(ko[keep.place], en[keep.place]));
     snprintf(line[1], sizeof(line[1]), "%s", keep.cover ? TX("색: 노래 표지", "Colours: the song's cover") : TX("색: 무지개", "Colours: rainbow"));
     for (int i = 0; i < 2; i++) items[i] = line[i];
     return 2;

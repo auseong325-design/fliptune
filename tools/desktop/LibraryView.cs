@@ -136,7 +136,7 @@ internal sealed partial class StudioForm
                 c.G.FillPolygon(pin, new PointF[] { new(arrow-4,cy-2*k), new(arrow+4,cy-2*k), new(arrow,cy+3*k) });
             }
             c.Hit(key, id == 0 ? T("원래 순서", "Original order") :
-                T(caption + " 순으로 정렬", "Sort by " + caption), button, () => SortMusic(id));
+                TF(caption + " 순으로 정렬", $"Sort by {caption}"), button, () => SortMusic(id));
         }
         Column(0, "#", 0, 42, 15);
         Column(1, T("곡명", "Title"), 42, artist-7, 29);
@@ -180,8 +180,14 @@ internal sealed partial class StudioForm
             y += 26;
         }
         Group(T("보관함", "Library"));
-        string[] labels = prefs.English ? ["Music", "Send", "Receive", "Convert", "Connect", "Skins"] :
-                                         ["내 음악", "보내기", "받기", "미디어 변환", "기기 연결", "테마"];
+        string[] labels = [
+            T("내 음악", "Music"),
+            T("보내기", "Send"),
+            T("받기", "Receive"),
+            T("미디어 변환", "Convert"),
+            T("기기 연결", "Connect"),
+            T("테마", "Skins")
+        ];
         // Six function keys in a two-column bank above the source selector.
         float pitch=w/2;
         for(int i=0;i<labels.Length;i++)

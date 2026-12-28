@@ -37,7 +37,7 @@ def bench(mode, toy, moves, *, data=None, song="drawer.flac", label=None, whole=
     card = Card(mode, label or f"toy-{toy}", song=song)
     if inside:                  # only the player itself on the card, in this place: the toys are read from within the .nds
         rom = card.root / inside
-        rom.parent.mkdir(exist_ok=True)
+        rom.parent.mkdir(parents=True, exist_ok=True)
         for i, junk in enumerate((b"", bytes(40000), ROM.read_bytes()[:200000])):   # what else lies there
             (rom.parent / f"another {i}.nds").write_bytes(junk)
         shutil.copyfile(ROM, rom)

@@ -513,7 +513,7 @@ static void top(bool all)
             line2(x + 1, y + 1, x + 3, y + 1, pin);
         }
     }
-    row(1, 16, 153, 136, language_en ? songs[keep.song].en : songs[keep.song].ko, T->text, LEFT);
+    row(1, 16, 153, 136, TX(songs[keep.song].ko, songs[keep.song].en), T->text, LEFT);
     const int w = (int)(keep.wound * 10 + .5f);
     const bool full = clock_ - full_at < 360;
     if (full) snprintf(s, sizeof(s), "%s", TX("다 감겼어요", "fully wound"));

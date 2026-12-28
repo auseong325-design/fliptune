@@ -6,7 +6,28 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-enum { KBD_KO, KBD_EN, KBD_SYMBOL };
+enum { KBD_KO, KBD_EN, KBD_SYMBOL, KBD_EXTRA };
+#ifdef MUSIC_LANGUAGES
+int keycap_start(void);
+int keycap_next(int page);
+const char *keycap_name(int page);
+const char *keycap_extra(int page, bool shifted, unsigned pos);
+// The library accepts at most 96 UTF-8 bytes, plus a preview extension.
+// Arabic two-byte letters may take three in the displayed line.
+#if defined(MUSIC_NTR) || defined(NTR_HOST)
+enum { KEY_LINE = 252 }; // one wrapped DS memo line
+typedef uint16_t key_edge_t;
+#else
+enum { KEY_LINE = 112 };
+typedef uint8_t key_edge_t;
+#endif
+typedef struct {
+    char text[KEY_LINE * 2];
+    key_edge_t edge[KEY_LINE + 1];
+    bool rtl;
+} key_order_t;
+const key_order_t *keycap_order(const char *text);
+#endif
 enum {
     CAP_SHIFT = 30, CAP_DEL = 38, CAP_LANGUAGE, CAP_SYMBOL,
     CAP_SPACE, CAP_LEFT, CAP_RIGHT, CAP_OK, CAP_COUNT
@@ -61,6 +82,9 @@ static inline const char *keycap_glyph(int page, bool shifted, int id)
     };
     if (id == CAP_SPACE) return " ";
     if (id < 0 || id >= CAP_DEL || id == CAP_SHIFT) return "";
+#ifdef MUSIC_LANGUAGES
+    if (page >= KBD_EXTRA) return keycap_extra(page, shifted, id - (id > CAP_SHIFT));
+#endif
     if (id < 10) return number[shifted][id];
     if (page == KBD_EN) return roman[shifted][id-10];
     if (page == KBD_SYMBOL) return marks[shifted][id-10];

@@ -54,11 +54,13 @@ internal sealed partial class StudioForm
         c.Grad(R(b.X, b.Y, b.Width, b.Height - baseHeight), Mix(s.Panel, s.Background, .26), s.Panel);
         c.Grad(R(b.X, b.Y, b.Width, header), A(s.Panel, s.Dark ? 164 : 190), A(s.Panel, 32));
         c.Text(T("테마 보관함", "Skin collection"), R(l, b.Y + 2, w - 340, header - 3), s.Ink, 19, true);
-        c.Check("blur", T("흐림 ", "Blur ") + (prefs.Blur ? "ON" : "OFF"), R(r - 334, b.Y + 9, 98, 29),
+        // The check mark already communicates the state in the narrower translations.
+        string state(bool on) => fonts.Localized ? "" : on ? "ON" : "OFF";
+        c.Check("blur", T("흐림 ", "Blur ") + state(prefs.Blur), R(r - 334, b.Y + 9, 98, 29),
             ToggleBlur, prefs.Blur, T("전체 테마의 글자와 그림을 DSi처럼 부드럽게 표시", "Soften text and artwork across all skins"));
-        c.Check("sound", T("효과음 ", "Cues ") + (prefs.Sound ? "ON" : "OFF"), R(r - 232, b.Y + 9, 106, 29),
+        c.Check("sound", T("효과음 ", "Cues ") + state(prefs.Sound), R(r - 232, b.Y + 9, 106, 29),
             () => { prefs.Sound = !prefs.Sound; Cue("open"); Remember(); }, prefs.Sound, T("테마별 버튼 소리", "Theme sounds"));
-        c.Check("motion", T("움직임 ", "Motion ") + (prefs.Motion ? "ON" : "OFF"), R(r - 117, b.Y + 9, 117, 29),
+        c.Check("motion", T("움직임 ", "Motion ") + state(prefs.Motion), R(r - 117, b.Y + 9, 117, 29),
             () => { prefs.Motion = !prefs.Motion; Remember(); }, prefs.Motion, T("재생 화면 애니메이션", "Player animations"));
         float rowH = (b.Height - header - baseHeight) / rows;
         float pitch = w / cols;

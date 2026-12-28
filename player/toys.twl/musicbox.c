@@ -1173,7 +1173,7 @@ static void write_words(void)
     memset(g->words, 0, sizeof(g->words));
     for (int i = 0; i < BUTTONS; i++)
     {
-        const char *s = i == B_PLAY && play ? TX("멈춤", "Stop") : language_en ? en[i] : ko[i];
+        const char *s = i == B_PLAY && play ? TX("멈춤", "Stop") : TX(ko[i], en[i]);
         const int w = utext_width_font(FONT_12, s);
         const uint16_t ink = i == B_PLAY && play ? T->on_accent : i == B_SAVE && !changed_ ? T->sub : T->text;
         words(g->words, WORDS_W, WORDS_H, i * 50 + (48 - w) / 2, 1, 48, s, FONT_12, ink, false);

@@ -59,24 +59,85 @@ static void order_check(void)
     {
         memset(seen,0,n);
         const char *last = "";
+        int missing = n;
         for (int p=0; p<n; p++)
         {
             int index=catalog_index(kind,p);
             assert(index>=0 && index<n && !seen[index]);
             seen[index]=1;
+            bool saved = language_en;
+            language_en = true;
             const char *field = catalog_field(index,kind);
-            assert(strcasecmp(last,field)<=0);
-            last=field;
+            language_en = false;
+            const char *ko = catalog_field(index,kind);
+            language_en = saved;
+            // Real tags never translate, even those named "Unknown".
+            if (strcmp(field,ko))
+            {
+                assert(kind && !strcmp(field,"Unknown") && !strcmp(ko,"알 수 없음"));
+                if (missing == n) missing = p;
+            }
+            else
+            {
+                assert(missing == n && strcasecmp(last,field)<=0);
+                last=field;
+            }
         }
         int groups = catalog_groups(kind);
         assert(groups > 0 && groups <= n);
         for (int i = 0; i < groups; i++) assert(catalog_boundary(kind,i) < catalog_boundary(kind,i+1));
         assert(catalog_boundary(kind,groups) == n);
+        if (missing < n) assert(catalog_boundary(kind,groups-1) == missing);
     }
     free(seen);
 }
 
 static unsigned callbacks;
+
+// A pre-existing cache can place a missing tag between Korean names, or
+// put it next to the literal tag "알 수 없음". Reuse the records, but rebuild
+// that permutation. Neither switching languages nor reloading may merge them.
+static void missing_tags(void)
+{
+    enum { N = 4, BASE = 16 + N*24 };
+    const char *file = "sd:/_dsimusic/library.dat";
+    const char *artist[N] = {"Unknown", "알 수 없음", NULL, "한글"};
+    uint32_t data[128] = {0};
+    memcpy(data, "MUS1", 4);
+    data[1] = N;
+    char *text = (char *)data + BASE;
+    int at = 1;
+    for (int i = 0; i < N; i++)
+    {
+        uint32_t *r = data+4+6*i;
+        r[0] = at;
+        at += sprintf(text+at, "sd:/%d.mp3", i) + 1;
+        if (artist[i])
+        {
+            r[2] = at;
+            at += sprintf(text+at, "%s", artist[i]) + 1;
+        }
+    }
+    data[2] = at;
+    size_t tail = (BASE+at+1u)&~1u;
+    memcpy((char *)data+tail, "ORD1", 4);
+    uint16_t order[4][N] = {{0,1,2,3}, {0,1,2,3}, {0,1,2,3}, {0,1,2,3}};
+    for (int pass = 0; pass < 2; pass++)
+    {
+        memcpy((char *)data+tail+4, order, sizeof(order));
+        assert(store_save(file, data, tail+4+sizeof(order)));
+        catalog_init();
+        run();
+        assert(catalog_count() == N && catalog_groups(SORT_ARTIST) == N);
+        assert(catalog_status()->cached_order == (pass == 1));
+        assert(catalog_index(SORT_ARTIST,N-1) == 2);
+        order_check();
+        order[1][2] = 3;
+        order[1][3] = 2;
+        catalog_free();
+    }
+}
+
 static void count_pump(void) { callbacks++; }
 static bool sorted_item(const void *ctx,uint32_t i,song_t *item)
 {
@@ -324,6 +385,8 @@ static void user_flow(void)
     assert(library_select(0)==LIB_OK && library_view()->page==LIB_ALBUM);
     assert(library_view()->count==2 && !library_back() && !library_back());
     library_search();
+    assert(library_view()->keyboard==KBD_EN && !strcmp(library_key(10),"q"));
+    assert(library_type(CAP_LANGUAGE)==LIB_OK);
     assert(library_view()->page==LIB_KEYBOARD && library_view()->keyboard==KBD_KO && !library_view()->naming);
     assert(library_select(11)==LIB_OK && library_select(20)==LIB_OK); // ㅈㅁ
     assert(!strcmp(library_view()->query,"ㅈㅁ") && library_view()->caret==6 && library_view()->composing);
@@ -363,6 +426,7 @@ static void user_flow(void)
     library_name();
     const library_view_t *v=library_view();
     assert(v->naming && v->page==LIB_KEYBOARD && !*v->query && !v->caret && !v->searching);
+    assert(v->keyboard==KBD_EN && library_type(CAP_LANGUAGE)==LIB_OK && v->keyboard==KBD_KO);
     assert(library_type(10)==LIB_OK && library_type(CAP_SHIFT)==LIB_OK && v->shifted);
     assert(library_type(11)==LIB_OK && !v->shifted && !strcmp(v->query,"ㅂㅉ"));
     assert(library_type(CAP_OK)==LIB_NAME && v->naming && !v->composing);
@@ -737,8 +801,12 @@ void catalog_tests(void)
     order_check();
     catalog_free();
     user_flow();
+    bool saved = language_en;
+    language_en = false;    // Korean initial-consonant search and translated scan labels
     automatic_scan();
+    language_en = saved;
     ds_shared_card();
+    missing_tags();
     big();
     assert(!chdir(".."));
 }

@@ -1,5 +1,6 @@
 // Sound chips that VGM files do not have: Konami VRC6 and Namco 163 for the
-// NES, the ADPCM unit of the PC Engine CD, the beeper of the ZX Spectrum.
+// NES, the ADPCM unit of the PC Engine CD, the beeper of the ZX Spectrum,
+// and the four DACs of the Atari COVOX expansion.
 // Written from hardware documentation.
 #include <string.h>
 #include "machine.h"
@@ -251,9 +252,42 @@ static void beeper_write(void *state, mix_t *m, uint32_t t, unsigned port, unsig
     chip_set(m, &s->v, t, data ? s->level : 0);
 }
 
-static void beeper_run(void *state, mix_t *m, uint32_t from, uint32_t to) { (void)state, (void)m, (void)from, (void)to; }
+// The beeper and COVOX hold their level until the next write.
+static void hold_level(void *state, mix_t *m, uint32_t from, uint32_t to) { (void)state, (void)m, (void)from, (void)to; }
 
-const chip_ops_t beeper_ops = {.size = sizeof(beeper_t), .init = beeper_init, .write = beeper_write, .run = beeper_run};
+const chip_ops_t beeper_ops = {.size = sizeof(beeper_t), .init = beeper_init, .write = beeper_write, .run = hold_level};
+
+// --- Atari COVOX, as described in the SAP specification ----------------------------------------
+
+typedef struct { voice_t v[4]; int16_t scale; } covox_t;
+
+static void covox_init(void *state, const setup_t *u)
+{
+    covox_t *s = state;
+    s->scale = chip_level(u, 65536) >> 7;
+    s->v[0].pan = s->v[3].pan = 1;
+    s->v[1].pan = s->v[2].pan = 2;
+}
+
+static void covox_write(void *state, mix_t *m, uint32_t t, unsigned port, unsigned reg, unsigned data)
+{
+    covox_t *s = state;
+    chip_set(m, &s->v[reg & 3], t, ((int)(data & 255) - 128) * s->scale);
+}
+
+static unsigned covox_levels(const void *state, uint8_t *out)
+{
+    const covox_t *s = state;
+    for (int c = 0; c < 4; c++)
+    {
+        int v = s->v[c].level;
+        out[c] = decoder_level(v < 0 ? -v : v, 13);
+    }
+    return 4;
+}
+
+const chip_ops_t covox_ops = {.size = sizeof(covox_t), .init = covox_init, .write = covox_write, .run = hold_level,
+    .levels = covox_levels, .lazy = 1};
 
 // --- ADPCM of the PC Engine CD -------------------------------------------------------------------
 // As far as Hes_Apu_Adpcm of Game_Music_Emu knows it: registers 8 to 15, 64 KB

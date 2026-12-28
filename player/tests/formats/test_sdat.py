@@ -10,13 +10,17 @@ from functools import partial
 import numpy as np
 
 import test_stream
-from common import DECODE, HERE, SAMPLES, SAN, WORK, check, decode, fuzz, info, stress
+from common import SYNTH_RATE as RATE, DECODE, HERE, SAMPLES, SAN, WORK, check, decode, fuzz, info, stress
 
 spec = importlib.util.spec_from_file_location("nds_tables", HERE / "../../formats.twl/sdat/tables.py")
-RATE = 47605
-TICK = 248                  # Frames of one driver update
+TICK = 170.5 if RATE == 32728 else 248  # Frames of one driver update
 CLOCK = 33513982
-UNITY = 352                 # Wave timer for one sample per output frame
+UNITY = 512 if RATE == 32728 else 352   # Wave timer for one sample per output frame
+
+
+def tick_frame(t):
+    # An odd update on the DS leaves half a frame for the following one.
+    return int(t * TICK)
 
 
 # --- Builders -----------------------------------------------------------------
@@ -267,7 +271,7 @@ def near(value, want, slack, text):
 
 def at_tick(pcm, t):
     """Volume of an update: the glide to it ends where the next one starts."""
-    return pcm[min(len(pcm) - 1, (t + 1) * TICK)]
+    return pcm[min(len(pcm) - 1, tick_frame(t + 1))]
 
 
 # Tempo 240 makes one step of the sequence one update.
@@ -283,7 +287,7 @@ def envelopes():
     for i, adsr in enumerate(shapes):
         pcm = play(f"env{i}.sdat", simple([FAST, note(60, 127, 300), cmd(0xff)], [(1, params(adsr=adsr))]), i == 1)
         # A release of more than ten seconds fades out with the song.
-        want = envelope(adsr, 300, len(pcm) // TICK if None in envelope(adsr, 300, 2200) else 300)
+        want = envelope(adsr, 300, int(len(pcm) / TICK) if None in envelope(adsr, 300, 2200) else 300)
         for t, db in enumerate(want):
             value = FLAT / 2 * gain(db) if db is not None else 0
             got = at_tick(pcm, t)
@@ -303,13 +307,13 @@ def volumes():
         want.append((FLAT * gain(db) * (128 - pan) / 128, FLAT * gain(db) * pan / 128))
     pcm = play("volumes.sdat", simple(items + [cmd(0xff)], volume=100))
     for i, w in enumerate(want):
-        got = pcm[(i * 20 + 10) * TICK]
+        got = pcm[tick_frame(i * 20 + 10)]
         check(np.abs(got - w).max() <= 1.5, f"note {i}: {got}, expected {w}")
     # Changes inside a note glide over one update.
     pcm = play("glide.sdat", simple([FAST, cmd(0xc7, 0), note(60, 127, 40), wait(10), cmd(0xc1, 60), wait(10), cmd(0xc0, 0), wait(30), cmd(0xff)]))
-    check(np.abs(np.diff(pcm[TICK:35 * TICK].astype("i4"), axis=0)).max() < 60, "volume steps")
-    near(pcm[15 * TICK, 0], FLAT / 2 * gain(level(60)), 1.5, "volume")
-    near(pcm[25 * TICK, 0], FLAT * gain(level(60)), 1.5, "pan left")
+    check(np.abs(np.diff(pcm[tick_frame(1):tick_frame(35)].astype("i4"), axis=0)).max() < 60, "volume steps")
+    near(pcm[tick_frame(15), 0], FLAT / 2 * gain(level(60)), 1.5, "volume")
+    near(pcm[tick_frame(25), 0], FLAT * gain(level(60)), 1.5, "pan left")
     return f"{len(want)} settings"
 
 
@@ -350,11 +354,11 @@ def waves_exact():
     for kind, data in lines.items():
         line = data * 256 if kind == 0 else data if kind == 1 else test_stream.ima(adpcm, -700, 20, 1600)
         for loop in (None, 0, 800):
-            for timer, table in ((352, 0), (1000, 0), (300, 1), (176, 2), (100, 3), (20, 3)):
+            for timer, table in ((UNITY, 0), (1000, 0), (300 * UNITY // 352, 1), (UNITY // 2, 2), (100, 3), (20, 3)):
                 name = f"wave{kind}{'n' if loop is None else loop}-{timer}.sdat"
                 pcm = play(name, simple([FAST, note(60, 127, 40), cmd(0xff)], waves=[wave(kind, data, timer, loop)]), timer in (1000, 100))
                 step = (UNITY << 23) // timer
-                frames = min(39 * TICK, len(pcm))
+                frames = min(tick_frame(39), len(pcm))
                 value = interpolated(looped(line, loop, (frames * step >> 23) + 8), step, frames, table)
                 # Full volume in the middle: a quarter in Q14, then down to 16 bits.
                 want = np.clip(((value * 8192 >> 16) + 1024) >> 11, -24576, 24576)
@@ -372,7 +376,7 @@ def pitch(pcm, first, count):
     x = pcm[first:first + count, 0].astype("f8")
     up = np.flatnonzero((x[:-1] < 0) & (x[1:] >= 0))
     exact = up + x[up] / (x[up] - x[up + 1])
-    return (len(exact) - 1) * CLOCK / 704 / (exact[-1] - exact[0])
+    return (len(exact) - 1) * CLOCK / (2 * UNITY) / (exact[-1] - exact[0])
 
 
 def cents(a, b):
@@ -391,7 +395,7 @@ def pitches():
     pcm = play("pitch.sdat", simple(items + [cmd(0xff)], waves=tone))
     worst = 0
     for i, s in enumerate(shift):
-        off = cents(pitch(pcm, (i * 100 + 5) * TICK, 90 * TICK), base * 2 ** (s / 12))
+        off = cents(pitch(pcm, tick_frame(i * 100 + 5), tick_frame(90)), base * 2 ** (s / 12))
         worst = max(worst, abs(off))
         check(abs(off) < 0.5, f"note {i} is off by {off:.2f} cents")
     return f"{len(shift)} notes within {worst:.2f} cents"
@@ -403,7 +407,7 @@ def slides():
     tone = [wave(1, TONE, 1024, 0)]
 
     def expect(pcm, tick, semitones, text, slack=6.0):
-        off = cents(pitch(pcm, int((tick - 3) * TICK), 6 * TICK), base * 2 ** (semitones / 12))
+        off = cents(pitch(pcm, tick_frame(tick - 3), tick_frame(6)), base * 2 ** (semitones / 12))
         check(abs(off) < slack, f"{text} at update {tick}: off by {off:.1f} cents")
 
     # A sweep of 12 semitones down to the note, over its length.
@@ -419,8 +423,8 @@ def slides():
                                   [(1, params(adsr=(60, 127, 127, 127)))], tone))
     expect(pcm, 90, 0, "first tied note")
     expect(pcm, 150, 7, "second tied note")
-    check(np.abs(pcm[100 * TICK:104 * TICK]).max() > 9000, "the tied note starts again")
-    check(np.abs(pcm[203 * TICK:]).max() == 0, "the tied note goes on")
+    check(np.abs(pcm[tick_frame(100):tick_frame(104)]).max() > 9000, "the tied note starts again")
+    check(np.abs(pcm[tick_frame(203):]).max() == 0, "the tied note goes on")
     # Vibrato of one semitone: 32 << 6 of 32768 per update is one round in 16.
     pcm = play("vibrato.sdat", simple([FAST, cmd(0xca, 127), cmd(0xcb, 2), s16(0xe0, 50), note(60, 127, 700), cmd(0xff)], waves=tone))
     expect(pcm, 40, 0, "before the vibrato", 1.0)
@@ -443,7 +447,7 @@ def velocities(pcm, ticks, step=10):
     table = np.array([FLAT / 2 * gain(level(v)) for v in range(128)])
     out = []
     for i in range(ticks):
-        v = pcm[(i * step + step // 2) * TICK, 0]
+        v = pcm[tick_frame(i * step + step // 2), 0]
         out.append(int(np.argmin(np.abs(table - v))) if v > 3 else 0)
     return out
 
@@ -469,12 +473,12 @@ def commands():
         pcm = play(f"cmd-{name.replace(' ', '-')}.sdat", simple([FAST, *items]), name in ("loop", "chord"))
         if name == "variables":
             # 65 updates of rest, then 65 * 2 / 13 << 2 = 40, and half of it.
-            check(not pcm[:65 * TICK].any() and pcm[65 * TICK + 300].any(), "rest from a variable")
-            check(velocities(pcm[75 * TICK:], 2) == [40, 20], f"{velocities(pcm[75 * TICK:], 2)}")
+            check(not pcm[:tick_frame(65)].any() and pcm[tick_frame(65) + 300].any(), "rest from a variable")
+            check(velocities(pcm[tick_frame(75):], 2) == [40, 20], f"{velocities(pcm[tick_frame(75):], 2)}")
         elif want:
             got = velocities(pcm, len(want))
             check(got == want, f"{name}: {got}, expected {want}")
-            check(len(pcm) <= (len(want) * 10 + 3) * TICK, f"{name}: length {len(pcm) / TICK}")
+            check(len(pcm) <= tick_frame(len(want) * 10 + 3), f"{name}: length {len(pcm) / TICK}")
     # Random values stay inside their range and use all of it.
     items = [FAST]
     for _ in range(200):
@@ -483,7 +487,7 @@ def commands():
     check(set(got) == set(range(60, 71)), f"random values {sorted(set(got))}")
     pcm = play("waits.sdat", simple([FAST, note(60, 100, 0), note(60, 50, 10), cmd(0xff)], waves=[wave(1, [FLAT] * 5000)]))
     ends = np.flatnonzero(pcm[:, 0] > 100)
-    check(abs(ends[0]) < 10 and 5000 < pcm.shape[0] < 5000 + 14 * TICK, f"a note without a length: {len(pcm)} frames")
+    check(abs(ends[0]) < 10 and 5000 < pcm.shape[0] < 5000 + tick_frame(14), f"a note without a length: {len(pcm)} frames")
     return f"{len(tests) + 2} programs"
 
 
@@ -495,7 +499,7 @@ def timing():
     pcm = play("tempo.sdat", simple(items + [cmd(0xff)]))
     on = np.flatnonzero((pcm[1:, 0] > 2000) & (pcm[:-1, 0] <= 2000)) + 1
     # The counter starts with one step. Step k runs when 240 + 100 t >= 240 (k + 1).
-    want = [-(-240 * 12 * i // 100) * TICK for i in range(20)]
+    want = [tick_frame(-(-240 * 12 * i // 100)) for i in range(20)]
     check(len(on) >= 19 and np.abs(on[-19:] - want[1:]).max() < 6, f"{on[:4]} {want[:5]}")
     return f"{len(on)} notes on time"
 
@@ -511,7 +515,7 @@ def regions():
         want.append(1000 * value)
     data = sdat([(sseq(items + [cmd(0xff)]), 0, 127, 64, 0)], [(sbnk(bank), [0, 1])], [swar(flat), swar(flat)])
     pcm = play("regions.sdat", data)
-    got = [int(pcm[(i * 10 + 5) * TICK, 0]) for i in range(len(want))]
+    got = [int(pcm[tick_frame(i * 10 + 5), 0]) for i in range(len(want))]
     check(got == want, f"{got}, expected {want}")
     return f"{len(want)} notes"
 
@@ -524,21 +528,24 @@ def squares():
     pcm = play("square.sdat", simple(items + [cmd(0xff)], bank))
     freq = CLOCK / 2 / 8006 / 8 * 2 ** (9 / 12)
     for d in range(7):
-        part = pcm[(d * 100 + 5) * TICK:(d * 100 + 95) * TICK]
+        part = pcm[tick_frame(d * 100 + 5):tick_frame(d * 100 + 95)]
         off = cents(pitch(part, 0, len(part)), freq)
         check(abs(off) < 0.5, f"duty {d}: {off:.2f} cents")
         high = (part[:, 0] > part[:, 0].astype("f8").mean() * 0 + (part.max() + part.min()) / 2).mean()
         near(high, (d + 1) / 8, 0.01, f"duty {d}")
         near(part[:, 0].astype("f8").mean(), 0, 250, "constant part")
-        # Between the steps the full swing is there: 32767 * 2 / 2.
-        near(np.percentile(part[:, 0], 99 if d > 3 else 97) - np.percentile(part[:, 0], 1), 32767, 5000, f"swing of duty {d}")
-    check(not pcm[703 * TICK:].any(), "duty 7 is silent")
+        # Measure the plateaus, excluding ringing at the transitions (the
+        # same filter spans a larger share of one period at the DS rate).
+        high_samples = part[part[:, 0] > 0, 0]
+        low_samples = part[part[:, 0] < 0, 0]
+        near(np.median(high_samples) - np.median(low_samples), 32767, 5000, f"swing of duty {d}")
+    check(not pcm[tick_frame(703):].any(), "duty 7 is silent")
     # Nothing between the harmonics: the steps are band limited.
-    part = pcm[305 * TICK:395 * TICK, 0].astype("f8")
+    part = pcm[tick_frame(305):tick_frame(395), 0].astype("f8")
     size = np.abs(np.fft.rfft(part * np.blackman(len(part))))
-    f = np.arange(len(size)) * CLOCK / 704 / len(part)
+    f = np.arange(len(size)) * CLOCK / (2 * UNITY) / len(part)
     away = np.abs((f / freq + 0.5) % 1 - 0.5) * freq > 60
-    noise = 20 * np.log10(size[away & (f < 15000) & (f > 100)].max() / size.max())
+    noise = 20 * np.log10(size[away & (f < 15000 * RATE / 47605) & (f > 100)].max() / size.max())
     check(noise < -60, f"aliases at {noise:.1f} dB")
     return f"aliases below {noise:.0f} dB"
 
@@ -557,7 +564,7 @@ def noises():
     got = np.sign(pcm[middle, 0])
     check(np.array_equal(got, np.array(bits)[k]), "bits of the slow noise")
     near(np.abs(pcm[middle, 0].astype("f8")).mean(), 16383, 2500, "level of the noise")
-    fast = pcm[205 * TICK:395 * TICK, 0]
+    fast = pcm[tick_frame(205):tick_frame(395), 0]
     check(np.abs(fast).min() > 16000 and abs(np.sign(fast).mean()) < 0.03, "fast noise")
     return f"{len(k)} bits"
 
@@ -578,8 +585,8 @@ def lengths():
     }
     for name, (parts, ticks) in tests.items():
         pcm = play(f"len-{name.replace(' ', '-')}.sdat", simple([FAST, *tracks(*parts)]))
-        check(len(pcm) == ticks * TICK + fade, f"{name}: {(len(pcm) - fade) / TICK} updates, expected {ticks}")
-        middle, whole = pcm[ticks * TICK + fade // 2, 0], pcm[ticks * TICK - 200, 0]
+        check(len(pcm) == tick_frame(ticks) + fade, f"{name}: {(len(pcm) - fade) / TICK} updates, expected {ticks}")
+        middle, whole = pcm[tick_frame(ticks) + fade // 2, 0], pcm[tick_frame(ticks) - 200, 0]
         check(abs(middle - whole / 4) < whole / 30, f"{name}: {middle} in the middle of the fade")
     pcm = play("stops.sdat", simple([FAST, note(60, 127, 100), cmd(0xff)], [(1, params(adsr=(127, 127, 127, 100)))]))
     tail = sum(x is not None for x in envelope((127, 127, 127, 100), 100, 2000))
@@ -597,22 +604,22 @@ def priorities():
     weak = [cmd(0xc6, 10), wait(40), note(60, 127, 60), cmd(0xff)]
     pcm = play("channels.sdat", simple([FAST, cmd(0xc2, 50), *tracks(*parts, late, weak)]))
     one = FLAT / 2 * gain(level(50))
-    before, after, last = (pcm[t * TICK + 100, 0] for t in (10, 30, 60))
+    before, after, last = (pcm[tick_frame(t) + 100, 0] for t in (10, 30, 60))
     near(before, one * (14 + 2 * gain(level(60))), 20, "sixteen notes")
     near(after, one * (12 + 4 * gain(level(30))), 20, "the quietest are replaced")
     near(last, after, 1, "a weak note finds no channel")
     # The player of the song can keep channels for itself.
     pcm = play("mask.sdat", simple([FAST, cmd(0xc2, 50), cmd(0xc7, 0), *[note(60, 127, 50)] * 6, wait(50), cmd(0xff)], mask=0x0007))
-    near(pcm[20 * TICK, 0], one * 3, 6, "three channels")
+    near(pcm[tick_frame(20), 0], one * 3, 6, "three channels")
 
 
 def loud():
     """Sixteen full voices bend at the top and never wrap."""
     items = [FAST, *tracks(*[[cmd(0xc7, 0), *[note(60, 127, 100)] * 4, wait(100), cmd(0xff)]] * 4)]
     pcm = play("loud.sdat", simple(items, waves=[wave(1, [32767] * 64, loop=0)]))
-    check(pcm.max() == 32767 and pcm[500:90 * TICK].min() > 32000, f"{pcm.min()} {pcm.max()}")
+    check(pcm.max() == 32767 and pcm[500:tick_frame(90)].min() > 32000, f"{pcm.min()} {pcm.max()}")
     pcm = play("loudmin.sdat", simple(items, waves=[wave(1, [-32768] * 64, loop=0)]))
-    check(pcm.min() == -32767 and pcm[500:90 * TICK].max() < -32000, f"{pcm.min()} {pcm.max()}")
+    check(pcm.min() == -32767 and pcm[500:tick_frame(90)].max() < -32000, f"{pcm.min()} {pcm.max()}")
 
 
 def crowd():
@@ -622,7 +629,7 @@ def crowd():
     for voices in (8, 16):
         items = [FAST, cmd(0xc2, 45), cmd(0xc7, 0), *[note(60, 127, 200)] * voices, wait(200), cmd(0xff)]
         pcm = play(f"crowd{voices}.sdat", simple(items, waves=tone))
-        part = pcm[1000:1000 + 40000, 0].astype("f8")
+        part = pcm[1000:1000 + round(40000 * RATE / 47605), 0].astype("f8")
         size = np.abs(np.fft.rfft(part * np.blackman(len(part)))) ** 2
         top = int(size.argmax())
         out.append(10 * np.log10(size[top - 5:top + 6].sum() / (size.sum() - size[max(0, top - 5):top + 6].sum())))
@@ -725,7 +732,7 @@ def loose():
     path.write_bytes(song)
     ours, fields = decode(path)
     freq = CLOCK / 2 / 8006 / 8
-    check(abs(cents(pitch(ours, 5 * TICK, 40 * TICK), freq)) < 1 and abs(cents(pitch(ours, 55 * TICK, 40 * TICK), freq * 2 ** (7 / 12))) < 1, "plain tones")
+    check(abs(cents(pitch(ours, tick_frame(5), tick_frame(40)), freq)) < 1 and abs(cents(pitch(ours, tick_frame(55), tick_frame(40)), freq * 2 ** (7 / 12))) < 1, "plain tones")
     fuzz(path, 16, 200)
 
 

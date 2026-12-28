@@ -247,7 +247,7 @@ static void draw(void)
 static const char *kind_word(int k)
 {
     static const char *const ko[SW_KINDS] = {"매끈한 것", "걸리는 것", "딸깍이는 것", "양쪽으로 딸깍"}, *const en[SW_KINDS] = {"linear", "tactile", "clicky", "click both ways"};
-    return language_en ? en[k] : ko[k];
+    return TX(ko[k], en[k]);
 }
 
 static void top(bool all)
@@ -295,7 +295,7 @@ static void top(bool all)
     // Where the contact closes, and what the key would do there.
     snprintf(t, sizeof(t), TX("%s mm에서 닿음", "closes at %s mm"), k == SW_BAR ? "1.5" : "2.0");
     static const char *const ko[4] = {"재생 · 멈춤", "앞 곡", "다음 곡", "메모 쓰기"}, *const en[4] = {"play, pause", "previous", "next", "write a note"};
-    row(5, 94, 169, 140, keep.music ? language_en ? en[last_key] : ko[last_key] : t, sw[last_key].snapped ? T->accent : T->sub, RIGHT);
+    row(5, 94, 169, 140, keep.music ? TX(ko[last_key], en[last_key]) : t, sw[last_key].snapped ? T->accent : T->sub, RIGHT);
 }
 
 // ---------------------------------------------------------------------------

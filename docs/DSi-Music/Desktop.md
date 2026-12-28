@@ -1,6 +1,6 @@
 # DSi Fliptune · Windows에서 사용하기
 
-**[English guide with pictures](https://github.com/auseong325-design/fliptune/blob/main/docs/DSi-Music/Desktop.en.md)**
+**[English guide with pictures](Desktop.en.md)**
 
 **Windows x64에서 `PC/DSi-Music.exe`를 연다.** 단독으로 실행되며 로그인은 없다. 연결하지 않아도 PC에 있는 MP3·FLAC을 듣고 22개 테마를 모두 쓸 수 있다. 카드를 꽂으면 본체의 서랍도 열고 음악을 [맞춘다](#맞추기). 사진·문서·영상 변환은 선택 기능이다. 처음 한 번 Windows x64용 Python 3.12를 설치하고 `PC/Install-Converter.cmd`를 실행해야 하며, 이때 인터넷 연결이 필요하다.
 
@@ -52,7 +52,7 @@ Amp 98은 숫자 시계와 좌우 레벨 미터를 표시한다. Diner 45는 재
 
 **실용형**은 재생과 탐색, 음량을 위에 모았다. 왼쪽 **보관함**에서 작업을, **재생 기기**에서 제어할 대상을 고른다. **내 음악**에서 곡명, 아티스트, 앨범을 누르면 해당 열을 기준으로 정렬한다. 같은 열을 한 번 더 누르면 순서를 뒤집고 **#**을 누르면 원래 순서로 돌아간다.
 
-**DS형** 왼쪽은 위아래 두 화면을 갖춘 플레이어다. 아래 화면에서 **내 PC**, **Wi-Fi**, **USB** 중 조작할 대상을 고르거나 **테마**를 눌러 표지 모음을 연다. 오른쪽은 곡 목록이나 설정을 여는 자리다. 창 위의 **English**로 언어를 바꾸고 **Ctrl+M**으로 플레이어만 남길 수 있다. 다시 누르면 이전 창 크기와 최대화 상태로 돌아간다. 제목 표시줄에서 지구본은 언어, 작은 창은 미니 모드다. 미니 모드에서 창을 좁히면 **펼치기** 글자만 숨고 작은 창 아이콘은 남는다. Wi-Fi와 USB 표시등은 각각의 연결 화면을 연다.
+**DS형** 왼쪽은 위아래 두 화면을 갖춘 플레이어다. 아래 화면에서 **내 PC**, **Wi-Fi**, **USB** 중 조작할 대상을 고르거나 **테마**를 눌러 표지 모음을 연다. 오른쪽은 곡 목록이나 설정을 여는 자리다. 창 위의 언어 버튼을 누르면 58개 언어를 현지어 이름, 영어 이름 또는 코드로 검색할 수 있다. 언어는 본체와 별도로 저장한다. **Ctrl+M**으로 플레이어만 남길 수 있다. 다시 누르면 이전 창 크기와 최대화 상태로 돌아간다. 제목 표시줄에서 지구본은 언어, 작은 창은 미니 모드다. 미니 모드에서 창을 좁히면 **펼치기** 글자만 숨고 작은 창 아이콘은 남는다. Wi-Fi와 USB 표시등은 각각의 연결 화면을 연다.
 
 돋보기 옆의 **자동** 또는 배율을 눌러 75·90·100·110·125·150% 중에서 고른다. **Ctrl++**와 **Ctrl+−**는 한 단계씩 조절하고 **Ctrl+0**은 자동으로 돌린다. Ctrl을 누른 채 휠을 돌려도 된다. 큰 배율은 창을 먼저 키우며, 그래도 화면을 넘으면 실제 표시 배율을 낮춘다.
 
@@ -109,7 +109,7 @@ Amp 98은 숫자 시계와 좌우 레벨 미터를 표시한다. Diner 45는 재
 - **도장 넣기**는 PNG 그림을 본체의 도장으로 만든다.
 - 믹스테이프의 곡은 **내 음악에 추가**로 PC 보관함에 담는다.
 
-Wi-Fi로 옮길 때의 차이는 [무선 설명서](https://github.com/auseong325-design/fliptune/blob/v1.0.0/docs/DSi-Music/WiFi.md)에, 본체의 서랍은 [서랍 설명서](https://github.com/auseong325-design/fliptune/blob/v1.0.0/docs/DSi-Music/Drawer.md)에 있다.
+Wi-Fi로 옮길 때의 차이는 [무선 설명서](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/WiFi.md)에, 본체의 서랍은 [서랍 설명서](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/Drawer.md)에 있다.
 
 ## 맞추기
 
@@ -138,7 +138,7 @@ Wi-Fi로 옮길 때의 차이는 [무선 설명서](https://github.com/auseong32
 
 **연결(F5) → 지금 듣는 곡**에서 **지금 듣는 곡을 DSi에 보내기**를 켜면 PC에서 듣는 노래의 제목, 표지와 가사가 DSi 화면에 나온다. 이 앱뿐 아니라 Windows의 미디어 조작에 나오는 다른 음악 앱과 브라우저의 노래도 보낸다. **처음에는 꺼져 있다.** USB 케이블이나 등록한 Wi-Fi로 DSi에만 가고 인터넷에는 보내지 않는다.
 
-- USB로 PC 소리를 DSi에서 들을 때는 본체의 USB 메뉴 셋째 줄이 **리모컨과 곡 정보**여야 한다. 처음부터 그렇게 되어 있다. [USB 설명서](https://github.com/auseong325-design/fliptune/blob/v1.0.0/docs/DSi-Music/USB.md)에 본체 화면이 있다.
+- USB로 PC 소리를 DSi에서 들을 때는 본체의 USB 메뉴 셋째 줄이 **리모컨과 곡 정보**여야 한다. 처음부터 그렇게 되어 있다. [USB 설명서](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/USB.md)에 본체 화면이 있다.
 - Wi-Fi로 연결했으면 본체의 **PC 리모컨**에 나온다. 소리는 PC에서 난다.
 - 가사는 보관함의 노래에서 찾고, **가사 파일**에 `.lrc`를 모아 둔 폴더를 고르면 거기서도 찾는다.
 - **쪽지 붙이기**에 글을 쓰고 색을 고른 뒤 **붙이기**나 **Ctrl+Enter**를 누르면 본체 화면에 나오고, 그 노래의 스티커 메모로 서랍에 들어간다.
@@ -148,7 +148,7 @@ Wi-Fi로 옮길 때의 차이는 [무선 설명서](https://github.com/auseong32
 
 ![한 달 동안 들은 노래와 서랍의 그림](images/pc-month.png)
 
-**맞추기 → 이달의 노래**에는 그 달에 가장 많이 들은 다섯 곡과 서랍에 넣은 그림, 글이 한 장에 나온다. ◀ ▶로 달을 넘긴다. **그림으로 저장**은 760×1000 PNG를 만든다. **믹스테이프로**는 다섯 곡을 카드의 서랍에 테이프로 넣는다. DSi에서 들은 횟수를 보려면 본체의 [이달의 노래](https://github.com/auseong325-design/fliptune/blob/v1.0.0/docs/DSi-Music/Drawer.md#이달의-노래)에서 **노래 세기**를 켜고, 여기서 **기록 합치기**를 누른다.
+**맞추기 → 이달의 노래**에는 그 달에 가장 많이 들은 다섯 곡과 서랍에 넣은 그림, 글이 한 장에 나온다. ◀ ▶로 달을 넘긴다. **그림으로 저장**은 760×1000 PNG를 만든다. **믹스테이프로**는 다섯 곡을 카드의 서랍에 테이프로 넣는다. DSi에서 들은 횟수를 보려면 본체의 [이달의 노래](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/Drawer.md#이달의-노래)에서 **노래 세기**를 켜고, 여기서 **기록 합치기**를 누른다.
 
 ## 음악과 파일
 
@@ -204,13 +204,13 @@ PC 곡의 표지는 본체처럼 내장 JPEG·PNG를 우선하고, 없으면 곡
 
 PC의 화면 배치, 배율, 정렬, 테마, 언어, 음량, 효과음, 움직임, 마지막 탭과 서랍 등의 폴더 설정은 `%LOCALAPPDATA%\DSiMusic\Desktop\settings.json`에 저장된다. 같은 폴더의 `library.m3u8`은 PC 보관함에 담긴 파일 경로를 보존한다. `sync/`에는 맞추기의 목록과 장부, `songs/`에는 PC에서 들은 곡의 기록이 있다. 목록을 바꾸면 약 2초 뒤와 종료할 때 저장한다. 외장 드라이브를 분리한 동안에도 곡은 목록에 남고 크기는 `—`로 표시된다. 다시 연결하면 해당 곡을 열 수 있다. 기존 목록을 읽지 못하면 `library.m3u8.unread`로 백업한다. 이전 PC 등록은 같은 계정의 `%LOCALAPPDATA%\DSiMusic\WiFi\identity.bin`을 계속 사용한다. 이 파일과 카드의 `_dsimusic/wifi/`는 개인 등록 정보다. 공유용 ZIP이나 다른 사람의 카드에 복사하지 않는다.
 
-0.54 이후에서 갱신할 때는 `roms/dsi_music.nds`와 PC 앱만 바꾼다. 더 이전 버전에서 갱신할 때는 `roms/dsi_music.nds`와 `_dsimusic/themes/`의 새 폴더(`folder`, `soda`, `orbit`, `ipod`, `itunes`, `classicamp`, `luna`, `diner`)를 함께 복사한다. 변경한 테마와 기존 설정을 먼저 백업한다. 이전 전용 ROM과 설정을 남겨도 된다. PC용 실행 파일과 펌웨어는 카드에 복사하지 않는다. USB 양방향 소리는 실제 DSpico에서 확인했고, 실제 무선 접속은 확인하지 않았다. 맞추기, 지금 듣는 곡과 이달의 노래는 Windows와 가상 본체에서만 시험했다.
+0.54 이후에서 갱신할 때는 `roms/dsi_music.nds`와 PC 앱만 바꾼다. 더 이전 버전에서 갱신할 때는 `roms/dsi_music.nds`와 `_dsimusic/themes/`의 새 폴더(`folder`, `soda`, `orbit`, `ipod`, `itunes`, `classicamp`, `luna`, `diner`)를 함께 복사한다. 변경한 테마와 기존 설정을 먼저 백업한다. 이전 전용 ROM과 설정을 남겨도 된다. PC용 실행 파일과 펌웨어는 카드에 복사하지 않는다.
 
 ---
 
 ## New in 1.0, in English
 
-The whole app is described in the [English guide](https://github.com/auseong325-design/fliptune/blob/main/docs/DSi-Music/Desktop.en.md).
+The whole app is described in the [English guide](Desktop.en.md).
 
 ### Sync
 
@@ -235,7 +235,7 @@ The whole app is described in the [English guide](https://github.com/auseong325-
 
 Turn on **Send what I'm playing to the DSi** in **Connect (F5) → Now playing**, and the title, cover and lyrics of the song on the PC appear on the DSi. It works with this app and with other music apps and browsers that show up in the media controls of Windows. **It is off at first.** Everything goes only to the DSi, over the USB cable or the paired Wi-Fi link, and never to the internet.
 
-- When the DSi plays the PC's sound over USB, the third row of its USB menu has to say **Remote and song info**, as it does from the start. The [USB guide](https://github.com/auseong325-design/fliptune/blob/v1.0.0/docs/DSi-Music/USB.md#english-quick-start) shows the console side.
+- When the DSi plays the PC's sound over USB, the third row of its USB menu has to say **Remote and song info**, as it does from the start. The [USB guide](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/USB.md#english-quick-start) shows the console side.
 - Over Wi-Fi the song appears in **PC remote** on the DSi. The sound stays on the PC.
 - Lyrics come from the songs in your library, and from a folder of `.lrc` files if you choose one under **Lyric files**.
 - Write something under **Stick a note**, choose a colour and press **Stick** or **Ctrl+Enter**. It opens on the DSi and goes into the drawer as a sticky note on that song.
@@ -243,4 +243,4 @@ Turn on **Send what I'm playing to the DSi** in **Connect (F5) → Now playing**
 
 ### Songs of the month
 
-**Sync → Songs of the month** shows the five songs you heard most in a month, with the drawings and words you put in the drawer. ◀ ▶ change the month. **Save picture** makes a PNG of 760×1000 pixels. **Make a mixtape** puts the five songs into the drawer of the card as a tape. To count what you hear on the DSi, turn on **Counting** in the [songs of the month](https://github.com/auseong325-design/fliptune/blob/v1.0.0/docs/DSi-Music/Drawer.md#songs-of-the-month) on the console and press **Merge** here.
+**Sync → Songs of the month** shows the five songs you heard most in a month, with the drawings and words you put in the drawer. ◀ ▶ change the month. **Save picture** makes a PNG of 760×1000 pixels. **Make a mixtape** puts the five songs into the drawer of the card as a tape. To count what you hear on the DSi, turn on **Counting** in the [songs of the month](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/Drawer.md#songs-of-the-month) on the console and press **Merge** here.

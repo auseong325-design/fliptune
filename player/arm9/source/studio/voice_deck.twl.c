@@ -10,13 +10,15 @@
 
 #ifndef MUSIC_UI_TEST
 static mic_ring_t *ring;
+static bool releasing;
 static unsigned at;
 static uint32_t heard, words_read;
 static bool dead, second;
 static uint32_t loud;
 
-static void send(uint32_t mode)
+static bool send(uint32_t mode)
 {
+    memset(ring, 0, offsetof(mic_ring_t, data));
     ring->mode = mode;
     ring->gain = loud;
     for (int i = 0; i < MIC_WORDS; i++) ring->data[i] = MIC_MARK;
@@ -24,30 +26,31 @@ static void send(uint32_t mode)
     at = 0;
     words_read = 0;
     heard = ms();
-    fifoSendValue32(VOICE_FIFO_CHANNEL, (uint32_t)ring);
+    return fifoSendValue32(VOICE_FIFO_CHANNEL, (uint32_t)ring);
 }
 
 // The ARM7 lets go of the ring in its next VBlank.
 static bool let_go(void)
 {
-    fifoSendValue32(VOICE_FIFO_CHANNEL, 0);
+    const mic_ring_t *r = memUncached(ring);
     for (int i = 0; i < 12; i++)
     {
+        if (!releasing) releasing = fifoSendValue32(VOICE_FIFO_CHANNEL, (uint32_t)ring | 1u);
         swiWaitForVBlank();
-        if (i && ((mic_ring_t *)memUncached(ring))->state == MIC_OFF) return true;
+        if (releasing && r->released) { releasing = false; return true; }
     }
     return false;
 }
 
 bool mic_start(int gain)
 {
-    if (ring) return true;
+    if (ring && !dead) return true;
+    if (ring && !let_go()) return false;
     loud = gain;
-    ring = big_alloc(sizeof(*ring));
-    if (!ring) return false;
-    memset(ring, 0, offsetof(mic_ring_t, data));
     dead = second = false;
-    send(MIC_BY_NDMA);
+    if (!ring) ring = big_alloc(sizeof(*ring));
+    if (!ring) return false;
+    if (!send(MIC_BY_NDMA)) { dead = true; free(ring); ring = NULL; return false; }
     return true;
 }
 
@@ -74,8 +77,7 @@ int mic_read(int16_t *out, int max)
     {
         if (second || !let_go()) { dead = true; return 0; }
         second = true;
-        ring->state = MIC_OFF;
-        send(MIC_BY_IRQ);
+        if (!send(MIC_BY_IRQ)) dead = true;
     }
     return n;
 }
@@ -94,8 +96,8 @@ void mic_stop(void)
 {
     if (!ring) return;
     // Memory the ARM7 may still write to is never given back.
-    if (let_go()) free(ring);
-    ring = NULL;
+    if (let_go()) { free(ring); ring = NULL; }
+    else dead = true; // quarantine just this buffer until the acknowledgement arrives
 }
 
 static void play(const void *pcm, uint32_t words, int volume, bool loop)

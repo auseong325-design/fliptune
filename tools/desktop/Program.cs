@@ -19,7 +19,19 @@ internal sealed class Preferences
     public int UsbVolume { get; set; } = 25;
     public bool UsbAuto { get; set; } = true;   // listen as soon as the DSi sends sound
     public string UsbOutput { get; set; } = ""; // endpoint chosen by the user, "" = not yet
-    public bool English { get; set; }
+    // Older settings only contain English. Write the stable language code last.
+    internal UiLanguage Ui { get; private set; } = UiLanguage.Find("ko");
+    public bool English
+    {
+        get => Ui.Code != "ko";
+        set => Ui = UiLanguage.Find(value ? "en" : "ko");
+    }
+    [System.Text.Json.Serialization.JsonPropertyOrder(1)]
+    public string Language
+    {
+        get => Ui.Code;
+        set => Ui = UiLanguage.Find(value);
+    }
     public Sheet LastPage { get; set; } = Sheet.Themes;
     public string Inbox { get; set; } = "";
     public string Export { get; set; } = "";

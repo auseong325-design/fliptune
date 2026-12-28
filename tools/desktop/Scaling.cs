@@ -81,7 +81,7 @@ internal sealed partial class StudioForm
         FitScale();
         string label = percent == 0 ? T("자동", "Auto") : percent + "%";
         Notify(scaleLimited ?
-            T($"배율 {label} · 창이나 화면이 작아 {EffectiveScalePercent}%로 표시합니다.",
+            TF($"배율 {label} · 창이나 화면이 작아 {EffectiveScalePercent}%로 표시합니다.",
               $"Scale {label} · Shown at {EffectiveScalePercent}% because the window or screen is too small.") :
             T("배율 ", "Scale ") + label, scaleLimited ? 7000 : 2500);
     }

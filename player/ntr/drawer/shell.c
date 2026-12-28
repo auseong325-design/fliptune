@@ -56,6 +56,6 @@ bool go(int page, const char *arg)
 
 bool studio_open(const app_model_t *m, int page, const char *arg)
 {
-    mkdir("fat:/_dsimusic", 0777);
+    if (page != STUDIO_CREDITS) mkdir("fat:/_dsimusic", 0777);
     return studio_open_dsi(m, page, arg);
 }

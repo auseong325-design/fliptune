@@ -13,6 +13,9 @@
 #include "../arm9/source/audio_out.c"
 #include "../common/watch.h"
 uint64_t spu_test_flush;
+static bool usb_speaker;
+bool pico_usb_speaker(void) { return usb_speaker; }
+void pico_usb_assist(void) {}
 
 // --- Simulated hardware -----------------------------------------------------
 
@@ -468,6 +471,32 @@ static void test_underrun(void)
     check(exact,"recovery ramp starts with the next real source frame");
 }
 
+static void test_usb_quick(void)
+{
+    // Quick mode starts with 960 output samples. Host packets can be
+    // converted in bursts of five without a single missing input frame.
+    usb_speaker = true;
+    reset_world(0, 42);
+    gen_end = 960;
+    feed();
+    audio_play();
+    for (int i = 0; i < 1000; ++i)
+    {
+        run(240);
+        gen_end += 240;
+        feed();
+    }
+    scan_t s = scan(0, out_n);
+    check(s.first == FADE_FRAMES && s.jumps == 0 && s.last_at + 1 == out_n &&
+          s.n_exact == s.last_at - s.first_at + 1,
+          "USB quick: every source frame at full gain after the initial ramp");
+    check(!spu_underruns && !spu_late, "USB quick: no false starvation");
+    run(4096);
+    check(spu_underruns == 1 && spu_faded_out && !out_l[out_n-1] && !out_r[out_n-1],
+          "USB quick: a stopped stream fades once");
+    usb_speaker = false;
+}
+
 static void test_eos(void)
 {
     printf("end of stream\n");
@@ -805,6 +834,7 @@ int main(void)
     test_flush();
     test_movie_handoff();
     test_underrun();
+    test_usb_quick();
     test_eos();
     test_gain();
     test_snapshot();

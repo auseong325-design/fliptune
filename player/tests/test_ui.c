@@ -10,6 +10,7 @@
 #include "analyzer.h"
 #include "diagnostics.h"
 #include <unistd.h>
+#include <sys/stat.h>
 #include "audio_out.h"
 #include "flow.h"
 #include "media.h"
@@ -469,9 +470,8 @@ static void meter_pixels(void)
     ui_repaint();
 }
 
-static void snapshot(const char *name)
+static void save_bitmap(const char *name)
 {
-    frame();
     char path[128];
     snprintf(path,sizeof(path),"%s.raw",name);
     FILE *f=fopen(path,"wb");
@@ -479,6 +479,12 @@ static void snapshot(const char *name)
     memcpy(composed,bitmap,sizeof(composed));
     mock_compose(composed[1]);
     assert(f && fwrite(composed,1,sizeof(composed),f)==sizeof(composed) && !fclose(f));
+}
+
+static void snapshot(const char *name)
+{
+    frame();
+    save_bitmap(name);
 }
 
 static void seconds(int n)
@@ -500,6 +506,7 @@ static void unlock(void)
 
 void ui_test_time(uint32_t ticks);
 bool ui_test_pref_labels(void);
+bool ui_test_phone_labels(void);
 
 static void motion_pixels(void)
 {
@@ -539,6 +546,103 @@ static void motion_pixels(void)
     assert(!memcmp(base+16*256,bitmap[0]+16*256,sizeof(base)-16*256*2));
     m.np.state=PS_PLAYING;
     ui_test_time(0);
+    frame();
+}
+
+// Compare the two LCDs across changes that do not move the cursor or
+// change a row name. These used to be easy to miss in the region keys.
+static void same_after_repaint(app_model_t *view)
+{
+    static uint16_t before[2][256*192];
+    ui_draw(view);
+    memcpy(before,bitmap,sizeof(before));
+    ui_repaint();
+    ui_draw(view);
+    assert(!memcmp(before,bitmap,sizeof(before)));
+}
+
+static void layout_pixels(const char *id)
+{
+    bool capture=!strcmp(id,"lagoon");
+    app_model_t view=m;
+    view.prefs.still=1;
+    view.notice=NULL;
+    view.top_view=0;
+    view.np.index=125;
+    view.np.count=4096;
+    view.np.len_ms=200000;
+    view.np.pos_ms=65000;
+    view.vol_db=-10;
+    strcpy(view.np.info.tags.title,"비가 그치면 다시 만나는 여름밤");
+    strcpy(view.np.info.tags.artist,"오후 네 시");
+    strcpy(view.np.info.tags.album,"Pocket Radio");
+    same_after_repaint(&view);
+    if (capture) save_bitmap("layout-player");
+    view.vol_db=-41;
+    same_after_repaint(&view);
+    view.tone=TONE_TAPE;
+    view.repeat=REPEAT_ONE;
+    view.shuffle=true;
+    view.sleep_left_s=3600;
+    view.locked=true;
+    view.np.index=32000;
+    view.np.count=32767;
+    same_after_repaint(&view);
+    if (capture) save_bitmap("layout-status");
+    view.locked=false;
+    if (strcmp(id,"ipod"))
+    {
+        const struct { int x,y; action_t action; } targets[]={
+            {32,10,ACT_SHOW_PLAYER},{96,10,ACT_SHOW_LIST},{160,10,ACT_SHOW_QUEUE},{224,10,ACT_SHOW_SETTINGS},
+            {14,31,ACT_FAVORITE},{188,31,ACT_STUDIO},{226,31,ACT_MENU},{128,64,ACT_LOOP},
+            {44,106,ACT_PREV},{128,106,ACT_PLAY_PAUSE},{212,106,ACT_NEXT},
+            {37,170,ACT_REPEAT_SET},{98,170,ACT_SHUFFLE_SET},{159,170,ACT_VOLUME},{220,170,ACT_VOLUME}
+        };
+        for (unsigned i=0;i<sizeof(targets)/sizeof(*targets);i++)
+        {
+            test_touch=(touchPosition){targets[i].x,targets[i].y};
+            app_action_t a=ui_touch(&view,KEY_TOUCH,KEY_TOUCH,0);
+            assert(a.act==targets[i].action);
+            if (a.act==ACT_VOLUME) assert(a.arg==(targets[i].x<190 ? -1 : 1));
+            ui_touch(&view,0,0,KEY_TOUCH);
+        }
+        entry_t entries[]={
+            {"Pocket Radio",true},{"01.mp3",false},{"02.flac",false},
+            {"03 Radio Archives - Cloudy nights on the river #01.mp3",false},
+            {"03 Radio Archives - Cloudy nights on the river #02.mp3",false},
+            {"04 사진.jpg",false},{"05 여행 일기.txt",false},{"06 저녁.avi",false},
+            {"07 퇴근길.mp3",false},{"08 비 오는 오후.flac",false},{"09 마지막.mp3",false}
+        };
+        browser_t br={.entries=entries,.count=sizeof(entries)/sizeof(*entries),.cursor=2,.cwd="fat:/"};
+        view=m;
+        view.prefs.still=1;
+        view.mode=MODE_BROWSER;
+        view.br=&br;
+        view.list_flow=false;
+        view.np.path="fat:/01.mp3";
+        view.np.len_ms=200000;
+        for (int big=0;big<2;big++)
+        {
+            view.list_big=big;
+            view.np.state=PS_PLAYING;
+            same_after_repaint(&view);
+            assert(ui_list_page()==(big ? 7 : 10));
+            int h=big ? 20 : 14;
+            uint16_t playing[20*256];
+            memcpy(playing, bitmap[1]+(40+h)*256, h*256*2);
+            if (capture) save_bitmap(big ? "layout-large" : "layout-files");
+            view.np.state=PS_PAUSED;
+            same_after_repaint(&view);
+            assert(memcmp(playing,bitmap[1]+(40+h)*256,h*256*2));
+            for (int y=40+2*h+2;y<40+3*h-2;y++)
+                assert(bitmap[1][y*256+1]==skin_colors()->sel_text);
+        }
+        // Same directory and number of entries, new contents.
+        entries[1].name="재생 목록.m3u8";
+        br.revision++;
+        same_after_repaint(&view);
+    }
+    ui_repaint();
     frame();
 }
 
@@ -702,8 +806,12 @@ static void preferences(void)
     press(KEY_START);
     tap(160,33); // Input
     assert(m.settings_page==PAGE_INPUT && !language_en);
-    tap(199,62);
-    assert(language_en && m.prefs.english);
+    tap(167,62);
+    assert(m.language_cursor == (int)language_row(LANG_KO));
+    for (int i=0; i<(int)language_row(LANG_KO)/LANGUAGE_ROWS-(int)language_row(LANG_EN)/LANGUAGE_ROWS; ++i)
+        press(KEY_LEFT);
+    tap(128, 33 + (language_row(LANG_EN) % LANGUAGE_ROWS)*22);
+    assert(language_id == LANG_EN && m.prefs.english && m.language_cursor == -1);
     snapshot("input-en");
     tap(120,92);
     assert(m.bind_slot==0 && m.bind_choice==-1);
@@ -1139,6 +1247,9 @@ static void compose_tour(void)
 {
     assert((frame_log=fopen("frames.txt","w")));
     assert(m.mode==MODE_BROWSER && m.list_flow && m.br->count==2);
+    assert(language_id == LANG_EN && language_en && m.prefs.english);
+    app_do(ACT_LANGUAGE, LANG_KO);   // exercise the original Korean scenarios explicitly
+    frame();
     press(KEY_RIGHT);
     press(KEY_LEFT);
     press(KEY_Y);
@@ -1358,6 +1469,311 @@ static void panel_tour(void)
 #endif
 
 #include "drawer_script.inc"
+#include "../toys.twl/curtain.h"
+
+static void credits_key(unsigned key)
+{
+    script_frame(key,key,0,key);
+    script_frame(0,0,key,0);
+}
+
+static bool check_menu_widths;
+
+void ui_test_text_overflow(int x, int y, int need, int width, const char *text)
+{
+    // Other suites deliberately display scrolling file names and long tags.
+    // The language fixture has fixed UI text and no user-supplied titles.
+    if (!check_menu_widths) return;
+    fprintf(stderr, "%s at %d,%d needs %dpx, has %dpx: %s\n",
+            language_code(language_id), x, y, need, width, text);
+    assert(need <= width);
+}
+
+static void language_screen(unsigned id, const char *view)
+{
+    const char *capture = getenv("LANGUAGE_SCREENS");
+    if (!capture || !strcmp(capture,"check")) { frame(); return; }
+    char name[64];
+    snprintf(name, sizeof(name), "%02u-%s", id, view);
+    snapshot(name);
+}
+
+static void languages(void)
+{
+    const char *capture = getenv("LANGUAGE_SCREENS");
+    bool review = capture && strcmp(capture, "check");
+    check_menu_widths = true;
+    const char *theme = getenv("LANGUAGE_THEME");
+    if (theme)
+    {
+        int index = skin_find(theme);
+        assert(index >= 0);
+        app_do(ACT_THEME, index);
+        frame();
+        assert(skin_current() == index);
+    }
+    press(KEY_START);
+    press(KEY_X);
+    press(KEY_X);
+    assert(m.settings_page == PAGE_INPUT && language_id == LANG_EN && m.language_cursor == -1);
+    press(KEY_A);
+    assert(m.language_cursor == (int)language_row(LANG_EN));
+    press(KEY_B);
+    tap(239,62);
+    assert(!strcmp(language_code(language_id), "es") && m.language_cursor == -1);
+    tap(92,62);
+    assert(language_id == LANG_EN);
+    press(KEY_RIGHT);
+    assert(!strcmp(language_code(language_id), "es"));
+    press(KEY_LEFT);
+    press(KEY_Y);
+    assert(m.language_cursor == (int)language_row(LANG_EN));
+    press(KEY_DOWN);
+    press(KEY_A);
+    assert(!strcmp(language_code(language_id), "es"));
+    app_do(ACT_LANGUAGE, language_at(0));
+    frame();
+    press(KEY_LEFT);
+    assert(language_row(language_id) == LANGUAGE_COUNT-1);
+    tap(160,62);
+    assert(m.language_cursor == LANGUAGE_COUNT-1);
+    tap(99, 25 + (LANGUAGE_ROWS-1)*22 + 8); // empty final cell
+    assert(m.language_cursor == LANGUAGE_COUNT-1 && language_id == language_at(LANGUAGE_COUNT-1));
+    press(KEY_B);
+    press(KEY_RIGHT);
+    assert(m.language_cursor == -1 && language_row(language_id) == 0);
+    for (unsigned row = 0; row < LANGUAGE_COUNT; row++)
+    {
+        unsigned id = language_at(row);
+        assert(language_row(id) == row);
+        tap(163,62);
+        assert(m.language_cursor == (int)language_row(language_id));
+        if (row && row % LANGUAGE_ROWS == 0) tap(226,175);
+        assert(m.language_cursor / LANGUAGE_ROWS == (int)row / LANGUAGE_ROWS);
+        if (row % LANGUAGE_ROWS == 0) language_screen(id, "picker");
+        tap(128, 25 + (row % LANGUAGE_ROWS)*22 + 8);
+        assert(language_id == id && m.language_cursor == -1);
+        assert(language_en == (id != LANG_KO) && m.prefs.english == language_en);
+        assert(m.prefs.language == (id > LANG_EN ? id : 0));
+        assert(language_name(id)[0] && utext_width(language_name(id)) > 0);
+        assert(!strcmp(TX("원본","Unlisted literal"), language_en ? "Unlisted literal" : "원본"));
+        if (id > LANG_EN)
+            assert(strcmp(language_text("Settings"), "Settings") || strcmp(language_text("Sound"), "Sound"));
+        if (review) fprintf(stderr, "Review language %u\n", id);
+        assert(ui_test_pref_labels());
+        assert(ui_test_phone_labels());
+        for (int p = 0; p < PAGE_COUNT; p++)
+        {
+            tap(32+p*64,34);
+            assert(m.mode == MODE_SETTINGS && m.settings_page == p);
+            language_screen(id, (const char *[]){"sound","display","input","device"}[p]);
+        }
+        // Exercise the actual labels and both available title sizes on
+        // every card, including bidirectional text and the last row.
+        test_touch = (touchPosition){120,175};
+        credits_key(KEY_TOUCH);
+        assert(m.mode == MODE_STUDIO && curtain_turning() && !player_playing());
+        for (int n=0; n<CURTAIN_CARDS; ++n)
+        {
+            if (n) credits_key(KEY_RIGHT);
+            if (n == 0 || n == 1 || n == 8)
+                language_screen(id, n == 0 ? "credits" : n == 1 ? "musicbox" : "thanks");
+        }
+        credits_key(KEY_X);
+        assert(!curtain_turning());
+        credits_key(KEY_B);
+        assert(m.mode == MODE_SETTINGS && m.settings_page == PAGE_DEVICE && m.settings_row == 5);
+        app_save(true);
+        config_t saved;
+        assert(config_load(&saved) && saved.prefs.language == m.prefs.language && saved.prefs.english == language_en);
+        press(KEY_START);
+        app_do(ACT_LIBRARY_HOME,0);
+        language_screen(id, "library");
+        const library_page_t sections[] = {LIB_STARS, LIB_RECENT, LIB_LISTS};
+        for (int section = 0; section < 3; ++section)
+        {
+            app_do(ACT_LIBRARY_SELECT, 4+section);
+            language_screen(id, (const char *[]){"favorites", "recent", "playlists"}[section]);
+            assert(m.library->page == sections[section]);
+            app_do(ACT_LIBRARY_BACK, 0);
+        }
+        app_do(ACT_SEARCH,0);
+        language_screen(id, "search");
+        assert(m.library->page == LIB_KEYBOARD);
+        int first = m.library->keyboard;
+        unsigned visited = 0;
+        do
+        {
+            int page = m.library->keyboard;
+            assert(page >= KBD_KO && page < KBD_EXTRA + 3 && !(visited & (1u << page)));
+            visited |= 1u << page;
+            if (page >= KBD_EXTRA)
+            {
+                assert(utext_width(keycap_name(page)) <= 40);
+                language_screen(id, (const char *[]){"local1", "local2", "local3"}[page-KBD_EXTRA]);
+                for (int shift = 0; shift < 2; ++shift)
+                    for (int key = 0; key < CAP_DEL; ++key)
+                    {
+                        if (key == CAP_SHIFT) continue;
+                        if (shift) assert(library_type(CAP_SHIFT) == LIB_OK);
+                        const char *glyph = keycap_glyph(page, shift, key);
+                        assert(*glyph && !strcmp(library_key(key), glyph));
+                        assert(library_type(key) == LIB_OK);
+                        assert(!strcmp(m.library->query, glyph) && !m.library->shifted);
+                        assert(library_type(CAP_DEL) == LIB_OK && !m.library->query[0]);
+                    }
+                tap_key(CAP_SYMBOL);
+                assert(m.library->keyboard == KBD_SYMBOL);
+                tap_key(CAP_SYMBOL);
+                assert(m.library->keyboard == page);
+            }
+            press(KEY_X);
+            assert(m.library->keyboard == keycap_next(page));
+        }
+        while (m.library->keyboard != first);
+        assert((visited & 3) == 3 && (id > LANG_EN) == !!(visited & (1u << KBD_EXTRA)));
+        const char *code = language_code(id);
+        const char *word = !strcmp(code,"he") ? "שלום" : !strcmp(code,"ar") || !strcmp(code,"fa") ? "كتب" : NULL;
+        if (word)
+        {
+            // Arabic and Persian keyboards use different forms of kaf.
+            if (!strcmp(code,"fa")) word = "کتب";
+            assert(first == KBD_EXTRA);
+            for (const char *p = word; *p; p += 2)
+            {
+                int key = 0;
+                while (key < CAP_DEL && strncmp(keycap_glyph(first,false,key),p,2)) ++key;
+                assert(key < CAP_DEL);
+                tap_key(key);
+            }
+            int end = (int)strlen(word);
+            assert(!strcmp(m.library->query,word));
+            const key_order_t *line = keycap_order(word);
+            assert(line && line->rtl && !line->edge[end] && line->edge[0] == strlen(line->text));
+            assert(!strcmp(line->text, !strcmp(code,"he") ? "םולש" :
+                                       !strcmp(code,"ar") ? "ﺐﺘﻛ" : "ﺐﺘﮐ"));
+            language_screen(id,"typed");
+            press(KEY_R);
+            assert(m.library->caret==end-2);
+            press(KEY_L);
+            assert(m.library->caret==end);
+            tap(236,35);
+            assert(!m.library->caret);
+            tap(33,35);
+            assert(m.library->caret==end);
+            while (m.library->caret) assert(library_type(CAP_DEL)==LIB_OK);
+            assert(!m.library->query[0]);
+            line = keycap_order("שלום 123");
+            assert(line && !strcmp(line->text,"123 םולש"));
+            assert(!keycap_order("A1 2"));
+        }
+        app_do(ACT_LIBRARY_BACK,0);
+        library_name();
+        language_screen(id, "playlist-name");
+        assert(m.library->naming && m.library->keyboard == first);
+        app_do(ACT_LIBRARY_BACK,0);
+        app_do(ACT_LIBRARY_HOME,0);
+        const struct { int action; const char *view, *menu, *tools; } views[] = {
+            {ACT_NONE, "library", "library-menu", "library-tools"},
+            {ACT_SHOW_LIST, "files", "files-menu", "files-tools"},
+            {ACT_SHOW_QUEUE, "queue", "queue-menu", "queue-tools"},
+            {ACT_SHOW_PLAYER, "player", "player-menu", "player-tools"}
+        };
+        for (unsigned v = 0; v < sizeof(views)/sizeof(*views); ++v)
+        {
+            if (views[v].action)
+            {
+                app_do(views[v].action, 0);
+                language_screen(id, views[v].view);
+            }
+            app_do(ACT_MENU,1);
+            language_screen(id, views[v].menu);
+            assert(m.menu_count && m.menu_cursor == 0);
+            if (m.menu_count > 8)
+            {
+                app_do(ACT_MENU_MOVE,8);
+                language_screen(id, views[v].tools);
+                assert(m.menu_cursor >= 8);
+            }
+            press(KEY_B);
+            assert(!m.menu_count);
+        }
+        // The player also has dynamic, localized fields. Check both gain
+        // suffixes with every volume format and a crowded status bar.
+        app_model_t view = m;
+        view.shuffle = true;
+        view.np.valid = true;
+        view.np.state = PS_PLAYING;
+        view.np.path = "fat:/01.mp3";
+        view.np.count = 32767;
+        view.np.index = 32000;
+        strcpy(view.np.info.codec, "MP3");
+        view.np.info.gapless = true;
+        view.tone = TONE_TAPE;
+        view.sleep_left_s = 3600;
+        const int db[] = {0, -40, -41};
+        for (unsigned gain = RG_TRACK; gain <= RG_ALBUM; ++gain)
+            for (unsigned k = 0; k < sizeof(db)/sizeof(*db); ++k)
+            {
+                view.replaygain = gain;
+                view.vol_db = db[k];
+                view.repeat = k;
+                view.np.loop_phase = k;
+                view.locked = (k == 1);
+                ui_draw(&view);
+            }
+        frame();
+        for (int i = SAVER_CLOCK; i < SAVER_COUNT; ++i)
+        {
+            app_do(ACT_SAVER,i);
+            app_do(ACT_SAVER_PREVIEW,0);
+            language_screen(id, (const char *[]){"", "clock", "track", "analog", "vinyl", "night", "tape"}[i]);
+            assert(m.saver == i);
+            app_do(ACT_WAKE,0);
+        }
+        app_do(ACT_SAVER,SAVER_OFF);
+        press(KEY_START);
+        tap(160,33);
+    }
+    check_menu_widths = false;
+    assert(!language_select(LANGUAGE_COUNT) && language_row(language_id) == LANGUAGE_COUNT-1);
+    tap(163,62);
+    press(KEY_RIGHT);
+    assert(m.language_cursor == (LANGUAGE_COUNT-1) % LANGUAGE_ROWS);
+    press(KEY_LEFT);
+    assert(m.language_cursor == LANGUAGE_COUNT-1);
+    press(KEY_B);
+    // An absent or damaged table must not corrupt the last successful
+    // choice, or the saved fallback flag, on a partial upgrade.
+    app_do(ACT_LANGUAGE,3);
+    assert(language_id == 3);
+    char previous[64];
+    snprintf(previous, sizeof(previous), "%s", language_text("Settings"));
+    deny_buffer = true;
+    app_do(ACT_LANGUAGE,2);
+    deny_buffer = false;
+    assert(language_low_memory() && language_id == 3 && !strcmp(previous, language_text("Settings")));
+    assert(language_select(3) && !language_low_memory());
+    FILE *original = fopen("fat:/_dsimusic/lang/ja.bin", "rb");
+    char empty[] = "partial-XXXXXX";
+    assert(original && mkdtemp(empty) && !chdir(empty));
+    assert(!mkdir("fat:",0700) && !mkdir("fat:/_dsimusic",0700) && !mkdir("fat:/_dsimusic/lang",0700));
+    FILE *file = fopen("fat:/_dsimusic/lang/ja.bin", "wb");
+    assert(file);
+    int ch, n = 0;
+    while ((ch = getc(original)) != EOF)
+        assert(putc(n++ == 40 ? ch ^ 1 : ch, file) != EOF);
+    assert(n > 40 && !ferror(original) && !fclose(original) && !fclose(file));
+    app_do(ACT_LANGUAGE,2);
+    assert(language_id == 3 && !strcmp(previous, language_text("Settings")));
+    assert(!unlink("fat:/_dsimusic/lang/ja.bin") && !language_select(2));
+    assert(!rmdir("fat:/_dsimusic/lang") && !rmdir("fat:/_dsimusic") && !rmdir("fat:"));
+    assert(!chdir("..") && !rmdir(empty));
+    assert(language_id == 3 && language_en);
+    app_do(ACT_LANGUAGE,0);
+    assert(!language_en && !language_id);
+    puts("Languages PASS: all entries, four settings pages, library, files, queue, player, menus, six savers, keys, stylus, config, low memory, bad CRC and missing data");
+}
 
 int main(int argc, char **argv)
 {
@@ -1365,13 +1781,24 @@ int main(int argc, char **argv)
     ui_init();
     deny_buffer = false;
     player_init();
-    assert(app_init(true));
+    // main.c normally supplies the root that passed the boot probe.
+    app_launch_drive = argc > 1 && !strcmp(argv[1], "covers") ? "sd:/" : "fat:/";
+    if (argc > 1 && !strcmp(argv[1], "removed"))
+    {
+        app_launch_drive = "sd:/";
+        assert(!app_init());
+        assert(access("fat:/_dsimusic", F_OK) != 0);
+        puts("Removed launch card PASS: no fallback writes");
+        return 0;
+    }
+    assert(app_init());
     app_restore();
     app_model(&m,false);
     ui_startup(&m);
     ui_repaint();
     assert(kept_bottom == !direct_mode);
     frame();
+    if (argc > 1 && !strcmp(argv[1], "languages")) { languages(); return 0; }
     if (argc > 1 && !strcmp(argv[1], "drawer")) { script_run(); return 0; }
     if (argc > 1 && !strcmp(argv[1], "compose")) { compose_tour(); return 0; }
 #ifdef MUSIC_WIFI
@@ -1435,6 +1862,24 @@ int main(int argc, char **argv)
     if (argc > 1 && !strcmp(argv[1], "flat"))
     {
         assert(!skin_count() && !m.theme);
+        // No current segment before the first song, or between songs.
+        assert(!m.np.valid && !m.np.path);
+        for (int i = SAVER_CLOCK; i < SAVER_COUNT; i++)
+        {
+            app_do(ACT_SAVER, i);
+            app_do(ACT_SAVER_PREVIEW, 0);
+            frame();
+            assert(m.saver == i && !m.np.path);
+            m.np = (now_playing_t){.valid=true, .path="fat:/untagged.mp3", .state=PS_PLAYING};
+            ui_draw(&m);
+            frame(); // the track ended while the saver was visible
+            assert(m.saver == i && !m.np.valid && !m.np.path);
+            app_do(ACT_WAKE, 0);
+            frame();
+            assert(!m.saver && test_power == 15);
+        }
+        app_do(ACT_SAVER, SAVER_OFF);
+        puts("Saver PASS: empty queue, untagged song, end of playback, wake");
         press(KEY_START);
         press(KEY_X);
         press(KEY_A);
@@ -1463,6 +1908,9 @@ int main(int argc, char **argv)
         return 0;
     }
     assert(m.mode==MODE_BROWSER && m.list_flow && m.br->count==2);
+    assert(language_id == LANG_EN && language_en && m.prefs.english);
+    app_do(ACT_LANGUAGE, LANG_KO);   // exercise the original Korean scenarios explicitly
+    frame();
     press(KEY_Y);
     assert(!m.list_flow);
     // Waking on a key consumes the entire tap, including the release.
@@ -1648,10 +2096,28 @@ int main(int argc, char **argv)
     assert(m.settings_page == PAGE_DISPLAY);
     tap(221,35);
     assert(m.settings_page == PAGE_DEVICE);
-    tap(202,144);
+    tap(202,129);
     tap(124,91);
     assert(m.block==3 && m.idle==1);
     snapshot("more");
+    assert(player_playing());
+    tap(18,175);
+    assert(!player_playing() && m.mode == MODE_STUDIO);
+    credits_key(KEY_A);
+    assert(!curtain_turning());
+    credits_key(KEY_Y);
+    assert(curtain_turning() && !curtain_progress());
+    credits_key(KEY_START);
+    assert(m.mode == MODE_SETTINGS && m.settings_page == PAGE_DEVICE && player_playing());
+    app_do(ACT_PLAY_PAUSE,0);
+    assert(!player_playing());
+    credits_key(KEY_A);
+    assert(m.mode == MODE_STUDIO && !player_playing());
+    test_touch = (touchPosition){18,174};
+    credits_key(KEY_TOUCH);
+    assert(m.mode == MODE_SETTINGS && !player_playing());
+    app_do(ACT_PLAY_PAUSE,0);
+    assert(player_playing());
     tap(94,35);
     int original = m.theme;
     press(KEY_A);
@@ -1797,6 +2263,7 @@ int main(int argc, char **argv)
         }
         assert(ui_test_pref_labels());
         motion_pixels();
+        layout_pixels(skin_id(i));
         meter_pixels();
         menu_pixels(skin_id(i));
         app_do(ACT_LIBRARY_HOME,0);
@@ -1895,6 +2362,7 @@ int main(int argc, char **argv)
     puts("Motion PASS: 28 frames per skin, dirty bounds, fresh draw, stop and economy");
     printf("Selection PASS: %d skins, playing track and marker use selected-row ink\n",skin_count());
     printf("Menu PASS: %d themes and English, every cursor pixel-identical to a complete redraw\n",skin_count());
+    printf("Layout PASS: %d themes, playback, status, both row heights, targets, incremental vs full redraw\n",skin_count());
     assert(!frames_torn && presents>=frames_drawn);
     printf("Bottom LCD PASS: %d themes, %u redrawn frames in %u copies, none drawn in place\n",
            skin_count(),frames_drawn,presents);

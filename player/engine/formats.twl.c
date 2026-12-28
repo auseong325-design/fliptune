@@ -68,18 +68,31 @@ const music_format_t *format_find(const char *path)
 
 bool format_known(const char *path) { return row_of(path) != NULL; }
 
-const decoder_ops_t *format_guess(const decoder_ops_t *named, const uint8_t *h, unsigned attempt)
+const decoder_ops_t *format_guess(const decoder_ops_t *named, const char *path, const uint8_t h[64], unsigned attempt)
 {
     static const decoder_ops_t *const files[] = {
-        &mp3_ops, &mpa_ops, &adts_ops, &flac_ops, &pcm_ops, &ogg_ops, &m4a_ops, &wma_ops, &tta_ops, &wv_ops, &ape_ops};
+        &mp3_ops, &mpa_ops, &adts_ops, &flac_ops, &pcm_ops, &ogg_ops, &m4a_ops, &wma_ops, &tta_ops, &wv_ops, &ape_ops,
+        &qoa_ops, &web_ops, &speex_ops, &mpc_ops, &shn_ops};
     static const struct { uint8_t at; char mark[5]; const decoder_ops_t *ops; } marks[] = {
         {4, "ftyp", &m4a_ops}, {4, "moov", &m4a_ops}, {0, "OggS", &ogg_ops}, {0, "fLaC", &flac_ops}, {8, "WAVE", &pcm_ops},
         {8, "AIFF", &pcm_ops}, {8, "AIFC", &pcm_ops}, {0, "caff", &pcm_ops}, {0, "\x30\x26\xb2\x75", &wma_ops},
-        {0, "TTA1", &tta_ops}, {0, "wvpk", &wv_ops}, {0, "MAC ", &ape_ops}};
-    const decoder_ops_t *list[8];
+        {0, "qoaf", &qoa_ops}, {0, "\x1a\x45\xdf\xa3", &web_ops}, {0, "\x01\x00\x00\x80", &web_ops},
+        {0, "MPCK", &mpc_ops}, {8, "8SVX", &pcm_ops}, {0, "NIST", &pcm_ops},
+        {0, "ajkg", &shn_ops}, {0, "TTA1", &tta_ops}, {0, "wvpk", &wv_ops}, {0, "MAC ", &ape_ops}};
+    const decoder_ops_t *list[12];
     unsigned n = 0;
     bool file = false, frames = named == &mp3_ops || named == &mpa_ops || named == &adts_ops;
     for (unsigned i = 0; i < sizeof(files) / sizeof(*files); i++) file |= files[i] == named;
+    // The same suffix is used by Imago Orpheus modules and id FM logs.
+    // Do not send a damaged IM10 module to a register log reader.
+    if (named == &xmp_ops && memcmp(h + 60, "IM10", 4))
+    {
+        size_t len = format_split(path, NULL);
+        if (len >= 4 && !strncasecmp(path + len - 4, ".imf", 4)) list[n++] = &vgm_ops;
+    }
+    if (named == &stream_ops && !memcmp(h, "KTSS", 4) && h[32] == 9) list[n++] = &web_ops;
+    if (file && !memcmp(h, "OggS", 4) && h[26] && h[26] <= 29 &&
+        !memcmp(h + 27 + h[26], "Speex   ", 8)) list[n++] = &speex_ops;
     for (unsigned i = 0; file && i < sizeof(marks) / sizeof(*marks); i++)
         if (!memcmp(h + marks[i].at, marks[i].mark, 4) && marks[i].ops) list[n++] = marks[i].ops, frames = false;
     frames |= file && !n && ((h[0] == 0xff && h[1] >= 0xe0) || !memcmp(h, "ID3", 3));

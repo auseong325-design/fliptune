@@ -52,18 +52,32 @@ int main(int argc,char** argv)
 #endif
     auto rom=read("dsi_music.nds");
     // Use the core's built-in NTR and TWL FreeBIOS and generated firmware.
-    // No firmware files, NAND, CPU memory writes or ROM changes by the test.
+    // No firmware files or NAND. The bootstrap fixture supplies argv to
+    // the loader only. For the legacy mic fixture, let DirectBoot select
+    // DS touch hardware by clearing the flag on the in-memory header.
+    const bool legacy=std::getenv("FLIPTUNE_TSC");
+    if (legacy) rom.at(0x1bf) &= ~1u;
     DSiArgs cfg;
     cfg.JIT=std::nullopt;
     *cfg.ARM7iBIOS=FreeBIOSGetTwlArm7();
     *cfg.ARM9iBIOS=FreeBIOSGetTwlArm9();
     cfg.Firmware=Firmware(1);
     NDSCart::NDSCartArgs args;
-    if (use_slot) args.SDCard=FATStorageArgs{"slot.img",256u<<20,false,"sd"};
+    // Opt in to a sparse 32 GB FAT32 card for compatibility tests. The
+    // usual short tests keep the small FAT16 card for comparison.
+    u64 card_size=std::getenv("FLIPTUNE_SD32") ? 32000000000ULL : 256u<<20;
+#if defined(TEST_BOOTSTRAP) || defined(TEST_TWILIGHT)
+    if (const char *bytes=std::getenv("FLIPTUNE_SD_BYTES"))
+    {
+        card_size=std::strtoull(bytes,nullptr,10);
+        if (card_size<(128u<<20) || card_size>(128ULL<<30) || (card_size & 511)) return 3;
+    }
+#endif
+    if (use_slot) args.SDCard=FATStorageArgs{"slot.img",card_size,false,"sd"};
 #ifndef TEST_PICO
     else if (bare) ;
 #endif
-    else if (desk || (!speaker && !cache)) cfg.DSiSDCard.emplace("card.img",256u<<20,false,"sd");
+    else if (desk || (!speaker && !cache)) cfg.DSiSDCard.emplace("card.img",card_size,false,"sd");
     auto cart=NDSCart::ParseROM(rom.data(),rom.size(),nullptr,std::move(args));
     if (!cart || !(cart->GetHeader().UnitCode&2) ||
         cart->Type()!=NDSCart::Homebrew) return 3;
@@ -87,6 +101,54 @@ int main(int argc,char** argv)
 #endif
     console->SetNDSCart(std::move(cart));
     console->NDS::SetupDirectBoot("dsi_music.nds");
+    // DSi reset holds the DS pen line low. SetMode alone leaves it
+    // pressed, so a script's very first tap would not have a down edge.
+    if (legacy) console->ReleaseScreen();
+#ifdef TEST_STARTUP
+    // Model missing and stale argv without changing the cartridge firmware
+    // or any file on the card. The first instruction runs after this.
+    if (const char *path=std::getenv("FLIPTUNE_ARGV"))
+    {
+        const std::string text(path);
+        if (text.size()>511) return 3;
+        constexpr u32 base=0x02ffc000;
+        for (unsigned i=0;i<=text.size();++i) console->ARM9Write8(base+i,text[i]);
+        console->ARM9Write32(0x02fffe70,text.empty()?0:0x5f617267);
+        console->ARM9Write32(0x02fffe74,base);
+        console->ARM9Write32(0x02fffe78,text.size()+1);
+    }
+    if (std::getenv("FLIPTUNE_COLD"))
+        console->SCFG_EXT[1]=(console->SCFG_EXT[1] | (1u<<31)) & ~((1u<<18) | (1u<<16));
+    const bool mask_sd=std::getenv("FLIPTUNE_NO_SDIRQ");
+#endif
+    // Model a loader that enabled the card but locked SCFG without NDMA.
+    // Only change the initial hardware state, before either CPU runs.
+    if (std::getenv("FLIPTUNE_LOCKED"))
+        console->SCFG_EXT[1]=(console->SCFG_EXT[1] | (1u<<18)) & ~((1u<<31) | (1u<<16));
+    // Test a device that supplies no microphone samples on the first
+    // attempt. Only the test harness can restore the masked register.
+    const bool retry_mic=std::getenv("FLIPTUNE_MIC_RETRY");
+    if (retry_mic)
+        console->SCFG_EXT[1]=(console->SCFG_EXT[1] | (1u<<18)) & ~((1u<<31) | (1u<<20));
+#if defined(TEST_BOOTSTRAP) || defined(TEST_TWILIGHT)
+    // CartHomebrew only supplies argv for fat:/. For this SD launcher
+    // model the hand-off from a menu before the first instruction runs.
+    console->SCFG_EXT[1] |= 1u<<18;
+    // Menu launch on a locked ARM7 can still use its already-enabled
+    // NDMA, although the player's view of SCFG is all zeroes.
+    if (std::getenv("FLIPTUNE_MENU_LOCKED"))
+        console->SCFG_EXT[1] &= ~(1u<<31);
+#ifdef TEST_TWILIGHT
+    constexpr char path[]="sd:/_nds/TWiLightMenu/dsimenu.srldr";
+#else
+    constexpr char path[]="sd:/_nds/nds-bootstrap-hb-release.nds";
+#endif
+    constexpr u32 base=0x02ffc000;
+    for (unsigned i=0;i<sizeof(path);++i) console->ARM9Write8(base+i,path[i]);
+    console->ARM9Write32(0x02fffe70,0x5f617267);
+    console->ARM9Write32(0x02fffe74,base);
+    console->ARM9Write32(0x02fffe78,sizeof(path));
+#endif
     console->Start();
 #ifdef TEST_PICO
     if (pico) pico->host(*console);
@@ -134,6 +196,7 @@ int main(int argc,char** argv)
             break;
         }
 #endif
+        if (retry_mic && frames==670) console->SCFG_EXT[1] |= 1u<<20;
         console->SetKeyMask(0xFFFu ^ (pad&0xfff));
         for (int key=0;key<2;key++)
         {
@@ -152,6 +215,10 @@ int main(int argc,char** argv)
         if (x>=0) console->TouchScreen(x,y);
         else if (touched) console->ReleaseScreen();
         touched=x>=0;
+#ifdef TEST_STARTUP
+        // Stop delivering SD interrupts once the ARM7 has initialised.
+        if (mask_sd) console->ARM7Write32(0x04000218,console->IE2 & ~(1u<<IRQ2_DSi_SDMMC));
+#endif
         console->RunFrame();
         s16 out[4096];
         int n=console->SPU.ReadOutput(out,2048);

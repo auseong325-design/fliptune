@@ -61,6 +61,7 @@ namespace DSiMusic
         private volatile bool looking, leaving, air;
         private volatile int state = (int)SongLinkState.Searching;
         private int noteWaits;
+        private int disposeStarted;
         private long sent, longest;
         private double progress;
 
@@ -257,6 +258,7 @@ namespace DSiMusic
         /// <summary>Says goodbye if there is time for it.</summary>
         public void Dispose()
         {
+            if (Interlocked.Exchange(ref disposeStarted, 1) != 0) return;
             leaving = true;
             poke.Set();
             // The device may hold a message for long. The thread then ends with the program.

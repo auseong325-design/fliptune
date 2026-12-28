@@ -27,6 +27,8 @@
 #include "player.h"
 #include "receiver.h"
 #include "song.h"
+#include "../../../engine/song_name.h"
+#include "../../../formats.twl/vgm/mdx_bank.h"
 
 enum { PARTS = 80, BLOCK = 32768, SILENT = 180, ANSWER = 240 };
 enum { ROW_SEND, ROW_SPEAKER, ROW_REMOTE, ROWS, LIST_TOP = 48, LIST_PITCH = 28 };
@@ -58,7 +60,8 @@ static unsigned aim_wait, aim_steps;
 static unsigned loud, listen;           // frames since the PC's sound was heard, and until the next look
 
 static uint8_t *track[PARTS];           // DECODER_PART each: the heap has no single block of this size
-static long track_size, track_done;
+static long track_size, track_done, song_size;
+static unsigned track_first;
 static int track_fd = -1;
 static char track_path[512];
 static repeat_t repeat_before;
@@ -149,8 +152,10 @@ static void drop_track(void)
 {
     if (track_fd >= 0) close(track_fd);
     track_fd = -1;
+    mdx_usb_bank(NULL, 0);
     for (unsigned i = 0; i < PARTS; i++) { free(track[i]); track[i] = NULL; }
-    track_size = track_done = 0;
+    track_size = track_done = song_size = 0;
+    track_first = 0;
 }
 
 static void refuse(unsigned note)
@@ -326,13 +331,10 @@ static void start_speaker(void)
     engage();
 }
 
-static void start_send(void)
+// Each file starts at a part boundary, so the last partial sector can
+// never overwrite the other file. Both share one allocation limit.
+static bool prepare_copy(unsigned first)
 {
-    view.kind = USB_KIND_SEND;
-    if (!view.ram) { engage(); return; }
-    // Copy the audible cartridge track while Slot-1 still serves files.
-    snprintf(track_path, sizeof(track_path), "%s", now.path);
-    track_fd = open(track_path, O_RDONLY);
     struct stat st;
     off_t size = track_fd < 0 ? -1 : !fstat(track_fd, &st) && st.st_size > 0 ? st.st_size :
                  lseek(track_fd, 0, SEEK_END);
@@ -340,25 +342,48 @@ static void start_send(void)
     {
         drop_track();
         refuse(USB_NOTE_READ);
-        return;
+        return false;
     }
     void *spare = malloc(SPARE);
     unsigned parts = 0;
-    while (spare && parts < PARTS && (off_t)parts * DECODER_PART < size &&
-           (track[parts] = aligned_alloc(32, DECODER_PART))) parts++;
+    while (spare && first + parts < PARTS && (off_t)parts * DECODER_PART < size &&
+           (track[first + parts] = aligned_alloc(32, DECODER_PART))) parts++;
     free(spare);
     if ((off_t)parts * DECODER_PART < size)
     {
         drop_track();
-        view.room = parts * (DECODER_PART / 1024);
-        refuse(parts ? USB_NOTE_TOO_LARGE : USB_NOTE_NO_RAM);
-        return;
+        view.room = (first + parts) * (DECODER_PART / 1024);
+        refuse(first || parts ? USB_NOTE_TOO_LARGE : USB_NOTE_NO_RAM);
+        return false;
     }
+    track_first = first;
     track_size = size;
     track_done = 0;
-    view.size = (uint32_t)size;
-    view.done = 0;
-    enter(USB_STEP_LOADING);
+    view.size = (uint32_t)(song_size + size);
+    view.done = (uint32_t)song_size;
+    view.revision++;
+    return true;
+}
+
+static void start_send(void)
+{
+    view.kind = USB_KIND_SEND;
+    if (!view.ram) { engage(); return; }
+    // Copy the audible cartridge track while Slot-1 still serves files.
+    // The per-song selector belongs to the cache key, never to the FAT name.
+    size_t length = strlen(now.path);
+    if (length >= sizeof(track_path))
+    {
+        refuse(USB_NOTE_READ);
+        return;
+    }
+    memcpy(track_path, now.path, length + 1);
+    size_t end = song_split(track_path, length, NULL);
+    char mark = track_path[end];
+    track_path[end] = 0;
+    track_fd = open(track_path, O_RDONLY);
+    track_path[end] = mark;
+    if (prepare_copy(0)) enter(USB_STEP_LOADING);
 }
 
 // A few blocks per frame: the music keeps playing while its file is copied.
@@ -369,7 +394,7 @@ static void load(void)
     {
         long want = track_size - track_done > BLOCK ? BLOCK : track_size - track_done;
         // Every storage request is a sector multiple, also the short one at the end.
-        if (read(track_fd, track[track_done / DECODER_PART] + track_done % DECODER_PART, BLOCK) != want)
+        if (read(track_fd, track[track_first + track_done / DECODER_PART] + track_done % DECODER_PART, BLOCK) != want)
         {
             drop_track();
             refuse(USB_NOTE_READ);
@@ -377,16 +402,36 @@ static void load(void)
         }
         track_done += want;
     }
-    if ((uint32_t)track_done - view.done >= 8 * BLOCK || track_done == track_size)
+    if ((uint32_t)(song_size + track_done) - view.done >= 8 * BLOCK || track_done == track_size)
     {
-        view.done = (uint32_t)track_done;
+        view.done = (uint32_t)(song_size + track_done);
         view.revision++;
     }
     if (track_done < track_size) return;
     close(track_fd);
     track_fd = -1;
+    if (!track_first)
+    {
+        // A PDX holds the samples for an MDX. Copy it before releasing the
+        // card, with the same per-frame budget, cancellation and size checks.
+        song_size = track_size;
+        int bank = mdx_usb_open(track_path, track[0], song_size < DECODER_PART ? song_size : DECODER_PART);
+        if (bank < -1)
+        {
+            drop_track();
+            refuse(USB_NOTE_READ);
+            return;
+        }
+        if (bank >= 0)
+        {
+            track_fd = bank;
+            prepare_copy((song_size + DECODER_PART - 1) / DECODER_PART);
+            return;
+        }
+    }
+    else mdx_usb_bank(track + track_first, track_size);
     // The same path now opens from memory, and no other path opens at all.
-    decoder_cache_only(track_path, track, track_size);
+    decoder_cache_only(track_path, track, song_size);
     repeat_before = player_get_repeat();
     player_set_repeat(REPEAT_ONE);
     cached = true;

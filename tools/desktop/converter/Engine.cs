@@ -4,10 +4,10 @@ namespace DsiMusic.Desktop;
 internal sealed class Engine : IDisposable
 {
     public string FileName { get; } = Path.Combine(AppContext.BaseDirectory, "Converter", ".venv", "Scripts", "python.exe");
-    internal Engine()
+    internal Engine(string? missing = null)
     {
         if (!File.Exists(FileName) || !File.Exists(Path.Combine(AppContext.BaseDirectory, "Converter", "prepare_media.py")))
-            throw new FileNotFoundException("변환 기능은 PC 폴더의 Install-Converter.cmd를 실행한 뒤 사용하세요. Run Install-Converter.cmd first.");
+            throw new FileNotFoundException(missing ?? "변환 기능은 PC 폴더의 Install-Converter.cmd를 실행한 뒤 사용하세요. Run Install-Converter.cmd first.");
     }
     public void Dispose() { }
 }

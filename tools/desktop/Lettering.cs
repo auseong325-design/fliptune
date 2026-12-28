@@ -91,6 +91,22 @@ internal sealed partial class Typefaces
     }
 
     internal ThemeBank? Bank { get; set; }
+    internal UiLanguage? Language { get; set; }
+    internal bool Localized => Language != null && Language.Code is not ("ko" or "en");
+    // The DS atlas advances individual cells. Combining marks and joining scripts
+    // need the same Windows text layout for measuring, trimming and drawing.
+    internal bool Outlines(string text) => Localized || Bank?.Blur == false ||
+        text.AsSpan().IndexOfAnyInRange('\u0300', '\u109f') >= 0;
+
+    internal static bool Rtl(string text)
+    {
+        foreach (char c in text)
+        {
+            if (!char.IsLetter(c)) continue;
+            return c is >= '\u0590' and <= '\u08ff';
+        }
+        return false;
+    }
     private readonly Dictionary<string,bool> installed=new();
     internal bool Installed(string family)
     {
@@ -105,6 +121,7 @@ internal sealed partial class Typefaces
     {
         // Some Windows fallback fonts have embedded bitmap strikes for Hangul.
         if (text.AsSpan().IndexOfAnyInRange('가','힣')>=0) return "Malgun Gothic";
+        if (text.AsSpan().IndexOfAnyInRange('\u0300', '\u109f')>=0) return "Segoe UI";
         if (family!="Malgun Gothic") return family;
         return id switch { "luna" or "classicamp"=>"Tahoma", "diner"=>"Trebuchet MS", _=>"Segoe UI" };
     }
@@ -126,13 +143,14 @@ internal sealed partial class Typefaces
             FormatFlags=StringFormatFlags.NoWrap | StringFormatFlags.MeasureTrailingSpaces,
             Trimming=StringTrimming.Character
         };
-        var face=Get(size,bold,Family(Bank!.Current.Id,text));
+        if (Rtl(text)) style.FormatFlags |= StringFormatFlags.DirectionRightToLeft;
+        var face=Get(size,bold,Family(Bank?.Current.Id ?? "",text));
         return metrics.MeasureString(text,face,new SizeF(limit,128),style,out count,out _).Width;
     }
 
     internal int Fit(string text,float size,bool bold,float limit)
     {
-        if (Bank?.Blur==false)
+        if (Outlines(text))
         {
             NativeWidth(text,size,bold,limit,out int fit);
             return fit;
@@ -149,7 +167,7 @@ internal sealed partial class Typefaces
     }
     internal float Measure(string text,float size,bool bold)
     {
-        if (Bank?.Blur==false) return NativeWidth(text,size,bold,1000000,out _);
+        if (Outlines(text)) return NativeWidth(text,size,bold,1000000,out _);
         int w=bold && Height(size)==16?1:0;
         foreach(var r in text.EnumerateRunes()) w+=Face(size).Get(r.Value).Width;
         return w*Ratio(size);

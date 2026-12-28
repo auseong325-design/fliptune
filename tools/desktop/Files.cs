@@ -85,7 +85,7 @@ internal sealed partial class StudioForm
         _ => $"{bytes} B"
     };
     private string TransferLabel() => remote.Busy ?
-        $"{(remote.Total > 0 ? remote.Completed * 100 / remote.Total : 0)}%    {SizeText(remote.BytesPerSecond)}/s    {(prefs.English ? LinkMessages.English(remote.Transfer) : remote.Transfer)}" :
+        $"{(remote.Total > 0 ? remote.Completed * 100 / remote.Total : 0)}%    {SizeText(remote.BytesPerSecond)}/s    {(prefs.English ? LinkMessages.English(remote.Transfer, prefs.Ui.Translate) : remote.Transfer)}" :
         T("대기 중 ", "Queued ") + remote.Pending;
     private string ExportFolder => prefs.Export != "" ? prefs.Export :
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Music", "DSi Media");
@@ -397,7 +397,7 @@ internal sealed partial class StudioForm
         var additions = paths.Except(list, StringComparer.OrdinalIgnoreCase).ToArray();
         int limit = target == Sheet.Music ? MusicLimit : 512;
         if (additions.Length + list.Count > limit)
-            throw new IOException(T($"목록은 최대 {limit}개까지 넣을 수 있습니다.", $"A list holds up to {limit} items."));
+            throw new IOException(TF($"목록은 최대 {limit}개까지 넣을 수 있습니다.", $"A list holds up to {limit} items."));
         list.AddRange(additions);
         if (target == Sheet.Music && additions.Length > 0) LibraryChanged();
         if (target == Sheet.Music && !USB) source = Source.Local;
@@ -407,7 +407,7 @@ internal sealed partial class StudioForm
             fileList.ClearSelected();
             SelectPath(additions[0]);
         }
-        Notify(T($"목록에 {additions.Length}개 추가  ·  전체 {list.Count}개", $"Added {additions.Length}  ·  {list.Count} files"));
+        Notify(TF($"목록에 {additions.Length}개 추가  ·  전체 {list.Count}개", $"Added {additions.Length}  ·  {list.Count} files"));
     }
     // Select a row by path; the music page may be filtered.
     private void SelectPath(string path)

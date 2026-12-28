@@ -4,12 +4,12 @@ import math
 
 import numpy as np
 
-HALF, PHASES, FINE = 8, 64, 4096
+HALF, PHASES, FINE = 8, 128, 4096
 
 
 def kernels(cutoff=0.455, beta=6.2):
     """What a band-limited step and ramp differ by from the plain ones, at 16 samples
-    around them. Row i: the first sample after the event comes (i + 0.5) / 64 after it."""
+    around them. Row i: the first sample after the event comes (i + 0.5) / PHASES after it."""
     x = np.arange(-HALF * FINE, HALF * FINE + 1) / FINE
     h = 2 * cutoff * np.sinc(2 * cutoff * x) * np.i0(beta * np.sqrt(np.maximum(0, 1 - (x / HALF) ** 2))) / np.i0(beta)
     mid = (h[1:] + h[:-1]) / 2
@@ -54,7 +54,7 @@ def main():
     step, bend = kernels()
     out = ["// Made by tables.py.", '#include "tables.h"', ""]
     for name, rows in (("sid_step", step), ("sid_bend", bend)):
-        out.append(f"const int16_t {name}[64][16] __attribute__((aligned(32))) = {{")
+        out.append(f"const int16_t {name}[{PHASES}][16] __attribute__((aligned(32))) = {{")
         out += ["    {" + ", ".join(map(str, r)) + "}," for r in rows]
         out += ["};", ""]
     for bits in (12, 11, 8):

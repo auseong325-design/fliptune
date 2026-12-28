@@ -12,12 +12,12 @@
 #define MUSIC_VOICE_IPC_H
 #include <stdint.h>
 
-#define VOICE_FIFO_CHANNEL FIFO_USER_05     // value32: address of the mic_ring_t, 0 = off; data: voice_play_t
+#define VOICE_FIFO_CHANNEL FIFO_USER_05     // value32: ring address, low bit = release; data: voice_play_t
 
 #define MIC_MARK 0x80007fffu
 enum { MIC_WORDS = 65536 };             // 2.75 s; two samples a word, 47605 Hz
 enum { MIC_OFF, MIC_WARM, MIC_RUNS, MIC_NONE };
-enum { MIC_BY_NDMA, MIC_BY_IRQ };
+enum { MIC_BY_NDMA, MIC_BY_IRQ, MIC_BY_TSC };
 
 typedef struct {
     // Written by the ARM9 before it sends the address.
@@ -27,7 +27,8 @@ typedef struct {
     volatile uint32_t state;
     volatile uint32_t lost;             // the FIFO ran over: a gap of a millisecond or so
     volatile uint32_t halves;           // copies finished
-    uint32_t pad1[5];
+    volatile uint32_t released;         // acknowledged only after the last hardware write
+    uint32_t pad1[4];
     volatile uint32_t data[MIC_WORDS];
 } mic_ring_t;
 

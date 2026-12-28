@@ -6,6 +6,8 @@
 #include "pages.h"
 #include "settings.h"
 #include "pocket.h"
+#include "lang.h"
+#include "../../arm9/source/keycaps.h"
 #include "../../arm9/source/query.h"
 #include "../../arm9/source/typing.h"
 
@@ -123,8 +125,9 @@ void pocket_saver(void) { saver=(saver+1)%4; dirty=true; }
 void pocket_slides(void) { slides=!slides; slide_due=0; }
 
 static uint16_t *results;
-static char term[97];
+static char term[97], preview[2 * sizeof(term)];
 static int found,cursor,layout;
+static bool shift;
 static type_edit_t editor;
 
 void pocket_leave(void)
@@ -152,13 +155,27 @@ static void match_rows(void)
     int top=cursor>3 ? cursor-3 : 0;
     if (top>found-7) top=found>7 ? found-7 : 0;
     page.option=layout;
-    page.length[1]=editor.caret;
-    page.name=term;
+    // Search and editing keep the logical UTF-8 string. Only the preview
+    // and its caret need visual order and joined Arabic forms.
+    const key_order_t *line=keycap_order(term);
+    page.length[1]=line ? line->edge[editor.caret] : editor.caret;
+    // Rendering a file name also uses the shared ordering scratch space.
+    if (line) memcpy(preview,line->text,strlen(line->text)+1);
+    page.name=line ? preview : term;
+    page.rtl=line && line->rtl;
+    page.shifted=shift;
     page.page=cursor;
     page.pages=found;
     page.length[0]=top;
-    memcpy(page.keys,keys[layout&1],sizeof(page.keys));
-    if (layout==2)
+    if (layout>=KBD_EXTRA)
+    {
+        for (int i=0;i<37;i++) page.keys[i]=keycap_extra(layout,shift,i);
+        page.keys[37]=" ";
+        page.keys[38]=shift ? "-" : ".";
+        page.keys[39]="↑";
+    }
+    else memcpy(page.keys,keys[layout],sizeof(page.keys));
+    if (layout==KBD_KO && shift)
     {
         static const char *const shifted[]={"ㅃ","ㅉ","ㄸ","ㄲ","ㅆ","ㅛ","ㅕ","ㅑ","ㅒ","ㅖ"};
         memcpy(page.keys+10,shifted,sizeof(shifted));
@@ -175,6 +192,7 @@ static void search(void)
 {
     music_query_t query={0};
     bool valid=editor.composing ? music_query_live(&query,term) : music_query(&query,term);
+    if (valid && !strncmp(language_code(language_id), "zh-", 3)) music_query_chinese(&query);
     cursor=found=0;
     for (int i=0;i<lib.count;i++)
     {
@@ -188,13 +206,14 @@ static void search(void)
 
 int pocket_search(void)
 {
-    if (lib.kind==LIST_SETTINGS) return 0;
+    if (lib.kind==LIST_SETTINGS || lib.kind==LIST_LANGUAGES) return 0;
     pages_close();
     results=malloc(sizeof(*results)*(lib.count+1));
     if (!results) return 0;
     term[0]=0;
     editor=(type_edit_t){term,sizeof(term),0,false};
-    layout=settings.english;
+    layout=keycap_start();
+    shift=false;
     page.mode=VIEW_FIND;
     search();
     return 1;
@@ -203,20 +222,31 @@ int pocket_search(void)
 // -1 stays in search, -2 closes, otherwise return the original browser row.
 int pocket_key(unsigned down,unsigned repeat,int x,int y)
 {
+    if (y >= 0 && y < 32 && x >= 0 && x < UI_W)
+    {
+        if (x < UI_FIND_STEP) repeat |= KEY_UP;
+        if (x >= UI_W-UI_FIND_STEP) repeat |= KEY_DOWN;
+    }
     if (y>=156) down|=x<64 ? KEY_X : x<128 ? KEY_Y : x<192 ? KEY_B : KEY_A;
     if (down&KEY_B) return -2;
     if ((down&KEY_A) && found) return results[cursor]+lib.virt;
-    if (down&KEY_X) { layout=(layout&1)^1; type_commit(&editor); search(); }
-    if (down&KEY_L) type_step(&editor,-1);
-    if (down&KEY_R) type_step(&editor,1);
+    if (down&KEY_X)
+    {
+        layout=keycap_next(layout);
+        shift=false;
+        type_commit(&editor);
+        search();
+    }
+    if (down&KEY_L) type_step(&editor,page.rtl ? 1 : -1);
+    if (down&KEY_R) type_step(&editor,page.rtl ? -1 : 1);
     if ((down&KEY_Y) && type_erase(&editor)) search();
     if (x>=3 && x<253 && y>=32 && y<156)
     {
         int k=(y-32)/31*10+(x-3)/25;
-        if (k==39 && layout!=1) layout^=2;
-        else if (type_put(&editor,page.keys[k]))
+        if (k==39 && layout!=KBD_EN) shift=!shift;
+        else if (*page.keys[k] && type_put(&editor,page.keys[k]))
         {
-            layout&=1;
+            shift=false;
             search();
         }
     }

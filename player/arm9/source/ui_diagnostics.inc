@@ -158,7 +158,7 @@ void ui_read_result(const char *name, const read_report_t *report)
             continue;
         }
         if (r->state==READ_CRC_ERROR)
-            snprintf(tmp,sizeof(tmp),TX("CRC 오류","CRC error"));
+            snprintf(tmp,sizeof(tmp),"%s", TX("CRC 오류","CRC error"));
         else
             snprintf(tmp,sizeof(tmp),"%lu",(unsigned long)r->kib_s);
         text_right(BOT,FONT_12,49,y,65,tmp,ink);

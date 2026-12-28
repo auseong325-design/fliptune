@@ -23,7 +23,9 @@
 // which is exactly the DSP ring's word order. The DSP copies from here with
 // DMA; 1 KB alignment keeps every 256-frame chunk inside one AHBM page. The
 // SPU backend copies from here into its channel rings in the timer IRQ.
-static uint32_t pcm_fifo[ARM_FIFO_FRAMES] ALIGN(1024);
+// Zero-filled RAM only, outside the main binary's 3.5 MiB link window.
+// The FIFO is allocated once, before playback, with unchanged DMA alignment.
+static TWL_BSS uint32_t pcm_fifo[ARM_FIFO_FRAMES] ALIGN(1024);
 static volatile uint32_t fifo_wr;   // Frame counters (low 16 bits = FIFO index)
 static volatile uint32_t fifo_rd;   // Frames taken by the active backend
 static volatile uint64_t total_written;
@@ -682,11 +684,15 @@ static void spu_fill(uint32_t pos)
     }
     uint32_t start = spu_wr;
     uint32_t target = pos + SPU_LEAD;
+    bool live = false;
 #ifdef MUSIC_USB
-    // The PC stream has no SD stalls. Four refill periods plus the
-    // original safety margin keep audio responsive to mute / unplug.
-    if (pico_usb_speaker()) target = pos + SPU_MARGIN + 4*SPU_PERIOD;
+    live = pico_usb_speaker();
+    if (live) target = pos + SPU_MARGIN + 4*SPU_PERIOD;
 #endif
+    // The SD threshold (1482) exceeds the entire speaker target (1464).
+    // A live FIFO can be empty between USB packets with ample sound
+    // already queued. Keep one refill period in reserve for the ramp.
+    const uint32_t fade_at = SPU_MARGIN + FADE_FRAMES + (live ? 1 : 3) * SPU_PERIOD;
     while ((int32_t)(target - spu_wr) > 0)
     {
         uint32_t ri = spu_wr & (SPU_RING - 1);
@@ -717,12 +723,13 @@ static void spu_fill(uint32_t pos)
             {
                 // Keep the valid tail intact until a gap is imminent.
                 // Normal end-of-stream uses the resampler's own tail.
-                if (!spu_starved && !eos_value)
+                if (!live && !spu_starved && !eos_value)
                     spu_underruns++;
                 spu_starved = true;
                 uint32_t ahead=spu_queued(pos);
-                if (!eos_value && !spu_faded_out && ahead<=SPU_MARGIN+FADE_FRAMES+3*SPU_PERIOD)
+                if (!eos_value && !spu_faded_out && ahead<=fade_at)
                 {
+                    if (live) spu_underruns++;
                     if (ahead>SPU_MARGIN)
                     {
                         uint32_t fade=ahead-SPU_MARGIN;

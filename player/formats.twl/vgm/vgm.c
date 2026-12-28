@@ -1,4 +1,4 @@
-// Player for VGM 1.72 and GYM: logs of register writes to sound chips.
+// Player for VGM 1.72, GYM and the register logs in logs.c.
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -6,6 +6,13 @@
 #include "fm.h"
 #include "synth.h"
 #include "tags.h"
+#include "logs.h"
+#include "mdx.h"
+#include "zx.h"
+#include "asc.h"
+#include "psc.h"
+#include "adlib.h"
+#include <strings.h>
 
 extern size_t music_inflate_work(void);
 extern size_t music_inflate(void *work, const uint8_t *src, size_t len, uint8_t *dst, size_t cap, bool zlib);
@@ -19,13 +26,6 @@ enum {
 #else
     MAX_FILE = 3700 << 10, SNAP_BYTES = 384 << 10,
 #endif
-};
-
-// Chips by their numbers in the extra header.
-enum {
-    SN76489, YM2413, YM2612, YM2151, SEGAPCM, RF5C68, YM2203, YM2608, YM2610, YM3812, YM3526, Y8950, YMF262,
-    RF5C164 = 0x10, PWM, AY8910, DMG, NES, UPD7759 = 0x16, OKIM6258, OKIM6295, K051649, K054539, HUC6280, C140,
-    K053260, POKEY, QSOUND, WSWAN = 0x21, SAA1099 = 0x23,
 };
 
 // What a chip is made of. level: 256 is a gain of 1 at a chip volume of 256,
@@ -104,6 +104,7 @@ typedef struct {
     uint32_t ticks, loop_ticks;
     uint32_t step;              // Output frames per tick, 30 fraction bits
     bool gym;
+    log_input_t *log;           // Only for the other register log formats
     uint64_t frame, base;       // Next output frame of the chips, and that as a time
     synth_clock_t clock;
     int loops;
@@ -137,6 +138,13 @@ typedef struct {
     int16_t hold[MIX_FRAMES][2];        // A rendered block and what is left of it
     int held, taken;
 } vgm_t;
+
+// A log needs a cursor instead of the VGM DAC streams. Both live in the
+// snapshot pool so seeking restores the parser along with the chips.
+static log_cursor_t *log_cursor(vgm_t *v)
+{
+    return (log_cursor_t *)((uint8_t *)v->play + aligned(sizeof(play_t)));
+}
 
 const uint8_t *rom_at(const rom_t *r, uint32_t address, uint32_t *left)
 {
@@ -619,7 +627,11 @@ static void run(vgm_t *v, int n, bool sound)
     play_t *p = v->play;
     uint64_t base = v->frame << STEP_TIME, end = base + ((uint32_t)n << STEP_TIME);
     v->base = base;
-    while (!p->ended)
+    if (v->log)
+    {
+        if (!logs_run(v->log, log_cursor(v), v, base, end, sound)) log_cursor(v)->time = UINT64_MAX;
+    }
+    else while (!p->ended)
     {
         uint64_t t = frame_time(v, p->tick);
         if (t >= end) break;
@@ -711,6 +723,52 @@ static void prescale(vgm_t *v, int chip, unsigned second, unsigned reg)
     uint8_t *p = &v->prescale[chip][second];
     if (reg == 0x28) *p |= 128;
     else if (reg >= 0x2d && reg <= 0x2f && !(*p & 128)) *p = reg - 0x2d;
+}
+
+static unsigned ay_index(unsigned chip)
+{
+    return chip == AY8910 ? 0 : chip == YM2203 ? 1 : 2;
+}
+
+void logs_write(log_output_t *out, const log_device_t *dev, unsigned port, unsigned reg, unsigned data)
+{
+    vgm_t *v = out->owner;
+    unsigned chip = dev->chip, second = dev->second;
+    if (!out->scan)
+    {
+        if (!port && (reg == 11 || reg == 12) && (chip == AY8910 || chip == YM2203 || chip == YM2608))
+        {
+            // The rack's AY timer uses a 32-bit fixed-point interval. Keep
+            // the original register pair for the next independent byte write.
+            unsigned index = ay_index(chip);
+            uint16_t *raw = &log_cursor(v)->envelope[index][second];
+            *raw = reg == 11 ? (*raw & 0xff00) | data : (*raw & 255) | (data << 8);
+            unsigned limit = v->log->ay_limit[index][second];
+            unsigned period = *raw > limit ? limit : *raw;
+            put_now(v, out->at, out->sound, chip, second, 0, 11, period & 255);
+            put_now(v, out->at, out->sound, chip, second, 0, 12, period >> 8);
+            return;
+        }
+        put_now(v, out->at, out->sound, chip, second, port, reg, data);
+        return;
+    }
+    out->wrote = true;
+    use(v, chip, second);
+    if (!port && (chip == YM2203 || chip == YM2608)) prescale(v, chip == YM2608, second, reg);
+    if (chip == YM2608)
+    {
+        if (!port && reg >= 0x10 && reg < 0x20) v->used[chip] |= 8;
+        if (port && !reg)
+        {
+            out->uploading &= ~(1u << second);
+            if ((data & 0xe0) == 0x60) out->uploading |= 1u << second;
+        }
+        if (port && reg == 8 && (out->uploading >> second & 1))
+        {
+            out->ram_byte = true;
+            v->log->ram |= 1u << second;
+        }
+    }
 }
 
 // Walks through all commands once: length, blocks, and the chips in use.
@@ -853,6 +911,7 @@ static const uint8_t *extra_list(const vgm_t *v, int which, int entry, int *coun
 
 static uint32_t chip_clock(const vgm_t *v, unsigned chip, unsigned second)
 {
+    if (v->log) return logs_device(v->log, chip, second)->clock;
     if (v->gym) return chip == YM2612 ? 7670454 : 3579545;
     uint32_t clock = field(v, chips[chip].clock, 4);
     uint32_t version = le32(v->file + 8);
@@ -871,7 +930,12 @@ static uint32_t chip_volume(const vgm_t *v, unsigned chip, unsigned second, unsi
 {
     uint32_t volume = chips[chip].volume;
     int n = 0;
-    const uint8_t *p = v->gym ? NULL : extra_list(v, 2, 4, &n);
+    const uint8_t *p = v->gym || v->log ? NULL : extra_list(v, 2, 4, &n);
+    if (v->log && !part && (chip == YM2203 || chip == YM2413 || chip == YM3526 || chip == YM3812))
+    {
+        unsigned pan = logs_device(v->log, chip, second)->pan;
+        if (((chip == YM2203 ? pan >> 6 : pan) & 3) == 3) return 0;
+    }
     for (; n; n--, p += 4)
         if (p[0] == (chip | part << 7) && (p[1] & 1) == second)
         {
@@ -939,6 +1003,16 @@ static void describe(const vgm_t *v, const part_t *part, unsigned second, setup_
         unsigned p = v->prescale[part->chip == YM2608][second] & 3;
         u->clock *= part->type == 0x10 ? 1 << p : p + 1;
     }
+    if (v->log)
+    {
+        const log_device_t *dev = logs_device(v->log, part->chip, second);
+        if (part->chip == AY8910 && dev->ym) u->type = 0x10;
+        if (part->ops == &fm_mono_ops)
+        {
+            unsigned mute = (part->chip == YM2203 ? dev->pan >> 6 : dev->pan) & 3;
+            u->extra = mute == 1 ? 2 : mute == 2 ? 1 : 0;
+        }
+    }
 }
 
 static uint32_t state_size(const part_t *part, const setup_t *u)
@@ -946,10 +1020,10 @@ static uint32_t state_size(const part_t *part, const setup_t *u)
     return aligned(part->ops->size + (part->ops->init == fm_ops.init ? fm_size(u->type) : 0));
 }
 
-// Two OPL2 with sides of their own need two channels.
+// Mono FM chips routed to one side also need a stereo stream.
 static uint32_t stream_bytes(const part_t *part, setup_t *u, bool *stereo)
 {
-    *stereo = part->ops->stereo || (part->chip == YM3812 && u->extra);
+    *stereo = part->ops->stereo || (part->ops == &fm_mono_ops && u->extra);
     return part->ops->native ? aligned(stream_size(part->ops->native(u), SYNTH_RATE, *stereo)) : 0;
 }
 
@@ -958,6 +1032,30 @@ static bool sane(const part_t *part, const setup_t *u)
     if (u->clock < 1000 || u->clock > 100000000) return false;
     uint32_t rate = part->ops->native ? part->ops->native(u) : SYNTH_RATE;
     return rate >= 1000 && rate <= 400000;
+}
+
+// Every chip that received writes must fit. Also check the effective SSG
+// clock here, after the OPN prescaler has been read from the commands.
+static bool log_layout(vgm_t *v)
+{
+    unsigned count = 0;
+    for (unsigned i = 0; i < PARTS; i++)
+        for (unsigned second = 0; second < 2; second++)
+        {
+            const part_t *p = parts + i;
+            if (!(v->used[p->chip] >> second & 1)) continue;
+            setup_t u;
+            describe(v, p, second, &u);
+            if (++count > MAX_UNITS || !sane(p, &u)) return false;
+            if (p->ops == &ay8910_ops)
+            {
+                uint32_t unit = chip_time(&u, 8);
+                if (!unit || unit > UINT32_MAX / 4096) return false;
+                uint32_t limit = INT32_MAX / unit;
+                v->log->ay_limit[ay_index(p->chip)][second] = limit > 65535 ? 65535 : limit;
+            }
+        }
+    return count != 0;
 }
 
 static bool add_units(vgm_t *v)
@@ -978,6 +1076,7 @@ static bool add_units(vgm_t *v)
 
     // Places for all states in one block, followed by the streams and tables.
     uint32_t states = aligned(sizeof(play_t) + v->stream_count * sizeof(dac_stream_t)), streams = 0;
+    if (v->log) states += aligned(sizeof(log_cursor_t));
     uint32_t state_at[MAX_UNITS], stream_at[MAX_UNITS], tables_at[MAX_UNITS];
     uint8_t part_of[MAX_UNITS], second_of[MAX_UNITS];
     int n = 0;
@@ -1028,7 +1127,8 @@ static bool add_units(vgm_t *v)
         {
             if (!add_ram(v, &t->rom, 0x10000)) return false;
         }
-        else if (part->chip == YM2608 && part->ops == &fm_ops && v->used[YM2608] & 4)
+        else if (part->chip == YM2608 && part->ops == &fm_ops &&
+                 (v->log ? v->log->ram >> second_of[i] & 1 : v->used[YM2608] & 4))
         {
             if (!add_ram(v, &t->rom, 0x40000)) return false;
         }
@@ -1065,6 +1165,7 @@ static void restart(vgm_t *v)
     p->streams = v->stream_count;
     p->due = ~0ull;
     for (int i = 0; i < p->streams; i++) p->stream[i] = (dac_stream_t){.id = v->stream_ids[i], .step = 1};
+    if (v->log) logs_start(v->log, log_cursor(v), v);
 }
 
 static void tags(track_info_t *info, const uint8_t *text, uint32_t size)
@@ -1082,19 +1183,23 @@ static void tags(track_info_t *info, const uint8_t *text, uint32_t size)
     }
 }
 
-static void lengths(vgm_t *v, track_info_t *info, int loops)
+static void duration(vgm_t *v, track_info_t *info, uint64_t frames, bool loop)
 {
-    uint64_t body = v->ticks + (uint64_t)v->loop_ticks * (v->loop_ticks ? loops - 1 : 0);
-    v->step = (((uint64_t)SYNTH_RATE << 30) + TICKS / 2) / TICKS;
-    uint64_t frames = (body * SYNTH_RATE + TICKS - 1) / TICKS;
-    synth_length(&v->clock, frames, v->loop_ticks ? SYNTH_FADE * SYNTH_RATE : 0);
-    v->micro = v->loop_ticks ? 0 : SYNTH_RATE / 200;
-    snprintf(info->codec, sizeof(info->codec), v->gym ? "GYM" : "VGM");
+    synth_length(&v->clock, frames, loop ? SYNTH_FADE * SYNTH_RATE : 0);
+    v->micro = loop ? 0 : SYNTH_RATE / 200;
     info->rate = SYNTH_RATE;
     info->channels = 2;
     info->bits = 16;
     info->gapless = true;
     info->total_frames = v->clock.end;
+}
+
+static void lengths(vgm_t *v, track_info_t *info, int loops)
+{
+    uint64_t body = v->ticks + (uint64_t)v->loop_ticks * (v->loop_ticks ? loops - 1 : 0);
+    v->step = (((uint64_t)SYNTH_RATE << 30) + TICKS / 2) / TICKS;
+    if (!info->codec[0]) strcpy(info->codec, v->gym ? "GYM" : "VGM");
+    duration(v, info, (body * SYNTH_RATE + TICKS - 1) / TICKS, v->loop_ticks != 0);
 }
 
 static int loop_count(int base, unsigned modifier)
@@ -1168,6 +1273,25 @@ static void keep(vgm_t *v)
     v->snap_mask |= 1u << i;
 }
 
+// These compiled scores can begin with arbitrary title bytes, including
+// "Vgm ". Probe and playback must make the same choice before reading tags.
+typedef bool (*score_reader_t)(decoder_t *, track_info_t *, uint8_t **, uint32_t *, uint32_t);
+
+static score_reader_t score_reader(const char *path)
+{
+    const char *ext = strrchr(path, '.');
+    if (!ext) return NULL;
+    if (!strcasecmp(ext, ".mdx")) return mdx_load;
+    if (!strcasecmp(ext, ".pt3") || !strcasecmp(ext, ".pt2") ||
+        !strcasecmp(ext, ".pt1") || !strcasecmp(ext, ".stc")) return zx_load;
+    if (!strcasecmp(ext, ".stp") || !strcasecmp(ext, ".asc")) return asc_load;
+    if (!strcasecmp(ext, ".psc") || !strcasecmp(ext, ".sqt") ||
+        !strcasecmp(ext, ".ftc")) return psc_load;
+    if (!strcasecmp(ext, ".rad") || !strcasecmp(ext, ".hsc") ||
+        !strcasecmp(ext, ".lds") || !strcasecmp(ext, ".rix")) return adlib_load;
+    return NULL;
+}
+
 static bool vgm_open(decoder_t *d, track_info_t *info)
 {
     vgm_t *v = calloc(1, sizeof(*v));
@@ -1176,9 +1300,25 @@ static bool vgm_open(decoder_t *d, track_info_t *info)
     memset(v->first, NONE, sizeof(v->first));
     v->file = dio_load(d, MAX_FILE, &v->size);
     if (!v->file) return false;
+    score_reader_t convert = score_reader(d->path);
+    if (convert && !convert(d, info, &v->file, &v->size, MAX_FILE)) return false;
+    log_kind_t kind = logs_kind(d->path);
     size_t name = strlen(d->path);
     bool gym = name > 4 && (!memcmp(v->file, "GYMX", 4) || (v->size > 4 && memcmp(v->file, "Vgm ", 4) && v->file[0] <= 3));
-    if (gym)
+    if (kind)
+    {
+        uint64_t frames;
+        v->log = calloc(1, sizeof(*v->log));
+        if (!v->log) goto memory;
+        if (!logs_open(v->log, kind, d, info, &v->file, &v->size, MAX_FILE, v, &frames)) return false;
+        if (!log_layout(v))
+        {
+            snprintf(d->error, sizeof(d->error), "Unsupported sound chip configuration");
+            return false;
+        }
+        duration(v, info, frames, v->log->loop != 0);
+    }
+    else if (gym)
     {
         if (!gym_open(d, v, info)) return false;
     }
@@ -1201,7 +1341,7 @@ static bool vgm_open(decoder_t *d, track_info_t *info)
             if (!scan(v)) goto memory;
         lengths(v, info, v->loops);
     }
-    if (!v->ticks)
+    if (!info->total_frames)
     {
         snprintf(d->error, sizeof(d->error), "No music in this file");
         return false;
@@ -1224,6 +1364,13 @@ static bool vgm_open(decoder_t *d, track_info_t *info)
     if (!v->snaps) goto memory;
     v->snap_step = (v->clock.end / v->snap_count / SKIP + 1) * SKIP;
     keep(v);
+    // Load the initial RAM image before the first real-time read. Keep the
+    // zero snapshot from before the upload, as the song can change RAM later.
+    if (v->log && v->log->preload && !logs_run(v->log, log_cursor(v), v, 0, 1, true))
+    {
+        snprintf(d->error, sizeof(d->error), "Interrupted register log");
+        return false;
+    }
     return true;
 memory:
     snprintf(d->error, sizeof(d->error), "Out of memory");
@@ -1241,6 +1388,7 @@ static void vgm_close(decoder_t *d)
     }
     for (int i = 0; i < v->rams; i++) free(v->ram[i]);
     free(v->drums);
+    free(v->log);
     free(v->file);
     free(v->blocks);
     free(v->play);
@@ -1256,7 +1404,7 @@ static bool vgm_probe(decoder_t *d, track_info_t *info)
     enum { TAGS = 4096 };
     uint8_t head[256] = {0};
     long got = dio_read(d, head, sizeof(head));
-    if (got >= 0x40 && !memcmp(head, "Vgm ", 4))
+    if (got >= 0x40 && !memcmp(head, "Vgm ", 4) && !logs_kind(d->path) && !score_reader(d->path))
     {
         vgm_t *v = calloc(1, sizeof(*v));
         if (!v) return false;
@@ -1331,7 +1479,7 @@ static uint64_t vgm_seek(decoder_t *d, uint64_t frame)
     if (best >= v->snap_count) best = v->snap_count - 1;
     while (!(v->snap_mask >> best & 1)) best--;
     uint64_t snap = (uint64_t)best * v->snap_step;
-    if (v->frame > quiet || v->frame < snap)
+    if (v->frame > quiet || v->frame < snap || (!v->frame && v->log && v->log->preload))
     {
         if (!best) for (int i = 0; i < v->rams; i++) memset(v->ram[i], 0, v->ram_size[i]);
         memcpy(v->play, v->snaps + best * v->pool, v->pool);

@@ -43,7 +43,7 @@ static const booth_mode_t *const modes[BOOTH_MODES] = {&booth_shoot, &booth_pick
 const char *film_name(int film)
 {
     static const char *const ko[] = {"보통", "흑백", "세피아", "푸른빛", "바랜 색"}, *const en[] = {"Plain", "B & W", "Sepia", "Blue", "Faded"};
-    return language_en ? en[film % PHOTO_FILMS] : ko[film % PHOTO_FILMS];
+    return TX(ko[film % PHOTO_FILMS], en[film % PHOTO_FILMS]);
 }
 
 void booth_prefs(void)
@@ -560,7 +560,7 @@ static void deco_draw(bool all)
     static const char *const ko[TOOLS] = {"스티커", "글씨", "펜", "반짝이", "프레임", "필름"}, *const en[TOOLS] = {"Stamp", "Text", "Pen", "Glitter", "Frame", "Film"};
     static const uint8_t wide[TOOLS] = {47, 36, 28, 47, 47, 36};
     for (int i = 0, at = 4; i < TOOLS; at += wide[i++] + 1)
-        if (!b->fixed || i < T_FRAME) btn(B_TOOL + i, at, 168, wide[i], 23, d.tool == i, language_en ? en[i] : ko[i]);
+        if (!b->fixed || i < T_FRAME) btn(B_TOOL + i, at, 168, wide[i], 23, d.tool == i, TX(ko[i], en[i]));
 }
 
 static void set_words(const char *t)

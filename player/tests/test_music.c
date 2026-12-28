@@ -222,7 +222,7 @@ int main(int argc, char **argv)
     settings.point = (mp3_point_t){.sample=0x123451234ULL, .guard=0xffffffff, .ordinal=123,
                                   .offset=4234128, .estimated=1};
     assert(settings.prefs.effects == FX_IDLE && !settings.prefs.english && settings.prefs.start_sound);
-    settings.prefs = (preferences_t){.english=1, .effects=FX_NORMAL, .saver=SAVER_CLOCK,
+    settings.prefs = (preferences_t){.english=1, .language=LANGUAGE_COUNT-1, .effects=FX_NORMAL, .saver=SAVER_CLOCK,
                                        .still=1, .lid_lock=1, .usb=USB_PREF_PLAIN, .usb_sound=0x31, .binding={[BIND_HOLD_R]=FN_OFF}};
     settings.eq_on = 1;
     settings.replaygain = 2;
@@ -232,6 +232,7 @@ int main(int argc, char **argv)
     memset(&settings, 0, sizeof(settings));
     assert(config_load(&settings));
     assert(settings.replaygain == 2);
+    assert(settings.prefs.language == LANGUAGE_COUNT-1);
     assert(settings.prefs.english && settings.prefs.still && settings.prefs.lid_lock &&
            settings.prefs.effects == FX_NORMAL && settings.prefs.saver == SAVER_CLOCK);
     assert(settings.prefs.usb == USB_PREF_PLAIN && settings.prefs.usb_sound == 0x31 && !settings.prefs.start_sound);

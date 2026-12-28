@@ -3,6 +3,7 @@ SOURCEDIRS := arm7/source
 INCLUDEDIRS := common
 CFLAGS := -Wextra -Wno-unused-parameter
 LIBS := -lnds7
+LDFLAGS += -Wl,--wrap=sdmmcMsgHandler,--wrap=TMIO_sendCommand
 ifeq ($(MUSIC_USB),1)
 SOURCEDIRS += experiments/usb/arm7
 DEFINES += -DMUSIC_USB

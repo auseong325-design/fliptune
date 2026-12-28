@@ -69,6 +69,7 @@ struct Fields {
     usb: u8,
     usb_sound: u8,
     start_sound: u8,
+    language: u8,
 }
 
 fn text(dst: &mut [u8], v: &str) {
@@ -128,6 +129,8 @@ impl Fields {
                     }
                 }
                 "english" => self.english = num(0, 1, 0) as u8,
+                // Stable DSi menu IDs. Old files only have "english".
+                "language" => self.language = num(2, 57, 0) as u8,
                 "effects" => self.effects = num(0, 3, 1) as u8,
                 "still" => self.still = num(0, 1, 0) as u8,
                 "saver" => self.saver = num(0, 6, 0) as u8,
@@ -237,6 +240,24 @@ mod tests {
             assert_eq!(f.usb_sound, 0);
         }
     }
+    #[test]
+    fn optional_language_id_respects_old_cards() {
+        let mut f: Fields = unsafe { core::mem::zeroed() };
+        assert!(f.parse(b"english=1\n", 12));
+        assert_eq!((f.english, f.language), (1, 0));
+        for (value, id) in [
+            ("2", 2),
+            ("57", 57),
+            ("58", 0),
+            ("1", 0),
+            ("-1", 0),
+            ("invalid", 0),
+        ] {
+            assert!(f.parse(format!("language={value}\n").as_bytes(), 12));
+            assert_eq!((f.english, f.language), (1, id));
+        }
+    }
+
     #[test]
     fn ui_settings_and_key_map() {
         let mut f: Fields = unsafe { core::mem::zeroed() };

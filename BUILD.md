@@ -2,9 +2,9 @@
 
 [한국어](README.ko.md) · [English](README.md) · [구성 요소와 고지 / Credits](distribution/CREDITS.md)
 
-이미 빌드한 파일은 [릴리스](https://github.com/auseong325-design/fliptune/releases/tag/v1.0.0)에 있습니다. 사용자는 개발 도구를 설치하지 않아도 됩니다. 이 문서는 플레이어와 Windows 앱을 직접 만들 때 사용하세요.
+이미 빌드한 파일은 [릴리스](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.0)에 있습니다. 사용자는 개발 도구를 설치하지 않아도 됩니다. 이 문서는 플레이어와 Windows 앱을 직접 만들 때 사용하세요.
 
-The [release](https://github.com/auseong325-design/fliptune/releases/tag/v1.0.0) contains ready-to-run files. These steps are for building from source. Use a clean checkout in a short path without spaces, such as `C:\src\dsimusic`. Run PowerShell commands from its root.
+The [release](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.0) contains ready-to-run files. These steps are for building from source. Use a clean checkout in a short path without spaces, such as `C:\src\dsimusic`. Run PowerShell commands from its root.
 
 ## 구성 · Components
 
@@ -51,23 +51,52 @@ python -X utf8 scripts/workspace.py reproduce
 
 Windows uses `wsl.exe -d Ubuntu`. On Linux, run the same handheld commands with `python3`. `build` runs host tests and ROM checks. `stage` creates the card-only ZIP. `reproduce` uses a Git checkout and compares the ROM, 44 theme files and two manifests against a rebuild from HEAD. Optional stress fixtures come from `player/tools/make_listening_tests.sh` and `player/tools/make_perf_tests.sh`.
 
+### DSi 언어와 장난감 · Languages and toys
+
+DSi판은 `roms/dsi_music.nds`에 56개 추가 언어와 14개 장난감을 넣습니다. 설치할 때는 ROM과 함께 `_dsimusic/themes/`를 복사합니다.
+
+The DSi ROM includes all language and toy packs. The card archive contains one ROM per mode. Normal builds use the checked-in fonts, keyboard layouts and translations. See [the locale notes](player/lang/README.md) to regenerate or review them.
+
+With TWiLight Menu++ 27.15.1 on a 32 GB image and a locked ARM7, we reproduced an intermittent ARM9 abort on the menu's “Now Saving…” screen, before the player started. The short launch path worked under the same conditions. The result also depended on the emulated clock and the menu settings file. This is a fallback for affected setups. The normal installer still updates `roms/dsi_music.nds`.
+
+The host UI tests visit all 58 languages in all 22 themes, including text entry and screen savers. In WSL, exercise the additional emulated device cases with the commands below.
+
+```bash
+bash scripts/test_melonds.sh startup
+bash scripts/test_melonds.sh languages
+bash scripts/test_melonds.sh mic
+```
+
+`startup` simulates card hand-offs and four interrupted SD commands on disposable storage. Its temporary emulator hook sets the removal bit while the detect bit stays high. `languages` switches languages during playback and checks the saved selection after reboot. `mic` records with the normal codec, alternate interrupt paths and a simulated failed start. The launcher tests below exercise a separate path. These runs do not recreate a physical microphone or a complete homebrew entry chain.
+
 ### DS / DS Lite · DS Fliptune
 
-DS판은 `player/ntr/`에서 별도로 빌드합니다. 위의 도구를 설치한 뒤 WSL에서 아래를 실행하세요. `bash scripts/build_ds.sh`는 일반 DSi판이나 Windows 앱을 다시 빌드하지 않습니다. 생성물은 `artifacts/music/ds/ds_music.nds`와 `ds_music.sha256`입니다. [사용법](docs/DSi-Music/DS.md)에서 설치와 조작법을 확인하세요.
+DS판은 `player/ntr/`에서 별도로 빌드합니다. 위의 도구를 설치한 뒤 WSL에서 아래를 실행하세요. `bash scripts/build_ds.sh`는 일반 DSi판이나 Windows 앱을 다시 빌드하지 않습니다. 생성물은 `artifacts/music/ds/ds_music.nds`와 `ds_music.sha256`입니다. 메뉴와 글꼴을 바꿀 때는 [DS 언어 자료](player/lang/README.md#ds-and-ds-lite)도 갱신하세요. [사용법](docs/DSi-Music/DS.md)에서 설치와 조작법을 확인하세요.
 
 Build the NTR target with GNU Make 4.3 or later in WSL. Prepare the Rust dependencies once before the offline build. The DS player shares its queue and some codec sources with the DSi player. It has separate ARM7 and ARM9 targets, mixer tables, linker maps and card settings.
 
 ```bash
 cargo +nightly-2026-12-04 fetch --locked --manifest-path player/rust/queue/Cargo.toml
 cargo +nightly-2026-12-04 build -Z build-std=core --locked --release --target armv5te-none-eabi --manifest-path player/rust/queue/Cargo.toml --target-dir player/ntr/build/rust
+python3 player/ntr/tools/locales.py
 bash scripts/build_ds.sh
 bash scripts/test_ds.sh host
 python3 -X utf8 scripts/workspace.py stage-ds
 ```
 
-`stage-ds` creates `artifacts/music/DS-Music-1.0.0-NTR.zip` with the ROM, quick start, illustrated guide and third-party notices. You can run it without the DSi or desktop build. Run `python3 -X utf8 scripts/workspace.py check` to verify the current outputs. No cartridge driver is distributed. The launcher supplies one at boot.
+DS와 DSi용 오디오 형식 시험은 WSL에서 각각 실행할 수 있습니다. 기종별 합성 주파수와 Rust 형식 목록을 적용하며 두 빌드의 출력과 시험 입력을 분리합니다. `SUITES="web hvl"`처럼 일부 형식만 골라도 됩니다. 실기 속도와 메모리 사용량은 별도로 확인하세요.
 
-The build checks the DS-only unit code, header CRC, six banner titles, memory layout, embedded notices and link map. The host run compares complete and partial screen rendering, with an optional ARMv5TE comparison using QEMU. For the native DS emulator suite, point `MELONDS_SOURCE` at a local Git checkout containing melonDS commit `068ef39083b4983819ee4ee25c748ff4be59f049`. The test uses generated audio and a temporary DLDI card.
+Both host suites build optimized and sanitizer decoders. Install NumPy, FFmpeg with libopenmpt, and the development tools above. QEMU and an ARM Linux compiler enable the ARM comparisons. Optional reference encoders and locally supplied samples are only used in tests. The summary reports omitted cases separately. The longer melonDS run also exercises rapid switching and a 16-channel HVL under UI load.
+
+```bash
+FORMAT_JOBS=4 make -C player/tests/formats -j4 check-ntr
+FORMAT_JOBS=4 make -C player/tests/formats -j4 check-twl
+NTR_LONG_TESTS=1 bash scripts/test_ds.sh
+```
+
+`stage-ds` creates `artifacts/music/DS-Music-1.1.0-NTR.zip` with the ROM, its matching `_dsmusic/languages.bin`, decoder files, themes, quick start, illustrated guide and third-party notices. You can run it without the DSi or desktop build. Run `python3 -X utf8 scripts/workspace.py check` to verify the current outputs. No cartridge driver is distributed. The launcher supplies one at boot.
+
+The build checks the DS-only unit code, header CRC, six banner titles, memory layout, embedded notices and link map. The host run compares complete and partial screen rendering, with an optional ARMv5TE comparison using QEMU. For the native DS emulator suite, point `MELONDS_SOURCE` at a local Git checkout containing melonDS commit `068ef39083b4983819ee4ee25c748ff4be59f049`. The test uses generated audio and a temporary DLDI card. The full suite boots every language, searches and plays a track, saves multilingual text in the drawer and checks language recovery. Set `NTR_LONG_TESTS=1` for the 15-minute sleep timer and four button timings during codec changes.
 
 ```bash
 export MELONDS_SOURCE=/path/to/melonDS
@@ -75,6 +104,28 @@ bash scripts/test_ds.sh emulator
 ```
 
 To regenerate the launcher art and filter tables, run `python3 player/tools/make_icon.py` (both launcher tiles), `python3 player/tools/brand/make_opening.py` (the opening picture) and `python3 player/ntr/tools/gen_src_tables_ntr.py` from the checkout root. Rebuild the NTR ROM after changing an input.
+
+### 크레딧 룸과 통합 카드 · Credits Room and a shared card
+
+DSi판의 기기 설정에서 크레딧 룸을 엽니다. 오르골의 황동 걸쇠는 뚜껑과 별도로 회전하고 아래 고리에 맞물립니다. 빌드는 화면·음색 자료와 생성 헤더를 소스에 대조합니다. 원곡이나 모형을 수정했을 때만 첫 명령으로 다시 생성하세요.
+
+Run the first command only after editing the DSi stage, score or instrument. The normal build compares both generated files against their sources. The main ARM9 section of each DSi ROM holds the scene. The DS build has no dependency on these files.
+
+The DSi boot path loads ARM9i at 0x02400000 before relocating it. `scripts/check_rom.py` keeps the temporary image below the boot parameter area using a ceiling of 0x027f0000. The SDK also copies launcher arguments to `__twl_end__` before relocating ARM9i. `scripts/check_arm9_memory.py` checks that earlier boundary and the 1 KiB alignment of the 256 KiB audio FIFO in TWL BSS. The queue and tracker objects use main ARM9 to leave room in the temporary image. `bash scripts/test_melonds.sh startup` compares the relocated bytes against the DSi ROM with different launcher arguments.
+
+```sh
+python3 player/tools/brand/curtain.py
+python3 player/tools/brand/curtain.py --check
+bash scripts/test_melonds.sh credits
+# After both build_player.sh and build_ds.sh
+python3 scripts/workspace.py stage-card
+FLIPTUNE_INSTALL=Card bash scripts/test_melonds.sh twilight
+FLIPTUNE_INSTALL=Card FLIPTUNE_MENU_LOCKED=1 bash scripts/test_melonds.sh twilight
+```
+
+The menu runs use the local launcher paths in `TWL_MENU` and `NDS_BOOTSTRAP_HB` described above. Both runs install exactly one ROM per mode. The suite checks the selected DSi ROM and the DS ROM, music playback, save positions and the integrity of neighboring files. The `credits` suite uses disposable SD and Slot-1 fixtures with no toy packs. It measures clasp movement, each strike, the six touch targets, release tuning, fast gestures, sleep and playback on exit.
+
+The two screens use row-addressable indexed images. The 28 steel sounds retain their attack and repeat a phase-matched ADPCM tail on the DSi sound channels with a separate decay for each note. The six visible teeth reproduce the small opening icon. The 38 bars, generation of the sounds, geometry and stage are in [encore.py](player/tools/brand/encore.py), [steel.py](player/tools/brand/steel.py), [intro_box.py](player/tools/brand/intro_box.py) and [stage.py](player/tools/brand/stage.py).
 
 ## 2. Windows x64
 
@@ -118,6 +169,39 @@ python -X utf8 scripts/workspace.py check
 ```
 
 The offline gallery uses the captures from `emulate` and `test-desktop`. For optional font regeneration, see [the font sources](player/fonts/README.md).
+
+### 선택 시험 · DLDI relocation
+
+To verify patch bounds on local copies, unpack the drivers from the [DS-Homebrew build archive](https://github.com/DS-Homebrew/DLDI/tree/59f49f01bb85814c6d45edff4c34847497b5d359) outside the source tree and set `DLDI_DIR` to that folder. The test skips empty DLDI slots and runs the BlocksDS patcher on a fresh temporary copy for each driver. It does not execute the driver or access a physical card.
+
+```bash
+python3 scripts/test_dldi.py "$DLDI_DIR" artifacts/music/ds/ds_music.nds \
+    artifacts/music/dsi_music.nds
+```
+
+### 선택 시험 · Booting through a loader
+
+DSi판과 DS판을 먼저 빌드합니다. 아래 예시는 PC에 따로 풀어 둔 TWiLight Menu++ 폴더를 사용합니다. 기기의 SD 카드나 NAND를 연결할 필요가 없습니다. 첫 명령은 nds-bootstrap에서, 두 번째는 메뉴에서 시작합니다. 세 번째 실행에서는 ARM7의 SCFG 설정을 잠급니다.
+
+Build both ROMs first. Point the variables at a local unpacked copy of TWiLight Menu++. The launcher files stay on the PC. Each test boots twice on disposable 256 MB and 32 GB cards, checks stereo FLAC playback and the saved position, and verifies the input files. Set `FLIPTUNE_NTR_LANG=es` to select Spanish through the DS settings menu before playback. The test checks the saved language after each boot. Any code from `player/lang/languages.tsv` works.
+
+The standard build rounds the file up to a 64 KiB boundary with zeroes after the used TWL image. This avoided a repeatable second-launch failure in the 25.11.0 menu on the minimal 32 GB test card. It does not change the header, executable code or data offsets. Other file layouts can behave differently. Keep the distributed file intact.
+
+```powershell
+$env:NDS_BOOTSTRAP_HB = 'C:\TWL\_nds\nds-bootstrap-hb-release.nds'
+$env:TWL_MENU = 'C:\TWL\_nds\TWiLightMenu\dsimenu.srldr'
+python -X utf8 scripts/workspace.py emulate-bootstrap
+python -X utf8 scripts/workspace.py emulate-twilight
+$env:FLIPTUNE_MENU_LOCKED = '1'
+python -X utf8 scripts/workspace.py emulate-twilight
+Remove-Item Env:FLIPTUNE_MENU_LOCKED
+```
+
+After `stage`, `stage-ds` and `stage-card`, set `$env:FLIPTUNE_INSTALL = 'SD'` or `'Card'` and repeat either loader test. It verifies the archives, starts the actual files under `roms/` and checks that every installed theme, skin, codec and companion file stays intact. Use `Remove-Item Env:FLIPTUNE_INSTALL` to return to the minimal installation with a renamed ROM.
+
+WSL users can export Linux paths and run `bash scripts/test_melonds.sh bootstrap` or `bash scripts/test_melonds.sh twilight`. Only the menu test applies a temporary CMD_BUSY model for the menu's SD driver. It starts at `dsimenu.srldr`. Booting through BOOT.NDS, Memory Pit or Flipnote Lenny still needs a console. On a DSi with a stalled internal card, hold L before launching the DSi build to use the CPU transfer path and see the startup stage.
+
+For a longer loader run, use `FLIPTUNE_CARD_MATRIX=1 FLIPTUNE_INSTALL=SD bash scripts/test_melonds.sh twilight`. Repeat with `FLIPTUNE_INSTALL=Card FLIPTUNE_MENU_LOCKED=1` while keeping the matrix enabled. Use a scratch directory with space for sparse image files. Each run boots the DS and DSi builds twice on each of 15 disposable cards. The test checks their boot sectors, playback, saved position and installed files. Capacities range from 256 MiB to 128 GB. The extra 32 GB layouts use two FAT copies, 4–64 KiB clusters and a partition starting at sector 2048, 8192 or 16384, or a volume without a partition table. The layout options change only the formatter in the temporary melonDS source. They make no changes to a physical card.
 
 실기 확인은 [간편 안내의 점검표](distribution/QuickStart.ko.md)를 따릅니다. 에뮬레이터에서는 실제 무선 접속, 카트리지의 USB 오디오, 배터리 사용 시간이나 실기 음질을 입증할 수 없습니다.
 

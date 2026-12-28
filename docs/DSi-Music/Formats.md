@@ -8,17 +8,25 @@ DSi판(`dsi_music.nds`)과 DS판(`ds_music.nds`)이 재생하는 음악 형식�
 
 ### 한눈에 보기
 
+DS는 173개, DSi는 176개 확장자를 인식합니다. 같은 확장자에도 여러 코덱과 버전이 있습니다. 아래의 재생 범위를 확인하세요.
+
 | 종류 | 확장자 | DSi | DS |
 |---|---|:---:|:---:|
 | MPEG 음성 | mp3 mp2 mp1 mpa m2a m1a | ○ | ○ |
-| AAC | m4a m4b aac adts | ○ | ○ |
-| Ogg | ogg oga opus | ○ | ○ |
+| AAC | m4a m4b m4r aac adts | ○ | ○ |
+| Ogg | ogg oga opus spx | ○ | ○ |
 | Windows Media | wma asf | ○ | ○ |
-| 무손실 | flac alac tta wv ape mac | ○ | ○ |
-| PCM·ADPCM | wav wave w64 aif aiff aifc au snd caf voc | ○ | ○ |
-| MIDI·레코포저 | mid midi rmi kar rcp r36 g36 g18 | ○ | ○ |
-| 트래커 | mod xm s3m it mtm 669 med mmd mmd0–mmd3 stm amf gdm ult uni asy imf okt stx far ptm dbm nst wow psm mdl umx rtm liq sfx dsm | ○ | ○ |
+| 무손실 | flac alac tta wv ape mac shn | ○ | ○ |
+| PCM·ADPCM | wav wave w64 aif aiff aifc au snd caf voc 8svx aud hcom nist sph | ○ | ○ |
+| MIDI·레코포저 | mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp | ○ | ○ |
+| 트래커 | mod xm s3m it mtm 669 med mmd mmd0–mmd3 stm amf gdm ult uni asy imf okt stx far ptm dbm nst wow psm mdl umx rtm liq sfx dsm ims digi dtm plm c67 dmf ams gt2 j2b symmod mptm | ○ | ○ |
 | | mt2 | ○ | — |
+| 스트리밍 오디오 | weba mka qoa mpc mpp mp+ | ○ | ○ |
+| 아미가 합성 | ahx hvl | ○ | ○ |
+| 칩 레지스터·FM | s98 ym vtx psg dro wlf cmf mdx | ○ | ○ |
+| ZX 트래커 | pt1 pt2 pt3 stc stp asc psc sqt ftc | ○ | ○ |
+| AdLib 트래커 | rad hsc lds rix | ○ | ○ |
+| 콘솔 스트림 추가분 | idsp hps bns mca rwsd brwsd ads ss2 vgs msf xvag ktss lopus nop | ○ | ○ |
 | 게임기·컴퓨터 음원 | nsf nsfe gbs spc hes ay sap kss sid psid rsid vgm vgz gym | ○ | ○ |
 | 닌텐도·콘솔 스트림 | brstm bcstm bfstm brwav bcwav bfwav bwav dsp strm swav adx vag ast | ○ | ○ |
 | DS·GBA 시퀀스 | sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf | ○ | ○ |
@@ -31,13 +39,26 @@ DSi판(`dsi_music.nds`)과 DS판(`ds_music.nds`)이 재생하는 음악 형식�
 | 형식 | 되는 것 | 안 되는 것 |
 |---|---|---|
 | AAC | AAC-LC, HE-AAC(SBR), HE-AAC v2(PS), MP4와 ADTS | Main·LTP, ADIF, LOAS, DRM이 걸린 파일 |
-| Opus | SILK·CELT·혼합, 모노·스테레오, Ogg와 MP4 | DS판의 MP4 속 Opus |
+| Opus | 모노·스테레오 Ogg, MP4·CAF, WebA·MKA, Switch 계열 프레이밍 | 다중 스트림, 채널 매핑이 필요한 파일 |
+| WebA·MKA | 영상이 없고 활성 오디오 트랙이 하나인 Opus 또는 Vorbis. 오디오 전용 WebM은 확장자를 `.weba`로 변경 | 영상 트랙, 보호된 파일, 연결 세그먼트. 재생 시간이 없는 긴 파일은 길이를 추정 |
+| Shorten | SHN v1~3 안의 PCM WAV, 8~48 kHz, 8·16비트 모노·스테레오. 재생한 지점을 기억해 탐색 | 큰 블록, 16차 초과 LPC, 무헤더·AIFF. 처음 먼 곳으로 이동할 때 순차 해독 |
+| QOA·Musepack·Speex | QOA 1–96 kHz 고정 구성, Musepack SV7·SV8, Ogg Speex 8·16·32 kHz | Musepack의 초기 버전과 SV7 인텐시티 스테레오, 헤더 없는 Speex |
+| 레거시 PCM | 8SVX 모노 PCM·Fibonacci, AIFC의 SDX2·CBD2, Westwood AUD, HCOM, NIST SPHERE의 PCM·A-law·µ-law | 8SVX 스테레오, SPHERE에 압축된 Shorten |
+| DOS 시퀀스 | Doom MUS 140 Hz, Miles XMI, HMI·HMP. MIDI 음색 사용 | 다른 프로그램의 MUS, 외부 전용 음색 |
+| S98·YM·VTX·PSG | 비압축 S98 v1·v3 및 일부 v2, YM2·3·3b·5·6, LH5 VTX, ZX PSG | 압축 S98, YM 디지드럼·특수 효과. S98 v2는 합성 자료로만 검증 |
+| OPL·AdLib | DRO, IMF(560 Hz)·WLF(700 Hz), CMF, RAD·HSC·LDS·RIX | 280 Hz IMF. 같은 확장자의 Imago Orpheus는 파일 헤더로 구별 |
+| MDX | YM2151 8채널 및 PDX의 ADPCM 동시 2채널. 참조한 PDX를 같은 폴더에 보관. DSpico 카트리지에서 USB로 송출할 때는 두 파일이 함께 메모리에 들어가야 함 | 압축 MDX, 3개 이상의 동시 PCM 채널. PDX 단독 재생 |
+| ZX 트래커 | 컴파일된 AY 데이터. PT3는 두 칩의 반복과 종료 위치가 맞는 TurboSound도 지원 | Z80 실행 파일과 원본 기기용 플레이어 |
+| MPTM | IT와 재생 순서·속도가 같은 단일 시퀀스, 내장 샘플 모드 | 악기 모드, 외부 샘플, FM, 플러그인, 다중 시퀀스, 확장 패턴·튜닝·템포 |
+| 추가 트래커 | IMS·DIGI·DTM·PLM·C67·DMF, AMS 1.x, GT2 샘플 모드, Galaxy J2B, Symphonie v1 | DTM 2.06, C67 FM, AMS 2.x, GT2 악기 모드, Symphonie의 외부 음색·DSP |
+| AHX·HVL | Amiga AHX 4채널, HVL 1~4배속 모두 최대 16채널 | CRI AHX, 80 KiB 초과, 페이드 전 30분 초과 |
+| 콘솔 스트림 | IDSP·HPS·BNS·MCA, 단일 파형 RWSD, ADS·SS2·VGS·MSF·XVAG의 일부 PCM·ADPCM, KTSS DSP(2)·Opus(9), LOPUS·NOP | 다중 음원 선택, 암호화된 스트림, 독점 압축 변형 |
 | WMA | WMA 1·2, Pro(다채널은 스테레오로 섞음), Lossless | WMA Voice, WMA 10 Pro 저비트레이트, DRM |
 | FLAC | 다채널을 스테레오로 섞음. 탐색 표가 없어도 바로 탐색 | |
 | APE | 1000–3000, 48 kHz 이하의 4000. DS판은 44.1 kHz 16비트에서 1000–3000, 24비트에서 1000–2000 | 음악에 쓰는 속도의 5000(Insane), 버전 3.93보다 오래된 파일 |
 | WavPack | 무손실, 하이브리드, 부동소수점 | DSD |
 | MIDI | SMF 0·1·2, RIFF MIDI, 레코포저 RCP·R36·G36·G18 | .CM6·.GSD 음색 파일 |
-| 게임기 음원 | NSF 확장 음원 VRC6·VRC7·FDS·MMC5·N163·5B. KSS는 SCC·MSX-MUSIC·MSX-AUDIO. VGM은 YM2612·YM2151·YM2203·YM2608·YM2610·OPL·OPLL 등 | 3 MB(DS판은 1.2 MB)보다 큰 파일, SAP R·S형. YM2608 리듬은 원본 ROM이 없어 자체 합성음으로 대신함 |
+| 게임기 음원 | NSF 확장 음원 VRC6·VRC7·FDS·MMC5·N163·5B. KSS는 SCC·MSX-MUSIC·MSX-AUDIO. SAP R·S 및 COVOX D600 지원. VGM은 YM2612·YM2151·YM2203·YM2608·YM2610·OPL·OPLL 등 | 엔진별 크기 한도를 넘는 파일. YM2608 리듬은 원본 ROM이 없어 자체 합성음으로 대신함 |
 | SID | PSID·RSID, 칩 1–3개(스테레오로 섞음), 6581·8580, 목소리나 북을 음량으로 내는 곡 | BASIC으로 된 RSID, Sidplayer 데이터. 6581 필터의 왜곡은 흉내 내지 않음 |
 | SDAT·2SF·NCSF | DS 음원 드라이버를 흉내 낸 자체 합성기로 재생 | 자체 드라이버를 쓰는 게임 |
 | GSF | GBA의 게임 코드를 번역해서 실행 | DSi판은 게임 데이터 약 6 MB, DS판은 1 MB까지 |
@@ -45,7 +66,7 @@ DSi판(`dsi_music.nds`)과 DS판(`ds_music.nds`)이 재생하는 음악 형식�
 
 ### 한 파일에 여러 곡이 있을 때
 
-NSF, NSFe, GBS, HES, AY, SAP, KSS, SID, SDAT, NCSF는 파일 하나에 여러 곡을 담습니다. 이런 파일을 열면 담긴 곡이 순서대로 재생 목록이 됩니다. L·R로 곡을 넘기고, 즐겨찾기와 이어 듣기도 곡마다 기억합니다. 재생 목록 파일에는 `game.nsf*3`처럼 적으면 셋째 곡을 가리킵니다.
+XMI, AHX, HVL, NSF, NSFe, GBS, HES, AY, SAP, KSS, SID, SDAT, NCSF는 파일 하나에 여러 곡을 담습니다. 이런 파일을 열면 담긴 곡이 순서대로 재생 목록이 됩니다. L·R로 곡을 넘기고, 즐겨찾기와 이어 듣기도 곡마다 기억합니다. 재생 목록 파일에는 `game.nsf*3`처럼 적으면 셋째 곡을 가리킵니다.
 
 HES와 일부 KSS 파일에는 곡 수가 적혀 있지 않아 256번까지 목록에 나옵니다. 소리가 없는 번호는 0.5초 만에 지나갑니다. 파일 옆에 같은 이름의 `.m3u`(`game.hes::HES,1,제목,1:30,,5` 형식)가 있으면 그 목록의 곡만 제목과 길이대로 재생합니다.
 
@@ -116,17 +137,25 @@ These are the music formats that the DSi player (`dsi_music.nds`) and the DS pla
 
 ### Overview
 
+DS recognizes 173 extensions and DSi recognizes 176. The same extension may contain several codecs or versions. Check the supported layouts below.
+
 | Kind | Extensions | DSi | DS |
 |---|---|:---:|:---:|
 | MPEG audio | mp3 mp2 mp1 mpa m2a m1a | Yes | Yes |
-| AAC | m4a m4b aac adts | Yes | Yes |
-| Ogg | ogg oga opus | Yes | Yes |
+| AAC | m4a m4b m4r aac adts | Yes | Yes |
+| Ogg | ogg oga opus spx | Yes | Yes |
 | Windows Media | wma asf | Yes | Yes |
-| Lossless | flac alac tta wv ape mac | Yes | Yes |
-| PCM and ADPCM | wav wave w64 aif aiff aifc au snd caf voc | Yes | Yes |
-| MIDI and Recomposer | mid midi rmi kar rcp r36 g36 g18 | Yes | Yes |
-| Trackers | mod xm s3m it mtm 669 med mmd mmd0–mmd3 stm amf gdm ult uni asy imf okt stx far ptm dbm nst wow psm mdl umx rtm liq sfx dsm | Yes | Yes |
+| Lossless | flac alac tta wv ape mac shn | Yes | Yes |
+| PCM and ADPCM | wav wave w64 aif aiff aifc au snd caf voc 8svx aud hcom nist sph | Yes | Yes |
+| MIDI and Recomposer | mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp | Yes | Yes |
+| Trackers | mod xm s3m it mtm 669 med mmd mmd0–mmd3 stm amf gdm ult uni asy imf okt stx far ptm dbm nst wow psm mdl umx rtm liq sfx dsm ims digi dtm plm c67 dmf ams gt2 j2b symmod mptm | Yes | Yes |
 | | mt2 | Yes | No |
+| Audio streams | weba mka qoa mpc mpp mp+ | Yes | Yes |
+| Amiga synthesis | ahx hvl | Yes | Yes |
+| Register logs and FM | s98 ym vtx psg dro wlf cmf mdx | Yes | Yes |
+| ZX trackers | pt1 pt2 pt3 stc stp asc psc sqt ftc | Yes | Yes |
+| AdLib trackers | rad hsc lds rix | Yes | Yes |
+| Other console streams | idsp hps bns mca rwsd brwsd ads ss2 vgs msf xvag ktss lopus nop | Yes | Yes |
 | Sound chips | nsf nsfe gbs spc hes ay sap kss sid psid rsid vgm vgz gym | Yes | Yes |
 | Nintendo and console streams | brstm bcstm bfstm brwav bcwav bfwav bwav dsp strm swav adx vag ast | Yes | Yes |
 | DS and GBA sequences | sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf | Yes | Yes |
@@ -139,13 +168,26 @@ A file with the wrong extension still opens if its first bytes identify the form
 | Format | Supported | Not supported |
 |---|---|---|
 | AAC | AAC-LC, HE-AAC (SBR), HE-AAC v2 (PS), in MP4 and ADTS | Main, LTP, ADIF, LOAS, protected files |
-| Opus | SILK, CELT and hybrid, mono and stereo, in Ogg and MP4 | Opus in MP4 on the DS |
+| Opus | Mono or stereo Ogg, MP4, CAF, WebA, MKA and Switch packet streams | Multistream files or layouts requiring channel mapping |
+| WebA and MKA | One active Opus or Vorbis track and no video. Rename an audio-only WebM file to `.weba` | Video tracks, protected tracks and linked segments. Long files without a duration show an estimate |
+| Shorten | SHN v1–3 with PCM WAV, 8–48 kHz, mono or stereo 8/16-bit samples and seek history | Large blocks, LPC above order 16, raw and AIFF files. First seek into unplayed audio decodes forward |
+| QOA, Musepack and Speex | Constant-layout QOA at 1–96 kHz, Musepack SV7 and SV8, Ogg Speex at 8, 16 or 32 kHz | Earlier Musepack versions, SV7 intensity stereo and raw Speex |
+| Legacy PCM | Mono PCM or Fibonacci 8SVX, AIFC SDX2 and CBD2, Westwood AUD, HCOM, NIST SPHERE PCM, A-law and µ-law | Stereo 8SVX, Shorten in SPHERE |
+| DOS sequences | Doom MUS at 140 Hz, Miles XMI, HMI and HMP using the MIDI instruments | Unrelated MUS formats and proprietary external banks |
+| S98, YM, VTX and PSG | Uncompressed S98 v1 and v3, a v2 subset, YM2, 3, 3b, 5 and 6, LH5 VTX and ZX PSG | Compressed S98, YM digidrums and special effects. S98 v2 has synthetic tests only |
+| OPL and AdLib | DRO, IMF at 560 Hz, WLF at 700 Hz, CMF, RAD, HSC, LDS and RIX | 280 Hz IMF. Imago Orpheus files sharing the IMF extension use the module header |
+| MDX | Eight YM2151 channels and up to two PDX ADPCM voices at once. Keep the referenced PDX in the same folder. Both files must fit in memory for USB output from a DSpico cartridge | Packed MDX, three or more simultaneous PCM voices and standalone PDX |
+| ZX trackers | Compiled AY data. PT3 also supports TurboSound with matching loop and end times | Z80 executables and original hardware players |
+| MPTM | Single sequence, embedded sample mode, order and speed matching the IT part | Instruments, external samples, FM, plug-ins, multiple sequences, extended patterns, tunings and tempo |
+| Additional trackers | IMS, DIGI, DTM, PLM, C67, DMF, AMS 1.x, GT2 sample mode, Galaxy J2B and Symphonie v1 | DTM 2.06, C67 FM, AMS 2.x, GT2 instrument mode, Symphonie external banks and DSP |
+| AHX and HVL | Four-channel Amiga AHX and up to 16 channels of HVL at all four speeds | CRI AHX, files above 80 KiB and songs over 30 minutes before fade |
+| Console streams | IDSP, HPS, BNS, MCA, single-wave RWSD, some PCM and ADPCM layouts in ADS, SS2, VGS, MSF and XVAG, KTSS DSP (2) and Opus (9), LOPUS and NOP | Selecting alternate stems, encryption and proprietary compression variants |
 | WMA | WMA 1 and 2, Pro (surround is mixed to stereo), Lossless | WMA Voice, low bit rates of WMA 10 Pro, DRM |
 | FLAC | Surround is mixed to stereo. Seeks at once without a seek table | |
 | APE | 1000 to 3000, and 4000 up to 48 kHz. The DS takes 1000 to 3000 at 44.1 kHz and 16 bits, 1000 to 2000 at 24 bits | 5000 (Insane) at the usual sample rates, files from before version 3.93 |
 | WavPack | Lossless, hybrid and floating point | DSD |
 | MIDI | SMF 0, 1 and 2, RIFF MIDI, Recomposer RCP, R36, G36 and G18 | .CM6 and .GSD patch files |
-| Sound chips | NSF with VRC6, VRC7, FDS, MMC5, N163 and 5B. KSS with SCC, MSX-MUSIC and MSX-AUDIO. VGM with YM2612, YM2151, YM2203, YM2608, YM2610, OPL, OPLL and others | Files over 3 MB (1.2 MB on the DS), SAP types R and S. The rhythm samples of the YM2608 are copyrighted, so synthesized drums replace them |
+| Sound chips | NSF with VRC6, VRC7, FDS, MMC5, N163 and 5B. KSS with SCC, MSX-MUSIC and MSX-AUDIO. SAP R, S and COVOX D600. VGM with YM2612, YM2151, YM2203, YM2608, YM2610, OPL, OPLL and others | Files over each engine’s memory budget. The rhythm samples of the YM2608 are copyrighted, so synthesized drums replace them |
 | SID | PSID and RSID with one to three chips (mixed to stereo), 6581 and 8580, samples played through the volume | RSID in BASIC, Sidplayer data. The distortion of the 6581 filter is not modelled |
 | SDAT, 2SF, NCSF | Played by our own replica of the DS sound driver | Games with a driver of their own |
 | GSF | Translates and runs the code of the GBA game | More than about 6 MB of game data on the DSi, 1 MB on the DS |
@@ -153,7 +195,7 @@ A file with the wrong extension still opens if its first bytes identify the form
 
 ### Files with several songs
 
-NSF, NSFe, GBS, HES, AY, SAP, KSS, SID, SDAT and NCSF files can hold many songs. Opening one makes a playlist of its songs. L and R change the song. Favorites and resume remember the single song. In a playlist file, `game.nsf*3` means the third song.
+XMI, AHX, HVL, NSF, NSFe, GBS, HES, AY, SAP, KSS, SID, SDAT and NCSF files can hold many songs. Opening one makes a playlist of its songs. L and R change the song. Favorites and resume remember the single song. In a playlist file, `game.nsf*3` means the third song.
 
 HES files and some KSS files do not say how many songs they hold, so the list shows 256 numbers. A number without sound is over after half a second. An `.m3u` file with the same name beside it, with lines like `game.hes::HES,1,Title,1:30,,5`, limits the list to its songs and gives their titles and lengths.
 

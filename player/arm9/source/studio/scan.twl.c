@@ -99,7 +99,9 @@ static const char *const *labels(void)
 {
     static const char *const ko[LINES] = {"이름", "전화", "이메일", "주소", "웹", "회사", "직함", "생일", "메모", "시작", "끝", "장소", "제목", "내용"},
                       *const en[LINES] = {"Name", "Phone", "Email", "Address", "Web", "Company", "Job", "Birthday", "Note", "From", "To", "Place", "Subject", "Message"};
-    return language_en ? en : ko;
+    static const char *translated[LINES];
+    for (int i = 0; i < LINES; i++) translated[i] = TX(ko[i], en[i]);
+    return translated;
 }
 
 // The words of a network. The password only after a tap; `dots` stand for it.
@@ -566,7 +568,7 @@ static const char *kind_name(void)
     static const char *const ko[SAID_KINDS] = {"글", "웹 주소", "와이파이", "연락처", "전화번호", "이메일", "문자", "위치", "일정"},
                       *const en[SAID_KINDS] = {"Text", "Web address", "Wi-Fi", "Contact", "Phone number", "Email", "Message", "Place", "Event"};
     if (s->code.binary) return TX("데이터", "Data");
-    return (language_en ? en : ko)[s->said.kind];
+    return TX(ko[s->said.kind], en[s->said.kind]);
 }
 
 static int sheet_y(void) { return s->said.name[0] ? 72 : 46; }

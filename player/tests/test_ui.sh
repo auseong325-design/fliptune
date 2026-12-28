@@ -9,6 +9,16 @@ cp build/media/rg-m128_44k.mp3 "$tmp/fat:/01.mp3"
 cp build/media/rg-f16_44k.flac "$tmp/fat:/02.flac"
 cp build/media/f24_48k.flac "$tmp/sd:/Music/03.flac"
 bin="$PWD/build/test_ui"
+while read -r theme; do
+    test -n "$theme" || continue
+    dir="$tmp/languages/$theme"
+    mkdir -p "$dir/fat:/_dsimusic/themes"
+    cp -R ../assets/lang "$dir/fat:/_dsimusic/"
+    cp -R "$tmp/fat:/_dsimusic/themes/$theme" "$dir/fat:/_dsimusic/themes/"
+    (cd "$dir" && LANGUAGE_THEME="$theme" LANGUAGE_SCREENS=check "$bin" languages)
+done < ../tools/themes.txt
+mkdir -p "$tmp/removed/fat:/"
+(cd "$tmp/removed" && "$bin" removed)
 mkdir -p "$tmp/view/fat:/_dsimusic/themes"
 cp -R "$tmp/fat:/_dsimusic/themes/crystal" "$tmp/view/fat:/_dsimusic/themes/"
 cp "$tmp/fat:/01.mp3" "$tmp/fat:/02.flac" "$tmp/view/fat:/"

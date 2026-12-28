@@ -13,7 +13,7 @@ typedef struct {
     library_page_t page;
     catalog_order_t order;
     int group, count, cursor, top;
-    int keyboard, key;     // KBD_KO/KBD_EN/KBD_SYMBOL, focused keycap
+    int keyboard, key;     // built-in or locale page, focused keycap
     unsigned revision;
     char query[97];        // search text, or the playlist name while naming
     bool searching;

@@ -57,6 +57,7 @@ bool gfx_compose(int s, bool on)
 #ifdef MUSIC_UI_TEST
 // tests/test_ui.c: before every drawing primitive, and before the copy.
 void ui_test_draw(int s);
+void ui_test_text_overflow(int x, int y, int need, int width, const char *text);
 void ui_test_present(int s, const uint16_t *px, int x0, int y0, int x1, int y1);
 #endif
 
@@ -317,6 +318,9 @@ bool put_wide(int s, const char *name, int x, int y, int w)
 void gfx_text(int s, int font, int x, int y, int w, const char *t, uint16_t c, int align, uint16_t shadow)
 {
     int tw = utext_width_font(font, t);
+#ifdef MUSIC_UI_TEST
+    if (tw > w) ui_test_text_overflow(x, y, tw, w, t);
+#endif
     if (align == CENTER && tw < w)
         x += (w - tw) / 2;
     else if (align == RIGHT && tw < w)

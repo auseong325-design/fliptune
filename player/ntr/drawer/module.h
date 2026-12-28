@@ -32,7 +32,7 @@ typedef struct {
 enum { DRAWER_PINS = 512 };
 
 enum { DRAWER_DRAW = 1, DRAWER_BUSY = 2, DRAWER_DONE = 4 };
-enum { DRAWER_PAGE_HOME = 0, DRAWER_PAGE_STICKY = 2, DRAWER_PAGE_DESK = 11 };       // studio.h
+enum { DRAWER_PAGE_HOME = 0, DRAWER_PAGE_STICKY = 2, DRAWER_PAGE_DESK = 11, DRAWER_PAGE_CREDITS = 18 };       // studio.h
 typedef struct {
     bool (*open)(int page, const char *arg);
     // Timers go on where clock_leave() left them. True: something rings, the desk is open.

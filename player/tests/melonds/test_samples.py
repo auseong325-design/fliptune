@@ -9,7 +9,7 @@ from zipfile import ZipFile
 import numpy as np
 
 from test_reading import differ, frame, portrait
-from test_rom import A, B, DOWN, HERE, RIGHT, START, UP, X, Y, Card, Sequence, SOURCE, make_song
+from test_rom import A, B, DOWN, HERE, RIGHT, START, UP, X, Y, Card, Sequence, SOURCE, legacy_korean, make_song
 
 VERSION = "0.53.0-dev"
 SONG = "samples.flac"
@@ -169,10 +169,10 @@ def sample(mode, archive, english=False):
     last = base + (len(NAMES) - 1) * STEP
     s = Sequence(last + 500)
     if english:
-        # Change language from a fresh card. Leave the same Korean
-        # filenames, book and audio in place for both passes.
-        for n, key in enumerate((START, X, X, A, START)):
-            s.press(100 + n * 30, key)
+        for n, key in enumerate((START, X, X, A, A, START)):
+            s.press(100 + n * 25, key)
+    else:
+        legacy_korean(card)
     for when, key in [(109, Y), (154, DOWN), (196, A), (260, B), (315, UP), (358, A)]:
         s.press(when + shift, key, 8)
     shots = {133 + shift: "root", 234 + shift: "music", 340 + shift: "select",

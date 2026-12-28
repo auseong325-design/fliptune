@@ -100,6 +100,9 @@ struct decoder {
     uint8_t channels;
     bool probing;
     struct halve *halve;    // Rates above 96 kHz are halved before the resampler
+#ifdef MUSIC_USB
+    uint8_t *const *parts;  // RAM backing for this file, including a separate sample bank
+#endif
 };
 
 #ifdef MUSIC_USB

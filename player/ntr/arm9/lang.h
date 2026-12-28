@@ -1,6 +1,8 @@
-// Core text in Korean (default) and English.
+// The original two languages are resident. Other IDs select one card table.
 #ifndef NTR_LANG_H__
 #define NTR_LANG_H__
+
+#include "../../arm9/source/preferences.h"
 
 typedef enum {
     T_FAVORITES, T_DRAWER, T_SETTINGS, T_EMPTY, T_NO_CARD, T_TRUNCATED, T_CANNOT_PLAY, T_DECODE_ERROR,
@@ -15,7 +17,9 @@ typedef enum {
     T_COUNT
 } text_id_t;
 
-void lang_set(int english);
+bool lang_set(unsigned id, void (*pump)(void));
+const char *lang_saver(unsigned index);
+const char *lang_reason(const char *error);
 const char *T(text_id_t id);
 
 #endif // NTR_LANG_H__

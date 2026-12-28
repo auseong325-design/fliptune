@@ -74,8 +74,15 @@ internal sealed partial class StudioForm
     private void DrawTabs(Canvas c)
     {
         if (LibraryLayout) { DrawSidebar(c); return; }
-        string[] labels = prefs.English ? ["PC Music", "Send", "Receive", "Convert", "Connect", "Skins", "Drawer"]
-                                     : ["PC 음악", "보내기", "받기", "변환", "연결", "테마", "서랍"];
+        string[] labels = [
+            T("PC 음악", "PC Music"),
+            T("보내기", "Send"),
+            T("받기", "Receive"),
+            T("변환", "Convert"),
+            T("연결", "Connect"),
+            T("테마", "Skins"),
+            T("서랍", "Drawer")
+        ];
         for (int i = 0; i < labels.Length; i++)
         {
             var dest = (Sheet)i;

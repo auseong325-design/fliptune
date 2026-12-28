@@ -44,8 +44,8 @@ def run(mode):
 def english():
     card=Card("slot","wifi-en",song="B.flac")
     seq=Sequence(680)
-    for n,key in enumerate((START,X,X,A,START)):
-        seq.press(100+n*30,key)
+    for n,key in enumerate((START,X,X,A,A,START)):
+        seq.press(100+n*25,key)
     for f,key in [(275,X),(323,Y),(387,A),(435,B),(481,X),(540,Y),(590,B)]:
         seq.press(f,key)
     card.run("english",seq,{300:"menu",360:"panel",420:"missing",565:"again",634:"back"})
@@ -53,7 +53,7 @@ def english():
     assert np.count_nonzero(lower(card,"panel")!=lower(card,"missing"))>1500
     assert np.count_nonzero(lower(card,"panel")!=lower(card,"back"))>12000
     assert not (card.data/"wifi").exists()
-    print("slot PASS English shortcut, missing registration and repeated open")
+    print("slot PASS default English, missing registration and repeated open")
 
 
 def no_profile():

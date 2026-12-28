@@ -39,7 +39,6 @@ const uint16_t *host_cover(void);   // 96 x 96 of the audible song, or of the sk
 const uint16_t *host_colors(void);  // finish_t of ntr/skin.c
 const uint16_t *host_backdrop(void);
 uint16_t *host_screen(int s);
-bool host_english(void);
 // What the bar at the top shows, folded into a number, and the bar itself.
 uint32_t host_status_key(void);
 void host_status(uint16_t *fb);

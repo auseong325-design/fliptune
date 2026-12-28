@@ -34,6 +34,8 @@ const uint16_t palette16[16] = {
     RGB(112, 72, 168), RGB(196, 128, 216), RGB(126, 78, 44), RGB(240, 206, 164)
 };
 
+extern const page_t page_credits;
+
 static const page_t *pages[STUDIO_PAGES] = {
     [STUDIO_HOME] = &page_home, [STUDIO_MEMO] = &page_memo, [STUDIO_STICKY] = &page_sticky,
     [STUDIO_PAINT] = &page_paint, [STUDIO_DIARY] = &page_diary, [STUDIO_FLIP] = &page_flip, [STUDIO_TAPE] = &page_tape,
@@ -41,9 +43,17 @@ static const page_t *pages[STUDIO_PAGES] = {
     [STUDIO_BROWSE] = &page_browse, [STUDIO_DESK] = &page_desk, [STUDIO_STAMP] = &page_stamp,
     [STUDIO_RENAME] = &page_rename, [STUDIO_REPLAY] = &page_replay,
 #ifndef DRAWER_DS
-    [STUDIO_TOYS] = &page_toys, [STUDIO_SCAN] = &page_scan, [STUDIO_MONTH] = &page_month
+    [STUDIO_TOYS] = &page_toys, [STUDIO_SCAN] = &page_scan, [STUDIO_MONTH] = &page_month,
 #endif
+    [STUDIO_CREDITS] = &page_credits
 };
+
+// This page belongs to Settings. It borrows the input and display buffers,
+// but must not open a diary, restore a draft or write drawer preferences.
+static bool standalone(int page)
+{
+    return page == STUDIO_CREDITS;
+}
 
 enum { DEPTH = 6, ZONES = 72, PARTS = 48 };
 static int current = -1;
@@ -390,7 +400,8 @@ static void draft_look(void)
         }
         const draft_t *d = draft_data;
         const bool good = draft_size >= sizeof(*d) && !memcmp(d->magic, "DRF1", 4) && d->size == draft_size - sizeof(*d) &&
-                          d->page < STUDIO_PAGES && pages[d->page] && memchr(d->file, 0, sizeof(d->file));
+                          d->page < STUDIO_PAGES && !standalone(d->page) && pages[d->page] &&
+                          memchr(d->file, 0, sizeof(d->file));
         draft_page = good ? d->page : 0;
         draft_done();                   // read again when it is wanted; the open page needs its memory
         if (!good) { draft_remove(i); draft_left &= ~(1 << i); continue; }
@@ -398,7 +409,7 @@ static void draft_look(void)
         items[0] = TX("이어서 하기", "Continue");
         items[1] = TX("버리기", "Throw away");
         ask(TX("쓰던 것이 남아 있어요", "Unfinished page found"), items, 2, draft_answer);
-        question.about = language_en ? pages[draft_page]->en : pages[draft_page]->ko;
+        question.about = TX(pages[draft_page]->ko, pages[draft_page]->en);
         return;
     }
 }
@@ -470,7 +481,7 @@ static void return_to(int page)
 
 bool go(int page, const char *arg)
 {
-    if ((unsigned)page >= STUDIO_PAGES || !pages[page]) return false;
+    if ((unsigned)page >= STUDIO_PAGES || !pages[page] || standalone(page)) return false;
     static char copy[512];
     const char *closed = pico_usb_closed(page);
     if (closed) { toast(closed); return false; }
@@ -528,7 +539,7 @@ bool studio_open(const app_model_t *m, int page, const char *arg)
     model = m;
     if (!top_buffer) top_buffer = aligned_alloc(32, 256 * 192 * 2);
     if (!top_buffer) return false;
-    if (strcmp(notes_root(), card()) && !pico_usb_shut()) { notes_open(card()); draft_known = false; }
+    if (!standalone(page) && strcmp(notes_root(), card()) && !pico_usb_shut()) { notes_open(card()); draft_known = false; }
     last_ticks = cpuGetTiming();
     opened_from = m->mode;
     opened_file = arg != NULL;
@@ -538,7 +549,13 @@ bool studio_open(const app_model_t *m, int page, const char *arg)
     toast_text[0] = 0;
     toast_until = 0;
     keys_reset(sp.phone);
-    if (!go(page, arg) || out_wanted)
+    if (standalone(page))
+    {
+        start_page();
+        current = page;
+        pages[page]->open(NULL);
+    }
+    else if (!go(page, arg) || out_wanted)
     {
         current = -1;
         free(top_buffer);
@@ -548,7 +565,7 @@ bool studio_open(const app_model_t *m, int page, const char *arg)
     gfx_set_buffer(TOP, top_buffer);
     studio_refresh();       // no sticky note of the play page over these pages
     draft_asked = false;
-    draft_look();
+    if (!standalone(page)) draft_look();
     return true;
 }
 
@@ -600,7 +617,8 @@ static void out_again(void) { if (put_away(out_again)) out_wanted = true; }
 bool studio_close(bool anyway)
 {
     if (current < 0) return true;
-    if (!put_away(out_again))
+    bool in_drawer = !standalone(current);
+    if (in_drawer && !put_away(out_again))
     {
         if (!anyway) { out_wanted = false; return false; }
         if (save_failed && pages[current]->draft) pages[current]->draft();
@@ -610,9 +628,12 @@ bool studio_close(bool anyway)
     leaving = NULL;
     current = -1;
     out_wanted = given_up = false;
-    for (int i = 0; i < STUDIO_PAGES; i++) draft_leave(i);  // what is saved has none any more
-    prefs_save();
-    covers_check();
+    if (in_drawer)
+    {
+        for (int i = 0; i < STUDIO_PAGES; i++) draft_leave(i);  // what is saved has none any more
+        prefs_save();
+        covers_check();
+    }
     gfx_set_buffer(TOP, NULL);
     gfx_compose(TOP, false);
     gfx_noclip();
@@ -808,6 +829,12 @@ static const char *way_out(void)
     }
 }
 
+#ifdef DRAWER_DS
+static int strip_back = 54;
+#else
+enum { strip_back = 54 };
+#endif
+
 static void draw_strip(const char *name, const char *act, const char *back_name)
 {
     const bool down = held_id == EV_ACTION, leaving = held_id == EV_BACK;
@@ -818,14 +845,25 @@ static void draw_strip(const char *name, const char *act, const char *back_name)
     rect(BOT, 0, 0, 256, STRIP, T->button);
     rect(BOT, 0, 0, 256, 1, blend(T->button, RGB(255, 255, 255), 70));
     rect(BOT, 0, STRIP - 1, 256, 1, edge);
-    if (leaving) rect(BOT, 0, 1, 53, STRIP - 2, blend(T->button, T->accent, 80));
-    rect(BOT, 54, 3, 1, 15, edge);
+#ifdef DRAWER_DS
+    // Match the stylus target to the translated label, including wider
+    // back and cancel actions. Reserve room for both the title and action.
+    strip_back = utext_width(back_name) + 13;
+    if (strip_back < 54) strip_back = 54;
+    if (strip_back > 92) strip_back = 92;
+#endif
+    if (leaving) rect(BOT, 0, 1, strip_back - 1, STRIP - 2, blend(T->button, T->accent, 80));
+    rect(BOT, strip_back, 3, 1, 15, edge);
     for (int i = 0; i < 5; i++) rect(BOT, 5 + i, 10 - i, 1, 1 + i * 2, T->accent);
-    label(BOT, 11, 5, 41, back_name, T->text, CENTER);
-    kit_stamp(BOT, 62, 5, T->accent);
+    label(BOT, 11, 5, strip_back - 13, back_name, T->text, CENTER);
+    kit_stamp(BOT, strip_back + 8, 5, T->accent);
     int w = *act ? utext_width(act) + 16 : 0;
     if (w && w < 44) w = 44;
-    label(BOT, 80, 5, 256 - 80 - w - 8, name, T->text, LEFT);
+#ifdef DRAWER_DS
+    if (w > 116) w = 116;
+#endif
+    int title_x = strip_back + 26;
+    label(BOT, title_x, 5, 256 - title_x - w - 8, name, T->text, LEFT);
     if (w) kit_button(BOT, 252 - w, 2, w, 17, !down, act);
 }
 
@@ -833,6 +871,9 @@ static int action_width(void)
 {
     if (!*strip_action) return 0;
     int w = utext_width(strip_action) + 16;
+#ifdef DRAWER_DS
+    if (w > 116) w = 116;
+#endif
     return w < 44 ? 44 : w;
 }
 
@@ -851,7 +892,7 @@ static void draw_question(bool all)
 static void draw_writing(bool all)
 {
     draw_strip(writing.title, TX("완료", "Done"), TX("취소", "Cancel"));
-    strcpy(strip_action, TX("완료", "Done"));
+    snprintf(strip_action, sizeof(strip_action), "%s", TX("완료", "Done"));
     if (part(0, hs(hi(hi(3, writing.e.caret), writing.e.composing), writing.text)))
         keys_line(writing.text, writing.e.caret, writing.e.composing, writing.hint);
     keys_draw(all, TX("완료", "Done"));
@@ -865,6 +906,16 @@ void studio_draw(const app_model_t *m)
     gfx_compose(BOT, true);
     const page_t *p = pages[current];
     bool all = fresh | changed(TOP, 15, 1) | changed(BOT, 15, 1);
+    if (standalone(current))
+    {
+        fresh = fresh_below = false;
+        p->draw(all);
+        gfx_present(TOP);
+        gfx_present(BOT);
+        gfx_compose(TOP, false);
+        gfx_compose(BOT, false);
+        return;
+    }
     if (all)
     {
         kit_chrome(TOP, "top_lyrics");
@@ -892,8 +943,8 @@ void studio_draw(const app_model_t *m)
         part_ok = 0;
         for (int i = 0; i < ZONES; i++) zones[i].drawn = false;
     }
-    if (!own_title) snprintf(strip_title, sizeof(strip_title), "%s", language_en ? p->en : p->ko);
-    if (!own_action) snprintf(strip_action, sizeof(strip_action), "%s", !p->action_ko ? "" : language_en ? p->action_en : p->action_ko);
+    if (!own_title) snprintf(strip_title, sizeof(strip_title), "%s", TX(p->ko, p->en));
+    if (!own_action) snprintf(strip_action, sizeof(strip_action), "%s", !p->action_ko ? "" : TX(p->action_ko, p->action_en));
     zone_count = 0;
     if (question.count) draw_question(all);
     else if (writing.on) draw_writing(all);
@@ -965,7 +1016,7 @@ static void written(bool ok)
 
 static void writing_input(const pad_t *p)
 {
-    if ((p->down & KEY_B) || (p->tap && p->y < STRIP && p->x < 54)) { written(false); return; }
+    if ((p->down & KEY_B) || (p->tap && p->y < STRIP && p->x < strip_back)) { written(false); return; }
     if ((p->down & KEY_START) || (p->tap && p->y < STRIP && p->x > 200)) { written(true); return; }
     const char *text = NULL;
     int what = keys_input(p, &text);
@@ -1042,6 +1093,7 @@ void studio_input(const app_model_t *m, uint32_t down, uint32_t held, uint32_t u
     if (x > 255 || y > 191) x = y = 0;
     pad_t p = {down, held, up, rep | down, x, y, (down & KEY_TOUCH) != 0, (held & KEY_TOUCH) != 0, (up & KEY_TOUCH) != 0};
     touching = p.touch;
+    if (standalone(current)) { pages[current]->input(&p); return; }
     if (held_id >= 0 || question.count || writing.on) pen_skip(&p);
     if (music_keys(&p)) return;
     if (writing.on) { writing_input(&p); return; }
@@ -1054,7 +1106,7 @@ void studio_input(const app_model_t *m, uint32_t down, uint32_t held, uint32_t u
         held_id = -1;
         if (y < STRIP && *strip_title)
         {
-            if (x < 55) held_id = EV_BACK;
+            if (x < strip_back + 1) held_id = EV_BACK;
             else if (!question.count && action_width() && x >= 250 - action_width()) held_id = EV_ACTION;
         }
         else
@@ -1071,7 +1123,7 @@ void studio_input(const app_model_t *m, uint32_t down, uint32_t held, uint32_t u
         // taken back by moving off.
         int id = held_id;
         bool hit = false;
-        if (id == EV_BACK) hit = y < STRIP + 6 && x < 62;
+        if (id == EV_BACK) hit = y < STRIP + 6 && x < strip_back + 8;
         else if (id == EV_ACTION) hit = y < STRIP + 6 && x > 240 - action_width();
         else
             for (int i = 0; i < zone_drawn; i++)
@@ -1112,7 +1164,7 @@ bool studio_tick(void)
     bool shown = clock_ms < toast_until, dirty = shown != toasting;
     toasting = shown;
     if (!question.count && !writing.on && pages[current]->tick) dirty |= pages[current]->tick();
-    if (!notes_ready() && !pico_usb_shut() && player_background_ready()) { notes_scan(); dirty |= current == STUDIO_HOME || current == STUDIO_BROWSE; }
+    if (!standalone(current) && !notes_ready() && !pico_usb_shut() && player_background_ready()) { notes_scan(); dirty |= current == STUDIO_HOME || current == STUDIO_BROWSE; }
     return dirty;
 }
 

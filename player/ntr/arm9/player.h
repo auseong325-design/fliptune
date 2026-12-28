@@ -75,6 +75,7 @@ void player_now(pl_now_t *now);
 void player_stats(pl_stats_t *st);
 // The queue in the order of playing. False behind its end.
 bool player_queue_at(int at, char path[512]);
+int player_queue_count(void);
 void player_play_at(int at);
 uint32_t player_queue_serial(void);     // changes with the list or its order
 // The audible track as queue folder + entry name (for the resume point).

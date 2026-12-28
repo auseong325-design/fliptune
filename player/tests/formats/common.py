@@ -13,6 +13,9 @@ DECODE = os.environ.get("DECODE", str(HERE / "build/decode"))
 SAN = os.environ.get("DECODE_SAN", str(HERE / "build/decode-san"))
 WORK = Path(os.environ.get("FORMAT_WORK", HERE / "build/media"))
 SAMPLES = Path(os.environ.get("FORMAT_SAMPLES", WORK / "samples"))   # Real files, optional
+# Fixture builders also run standalone, without a host decoder.
+TARGET = os.environ.get("FORMAT_TEST_TARGET", "twl")
+SYNTH_RATE = 32728 if TARGET == "ntr" else 47605
 FF = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-y"]
 MUSIC = ("sine=f=220:d={d}[a];sine=f=3500:d={d}[b];anoisesrc=d={d}:c=pink:a=0.25:seed=47605[n];"
          "[a][b][n]amix=inputs=3:normalize=0,volume=0.9[m];[m]asplit[l][r0];[r0]adelay=7[r];"

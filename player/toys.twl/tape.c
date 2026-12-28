@@ -427,7 +427,7 @@ static void top(bool all)
     row(1, 132, 122, 108, s, wound ? T->accent : T->text, LEFT);
     const int h = hand >= 0 ? hand : !left;
     const float turn = 6.2832f * reel_radius(reel.on[h]) / REEL_SPEED;
-    if (linked) snprintf(s, sizeof(s), TX("연필 한 바퀴 5초", "5 s to the turn"));
+    if (linked) snprintf(s, sizeof(s), "%s", TX("연필 한 바퀴 5초", "5 s to the turn"));
     else snprintf(s, sizeof(s), TX("한 바퀴 %d.%d초", "%d.%d s to the turn"), (int)turn, (int)(turn * 10) % 10);
     row(2, 132, 137, 108, s, T->sub, LEFT);
     if (reel.slack > .6f) snprintf(s, sizeof(s), TX("늘어진 테이프 %d cm", "%d cm hang out"), (int)(reel.slack + .5f));

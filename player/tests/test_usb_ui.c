@@ -1050,7 +1050,7 @@ int main(int argc,char **argv)
     setvbuf(stdout,NULL,_IOLBF,0);
     ui_init();
     player_init();
-    assert(app_init(true));
+    assert(app_init());
     app_restore();
     app_model(&m,false);
     ui_startup(&m);

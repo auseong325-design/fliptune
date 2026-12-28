@@ -38,6 +38,17 @@ internal static partial class Program
         Check(hit.Key != null, "Missing action " + key + " / " + string.Join(", ", Hits.Select(h => h.Key)));
         float zoom = Read<float>("zoom");
         nint at = (int)((hit.Area.X + hit.Area.Width * fraction) * zoom) | ((int)((hit.Area.Y + hit.Area.Height * .5f) * zoom) << 16);
+        if (key == "lang")
+        {
+            string code = Prefs.Language == "ko" ? "en" : "ko";
+            form.BeginInvoke(() =>
+            {
+                var picker = Application.OpenForms.OfType<LanguagePicker>().Single();
+                var list = picker.Controls[0].Controls.OfType<ListBox>().Single();
+                list.SelectedItem = UiLanguage.Find(code);
+                picker.AcceptButton!.PerformClick();
+            });
+        }
         SendMessage(form.Handle, twice ? 0x203 : 0x201, 1, at);
         SendMessage(form.Handle, 0x202, 0, at);
         Render();
@@ -111,6 +122,7 @@ internal static partial class Program
     {
         using var ui = Open(link);
         Check(Id == "crystal" && Prefs.LastPage == Sheet.Themes, "First launch");
+        CheckLanguages();
         Check(!Active("read.skin") && !Active("write.skin"), "No peer");
         Click("skin.lagoon");
         Check(Id == "lagoon" && Prefs.Theme == "lagoon" && Preferences.Read(settings).Theme == "lagoon", "One click applies and saves");

@@ -65,6 +65,13 @@ DEEP_TRACKS = [("01 깊은 곳 첫째 곡.mp3", 820, "deep-one"), ("02 깊은 �
 RECORD, RECORD_STEP = 540, 1024      # settings.c: record size, distance of the two copies
 
 
+def select_korean(s):
+    # From fresh English, go to the first row, wrap to the last, then
+    # choose Korean. Both resident languages also work without a card.
+    for key in (A, LEFT, LEFT, UP, UP, UP, UP, A):
+        s.press(key)
+
+
 def make_album(album):
     tone(album / "01 Tone A.mp3", 440, 44100, 10, "libmp3lame", extra=["-b:a", "192k"],
          meta={"title": "첫 번째 곡", "artist": "테스트 악단", "album": "DS 앨범"})
@@ -104,6 +111,18 @@ def fixtures(sd, album):
     for i in range(30):
         (big / f"folder {i:02d}").mkdir()
     (sd / "notes.txt").write_text("not music\n")
+
+
+def settings_record(language=1, resume=1):
+    # Version 1, including the original Korean/English byte at offset 12.
+    record = bytearray(540)
+    struct.pack_into('<4sHH', record, 0, b'NDSM', 1, 540)
+    record[8], record[12], record[13] = 24, language, resume
+    h = 2166136261
+    for x in record[:-4]:
+        h = (h ^ x) * 16777619 & 0xffffffff
+    struct.pack_into('<I', record, 536, h)
+    return record
 
 
 class Seq:
@@ -191,7 +210,7 @@ def script():
         s.press(UP)                      # Settings (row 1)
     s.press(A)
     s.wait(20)
-    s.press(A)                           # Language -> English
+    select_korean(s)
     s.wait(20)
     s.shot("settings")
     s.press(B)                           # root, cursor on Settings
@@ -346,11 +365,17 @@ def save_png(raw, dest):
 class Boot:
     """One cold boot of the harness and what it recorded."""
 
-    def __init__(self, work, card, name, seq, mode="card"):
+    def __init__(self, work, card, name, seq, mode="card", *, first_use=False):
         folder = work / card
         self.out = folder / name
         self.out.mkdir(parents=True)
         self.label, self.seq = f"{card}/{name}", seq
+        # Playback scripts start after setup. First-use tests exercise a
+        # truly empty card, including explicit confirmation of English.
+        prefs = folder / "sd/_dsmusic/settings.bin"
+        if not first_use and mode not in ("nocard", "readonly") and not prefs.exists():
+            prefs.parent.mkdir(exist_ok=True, parents=True)
+            prefs.write_bytes(settings_record())
         rom = folder / "ds_music.nds"
         if not rom.exists():
             shutil.copyfile(work / "ds_music.nds", rom)
@@ -497,7 +522,7 @@ def group_main(work, album, check):
     check("favourite plays from the Favorites list", fav["path"].endswith("05_Mono.mp3") and fav["state"] == 2,
           fav["path"])
     settings = at(rows, seq.shots["settings"])
-    check("language setting switches to English", settings["english"] == 1)
+    check("language setting switches to Korean", settings["english"] == 0)
     closed = at(rows, seq.marks["lid_closed"])
     check("lid closed: keeps playing", closed["lid"] == 1 and closed["state"] in (1, 2), str(closed["state"]))
     tv = [r["volume"] for r in rows if seq.marks["touch_vol"] <= r["frame"] <= seq.marks["broken"]]
@@ -601,7 +626,7 @@ def group_persist(work, album, check):
     s.press(DOWN)
     s.press(A)                           # Settings
     s.wait(20)
-    s.press(A)                           # Language -> English
+    select_korean(s)
     s.combo(Y)                           # palette 0 -> 1
     s.press(X)                           # volume 24 -> 25
     s.mark("edited")
@@ -610,7 +635,7 @@ def group_persist(work, album, check):
     b = check.boot(work, "persist", "1-idle", s)
     end = b.rows[-1]
     check("idle since boot: language, palette and volume applied",
-          (end["volume"], end["palette"], end["english"], end["state"]) == (25, 1, 1, 0),
+          (end["volume"], end["palette"], end["english"], end["state"]) == (25, 1, 0, 0),
           f'{end["volume"]}/{end["palette"]}/{end["english"]} state {end["state"]}')
     early = b.mark("edited", 100)
     check("idle since boot: one write, after the 2 s settle time",
@@ -634,8 +659,8 @@ def group_persist(work, album, check):
     s.shot("paused_saved")
     b = check.boot(work, "persist", "2-paused", s)
     r = b.shot("restored")
-    check("cold restart keeps the idle edits (volume/palette/english 25/1/1)",
-          (r["volume"], r["palette"], r["english"]) == (25, 1, 1) and r["saves"] == 0,
+    check("cold restart keeps the idle edits (volume/palette/language 25/1/0)",
+          (r["volume"], r["palette"], r["english"]) == (25, 1, 0) and r["saves"] == 0,
           f'{r["volume"]}/{r["palette"]}/{r["english"]}, {r["saves"]} writes while idle')
     before, end = b.mark("paused_edit", 20), b.rows[-1]
     check("paused: a later edit is written",
@@ -1041,6 +1066,7 @@ def group_readonly(work, album, check):
     shutil.copytree(album, sd / "Music" / "Album")
     s = Seq()
     s.wait(150)
+    s.press(A, gap=30)  # confirm English even on read-only media
     open_album(s, 3)
     s.mark("play")
     s.wait(1200)
@@ -1071,7 +1097,7 @@ def group_nocard(work, album, check):
     s.press(DOWN)
     s.press(A)                           # Settings
     s.wait(20)
-    s.press(A)                           # Language
+    select_korean(s)
     s.press(X)
     s.combo(Y)
     s.press(START)                       # nothing to play
@@ -1080,10 +1106,10 @@ def group_nocard(work, album, check):
     b = check.boot(work, "nocard", "session", s, mode="nocard")
     r, end = b.shot("nocard"), b.rows[-1]
     check("no card: boots to the root with its three fixed rows",
-          r["card_ok"] == 0 and r["list_count"] == 3 and r["state"] == 0 and r["ui_frames"] > 0,
+          r["card_ok"] == 0 and r["english"] == 1 and r["list_count"] == 3 and r["state"] == 0 and r["ui_frames"] > 0,
           f'card {r["card_ok"]} rows {r["list_count"]}')
     check("no card: edits apply, nothing is written or reported as failed",
-          (end["volume"], end["palette"], end["english"]) == (25, 1, 1) and end["saves"] == 0 and
+          (end["volume"], end["palette"], end["english"]) == (25, 1, 0) and end["saves"] == 0 and
           end["save_failures"] == 0 and end["save_state"] == 0 and end["loops"] > r["loops"],
           f'{end["saves"]} written, {end["save_failures"]} failed')
 
@@ -1120,6 +1146,8 @@ def group_pocket(work, album, check):
     s.shot("fallback")
     s.combo(UP)
     s.wait(25)
+    s.press(X)     # Fresh installation starts with the English keyboard.
+    s.wait(10)
     s.tap(64,78)   # initial ㄷ
     s.tap(15,78)   # initial ㅂ
     s.wait(12)
@@ -1189,7 +1217,9 @@ def group_pocket(work, album, check):
           [b.shot(n)["palette"] for n in names])
     check("invalid skin falls back", b.shot("fallback")["palette"]==0 and
           np.array_equal(pix("fallback")[24:120,8:104],pix("lagoon")[24:120,8:104]))
-    check("initial and composed result", np.array_equal(pix("find")[42:],pix("typed")[42:]) and "달빛" in b.shot("hit")["path"], b.shot("hit")["path"])
+    # The query itself is on the touch screen now, between the result arrows.
+    check("initial and composed result", np.array_equal(pix("find")[42:192],pix("typed")[42:192]) and
+          np.array_equal(pix("find")[224:],pix("typed")[224:]) and "달빛" in b.shot("hit")["path"], b.shot("hit")["path"])
     check("scope response", np.count_nonzero(pix("scope")[54:154,:,1]>140)>130)
     check("saver change", all(np.count_nonzero(pix(x)!=pix(y))>5000
           for x,y in [("clock","vinyl"),("vinyl","stars")]))

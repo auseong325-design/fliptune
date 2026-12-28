@@ -130,7 +130,8 @@ internal sealed partial class StudioForm
 
     // ---- Work ----------------------------------------------------------------
 
-    private string SyncError(Exception e) => e is CardError c && prefs.English ? c.English : NoteError(e);
+    private string SyncError(Exception e) => e is CardError c ?
+        c.Detail is { } detail ? TF(c.Message, detail) : T(c.Message, c.English) : NoteError(e);
 
     // One piece of work at a time, on a worker. The card is opened first.
     private async Task WorkSync(string label, Func<SyncCard, SyncBook, IProgress<(int, int)>, Action?> job)
@@ -174,7 +175,7 @@ internal sealed partial class StudioForm
         SyncLook();
         SyncPaint();
     }
-    private string FailedText(int failed, Exception? why) => failed == 0 ? "" : T($"  ·  {failed}개 실패", $"  ·  {failed} failed") + (why == null ? "" : "  ·  " + SyncError(why));
+    private string FailedText(int failed, Exception? why) => failed == 0 ? "" : TF($"  ·  {failed}개 실패", $"  ·  {failed} failed") + (why == null ? "" : "  ·  " + SyncError(why));
 
     internal Task CompareSync() => WorkSync(T("비교하는 중", "Comparing"), (card, book, report) =>
     {
@@ -190,7 +191,7 @@ internal sealed partial class StudioForm
         {
             var r = SyncMusic.Apply(card, book, plan, report);
             if (song != null) { song.Song = SyncMusic.OnCard(book, song.Song) ?? ""; card.Leave(song); }
-            string said = T($"{r.Sent}곡 보냄", r.Sent == 1 ? "1 song sent" : $"{r.Sent} songs sent") + (r.Removed > 0 ? T($"  ·  {r.Removed}곡 뺌", $"  ·  {r.Removed} removed") : "") + FailedText(r.Failed, r.Why);
+            string said = TF($"{r.Sent}곡 보냄", r.Sent == 1 ? (FormattableString)$"1 song sent" : $"{r.Sent} songs sent") + (r.Removed > 0 ? TF($"  ·  {r.Removed}곡 뺌", $"  ·  {r.Removed} removed") : "") + FailedText(r.Failed, r.Why);
             return () => { syncPlan = null; syncDetails = false; syncTop = 0; syncSaid = DateTime.Now.ToString("HH:mm  ", CultureInfo.InvariantCulture) + said; };
         });
     }
@@ -246,7 +247,7 @@ internal sealed partial class StudioForm
         {
             s.Song = SyncMusic.OnCard(book, s.Song) ?? "";
             card.Leave(s);
-            return () => Notify(T($"DSi에서 이어 들을 수 있어요  ·  {s.Title} {Minutes(s.At)}", $"Ready on the DSi  ·  {s.Title} {Minutes(s.At)}"));
+            return () => Notify(TF($"DSi에서 이어 들을 수 있어요  ·  {s.Title} {Minutes(s.At)}", $"Ready on the DSi  ·  {s.Title} {Minutes(s.At)}"));
         });
     }
 
@@ -292,9 +293,9 @@ internal sealed partial class StudioForm
         if (!known || closing) return;
         if (n is (0, 0, 0)) { drawerSaid = T("카드에 다 있어요", "All of it is on the card"); SyncPaint(); return; }
         string ask = T("카드로 되돌릴까요?", "Bring these back to the card?");
-        if (n.Missing > 0) ask += "\n" + T($"카드에 없는 것  {n.Missing}개", $"Not on the card  {n.Missing}");
-        if (n.Newer > 0) ask += "\n" + T($"PC에서 고친 것  {n.Newer}개", $"Changed on this PC  {n.Newer}");
-        if (n.Both > 0) ask += "\n" + T($"양쪽에서 고친 것  {n.Both}개 (둘 다 남겨요)", $"Changed on both  {n.Both} (both are kept)");
+        if (n.Missing > 0) ask += "\n" + TF($"카드에 없는 것  {n.Missing}개", $"Not on the card  {n.Missing}");
+        if (n.Newer > 0) ask += "\n" + TF($"PC에서 고친 것  {n.Newer}개", $"Changed on this PC  {n.Newer}");
+        if (n.Both > 0) ask += "\n" + TF($"양쪽에서 고친 것  {n.Both}개 (둘 다 남겨요)", $"Changed on both  {n.Both} (both are kept)");
         if (!ShowNotice(ask, true)) return;
         await WorkSync(T("서랍을 되돌리는 중", "Bringing the drawer back"), (card, book, report) =>
         {
@@ -305,8 +306,8 @@ internal sealed partial class StudioForm
     private void DrawerSays(SyncDrawer.Result r, string what)
     {
         drawerSaid = r is { Done: 0, Failed: 0, Later: 0 } ? T("바뀐 것 없음", "Nothing changed") : $"{Things(r.Done)} {what}" +
-            (r.Twice > 0 ? T($"  ·  {r.Twice}개는 둘 다 남김", $"  ·  {r.Twice} kept twice") : "") +
-            (r.Later > 0 ? T($"  ·  그사이 바뀐 {r.Later}개는 다음에", $"  ·  {r.Later} changed meanwhile, next time") : "") + FailedText(r.Failed, r.Why);
+            (r.Twice > 0 ? TF($"  ·  {r.Twice}개는 둘 다 남김", $"  ·  {r.Twice} kept twice") : "") +
+            (r.Later > 0 ? TF($"  ·  그사이 바뀐 {r.Later}개는 다음에", $"  ·  {r.Later} changed meanwhile, next time") : "") + FailedText(r.Failed, r.Why);
         if (drawer is { } store && string.Equals(store.Root, syncChoice.Drawer, StringComparison.OrdinalIgnoreCase) && page == Sheet.Drawer) ReadDrawer();
     }
 
@@ -331,7 +332,7 @@ internal sealed partial class StudioForm
             bool counts = card.Counts;
             return () =>
             {
-                heardSaid = months.Count == 0 ? T("아직 기록이 없어요", "Nothing recorded yet") : T($"{months.Count}달치를 맞췄어요", months.Count == 1 ? "1 month is the same now" : $"{months.Count} months are the same now");
+                heardSaid = months.Count == 0 ? T("아직 기록이 없어요", "Nothing recorded yet") : TF($"{months.Count}달치를 맞췄어요", months.Count == 1 ? (FormattableString)$"1 month is the same now" : $"{months.Count} months are the same now");
                 if (!counts) heardSaid += T("  ·  DSi에서는 꺼져 있어요", "  ·  Off on the DSi");
                 MonthRead();
             };
@@ -371,11 +372,11 @@ internal sealed partial class StudioForm
         int fresh = p.Send.Count(i => i.What == SyncWhat.New && Of(i.List)), changed = p.Send.Count(i => i.What == SyncWhat.Changed && Of(i.List));
         int gone = p.Gone.Count(i => Of(i.List)), leave = p.Gone.Count(i => Of(i.List) && i.List.Remove);
         var parts = new List<string>();
-        if (fresh > 0) parts.Add(T($"새 곡 {fresh}", $"New {fresh}"));
-        if (changed > 0) parts.Add(T($"바뀐 곡 {changed}", $"Changed {changed}"));
-        if (leave > 0) parts.Add(T($"카드에서 뺄 곡 {leave}", $"To remove {leave}"));
-        if (gone - leave > 0) parts.Add(T($"PC에 없는 곡 {gone - leave}", $"Not on the PC {gone - leave}"));
-        if (only == null && p.Left.Count > 0) parts.Add(T($"못 보내는 것 {p.Left.Count}", $"Skipped {p.Left.Count}"));
+        if (fresh > 0) parts.Add(TF($"새 곡 {fresh}", $"New {fresh}"));
+        if (changed > 0) parts.Add(TF($"바뀐 곡 {changed}", $"Changed {changed}"));
+        if (leave > 0) parts.Add(TF($"카드에서 뺄 곡 {leave}", $"To remove {leave}"));
+        if (gone - leave > 0) parts.Add(TF($"PC에 없는 곡 {gone - leave}", $"Not on the PC {gone - leave}"));
+        if (only == null && p.Left.Count > 0) parts.Add(TF($"못 보내는 것 {p.Left.Count}", $"Skipped {p.Left.Count}"));
         if (parts.Count == 0 && p.Lists.Any(l => Of(l.List))) parts.Add(T("재생 목록만", "Playlist only"));
         if (parts.Count == 0) return T("맞춰져 있어요", "Up to date");
         return string.Join("  ·  ", parts) + (only == null && p.Bytes > 0 ? "  ·  " + Megabytes(p.Bytes) : "");
@@ -416,7 +417,7 @@ internal sealed partial class StudioForm
         else
         {
             int kinds = syncChoice.Lists.Count;
-            string said = syncPlan != null ? PlanText(syncPlan) : syncSaid.Length > 0 ? syncSaid : kinds > 0 ? T($"목록 {kinds}개", kinds == 1 ? "1 list" : $"{kinds} lists") : "";
+            string said = syncPlan != null ? PlanText(syncPlan) : syncSaid.Length > 0 ? syncSaid : kinds > 0 ? TF($"목록 {kinds}개", kinds == 1 ? (FormattableString)$"1 list" : $"{kinds} lists") : "";
             bool more = syncPlan != null && syncPlan.Send.Count + syncPlan.Gone.Count + syncPlan.Left.Count > 0;
             c.Text(said, R(x, sum, w - (more ? 202 : 118), 30), syncPlan != null || syncSaid.Length > 0 ? s.Ink : s.Subtle, 12.5f);
             if (more) c.Key("sync.more", syncDetails ? T("목록", "Lists") : T("자세히", "Details"), R(r - 194, sum, 76, 30), () => { syncDetails = !syncDetails; syncTop = 0; });
@@ -439,7 +440,7 @@ internal sealed partial class StudioForm
         var offer = SongOffered();
         Row(a, T("이어 듣기", "Go on"), offer != null ? "♪ " + offer.Title + (offer.Artist.Length > 0 ? "  ·  " + offer.Artist : "") :
             there ? T("DSi에서 듣던 곡 없음", "No song from the DSi") : "—", offer != null);
-        c.Key("sync.take", offer != null ? T($"{Minutes(offer.At)}부터 듣기", $"Play from {Minutes(offer.At)}") : T("여기서 이어 듣기", "Play here"), Right(a, 1), TakeSong, offer != null, ready && offer != null, size: 12,
+        c.Key("sync.take", offer != null ? TF($"{Minutes(offer.At)}부터 듣기", $"Play from {Minutes(offer.At)}") : T("여기서 이어 듣기", "Play here"), Right(a, 1), TakeSong, offer != null, ready && offer != null, size: 12,
             tip: T("DSi에서 듣던 곡을 그 자리부터 들어요.", "Go on where the DSi stopped."));
         c.Key("sync.give", T("DSi로 넘기기", "To the DSi"), Right(a, 0), GiveSong, false, ready && currentSong != null && !loading, size: 12,
             tip: T("지금 듣는 곡을 DSi에서 이어 들어요.", "Go on with this song on the DSi."));
@@ -532,8 +533,11 @@ internal sealed partial class StudioForm
             }
             else
             {
-                var (file, ko, en) = plan.Left[i - plan.Send.Count - plan.Gone.Count];
-                (what, name) = (T("못 보냄", "Skipped"), Path.GetFileName(file) + "  ·  " + T(ko, en));
+                int skipped = i - plan.Send.Count - plan.Gone.Count;
+                var (file, ko, en, count) = plan.Left[skipped];
+                string reason = count > 1 ?
+                    TF(ko, $"{count} songs are not on this PC") : T(ko, en);
+                (what, name) = (T("못 보냄", "Skipped"), Path.GetFileName(file) + "  ·  " + reason);
                 ink = s.Subtle;
             }
             c.Text(what, R(row.X + 8, row.Y, 66, high), ink, 12, true);

@@ -12,9 +12,8 @@ from pathlib import Path
 import numpy as np
 
 import test_stream
-from common import DECODE, SAMPLES, SAN, WORK, check, decode, fuzz, info, stress
+from common import SYNTH_RATE as RATE, DECODE, SAMPLES, SAN, WORK, check, decode, fuzz, info, stress
 
-RATE = 47605
 
 
 # --- Programs -----------------------------------------------------------------------
@@ -834,6 +833,8 @@ uint8_t *dio_load(decoder_t *d, uint32_t max, uint32_t *size)
 { uint8_t *p = malloc(d->file_size + 16); d->io_pos = 0; *size = dio_read(d, p, d->file_size); return p; }"""))
     flags = ["-mcpu=arm946e-s+nofp", "-marm", "-O2", "-fwrapv", "-fno-strict-aliasing", "-fshort-enums", "-ffunction-sections",
              *(f"-I{d}" for d in (formats / "common", player / "engine", player / "codecs/helix", player / "common", formats / "gme", formats / "vgm"))]
+    if RATE == 32728:
+        flags.append("-DMUSIC_NTR")
     kinds = {".c": ["-std=gnu11"], ".cpp": ["-std=gnu++17", "-fno-exceptions", "-fno-rtti", "-fno-threadsafe-statics"], ".s": ["-x", "assembler-with-cpp"]}
     files = [out / "main.c"] + [p for d in ("gme", "vgm") for p in sorted((formats / d).iterdir()) if p.suffix in kinds]
 

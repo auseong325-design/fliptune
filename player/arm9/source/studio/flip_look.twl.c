@@ -265,7 +265,7 @@ void look_bar(bool all)
     triangle(B_NEXT, P_TOOL + 3, turn + 19, y, 18, h, 1);
     btn(B_PLAY, flip_side(42, 33), y, 33, h, true, TX("재생", "Play"));
     btn(B_ADD, flip_side(76, 27), y, 27, h, false, TX("+장", "Add"));
-    btn(B_ONION, flip_side(104, 43), y, 43, h, false, language_en ? en[sp.onion] : ko[sp.onion]);
+    btn(B_ONION, flip_side(104, 43), y, 43, h, false, TX(ko[sp.onion], en[sp.onion]));
     kind_button(B_TOOL + fu->kind, P_TOOL, flip_side(148, 23), y, 23, h, fu->tray, fu->kind);
     btn_icon(B_UNDO, flip_side(172, 21), y, 21, h, false, NULL, IC_T_UNDO);
     btn_icon(B_MENU, flip_side(194, 19), y, 19, h, false, NULL, IC_MENU);

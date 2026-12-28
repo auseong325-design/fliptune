@@ -1,0 +1,1968 @@
+key	English	ja
+493943aa	  Gapless	  ギャップレス
+5ef603de	 · Album RG	 · アルバムRG
+c84cdac6	 · Track RG	 · 曲RG
+36b9b7f9	%c	%c面
+37b9b98c	%d	%d枚
+acdf7caa	%d / 4 on	%d/4 オン
+cf833a7e	%d added	%d曲追加
+bee88980	%d added, no room for %d	%d曲追加、%d曲は空き不足
+445fbb26	%d beats a minute	1分間に%d拍
+eb327864	%d cm hang out	たるみ%d cm
+26ae1dc2	%d days, %lu plays	%d日間に%lu回
+45eb1235	%d flakes in the water	舞う雪は%d粒
+ab92a9e5	%d left	残り%d個
+3c1929f8	%d min	%d 分
+b2b17079	%d min left	残り%d分
+88f700a8	%d not on this card	カードにない曲は%d曲
+1606b839	%d notes	メモ%d枚
+ced04661	%d of %d lines	%d / %d行
+71a61b1b	%d of %d · %d more	%d / %d枚 · 残り%d枚
+1c503581	%d of %d · %s/s · %s s	%d / %d枚 · %s枚/秒 · %s秒
+803f49da	%d of 24 coils touch	接した輪 %d / 24
+9096b524	%d of mine	自作スタンプ%d個
+04faee1f	%d on the pegs	棒に入った輪%d個
+392fceae	%d on their way down	沈む輪%d個
+e5a6ec84	%d pages	%d枚選択
+b1216e88	%d pictures left	残り%d枚
+7c31c0a0	%d pins	%dピン
+4c010b15	%d s	%d秒
+0383f71d	%d songs in the queue	キューに%d曲
+1a4e95bf	%d steps	%d段
+a7add81a	%d steps, the most was %u	%d段 · 最長%u段
+0d6a05d1	%d strokes	計%d画
+33f67362	%d to-dos in it	やることを%d件追加
+29468a1d	%d turns a minute	毎分%d回転
+31a56408	%d year ago	%d年前の今日
+4387d05b	%d years ago	%d年前の今日
+aac64246	%d,%03d won	%d,%03dウォン
+b16a4e51	%d.%d cm long	長さ%d.%dcm
+f2131ce2	%d.%d s	%d.%d秒
+ff9eb00f	%d.%d s to the turn	1周%d.%d秒
+b8ac278b	%d.%d turns	ぜんまい%d.%d巻き
+a5720d8c	%d.%d turns a second	毎秒%d.%d回転
+fa156811	%d.%d/s	%d.%d枚/秒
+53eb515e	%d/s	%d枚/秒
+2efa1322	%d:%02d left	残り%d:%02d
+ad5fbb1c	%dx	%dx
+a2733183	%lu	%lu回
+c4641610	%lu.%lu · max %lu.%lu ms	%lu.%lu · 最大 %lu.%lu ms
+00370df5	%lu×	%lu×
+34ba876d	%s  %u  Skip %u  Errors %u	%s  %u  除外 %u  エラー %u
+bdef24ea	%s %d o'clock	%s %d時
+200201f2	%s left	残り%s
+85eb230d	%s playlist	%sプレイリスト
+74d3744a	%s track list	%sの曲一覧
+8c36ea07	%u pages	%uページ
+92556a40	%u pages   %u a second	%u枚   毎秒%u枚
+d59a4135	%u pages   %u a second   first drawn by %s	%u枚  毎秒%u枚  原作者%s
+f77058b5	%u pages   one in two seconds	%u枚   2秒に1枚
+8ec0d5ba	%u sec	%u秒
+f1acc2be	+0.1 s	+0.1 s
+e37afe84	+0.5 s R	+0.5 s R
+c09ec7f0	+10s	+10s
+dc81dea8	-0.1 s	-0.1 s
+c620b4f6	-10s	-10s
+3cd21a2f	0.1 s earlier	0.1秒前
+8765bfbd	0.1 s later	0.1秒後
+d2386f93	0.5 s earlier	0.5秒前
+e4172951	0.5 s later	0.5秒後
+3c24a12a	1 Keys: %s	1 キー音: %s
+6db5d69f	1 missed call	不在着信1件
+4430d8c0	1 note	メモ1枚
+e8e58c55	1 song	1曲
+da481aa9	1-7 notes	1〜7 音階
+6f0e2fa5	1.44 MB, 2 × 80 tracks	1.44MB, 2×80トラック
+b0abdae9	116 Speaking clock	116 時報
+376a9db3	12 cm wide, 1.2 mm thick	直径12cm、厚さ1.2mm
+202ca912	15m	15m
+322cc568	15s	15s
+32148185	16 notes wait to be saved	メモ16枚が保存待ち
+60eb96e3	1m	1m
+f7bcf0bd	200 at most	200個まで
+60f252a8	2m	2m
+41d176ef	3 MP3s, 128k	MP3を3曲
+90516be7	3 sec	3秒後
+8fd69a56	300 pages at most	最長300ページ
+50ae6a57	300 turns a minute	毎分300回転
+1a4fad81	30m	30m
+044f8adf	30s	30s
+0c49d6a6	4 matches  ·  No PC reference	4回一致 · PC基準なし
+960d79c3	4.76 cm a second	4.76センチ毎秒
+dad5c6f9	45 rpm jukebox	45rpmジュークボックス
+f15619a9	48 kHz   /   16 bit   /   gaps %u	48 kHz · 16ビット · 音切れ %u
+62960e3f	48 kHz · 16 bit	48 kHz · 16 bit
+6f68aaf8	5 s to the turn	1周5秒
+577893d6	50 laps at most	最高50周
+5431687b	60 min	60分
+d39c4d62	60m	60m
+6339fda9	8-bit	8-bit
+0d735909	80 min	80分
+98b9f7b8	90 min	90分
+4763b0d0	90s PC audio	90年代のPC音源
+c40bf6cc	A	A
+1a2a0fc7	A / B Close	A / B 閉じる
+fe8f1570	A Add   Y Folder   X Add all	A 追加   Y フォルダ   X すべて追加
+0bb3e798	A Again	A やり直す
+c34e2aa8	A Apply	A 適用
+c3cb1506	A Cancel	A 取消
+8f627074	A Change	A 変更
+c50fcad8	A Check again	A もう一度チェック
+3f712a5a	A Connect	A  接続
+60d489be	A Edit cycle	A 周期設定
+c4cbdf22	A Go	A 移動
+6c3752e4	A Join	A 接続
+ddd53426	A Light Left On	消えない灯り
+d047017d	A Mute	A 消音
+ce077871	A On/Off   X Preset   Y Mode   B Back	A 入/切  X プリセット  Y 音場  B 戻る
+034043e4	A Open	A 開く
+9c362435	A Open    Y Find    X Menu	A 開く    Y 検索    X メニュー
+e324a22e	A Pause	A 一時停止
+df92767f	A Pause   L/R Browse	A 一時停止   L/R 写真切替
+be0d0da8	A Pause   X Label	A 一時停止   X 中紙に書く
+784b1a3c	A Pause   Y Turn over   X Label	A 一時停止  Y 裏返す  X 中紙に書く
+167ac5ce	A Play	A 再生
+884b9467	A Play    B Back	A 再生    B 戻る
+8c768063	A Play    B Edit search    X Menu	A 再生  B 検索語を編集  X メニュー
+9045a0cb	A Play    X Menu    Y Find	A 再生    X メニュー    Y 検索
+ad34b65f	A Play   L/R Browse	A 再生   L/R 写真切替
+dd342ec8	A Play   X Label	A 再生   X 中紙に書く
+1a1099dc	A Play   Y Turn over   X Label	A 再生  Y 裏返す  X 中紙に書く
+fbb7d940	A Play/Pause   X Restart   Y Mute	A 再生/停止  X 最初へ  Y 消音
+55cc7c40	A Preview	A プレビュー
+fc9fd0ce	A Retry	A 再試行
+06fd7f74	A Retry   /   B Release	A 再試行 · B 解除
+1c13c99a	A Scan    X Menu	A スキャン    X メニュー
+bf1f318f	A Scan    Y Find	A スキャン    Y 検索
+4e0d0af8	A Select    B Back    X Reset	A 選択    B 戻る    X リセット
+a0f16f0c	A Set	A 選択
+71ee76a8	A Start	A 開始
+821f819f	A Take out   X New   Y Bin	A 取り出す  X 新規  Y 捨てる
+08d63f4d	A Toggle    X All on    B Back	A 入/切  X 全てオン  B 戻る
+f4ca939e	A Unmute	A 消音解除
+37e6e63f	A X Y|flip, drive, shutter	A X Y|フリップ ドライブ シャッター
+8a8838eb	A X Y|lid, disc, spin	A X Y|ふた 取り出す 回す
+623aa60b	A X Y|next, slap it, last one	A X Y|次へ 軽くたたく 前へ
+cb02359d	A Y X|flip, pencil, play	A Y X|裏返す 鉛筆 再生
+86faa64b	A Y X|turn, lid, pins	A Y X|回す ふた 円筒
+68bd9a6a	A Y|wind it, turn it over	A Y|ぜんまいを巻く 裏返す
+37a86947	A as a line begins	行の始めでA
+7f36ba4e	A blank tape	空のテープ
+6b61b8de	A card with a cover	ジャケットカード
+0dfb9ee8	A console timer is in use	本体タイマー使用中
+1b119c54	A data cable is required	データケーブルが必要です
+173a5559	A date first is fine: 12/24 dentist	日付も書けます（例 12/24 歯医者）
+7f806641	A date, or who it is for	日付、宛先
+6ada6f8b	A few words	ひとこと
+8b824592	A folded note	折った手紙
+4b74094a	A little closer	もう少し近くに
+6510fd93	A month ago	1か月前の今日
+d58ee45a	A note for the label	ラベル用メモ
+4536e680	A note from the PC	PCからメモが届きました
+3a897b7f	A or tap again to open	Aか再度タッチで開く
+e1b10fc9	A or tap again to play	Aか再度タッチで再生
+d3dff7bd	A photo as the picture	絵にする写真
+8335fe33	A photo for a stamp	スタンプにする写真
+cd07794f	A photo for the cover	表紙の写真
+aab579c7	A photo for the diary	絵日記に貼る写真
+a5285c90	A photo for the note	メモに貼る写真
+bad67f18	A photo to trace	なぞり描き用の写真
+8ef9e198	A quiet moment, no music	音楽のない静かな時
+9518f1a4	A set. Tap again at the end.	A設定済み · 終点で区間ボタンを押す
+23016ee4	A single one	1枚にまとめる
+8768afd5	A slow card	カードが低速です
+f63f1b9d	A song counts after 30 seconds	30秒を超えて聴いた曲を記録
+231c21cb	A sticker from the drawer	引き出しのシール
+0c66e3e4	A sticker of yours	自作シール
+54bffb9e	A title for the tape	テープのタイトル
+cd9ae103	A · Y|fold · step back	A · Y|折る · 引いて見る
+8dd5ba3d	A#	A#
+ae51dde3	A-B	A-B
+d93c4657	A-B loop	A-Bリピート
+b8c4ba7f	A-B loop active	A-Bリピートオン
+5c842f6b	ABC	ABC
+1fd50d13	AM	AM
+30a11f10	ARM9  ·  DSP unavailable	ARM9 · DSP確認失敗
+9dc3aa14	Add	追加
+f4a6ca83	Add a photo	写真を貼る
+08d8b027	Add all	すべて追加
+83a0f1a4	Add bookmark	ブックマークを追加
+d400696d	Add empty	空白を追加
+90314554	Add lyrics	歌詞を追加
+3e3e186a	Add songs	曲を追加
+cf1d1846	Add to queue	キューに追加
+d3a66531	Add to-do	やることを追加
+0806000b	Added as next track	次のトラックとして追加
+36880693	Added to favorites	お気に入りに追加
+421cf959	Added to queue	キューに追加
+700560f3	Address	アドレス
+40aca9c5	Advanced 4-6   /   WPA2-AES	上級設定4~6 · WPA2-AES
+5a87d709	After the PC connection	PCとの接続を切ると取り出せます
+58fb56ef	Again	やり直す
+1eeb6f83	Again in %d min	%d分後にもう一度
+0f36c784	Again in 5 minutes	5分後にもう一度
+c221c77a	Alarm	アラーム
+6899b8ab	Alarm off	アラーム オフ
+21544887	Alarm on	アラーム オン
+0ab69a0c	Album	アルバム
+b9acdd12	Album keeps relative track levels.	アルバム内の音量差を保ちます。
+5c7535ed	Albums	アルバム
+1a446a3b	Align time	タイミングを調整
+75afe364	All	全曲
+87e2c40c	All 	全曲
+3c74f9fe	All 27 are taken	27枚撮り終えました
+acf37fce	All 3 starts since power-on used	電源を入れてから3回使用済み
+fbdd468f	All black	全ページ黒い紙
+14b4e30d	All different	4つとも別々
+2ae6a9c8	All of it inside the square	枠内に全体を収めて
+e5cba2bc	All pages	全ページ
+a1fbb27a	All songs	すべての曲
+b42531a1	All the snow lies	雪が全部沈みました
+f79a3770	All tracks	すべての曲
+d42eb409	All white	全ページ白い紙
+0cef48e2	Allow writing	書き込みを許可
+cb3e18fc	Already on this tape	すでに入っている曲です
+1f5359b4	Already saved	既に保存済み
+593d926a	An end|take it over to the side	端|つかんで反対側に置く
+a3677331	Analog	アナログ
+c4563d7d	Animate the theme and tab changes.	テーマの動きと切り替え効果
+90ff850e	Animated memo	アニメメモ
+eac477f5	Animated memo by %s	%sのアニメメモ
+23783cc8	Another camera can read it now	別のカメラで読み取れます
+ad312070	Another photo	撮り直す
+e1e7f292	Another port   /   a data cable	別のUSB端子 · データケーブル
+f94ea0ff	Answer	電話に出る
+13849eb0	Antenna	アンテナ
+387f4caf	Antenna in	アンテナをしまう
+52f79494	Antenna out	アンテナを伸ばす
+913311a6	Arcade pixels	アーケードピクセル
+10324237	Arrows move in the text	十字キーで文中を移動
+c5b66239	Arrows pick letters	十字キーで文字を選択
+91fb442a	Art	表紙
+441552f7	Artists	歌手
+bd9fd997	As new	元に戻す
+366429ee	Assign actions for the player.	再生画面のボタン機能を変更します
+38b1dca7	Audio IRQ	音声 IRQ
+540e58f7	Audio output is busy	オーディオ出力がビジーです
+126befb6	Auto	自動
+4fac09ee	Auto adapts to the storage device.	記憶装置に自動的に適応する。
+fd833f2f	Auto number	自動採番
+b416d431	Auto turn	自動めくり
+881a85ce	Auto · Tools	自動 · 設定
+d09ed450	Automatic retry %u of 3	自動再試行 %u / 3
+2f0a0eee	A|middle key: TENA	A|中央のキー、TENA
+c70bfb85	B	B
+bf4bc273	B  Edit search	B  検索語を編集
+ba2686c2	B & W	B & W
+c5370dd8	B Back	B 戻る
+5c351e19	B Cancel	B 取消
+83675605	B Close	B 閉じる
+342ebdf4	B Release	B 解除
+96ba2b14	B Release. After Wi-Fi, relaunch	B 解除 · Wi-Fi使用後はアプリ再起動
+827f55e7	B Stop	B 停止
+a830bc9c	B stops	B 停止
+c2954bc2	Back	戻る
+89059523	Back 5 s  Y	5秒戻る  Y
+d7296bcc	Back B	戻る B
+a5a016e4	Back in its place	元の場所に戻しました
+56aa12ea	Back into its case	ケースに戻す
+58257381	Back to that song	前の曲に戻る
+66723fa7	Back to the theme's own	テーマの背景に戻しました
+ceda04ab	Back to the theme's own.	テーマの背景に戻りました
+8a389e17	Backdrop	背景にする
+2958a1fd	Beat bubbles: off	ビートバブル: オフ
+b2dd54e1	Beat bubbles: on	ビートバブル: オン
+1292303b	Behind the player now	背景に設定しました
+e94dad58	Bell	着信音
+5f2154d0	Berry phone charm	いちご色のストラップ
+bfd16c5e	Bin	ごみ箱
+c80a2a07	Bin it	捨てる
+c150b74c	Birthday	誕生日
+2b043744	Black	黒い紙
+b3ca767e	Black dial	ブラックダイアル
+6960127e	Black paper	このページだけ黒い紙
+ca086d0c	Blackboard	ブラックボード
+223440e3	Block all keys while closed, even L/R.	閉じるとLとRを含む全入力を無効化
+5a67f29b	Blow at the microphone	マイクに息を吹きかけてください
+01f9fab7	Blow|at the microphone	マイク|息を吹きかける
+e9dd1fed	Blue	青
+2e9c2e27	Blue taskbar	青いタスクバー
+e5a0f27e	Bookmarks	ブックマーク
+b3b50333	Bookmarks full	ブックマークがいっぱい
+516318c2	Both	表と裏
+6989c1df	Bottom drawer	底引き出し
+2df3bf8e	Bouncy ball	バウンシーボール
+f884324a	Brightness	輝度
+ba924d32	Bring in	取り込む
+cc1778d7	Bring some tofu.	帰りに豆腐を一丁
+0eac1f07	Browse	取り出して見る
+3cd8f897	Browse SD and cartridge folders.	本体SDとカートリッジの曲を検索
+138f40b0	Browse files	フォルダを見る
+8df5852f	Browser	ブラウザ
+ccbef093	Brush	ブラシ
+c185d795	Buffer %u ms	バッファ %u ms
+70f76efd	Buffering	バッファリング
+f2df36c3	Buffering the cart track	カートリッジの曲をメモリに読込中
+2a368226	Button A|click; bolt: flash	ボタン A|撮影、稲妻はフラッシュ
+014251c6	Buttons	ボタン設定
+00a1d60f	Buttons|press hard or long	ボタン|強く、長く押す
+d748cd1d	By hand	線をなぞる
+c60bf9f2	C	C
+95da4403	C#	C#
+cc4aeb7f	CD and its case	CDとケース
+5bd65103	CRC error	CRCエラー
+3d1ddef4	Calc	電卓
+57219b6d	Calculator	計算機
+9e52653f	Calendar	カレンダー
+341dd0c9	Call	コール
+9c1fc362	Call time	通話時間
+83916517	Calling	発信中
+e74c7b6e	Camera	カメラで撮る
+dd982899	Can be written	書き込み可能
+35afca3b	Cancel	取消
+9b297f01	Cancel indexing	索引作成をキャンセル
+f8463bba	Canceled	中止しました
+a62b09bc	Cancelled	キャンセル
+084b8088	Cannot add track.	トラックを追加できません。
+89f66ab7	Cannot change favorites.	お気に入りを変更できません。
+20d18665	Cannot change queue.	キューを変更できません。
+4f1dcf1b	Cannot decode video	動画をデコードできません
+9a948872	Cannot divide by zero	0では割れません
+7357c32b	Cannot open document.	文書を開けません。
+3ffc40bc	Cannot open file	ファイルを開けません
+89f37662	Cannot open folder	フォルダを開けません
+c1a3fadb	Cannot open it now.	今は開けられない
+b6959e5f	Cannot open the folder	フォルダを開けません
+4f8c0793	Cannot open the picture	画像を開けません
+4f62e4e5	Cannot open this page	このページを開けません
+9a756f84	Cannot open this picture	この画像を開けません
+134b2aed	Cannot open video.	ビデオを開けません。
+1547a93d	Cannot play it	再生できません
+493bbdd8	Cannot read language data	言語データを読めません
+d76503a9	Cannot read page	ページを読み込めません
+b61b32fe	Cannot read the cart track	カートリッジの曲を読み込めません
+27adaded	Cannot read the file	ファイルを読み込めません
+18204927	Cannot read this song	この曲を読み込めません
+802d2781	Cannot read. L/R to skip	読込失敗 · L/R 別のページへ
+93c7ee8c	Cannot save logs.	ログを保存できません。
+36e24a62	Cannot save the read test.	読み込みテストを保存できません。
+c0caa9cf	Cannot save.	保存できません。
+3f0a0a43	Cannot start scan.	スキャンを開始できません。
+c188d754	Cannot update card seed	カードに書き込めません
+27271669	Cannot use this picture.	背景に使えない画像です
+31b11269	Capsule machine	ガチャガチャ
+0cfd64eb	Capsule|twist the lid open	カプセル|ふたを横にひねる
+0855387f	Card	SDカード
+25dc0097	Card pairing missing	カードの登録情報なし
+1f83c6b8	Card speed	カード速度
+61f05ef3	Card verification failed	カードの検証に失敗しました
+2a273ae4	Cards	カード
+c15ce909	Cart files rest until released	解除までカートリッジの使用を休止
+95211e41	Cart files rest until then	それまでカートリッジの使用を休止
+d3691e35	Cart track too large	カートリッジの曲が大きすぎます
+508dd413	Cart track: buffered, repeats	カートリッジは一曲だけ読み込み反復
+07efa996	Cartridge	カートリッジ
+1366c7a6	Cartridge + SD	カートリッジ · 本体SD
+78ed7582	Cartridge removed or off	カートリッジが抜けたか電源オフ
+4a1711ef	Case open	ケースが開いています
+2b037e49	Case shut	ケースが閉じています
+713fd3d9	Cassette	カセット
+68fef3a7	Cat	猫
+91107bc0	Ch.	章
+e5e38b98	Chalk	チョーク
+5269149a	Change both backlights together.	両方のバックライトを一緒に変更します。
+74be9304	Change menus and hints.	言語設定はメニューと案内のみ
+37085ca4	Changes after the PC connection	PCとの接続を切ると変更できます
+c408ac68	Charge the flash	フラッシュを充電
+95ef539c	Charges apply.	料金がかかります
+e4c7a67e	Charm: heart	チャーム:ハート
+a786e5a0	Charm: none	チャーム: なし
+87fa9242	Charm: star	チャーム:星
+592c8de7	Check	要確認
+bc229c8f	Check PC listener and firewall	PCの接続待機とファイアウォールを確認
+9722e9b2	Check box	チェックボックス
+569c4fa2	Check comic or use DSPG.	絵本を確認するかDSPGに変換
+5b8d6a5a	Check encoding or memory.	文字コードかメモリを確認
+62fd4ff2	Check file name	ファイル名を確認
+ecee49c6	Check format or encoding.	本の形式か文字コードを確認
+665857df	Check picture or use DSPG.	写真を確認するかDSPGに変換
+8b2a337d	Check the card on a PC	PC でカードをチェック
+89c12f8d	Check the card on the PC	PC 上のカードをチェック
+89a4c0c2	Check the list and the file.	リストとファイルを確認して
+c3da306d	Check the saved file on PC	PC 上の保存ファイルをチェック
+d320c97c	Check the theme files.	テーマファイルをチェックします。
+39ebf0ce	Check wireless settings	無線設定をチェック
+74d5a515	Checking PC certificate	PC 証明書をチェック中
+aadcb615	Checking card	カードを確認中
+57605fef	Checking for changes	新しい曲を確認中
+9208cb98	Cherry	チェリー
+1ea6d796	Children's Day	子どもの日
+73c66160	Choose	写真を選ぶ
+4fe7ebbc	Choose Steady if the sound breaks up	音が途切れる場合は安定に変更
+7dbf917d	Choose a picture	画像を選択
+eeb9f946	Choose a picture of a code	コードの写った写真を選択
+14975c1e	Choose a saved network	接続するWi-Fiを選択
+a7ad74c8	Choose a track in Files	一覧から曲を選んでください
+31a4ecb1	Choose a track to build a queue.	一覧で選んだ曲がここに出ます
+cc7b83b7	Choose a tune	曲を選択
+cbd80f78	Choose drive	ストレージを選択
+97bf807a	Choose drive  ▶	ストレージを選択  ▶
+f1c20b64	Choose one	一枚だけ選ぶ
+91d34b64	Choose several	複数選択
+b3cbc028	Choose switches	キーを選ぶ
+e73ca569	Choose which views to cycle with Y.	Yで切り替える画面を別途選択
+bd3243be	Choose with left and right	左右で選択
+a9bd7d9b	Christmas	クリスマス
+812746a9	Circle	丸
+04a57fc2	Clear	クリア
+1dde574e	Clear A-B	クリアA-B
+797a9445	Clear all	すべてクリア
+58d69dc7	Clear all times	すべての時間をクリア
+2c968dae	Clear done	完了分を外す
+d7b9c72b	Clear it	空にする
+04b4828b	Clear layer	このレイヤーを消す
+3b6534c6	Clear the decorations	装飾をクリア
+68e77ddd	Clear the times of all lines?	すべての行の時間をクリアしますか？
+e96a56ab	Clear this time	この行の時刻を消す
+6a22af72	Clear writing	手書きを消す
+49428aa4	Click wheel	クリックホイール
+bbf85ae1	Click, %d teeth to go	カチッ、残り%d目盛り
+cd86acc3	Close	閉じる
+40414025	Close the document or video	文書またはビデオを閉じます
+39e5bd34	Close without saving?	保存せずに閉じますか？
+79d12c97	Clouds	雲
+2ecca61d	Colour	カラー
+c2061642	Colours: rainbow	虹
+a1b7945d	Colours: the song's cover	色：曲のジャケット
+39bb4191	Comb|run along the teeth	櫛歯|なぞると順に鳴る
+7fc0ad62	Comic	コミック
+c1bf0f5c	Company	会社
+c45a945b	Compare one file, or time the card.	選んだ曲を比較、またはカードを測定
+628ea1a2	Complete	完了
+3d2c12b6	Connected to PC	PCに接続
+209b9da7	Connected to the PC	PCに接続
+544be6d5	Connecting to PC	PCに接続中
+050913a9	Connection ended	PCとの接続が終了しました
+f728d840	Constitution Day	憲法記念日
+73ac94c3	Contact	連絡先
+871f67c3	Contents	目次
+ab43d664	Continue	続きから再生
+bf6b71aa	Controls PC playback and volume	PC の再生と音量を制御
+76cb1274	Controls the PC. Songs need the PC app	PCの再生を操作 · 曲情報はPCアプリで
+5381c91e	Convert on PC	PC で変換
+4b73ecd1	Convert to DSPG on PC.	PC上でDSPGに変換します。
+dce5543e	Convert to MD on PC.	PCでMDに変換します。
+d98b7ab9	Convert video on PC.	PCでビデオを変換します。
+8dc21305	Copied	コピー済み
+2c423e76	Copied: %d	複写数：%d
+658f3664	Copy	コピー
+69b2a2a1	Copy and send	コピーと送信
+455e16e6	Copy, send	コピーと送信
+14803181	Could not add it	追加できませんでした
+a6fb25ba	Could not change it	追加できませんでした
+f2dd3eab	Could not join access point	アクセスポイントの認証に失敗
+a766429d	Could not move it.	動かせなかった
+e1e12e03	Could not play	再生できません
+a776887d	Could not read the draft	下書きを読み込めません
+e9946cad	Could not read this tape	このテープを読めませんでした
+05631be8	Could not save	保存できません
+62015a5c	Could not save the screens.	スクリーンを保存できませんでした。
+f5ec06cb	Counting: off	再生回数の記録：オフ
+ca6a1527	Counting: on	再生回数の記録：オン
+63047220	Cover	ジャケット
+00e5ede5	Cover art	表紙
+1a5d5c4a	Cover: %s	表紙：%s
+32fff8a9	Covers	ジャケット
+7335a69f	Crank|the tune follows the hand	ハンドル|回すと曲が流れる
+b2414c57	Crayon	クレヨン
+cd381515	Creaking, it gives way	ギシギシ、少しずつ開きます
+824699f5	Cream	クリーム
+09843980	Created by	制作
+0ddb8d68	Credits Room	クレジットルーム
+44a43a82	Cross · X|choose, press a key	十字キー · X|キー選択 · 押す
+bd25c6af	Current theme    %s	テーマ    %s
+9525b78e	Custom	カスタム
+58e25863	Cut	カット
+bb1e285a	Cut from a photo	写真から切り取る
+cd8fa493	Cut out	写真を切り抜く
+7530c0ce	Cycle through the enabled views.	再生中は有効な画面だけ順に表示
+c10bf213	D	D
+15ce4190	D#	D#
+cdbb8dbb	D-pad Move    A Apply    B Cancel	十字キー 移動  A 適用  B 取消
+ab94f52c	D-pad selects and adjusts. B returns.	十字キーで移動と調整 · B 戻る
+73dce01b	DSpico not responding	DSpico が応答しません
+bc817fd9	Daisy	デイジー
+45570065	Dark	ダーク
+3f5279c5	Data	データ
+3b527379	Date	日付
+ddd92645	Date and song	日付と歌
+4ac0fa9d	Date or name	日付または名前
+34046a44	Date, song, photo	日付、曲、写真
+a5cb7279	Date:	月　日　曜日
+5d72fcaa	Days	カレンダー
+a31b2d6f	Decode	復号
+18ce2786	Decorate	飾る
+19dc307e	Default	初期設定
+345e8eea	Del	削除
+20cc7478	Delay	遅延
+5797ea6a	Delete	削除
+6f42fcbe	Delete for good	完全に削除
+8adfbb71	Delete this file?	ファイルを削除しますか？
+f225740a	Deleted	削除
+3b860451	Deleted: %d	削除: %d
+f1e2a3d8	Desk	デスクトップ
+0ec24245	Details	詳細診断
+bdcbb413	Device	本体
+e9a81397	Diagnostics	再生診断
+d805512c	Diary	日記
+bedd669b	Digital	デジタル
+eb653212	Dinner is ready.	買ってきてね。ご飯できてるよ
+1e706c21	Discard	捨てる
+004b6533	Discard the unsaved tune?	未保存の曲を削除しますか？
+a270314d	Disconnecting	無線を切断中
+c13adc05	Disc|turn to wind, its hub frees it	ディスク|回して巻く、中央で外す
+5a05d9b5	Display	画面
+f843faf4	Document	文書
+8dd31791	Done	完了
+4c1d19bd	Dots 25%	ドット25%
+8d35b8a1	Dots 50%	ドット 50%
+8e464c28	Double	複製
+ffcdf535	Double it	同じページを追加
+affac210	Double or clear	このページを複製・クリア
+a4995035	Down	下へ
+2a2f4868	Drag it out	引っ張って
+0f6d1e33	Draw	絵
+3d466534	Draw a line around it	周囲に線を引く
+95910799	Draw on lower	下のレイヤーに描く
+09238020	Draw on upper	上のレイヤーに描く
+02e1ec30	Drawer	引き出し
+4949cab8	Drawer X	引き出し X
+4c6e809b	Drawer tools	引き出し工具
+75394665	Drawing	絵
+4a047209	Drawing on the lower layer	下層を描画
+205b2b64	Drawing on the upper layer	上層に描画
+5ba0f0e1	Drawn without a song	曲なしで描かれた
+108524ac	Drop	外す
+efbba12f	Drop the word times	単語の時刻を削除
+c00bf080	E	E
+8fde6be2	E-book	電子書籍
+42c8eff6	END, END!	終了を連打！
+23cc1903	EQ	EQ
+6046417e	EQ off	EQ OFF
+fab72bc4	EQ on	EQ ON
+c50cd8bb	Earlier	先月
+c2c76cb1	Edit	編集
+24aa6281	Edit X	編集 X
+3198e66a	Edit buttons  ▶	ボタンの設定  ▶
+bef0d662	Edit queue	キューを編集
+6325e5e4	Edit text	テキストを編集
+6e0b855b	Edit this line	この行を編集
+739e2c14	Eight at most	八個まで入ります
+339b905f	Eject it	取り出す
+a0f62cba	Electric blue	エレクトリックブルー
+43352167	Email	メール
+773827e0	Emergency numbers	緊急電話番号
+d1571f8e	Empty	空白ページ
+5fa5633c	Empty for a pause	空けると休符になります
+cf93764a	End	終了
+d0bdad94	End B	終了 B
+75fa6c9c	End the PC connection first	PCとの接続を切ってから測定
+20078669	End the preview	プレビューを終了
+7ffe8cb9	Ends with the PC connection.	PCとの接続を切ると使えます
+aff863ad	Enter	改行
+524abbbe	Enter PC address	PCのアドレスを入力
+c9c960fe	Enter a local PC address	同じLAN内のIPのみ
+111014e2	Enterprise	エンタープライズ
+0e3c6075	Erase	削除
+700b2b05	Eraser	消しゴム
+d02b533f	Event	予定
+4050f67c	Every year: off	毎年：オフ
+5a0e3a0a	Every year: on	毎年: オン
+c30bf539	F	F
+25d2d7ee	F#	F#
+1550acf5	Faded	フェード
+853ab7cf	Fast	速く
+616156cf	Fast enough for 24-bit music and video	24ビット音楽とビデオに十分な速さ
+96ba2041	Fast enough for music	音楽再生に十分な速度です
+46c8243a	Fastest way out	すぐに脱出
+7c6c19ed	Favorite	★ 登録
+6fcec5a4	Favorite +/-	お気に入り +/-
+7c2c53ba	Favorites	星付き
+2b183663	File	ファイル
+e71d1b30	Files	ファイル
+49c8b101	Files & remote control	PCとファイルを送受信
+4d3364d7	Files menu	ファイルメニュー
+32184168	Fill	フル
+c9f59afd	Fill the picture	枠いっぱいに表示
+331842fb	Film	フィルム
+7e48eaca	Film camera	使い切りカメラ
+3e1cd17a	Find	検索
+8bcff7e6	Find "%s"	「%s」を検索
+7d4b34d5	Find Y	検索 Y
+ce184d4b	Find in the drawer	引き出しの中を探す
+bdc60a15	Find music	音楽を検索
+e08dc2c1	Finder Y|to the eye	ファインダー Y|目に当ててのぞく
+48eef07a	Finding music  ·  B Cancel	再生できる曲を検索中 · B 中止
+3834d1a2	Finding saved WPA2 networks	保存された WPA2 ネットワークの検索
+cf42acd0	Finding the position	位置決め
+560c1b62	Finding your PC	登録済みのPCを検索中
+396b29de	Fine for MP3, FLAC may skip	MP3は正常、FLACは音切れの恐れ
+e4b958bc	Finger	指
+b96d582c	Finger gives you larger targets.	指モードでは行間が広がります
+89f72088	Finish scanning or indexing first	スキャンまたはインデックス作成を先に終了
+bf9d5f84	Finish this one first	これを最初に終わらせて
+6024cb99	First line	最初の行
+3af62ed8	Five gonggi stones	お手玉石5個
+c9e9d98a	Flash is charging	フラッシュが充電中
+ac2a8ce2	Flash is off	フラッシュはオフ
+491ecbc8	Flash off	フラッシュオフ
+672afcf2	Flash ready	フラッシュ準備完了
+3b036886	Flip	左右反転
+5eccac5e	Flip and clear	反転と消去
+31e1db2b	Flipbook	パラパラ漫画
+bda48aa7	Floor: %s	床：%s
+fcb67a38	Floppy disk	フロッピーディスク
+e5b18593	Fold it	折りたたむ
+06357afd	Folder	フォルダ
+66edb98e	Folder cover	このフォルダの表紙
+5a0120ba	Folder cover, photo	写真をフォルダの表紙に
+542fed8a	Folders	フォルダ
+44b9baa2	Folding phone	折りたたみ電話
+68a32cf9	Fonts	フォント
+11cb80d5	Foot X|its other tune	台座·X|オルゴールの別の曲
+19cd1dd3	Forbid writing	書き込み禁止
+4ae4fc76	Force play	強制再生
+3c380724	Force play   ◀▶ Seek   B Files	強制再生   ◀▶ 移動   B 一覧
+fb85ccdf	Force play · No audio   B Files	強制再生 · 音声なし   B 一覧
+d3ab9c75	Found %u songs	%u曲を見つけた
+7a04cf88	Found it	見つけた
+c0edf046	Foundation Day	開天節
+af9641c5	Four	4カット
+da421e80	Four of them	四コマにする
+5e7ac146	Frame	フレーム
+1a5607a7	Frame %d / %d	フレーム%d / %d
+2663fbe8	Fri	金
+bc09cf52	Friday	金曜日
+18743595	From	開始
+cbce790f	From a note or file	メモやファイルから
+832351f8	From before	引き出しの1枚
+1219df05	From start	スタートから
+2a76488b	From the PC	PC から
+4da48f76	From the PC · %u:%02u	PCで聴いていた曲 · %u:%02u
+c236898c	From the PC · %u:%02u:%02u	PCで聴いていた曲 · %u:%02u:%02u
+37e190ac	From the card	カードから
+2e77457f	From the drawer	引き出しの絵
+deec840e	From the start	最初から
+330ab658	From today	今日入れたもの
+7fa5ff5c	Full	いっぱいです
+c20bf3a6	G	G
+fdd05a5f	G#	G#
+b8966714	Gaps	音切れ
+7038ca8a	Gaps %u	音切れ %u
+be974b8f	Gel	ゲルペン
+65d70ee9	Genres	ジャンル
+db8da720	Get it	捕まえろ
+b9bb1c87	Getting an IP address	IP アドレスを取得
+a8a69bd1	Glass keys	透明なガラスボタン
+2e7e4f44	Glass marble	ビー玉
+080eb1f6	Glitter	ラメ
+b68d20dc	Go on	続けて
+d9b9e9e0	Go on %u:%02u	続きから %u:%02u
+ca7f9c70	Go on without	捨てて次へ
+b74eb9b0	Go to	ここに移動
+52243e14	Go to folder	フォルダを開く
+787b9108	Goes into the drawer after the connection	切断後に引き出しに入れます
+68011d3c	Going in	ドライブに挿入中
+9f8ef6ce	Gone	なし
+5dc8029f	Green LCD MiniDisc	グリーンLCDミニディスク
+2fb366b1	Grid	グリッド
+e905aea0	Grid off	グリッドオフ
+2a53471e	Grid on	グリッドオン
+3a61baf5	Grooves 1.6 µm apart	溝間隔1.6μm
+44e67b40	Hand	手書き
+3d9fcefb	Handle|one full turn	ハンドル|一周回すと出てくる
+29b02b2e	Hang up	電話を切る
+c25f7e72	Hangul Day	ハングルデー
+ed662bc1	Hangul document	ハングル文書
+bcaf64ca	Having a closer look	もっとよく見ると
+7e77b654	Headroom	ヘッドルーム
+b6e00083	Heart	ハート
+d2a179d0	Hearts	ハート
+b421d99c	Hello?	もしもし？
+9b181d80	Here and there	ランダム読み込み
+9e13a743	Hidden network	隠しネットワーク
+52b09edc	Hide lower	下のレイヤーを隠す
+cd577cde	Hide password	パスワードを隠す
+8aa77c8c	Hide the tips	ヒントを隠す
+ba68f196	Hide tools	ツールを隠す
+969de901	Hide upper	上のレイヤーを隠す
+361987ac	High quality	高品質
+e9d11bd6	Hold # to unlock	# を押してロック解除
+1ec1d682	Hold A and move to draw	A を押しながら移動して描画
+36b6d860	Hold B|put it down	B長押し|置く
+5fef8fce	Hold L and use the D-pad to select	L を押しながら D-pad を使って選択
+52f50eae	Home	ホーム
+52b276f8	Hope you’ll keep listening :)	これからも聴いてね :)
+6331a486	How to touch it	操作方法
+6cbb2391	Hub|turn it round and round	穴|ぐるぐる回して巻く
+45aa17b3	Idle	停止中
+0d91e86c	Idle plays only when music is stopped.	待機時は音楽の停止中だけ鳴ります
+b4c64ccc	In %d d %d h	%d日%d時間後
+14db0469	In %d day	%d日後
+eec774ee	In %d days	%d日後
+fb7c9e64	In %d h %d min	%d時間%d分後
+0243d6cb	In %d min	%d分後
+5c724dd9	In a folder, Y changes the view.	フォルダ内で Y はビューを変更します。
+96edd2b9	In a row	連続読み込み
+a9453962	In the drawer	引き出しの中
+4773e11d	In use	使用中
+b8adfdd9	Included	循環に含める
+6927a8fb	Incoming call	着信です
+117eb265	Independence Day	三一節
+4c1a45b1	Index failed. Standard seek active.	準備失敗 · 従来のシークを継続
+70919b34	Index for seek	精密シークの準備
+ad43cc0a	Indexed	索引作成完了
+826c9daf	Indexing unavailable now.	今は精密シークできません
+8fe1e625	Info	診断
+7e9b6ec7	Inner	内側
+20e6562e	Inner camera	内部カメラ
+9f93e11b	Input	操作
+0f317948	Insert	挿入
+008cd99d	Internal SD music still plays	内蔵SD音楽はまだ再生中
+a7a882da	Internal SD queue as it plays	本体SDのプレイリストをそのまま使用
+6a49e701	Into the bin	ゴミ箱に
+33891347	Into the drawer: %s	引き出しに保存：%s
+1fcc7240	Into the drive	ドライブに入れる
+76940c4b	Invalid page file.	不正なページファイルです。
+5edc2051	It has only one side	片側だけだ
+1be8ee3a	It is behind the player now.	再生画面の背景に設定しました
+6a03a543	It is with the drawer's photos	引き出しの写真に追加しました
+62d9a629	It lies behind the flap	ふたの奥にカプセルがあります
+aeed118b	It opens after the PC connection	PCとの接続を切るとメモを開けます
+7608e982	It takes two pages	二枚以上で動きます
+e5ab410e	It will ring	それが鳴る
+a61732cf	It will vibrate	振動する
+ebe7a280	Its file is damaged	おもちゃのファイルが壊れています
+19469782	Its file is from another version	おもちゃのファイルの版が違います
+64174a4b	Its file is missing	おもちゃのファイルがありません
+c0cfb680	Its name	曲名
+7784edd0	Its note is gone	貼ったメモが見つかりません
+4e097412	Its song	その時聴いていた曲
+f2758f8e	Jewel ring	ジュエルリング
+ecfa8256	Jingle Bells (1857)	ジングルベル（1857年）
+42d9307c	Job	役職
+fdfbb6f0	Join the same private LAN	PCと同じプライベートLANに接続
+6220908d	Joining access point	ルーターを認証中
+48a275db	Just close	そのまま閉じる
+21eea81f	KO	KO
+50e33dfd	Karaoke	カラオケ
+555cbe68	Keep	やめる
+bbd9bc34	Keep at least one view on.	上画面を1つ以上有効にしてください
+475a0f06	Keep drawing	描き続けて
+a987c2f5	Keep it	やめる
+35b90956	Keep it on, with the volume up	電源を入れたまま本体の音量を上げて
+feec69b5	Keep listening	聴き続ける
+870ddd43	Keep the cable in until done	終わるまでケーブルを抜かないで
+97dd60d8	Keep the original too	原本も引き出しに入れる
+e8c7a850	Keep writing	書き続けて
+4352a42f	Kept for the next time	書きかけは残しました
+595bc56c	Kept in the drawer	引き出しに保存しました
+2799d369	Kept in the stamp box	スタンプ帳に入れました
+074f1a9e	Key ring	キーリング
+5572c854	Key tone	キー音
+72401941	Keys locked	キーをロック
+4e2f7aae	Keys unlocked	ロック解除
+e5c17bd7	Keys: %s	キー音: %s
+57448d2a	Keys: full	フルキー
+8cc8496d	Keys: phone	携帯キー
+70ac6a58	Keys: phone pad	携帯キー
+009cf274	Keys|a sound at every depth	キー|押す深さで音が変わる
+03df49d2	Keys|tap or hold	キー|タップまたは長押し
+17db4a79	Kraft	クラフト紙
+f2769c25	L + and R + mean hold for 0.5 sec.	L +、R +は0.5秒長押し
+7121a0e8	L -0.5 s	L -0.5 s
+87359dfc	L Prev	L 前
+711141db	L/R Browse   Drag after zoom	L/R 写真切替　拡大後にドラッグ
+a33d17cd	L/R Pages   Drag after zoom	L/R ページ送り　拡大後にドラッグ
+16160e5b	L/R Previous / Next	L/R 前の曲 / 次の曲
+61b50c85	L/R skip   /   START play or pause	L/R 前後の曲 · START 再生/停止
+9eccf29d	Label	中紙に書く
+1abd4bdb	Label|tap it for a note	ラベル|タッチでメモを貼る
+90950f6c	Labour Day	労働の日
+54b01559	Laid beside the machine	機械の隣に
+9a73db9b	Language	言語
+b6eb148a	Lap	ラップ
+a55538df	Lap %d	ラップ%d
+3b16f474	Laps are written here	ラップを押すとここに記録
+711e8fe4	Large videos may stutter	大きな動画は途切れることがあります
+64cb88d2	Larger	大きく
+f557b1a6	Last 64 tracks played	最近聴いた曲を最大64曲表示
+e4d1270b	Last: %s	最後:%s
+f7f62b49	Later	来月
+655116eb	Lay down	横にする
+c4befc32	Layer %d/2	レイヤー%d/2
+bc7fe97f	Layers	レイヤー
+bebd8872	Layers and photo	レイヤーと写真
+92af1ae5	Layers, photo	レイヤー、写真
+3fe1dab2	Least sound ready	音声バッファ最小残量
+a95b27a0	Leave a message	留守番電話につながります
+2b5c2684	Leave empty for auto name	空欄なら自動で命名
+fb3e2fed	Leave it	やめる
+4034eed1	Leave one on to keep a single view.	一つだけ有効にすると画面を固定
+0dd32fba	Leave room for signal peaks.	大音量でのひずみを抑えます
+e7df26fc	Leave the first page while a song plays	曲を聴きながら最初の1枚を描こう
+a48c401c	Leave the music on for the card speed.	曲を流したままカード速度を測定
+432d7c62	Leave them	やめる
+49f46e5c	Leave without	保存しない
+ad94ade2	Leave without saving	保存せずに終了
+2ef713a1	Left hand	左手
+9b6c3df9	Left/right · Up/down · L/R 10	左右で選択・上下で調整・L/Rで10ずつ
+1b9d20f9	Length: %d steps	長さ：%d段
+9015b095	Length: %d steps now	現在の長さ：%d段
+5ebb132f	Let it ring	着信を試す
+d688bb3a	Liberation Day	光復節
+a8532270	Library	ライブラリ
+a0398cd9	Library / Playlists / %s	ライブラリ / リスト / %s
+ee6063e2	Library full at %u tracks.	容量不足　%u曲登録
+e9ea49e9	Library is empty	ライブラリは空です
+8c1b5c97	Library menu	ライブラリメニュー
+858e11cf	Library updated	ライブラリ更新完了
+92d75426	Lid	蓋
+12b6047d	Lid lock	閉じてロック
+db178ffe	Lid|lift its right side	ふた|右側を持ち上げて開く
+8ad2f8cf	Light	明るく
+0824ee02	Light off	ライトオフ
+38ccafe8	Light on	ライトオン
+f65d7c84	Lighter	蛍光ペン
+9808f547	Line	線
+7919e619	Lined	横罫ノート
+8d2937a1	List	一覧
+d551eade	List available storage devices.	利用可能なドライブを表示します。
+8cec5755	Loading lyrics	歌詞を読み込み中
+71b42d62	Lock	ロック
+406a5eb3	Locked	ロック
+70b9c49e	Locked  ·  Hold SELECT 1s to unlock	ロック中 · SELECTを1秒押すと解除
+4a2c7862	Locked  ·  Tap to wake	ロック中 · タッチで戻る
+7c6c5346	Long distance	市外局番
+7a2023a0	Look at it	今見る
+21ba5950	Look at the last one	前のものを見る
+2f715c1a	Looking	検索中
+0415e00f	Looking %d	検索中%d
+26e675b6	Looking for music: %u	音楽を探す：%u
+6095fd8b	Loop	ループ
+e5e71668	Loop all	全曲反復
+d11dab67	Loop cleared	区間を解除
+e3570fdb	Loop one	1曲反復
+a810fbcd	Low %u    Late IRQ %u    Clip %lu	供給不足%u　IRQ遅延%u　飽和%lu
+69eb0584	Lower brightness saves power.	スクリーンを暗くすると 電力を節約できる
+daf1e183	Lower it	目から離す
+337da0e1	Lying-screen phone	横画面電話
+9e1f0405	Lyrics	歌詞
+c80bfd18	M	M
+3d5db2ee	Make a ringtone	リングトンを作成
+a310424e	Make it 60 min	60分に変更
+2bc2c69d	Make it 90 min	90分に変更
+7e81f3d6	Make it a CD	CDに変更
+3f97a2c1	Make it a tape	テープに変更
+42bc8f1d	Making the GIF	GIF を作成
+a5536eb7	Marker	マーカー
+c7d3cfc0	Match levels with ReplayGain tags.	ReplayGainタグで音量を調整
+7d13d32d	Matte hi-fi	マットブラックのオーディオ
+a36ea663	Max ms	最大 ms
+06c84f63	Memo	メモ
+fc0a9a2b	Memo sent	メモ送信
+22caef41	Memorial Day	顕忠日
+00c6075a	Menu	メニュー
+23bda662	Menu X	操作 X
+3191a182	Merge both	1つのレイヤーに統合
+7749d228	Merge the photo	下絵を統合
+ae0ed984	Message	本文
+e0a79fec	Mic unavailable. Try Record again.	マイク接続失敗 · 録音し直してください
+80d4cd68	Microphone off	マイクオフ
+43ff0330	Microphone: dull	マイク感度: 低
+4e110740	Microphone: keen	マイク感度: 高
+ba6ea054	Microphone: normal	マイク感度: 標準
+2702a628	Microphone: off	マイク: オフ
+9a1aa389	Min %u ms	最小 %u ms
+f2281abf	Min --	最小値未測定
+1d247ee2	Mirror	左右反転
+3c945c01	Mix	混ぜる
+7e8d07f3	Mix 	シャッフル
+dcb3a0b0	Mix off	ランダム切
+bab1178e	Mix on	ランダム入
+ff5f8dbb	Mix songs	曲集
+cb992a70	Mixing desk	ミキシングコンソール
+177ec731	Mixtape	ミクステープ
+3e93ace6	Mixtapes	ミクステープ
+3e0ba797	Mobile	携帯電話
+534e7732	Mode	音場
+4ea382e1	Mon	月
+3a56e759	Monday	月曜日
+d2cc604e	More (%d/%d)	次のページ（%d/%d）
+cc37c914	More than 12 digits	12 桁以上
+aad07647	Motion	画面の動き
+7f2c2a34	Move	移動
+1f9f281c	Move all lines	全行を移動
+818d5d17	Move back	前に移動
+29b622dc	Move it with the D-pad, A puts it	十字ボタンで移動、Aで貼り付け
+d04f8085	Move on	後ろに移動
+8028df8e	Move to next	次に再生
+35ca7347	Move to side A	A面に移動
+36ca74da	Move to side B	B面に移動
+4f1c4f4b	Move to the bin	ごみ箱に移動
+84c6720f	Move with the line	行と一緒に移動
+befeb2f6	Move ▶	移動 ▶
+c9f6bd12	Moved to next	次の曲へ
+3432ac13	Moved to side A	A面に移動しました
+3532ada6	Moved to side B	B面に移動しました
+6974a567	Moved to the bin	ごみ箱に移動しました
+c34f063e	Moved to the drawer's bin.	引き出しのビンに移動。
+584a1d74	Music	音楽
+283dc6d5	Music box	オルゴール
+73ae9c88	Music keeps playing	音楽の再生は続きます
+c1e09952	Music keeps playing.	音楽の再生は続きます
+50a4f8e7	Music library	ライブラリ
+b5ceb0df	Music may skip on this card	このカードでは音が途切れる場合あり
+61f4e894	Music output stays unchanged.	音質と音量はそのまま
+bbbc5f3f	Music pauses while transferring	転送中に音楽が一時停止
+6cabc441	Music tiles	タイル式音楽メニュー
+88fbd4bb	Music waits where it stopped	音楽は止まったところで待つ
+3f609f74	Mute	消音
+7ddaae25	Mute / unmute	消音
+0237c7c7	Mute A	消音 A
+d51a6630	Muted	ミュート
+99e01bb0	My games	受け取ったゲーム
+0fe07306	Name	名前
+f69da080	Neon waveform	ネオン波形
+8b242db1	New	新規
+b11d900a	New Year's Day	元日
+05930b95	New flipbook	新しいパラパラ漫画
+788c7123	New note	新しいメモ
+ea6b15f8	New page	新しいページ
+414394dd	New photo	撮り直す
+5b36e65b	New picture	新しい絵
+ad92b88e	New recording	新録音
+381953b3	New tape	新しいテープ
+c9be52fd	New tune	新しい旋律
+70067b95	New without saving	保存せず撮り直す
+3555f04a	Newer	次のページ
+dce2da08	Next	次の曲
+1b15eb62	Next line	次の行
+cab7c8b6	Next tune	次の曲
+e26b93fa	Next ▶	次の曲 ▶
+8c9a1101	Night	夜間
+99e85715	No IPv4 address	IPv4 アドレスなし
+79afcd22	No answer.	電話に出ないため
+5e5f47ad	No camera (%d-%X)	カメラなし（%d-%X）
+5b399bd7	No card to write to.	書き込むカードがない
+a03aa663	No code found	コードが見つかりません
+7abbaece	No data	データなし
+7ebbb51a	No date	日付なし
+470ebe1b	No days yet	カウントダウンの予定なし
+d05ccc39	No draft: too many are left	残りが多く一時保存できません
+50e12a53	No favorites	星付きの曲なし
+23af0de6	No history	再生履歴なし
+48e943fa	No items	空
+9304c2b6	No line has a time yet	時刻を設定した行がありません
+fe6bb08c	No longer counting	もうカウントしない
+769720d4	No loop	反復なし
+640e2b6a	No lyrics	歌詞なし
+59cac116	No lyrics for this song yet	この曲の歌詞はまだありません
+d29421ef	No matches	見つかりません
+37c35c43	No memory for the microphone	メモリ不足でマイクを使えません
+7470051e	No memory for the toys now	メモリ不足でおもちゃを読めません
+98a0ddce	No more USB starts	USBの起動回数が上限です
+0ec22dff	No music found yet	まだ曲がありません
+833614c1	No music was on	音楽なしで測定しました
+19b5d4d8	No pictures in the drawer	引き出しに絵がありません
+bb92509c	No pictures in this folder	このフォルダには画像がありません
+00bbaf7e	No playable tracks.	再生可能なトラックはありません。
+efcd3281	No playlists	リストなし
+3aa2ecbc	No reply from the console	本体から応答がありません
+6463e8a7	No result	計測不能
+ffa17353	No room for it	空きが足りません
+f4013d7f	No room for more	もう余裕はない
+127ca672	No room on side A	A面に空きがありません
+117ca4df	No room on side B	B面に空きがありません
+8ae6a7bd	No saved WPA2 network in range	範囲内に保存された WPA2 ネットワークがありません
+283f7124	No saved networks	登録済みのWi-Fiがありません
+1f1e815f	No song	曲なし
+37db005b	No song is playing	再生中の曲はありません
+09e7c88b	No song with this one	曲が記録されていません
+c78ee97d	No song yet	曲はお休み中です
+885df4ba	No songs here	ここに曲はありません
+69c5bd9e	No songs yet	まだ曲がありません
+38017498	No sound from the microphone	マイクからの入力がありません
+9e6d0d4b	No supported files	表示できるファイルがありません
+bc19005d	No tapes yet	まだテープはありません
+435957e1	No text files here and no notes	テキストファイルもメモもありません
+2a99e06b	No track playing	再生中の曲なし
+39cdef4a	No tracks	曲がありません
+304ff7fb	None	なし
+e6c7b419	None of them is on this card	このカードに該当曲はありません
+58de2772	Normal	標準
+4e7874b3	Normal quality	通常品質
+a8062fa9	Not a flipbook	パラパラ漫画として開けません
+4e6387ed	Not enough memory	メモリ不足
+66d1107a	Not found	見つかりません
+04c65a3b	Not ready yet	まだ準備ができてない
+a1fc49de	Not scanned	スキャンされません
+f5536f5e	Not while the PC plays	PCの音を聴いている間は吹けません
+1440c15d	Note	メモ
+975cdbec	Note · %s	メモ · %s
+4a065f47	Note: %s	メモ：%s
+9db5b440	Notebook	ノート
+0ff01b6a	Notes	メモ帳
+b50b0c00	Notes not in the drawer yet: %u	メモ%u枚が未収納
+36817a65	Notes put into the drawer: %u	メモ%u枚を引き出しに入れました
+32c90ed2	Notes still in memory: %u	メモ%u枚がメモリに残っています
+60d60190	Notes that wait for it: %u	メモ%u枚が収納待ち
+23edc642	Nothing copied	コピーした絵がありません
+c652a1ba	Nothing here yet	まだ何もない
+c6cc6e81	Nothing in the drawer from this month	今月入れたものはありません
+6fc2f840	Nothing is playing	何も再生されていません
+a3980ce8	Nothing new	変更はありません
+44709dae	Nothing on this layer there	このレイヤーには何もありません
+ca33e78e	Nothing plays on the PC	PCで再生中の曲がありません
+f0bf3650	Nothing there	何もない
+173dd238	Nothing to do	やることはありません
+f2571234	Nothing to paste	貼り付けるものがありません
+7850f32f	Nothing to play	聴ける曲がありません
+c94a5a73	Nothing to read there	読める文章がありません
+0bc023f3	Nothing written yet	まだ何も書いてない
+8b3dc597	Now	今
+988afe05	Now Playing	再生中の曲
+6aa26665	Now playing	再生画面
+61e9eac0	Number	番号
+a83c6c89	OK: use it	決定：着信音に設定
+b75c4c72	Ocean blue CD	オーシャンブルーCD
+0dc6b4aa	Off	切
+25af4d83	Off shows the picture in silence.	オフなら絵だけを表示
+31119886	Off the hub	軸から外れました
+3744ec41	Off. It never appears by itself.	スクリーンセーバーはオフです
+9219bd15	Offline after 5 min idle	5分間操作がないため終了
+a6ead101	Older	前のページ
+60e47df0	On	入
+e7eca8a0	On side A	A面に入れました
+eaecad59	On side B	B面に入れました
+ed046395	Once more	もう一度
+080422d4	Once more: open it	もう一度で引き出しから開く
+1cb1b18f	One	1枚だけ
+dabab67d	One 	1曲
+666c80a3	One full turn of the handle	ハンドルを1回転させてください
+449f8e14	One lies in the hole	カプセルが穴に入りました
+0163ceef	One line	ワンライン
+07c5ccb5	One moment	少々お待ちください
+fb1c03a3	One phrase a line	一行に一句
+5ef16f47	Only for the sound of the PC	PC の音のみ
+d960f052	Only reads. Nothing is written.	読み込みのみ 書き込みは無い
+7df50e02	Only the PC plays	音が出るのはPCだけです
+91f7eb9d	Only the clicks	音だけ鳴らす
+538b10e9	Open	開く
+9c85df05	Open file	ファイルを開く
+0e0c8616	Open it	広げる
+49e4b497	Open it in the drawer	引き出しから開く
+0cddc760	Open page	ページを開く
+6855939a	Open queue	キューを見る
+719b8797	Open the bin	ごみ箱を開く
+95b561f5	Open the capsule	ふたを開ける
+8e93f39f	Open the lid	ふたを開ける
+ab1591bf	Open the lid to restore manual lock.	開くと元のロック状態に戻ります
+93297596	Open the note	メモを開く
+015825b7	Opening	開いています
+f28d472c	Opening cancelled	開くのを中止
+fe30a9b1	Opening the drawer	引き出しを開ける
+14c53148	Opens after the PC connection	PCとの接続を切ると開けます
+269d1cac	Opens without the PC remote	PCリモコンを閉じると開けます
+c551d9c1	Orientation	方位
+a2fe7692	Original	オリジナル
+59af43d0	Other words	別の歌詞を追加
+f9561f87	Out again	取り出し済み
+e47c5a23	Out of memory	メモリ不足
+2e7a8214	Outer	外側
+0f56f12b	Outer camera	外部カメラ
+899cae30	Over by %s	%s超過
+6a494fba	Overview	簡易診断
+9c6c403a	PC asleep or cable out	PCがスリープ中かケーブル未接続
+d1d202b2	PC audio over USB	USBでPCと音声を送受信
+b4692eb5	PC match	PCと一致
+19ba95a9	PC not found	PCが見つかりません
+e2632e0a	PC remote	PCリモコン
+6e9bdeb3	PC sound	PC音声
+2ec3ac05	PC sound is paused	PC の音は一時停止
+c1046e4f	PC to DSPG	PCで変換 · DSPG
+e199c1f6	PC to MD	PCで変換 · MD
+71356ec2	PC unreachable	PCに接続できません
+4763ab34	PC verification failed	PCの証明書を確認できません
+ad422fd9	PC vol.	PC音量
+23fff466	PM	PM
+d5459660	Packing the toys	おもちゃを準備中
+e83d9196	Page	ページ
+3dcb1db0	Page %u	%uページ
+385b1565	Page %u of %u	%u / %u枚
+88ba4144	Page file	ページファイル
+1b09e5dc	Page ▶	1枚 ▶
+7decab7f	Pages	ページ
+36b37bd3	Paint	お絵かき
+30b54bac	Pair the SD in Connection	接続タブでSDカードを登録
+fea8bfd9	Paper	紙の色
+6c2602d0	Paper and ink	紙とインク
+bf853146	Paper glider	虹色の紙飛行機
+adf977f7	Paper star	紙の星
+78ff74ab	Paper: %s	紙：%s
+ca2872e6	Paper: lines	紙: 線
+a1846a5d	Paper: plain	紙：普通紙
+fea24b75	Paper: squares	紙：原稿用紙
+f3d35cff	Part %d of %d	ピース%d / %d
+2cc30838	Password	パスワード
+b34a0288	Paste	貼り付け
+44f9bf2d	Pause	一時停止
+991f5157	Pause  X	一時停止  X
+287ff003	Pause music and turn off both screens.	予約時刻に再生を止めて画面を消灯
+de281feb	Paused	一時停止
+ec3e9980	Peak decode	ピーク復号
+1059e620	Peak draw	最大描画時間
+6291ea2e	Peak read	最大読込時間
+e4cd725a	Peel off	剥離
+d4509490	Pen	ペン
+4eeb6b24	Pencil	鉛筆
+4930944f	Phone	電話
+3ade6bf8	Phone number	電話番号
+53219983	Photo	写真
+cfc73f2b	Photo as picture	写真を絵にする
+7d3485d0	Photo kept, but not shown	写真はありますが表示できません
+639bee18	Pick	色を選択
+b98dd249	Pick a day	日付を選択
+c1250993	Pick a position. A to finish.	移動先を選択 · A 完了
+808eea72	Pick action	アクションを選択
+269fd6dc	Pick button	選択ボタン
+4921c451	Pick from a folder	フォルダから選択
+37102314	Pick from the queue	キューからピック
+c2b90f6a	Pick it up	カプセルを拾う
+5f186b29	Picture	写真
+31a9dbfb	Pinwheel	紙風車
+99a3727e	Pixels 32 × 32	ピクセル 32 x 32
+28b95156	Pixels 64 × 64	ピクセル 64 x 64
+9ad2489c	Place	置く
+3fdfa72e	Place: %s	位置：%s
+a5b8c207	Plain	普通
+29ab6f83	Play	再生
+c30a39d9	Play  X	再生  X
+cec47867	Play PC sound on the DSi	DSi で PC の音を再生
+48915b67	Play a song first	まず曲を再生
+a19a1499	Play a song to stick it there	曲を再生すると貼れます
+d3e7a8c9	Play a track first	曲を再生してから測定してください
+2047d96d	Play at least 0.25s between A and B.	再生中に0.25秒以上の区間を指定
+f6a65e3d	Play from here	ここから再生
+f0fbc20a	Play from the start	始めから再生
+2ca2b024	Play next	次の曲へ
+9644d450	Play something on the PC	PCで再生すると曲が表示されます
+53bbeaf0	Play song	曲を再生
+12e3455a	Play the ringtone	リングトンを再生
+f6ab4798	Playback info	再生診断
+1c70fc20	Player	再生
+e2e38607	Player menu	プレイヤーメニュー
+1e1a69ec	Player menu  ·  Save logs	再生画面でX · ログを保存
+fe3c8812	Player only	再生画面専用
+9bd0d541	Playing  %s	再生中: %s
+f01ce77d	Playing PC sound	PC の音を再生
+9daf8ca7	Playing back then	その時聴いていた曲
+e6f887ea	Playlist name	プレイリスト名
+3c235368	Playlists	リスト
+9e86fc8a	Plays after the PC connection	PCとの接続を切ると聴けます
+28be2da0	Plug the DSpico into the PC	DSpicoのUSB端子をPCに接続
+506afad9	Pocket cassette	ポケットカセット
+ae180e54	Pocket radio	ポケットラジオ
+4fc71c18	Point a phone's camera at the screen above	電話のカメラを上のスクリーンに向ける
+bbd32450	Polka dots	ポリドット
+2546d646	Portrait L	縦向き · 左
+3f46ff34	Portrait R	縦向き · 右
+9ac70a05	Pos.	位置
+06656504	Possible after the PC connection	PCとの接続を切ると操作できます
+605cc5de	Postage	切手
+7a3062bf	Power save	省電力
+b6acc51d	Power save pauses decorations.	省電力中は動きが止まります
+61245df5	Presets, ten bands, sound modes.	音場と10帯域を調整
+b993f343	Press Y during PC search	自動検索中にYでアドレス入力
+ff81b147	Press Y to enter PC address	Y を押して PC アドレスを入力
+7cf0e672	Press a button to stop	止めるにはボタンを押す
+9ca78472	Press slowly	ゆっくり押して
+85b018d5	Press while it plays	再生中にクリック
+b8880942	Press with a tap	軽く押す
+76bb3d8a	Prev line	前の行
+fdda4cf7	Preview	プレビュー
+ead1fb48	Previous	前の曲
+47e70708	Private LAN required	プライベート LAN が必要
+aa02cb3c	Pull all pins out?	全てのピンを引っ張る？
+9d3fa1c1	Push|they knock together	押す|ぶつかってカタカタ鳴る
+2a420865	Put a sticker in	自作シールを入れる
+8eff4799	Put back	復元
+cb209268	Put into the drawer	引き出しに入れました
+8c9939e8	Put it down, next one	置いてもう一度引く
+4f694655	Put on side A	A面に入れる
+4c69419c	Put on side B	B面に入れる
+da893dad	Put the disc back	ディスクを戻す
+be031561	Put the pencil in	鉛筆を差し込む
+1e126483	Putting the photo into the drawer	写真を引き出しに入れる
+ba6c61c3	QR code	QRコード
+9a9b2a58	Queue	再生待ち
+2f3d6f19	Queue   X Menu   Save M3U8	キュー   X メニュー   M3U8 を保存
+bde66919	Queue  %d	キュー  %d
+9cf5355c	Quick	クイック
+617e661c	Quick plays the sound a little sooner	高速では少し早く音が出ます
+18c80d8e	R Next	R 次の曲
+5675f954	Radio	ラジオ
+5c15be49	Rainbow	レインボー
+c6dfaf42	Rainbow spring	虹色のばね
+a311e772	Range	複数枚
+4f0befe5	Read	読込
+4740f8cb	Read %d.%d cm from the middle	中心から%d.%dcm
+6fa911f7	Read KiB	読込 KiB
+3995e236	Read a QR code	QR コードを読み込む
+ef32b58e	Read another	再読み込み
+fc788f0f	Read error	読み込みエラー
+081beb8c	Read four times and compare CRCs.	ファイルを四回読みCRCを比較
+f2a2e00a	Read from a picture	画像から読み込み
+dfb5bbe9	Read now	今読む
+60c591e1	Read only	読み取り専用
+ec972fa6	Read or CRC error	読み込みまたは CRC エラー
+baec30f2	Read size  %u KiB	読み取りサイズ  %u KiB
+730a29f3	Read size takes effect on next open.	次の曲から読込単位を適用
+dd6035cb	Read test	読込テスト
+5ee7339b	Reading	読み込み中
+efb1eec5	Reading   B Cancel	読み込み中　B 取消
+f8ae2584	Reading here and there	ランダム読み込み中
+2388684d	Reading in a row	連続読み込み中
+38268bf0	Reading tools	読書設定
+f2c43f6b	Reading, track %d	読み込み中 · トラック%d
+de003348	Receiving from PC	PCから受信中
+310e7c1c	Recently played	再生履歴
+3830c6e4	Reconnect to continue	継続するには再接続
+ba0d9891	Reconnecting to the PC	PCに再接続
+9f4565ec	Record	録音
+e75cf20c	Recording	録音
+3a2e265e	Recording: %s	音の状態：%s
+7412e5e9	Redo	やり直し
+e83f513e	Reduce redraws and cover preloading.	画面更新とジャケット読込を削減
+51445e35	Register WPS in System Settings	システム設定で WPS を登録
+cb4844e6	Reject	切断
+4cebd535	Released. Safe to unplug.	解除完了 · ケーブルを抜けます
+11a8890b	Releasing USB	USBを解除中
+07809065	Remote and song info	リモートと曲の情報
+d9d1c983	Remote only	リモコンのみ
+9c1911d6	Remote: off	リモコン：オフ
+21a5901d	Remove	外す
+c294837d	Remove backdrop	背景を削除
+e6d79ceb	Remove bookmark	ブックマークを削除
+f335408e	Remove the photo	写真を外す
+eea0e270	Removed from favorites	お気に入りから削除
+e3cc5c0a	Removed from queue	キューから削除
+c80631f3	Rename	名前を変更
+3ee197e8	Reorder	再配列
+1af307e0	Reordering	再配列
+06626d4a	Repeat	リピート
+ff9139f2	Replay	描いた過程
+7066c995	ReplayGain	ReplayGain
+cd5cccee	Rescan all	再スキャン
+0ac8a560	Reset	リセット
+6ae989b7	Rest	休符
+0e52cd9a	Rewinding, then a new film	巻き戻して新しいフィルムに交換
+61726fb6	Right hand	右手
+8b907a5b	Rim|hold it to lean it	ふち|持って横に傾ける
+21f64b68	Rings	着信音に設定
+f16eb007	Ringtone	着信音を作る
+73d1357f	Robot	ロボット
+7ac433c6	Roll the cylinder up	円筒に巻く
+8956b53e	Rolling down	ローリングダウン
+2b9ee353	Room for %lu.%lu MiB at present	現在 %lu.%lu MiB の空間
+4210f9a9	Room for %u h %u min	あと%u時間%u分録音可
+86f49705	Room for %u min	あと%u分録音可
+69bb427a	Room for a day and more	あと一日以上録音可
+029643ed	Room left %s	残り%s
+ec0a0a2a	Rotate	回転
+0f184d30	Row size	行の高さ
+d60c1322	S	S
+1bb258af	SD card of the console	本体SDカード
+1616f8e9	SRC	SRC
+03fde3d8	START Reading tools	START 読書設定
+5be61419	START Span	START 2画面
+e0c352c1	START Subtitles   ▲▼ Volume   ◀▶ Seek	START 字幕   ▲▼ 音量   ◀▶ シーク
+5f2474a4	START Tools	START 設定
+3601d84c	START settings. SELECT screen / lock.	START 設定  SELECT 消灯・ロック
+46dd06b2	START wakes the PC	START PCをスリープ解除
+0fca27c6	Same router   /   2.4 GHz	同じルーター   /   2.4GHz
+38a72a77	Sat	土
+0e68b936	Saturday	土曜日
+4d2d5d68	Save	保存
+b844ae3e	Save GIF	GIF を保存
+80901991	Save M3U8	M3U8 を保存
+599f0993	Save Y	保存 Y
+eb863114	Save again	また保存
+03c2d7d9	Save and close	保存して閉じる
+cc8d3b76	Save and go on	保存して続ける
+7a72aa86	Save and leave	保存して終了
+9b7858c9	Save as a note	メモとして保存
+0d8b3ae3	Save as it is	そのまま保存
+0685388d	Save failed	保存に失敗しました
+ff48a851	Save failed. Retrying.	設定の保存に失敗 · 再試行中
+1ad9342c	Save it as HWPX first.	まず HWPX として保存します。
+3bf607db	Save logs	ログを保存
+172778b6	Save playlist	プレイリストを保存
+bd6ebaca	Save the lyrics?	歌詞を保存する？
+39971922	Save, then a new one	保存して撮り直す
+8a6979e4	Saved	保存済
+390e0355	Saved WPA2 settings only	保存済みの保護された接続のみ
+39f3d841	Saved afterwards	接続後に保存
+5456a35f	Saved as UTF-8 for the new letters	新しい文字を UTF-8 で保存
+24d5e4c9	Saved as a new one	新しい録音として保存しました
+63710e85	Saved as a note	メモとして保存
+312890cd	Saved in Drawer/GIF	Drawer/GIFに保存しました
+5fbbbd13	Saved networks only	本体に登録したネットワークのみ
+a6906af1	Saved · the old one is .bak	保存済 · 元の歌詞は.bakに
+98698fee	Saver	画面保護
+a088ceae	Saver in %ds    Screen off  %s	セーバーまで%d秒   消灯 %s
+6908a7ba	Saver is off. Turn it on in Settings.	セーバーはオフ   START 設定
+d52892c3	Saving	保存中
+10459f6c	Scan done. Cannot save index.	検索完了 · 索引の保存に失敗
+8fce9522	Scan done. Folders not read: %u	スキャン完了。未読フォルダ: %u
+d9324c2d	Scan failed	スキャン失敗
+145a537e	Scan failed. Check the card.	スキャンに失敗しました。カードを確認してください。
+bceacbd8	Scan failed. Library kept.	スキャン失敗 · 元の一覧を保持
+20d4809c	Scan folder	スキャンフォルダ
+be82e351	Scan stopped	スキャンを停止
+4b94e2ac	Scan stopped. Library kept.	スキャン中止 · 元の一覧を保持
+96ca474e	Scanning	スキャン
+76e82962	Scanning folder and subfolders	フォルダとサブフォルダをスキャン中
+8130f0eb	Scanning storage for music	音楽のストレージをスキャン
+63e6658b	Scope	波形
+9bd8c631	Screen	画面
+b4018620	Screen off	消灯
+cf4db742	Screen size	スクリーンサイズ
+d51a9351	Screenshot	スクリーンショット
+29efc854	Screen|push it round	画面|横に滑らせて倒す
+c646a2c9	Search	検索
+94f50c43	Search results	検索結果
+46d7183b	Search tracks	ハングル初声検索
+8c5ceb17	Searching	検索中
+a889b573	Searching...	検索中...
+c2fe21db	Security	セキュリティ
+17b183e0	See	見る
+e6faffd8	See PC for details	詳細はPCを参照
+ccfe07c1	See it drawn	描く過程を見る
+7dea374d	See its back	裏を見る
+4ae755f9	See its front	表を見る
+69547488	See list	一覧を見る
+34ce6462	See picture	写真を見る
+d77213d1	Seek	シーク
+fab327db	Seek index  %d%%  ·  B Stop	精密シーク準備 %d%% · B 中止
+402bfce0	Seek index already available.	精密シーク準備完了
+0c41c0c2	Seek index ready	シーク準備完了
+3e892b4d	Select	選択
+b5f6f094	Select a file in the browser first.	一覧からファイルを選択
+ebc37195	Select a music file.	音楽ファイルを選択
+4eed8214	Select a song   X   Favorite +/-	曲を選択  X  お気に入り +/-
+6f22e9bf	Select a track first.	まずトラックを選択してください。
+6af21072	Select all	すべて選択
+3d2347db	Select this device as PC output	このデバイスを PC 出力として選択
+f28e14cf	Send	送信
+60629057	Send DSi sound to the PC	DSi の音を PC に送信
+9bd85148	Send as QR	QRで送る
+2cd6c3f4	Send on PC · L/R skip	PCから送信 · L/R 前後の曲
+83fd00e9	Sending	送信中
+658d587f	Sending to PC	PCへ送信中
+b3e13d9e	Sending to the PC	PC に送信
+28292527	Seoul	ソウル
+cb4fc169	Sepia	セピア
+476ad9a1	Set B	Bを設定
+1668eb97	Set a time first	最初に時間を設定
+ec91e5cc	Set it by the pips	ピー音に合わせてください
+ed93852a	Set point A	A地点を設定
+ec938397	Set point B	B地点を設定
+c547d07e	Set the clock	時計を設定
+61ce0e20	Set the clock first	まず時計を設定
+abd160ff	Set the console's clock first	最初にコンソールの時計を設定
+e73b1b77	Set the height of each list entry.	1画面に表示する曲数を変更
+4b058728	Settings	設定
+79d0f19c	Shake|snow flies and settles	振る|雪が舞って沈む
+995771c8	Shake|the hubs rattle	振る|リールが鳴りテープが出る
+59d10810	Shoot	撮影
+8fd78d2f	Show another	別のものを表示
+a9f1b99f	Show as QR	QR として表示
+3484e353	Show cover art or file names.	カバーアートやファイル名を表示します。
+231071f7	Show it a code	コードをカメラに映してください
+e96d0921	Show lower	下のレイヤーを表示
+500e3555	Show password	パスワードを表示
+1cfe72a3	Show the photo	写真を拡大
+633b9907	Show tools	ツールを表示
+800954c8	Show upper	上のレイヤーを表示
+7bc563b7	Shown in the drawer	引き出しに表示
+dc2d5c18	Shown in the file list	一覧で選ぶと表示
+79d00594	Shown on this page	このページに表示
+f7f6e5b4	Shown with this picture	この写真で示されている
+92e2b8ee	Shuffle	ランダム
+8bae9e5d	Shut the lid	ふたを閉める
+6a558a19	Shutter %d mm open	シャッター%dmmオープン
+537e1314	Shutter shut	シャッターシャット
+ef6917de	Shutter|push it aside, let go	シャッター|横に滑らせて離す
+fa00e0f5	Side %c  %s / %s	%c面　%s / %s
+70c75a61	Side A	A面
+6b95604b	Side A is over   Y Turn over	A面終了　Y 裏返して再生
+6dc755a8	Side B	B面
+72b40fe6	Side B is over   Y Turn over	B面終了　Y 裏返して再生
+d8bf2c24	Silent	サイレント
+b1509af1	Silent Night (1818)	きよしこの夜（1818）
+a37defef	Silent mode	マナーモード
+fc524e7e	Silver jukebox	シルバージュークボックス
+f1776509	Single	1画面
+48ce514d	Size of the stamp	新しいスタンプの大きさ
+d0d936c7	Size ×%d	サイズ×%d
+32d7a557	Skipped	循環から外す
+6c08444d	Sky blue flip phone	スカイブルー
+f494f6cd	Slap the machine	軽くたたく
+2fa62ca8	Sleep	就寝予約
+9c74c1af	Slides	スライド
+edc18ed8	Slow	ゆっくり
+316d4841	Small, left	小さい左
+cb7a5fe2	Small, right	小さい、右
+3dfa3cdb	Smaller	スモール
+5b61147b	Snow globe	スノードーム
+92ba04a5	So that the drawer stays with you	PCがカートリッジを使用中でも
+7477a3d5	Soft	小
+1c7dbf6b	Soft and On also play over music.	弱・標準は音楽の再生中も鳴ります
+41b7b642	Some lines begin too early	前の行より早い行があります
+d0178040	Something rattles	振ると音が鳴ります
+dc2f19a7	Song cover	この曲のジャケット
+eebf1e7d	Song cover, photo	写真を曲のジャケットに
+00ed4df2	Song notes: corner	曲メモ：隅に表示
+f2f825c3	Song notes: hide	曲メモ：非表示
+d09684bf	Song notes: open	曲メモ：展開
+a3a69a8e	Song playing now	再生中の曲
+0c121880	Song search	ハングル初声・英字検索
+166425e6	Songs count after 30 seconds	30秒を超えて聴いた曲をカードに記録
+bd9290b3	Songs of the month	この月の曲
+505c75bb	Sort by time	時刻順に保存
+afaef1ef	Sorting	ソート
+b3ca9a34	Sound	サウンド
+38ae5707	Sound A	サウンド A
+bc5128a1	Sound off	音場オフ
+a30a5085	Sound on	マナーモード解除
+7a0de5eb	Sound only, no control of the PC	音声のみ、PCの制御なし
+82e377d6	Sound: %s	音：%s
+c1c43225	Space	スペース
+8777939e	Spacing	間隔
+aba837e1	Span	2画面
+284d5ead	Speaking clock	時報
+72fb1a0a	Spectrum	スペアナ
+8c1c75a5	Spectrum  ·  Channels	スペアナ  ·  チャンネル
+b838a97d	Spectrum  ·  Stereo	スペクトル · 左右波形
+dbab4966	Spin it	指先で回す
+0d61c0a0	Spinning top	こま
+8bd7d6f4	Spinning up	ドライブ回転開始
+c805050a	Spray	スプレー
+4e4f9879	Spreadsheet	スプレッドシート
+fac98c66	Square	正方形
+1cfdec24	Stamp	スタンプ
+a49e01e5	Stamp box	スタンプ帳
+fabb0cf5	Stamps	スタンプ
+54da3f8a	Stamps have no paper	スタンプには紙がありません
+51677b91	Star	スター
+e8b4058c	Starred tracks	星付き
+07e804c6	Stars	星
+0ae8097f	Start	開始
+240e6185	Start listening on the PC	PCで接続待機を有効にしてください
+e30ed26c	Start sound	起動音
+4344c203	Start the USB monitor on the PC	PC 上で USB モニタを起動
+7f632fdb	Starting USB	USB を起動
+541c6a43	Starting Wi-Fi	Wi-Fi準備中
+f33a66c9	Starting the camera	カメラを起動
+3df3caf9	Starts in %ds. Pick Off to stop it.	%d秒後に開始　オフで解除
+488c5c7e	Stay here	ここに残る
+cd945433	Steady	ステディ
+104d41aa	Step back	引いて見る
+8ea3eee7	Stick	貼る
+0d05ab39	Stick a note on	メモを貼る
+492b48fc	Stick: straw	棒：ストロー
+28818be8	Stick: wood	スティック：木
+735832a7	Sticker %d of %d	ステッカー%d/%d
+f7a88ce8	Sticker photo	シール写真
+2a10a2ba	Sticky	付せん
+bbb21e33	Sticky hand	粘着手
+145c600a	Sticky note	付せん
+283742f8	Sticky note on this page	このページに貼り付けるメモ
+9bffd6ca	Still on the finger	指先で停止中
+4b7f7705	Stop	停止
+f732a035	Stop A-B	停止A-B
+8ebe1666	Stop scan	スキャンを停止
+5e228694	Stop the ringtone	リングトーンを停止
+0d9421bb	Stop the spring	ぜんまいを止める
+863f19ee	Stopped	再生待ち
+4eeb8290	Stopped, the card is full	停止、カードが満タン
+5ba58168	Stopwatch	ストップウォッチ
+34eddf06	Storage	保存先
+ef05e796	Storage read test	読み込みテスト
+c70b28d4	Stroke %d / %d	%d画 / %d画
+22368e02	Stroke down to lower it	下に滑らせて目から離す
+f632a7d6	Stuck in the drawer	引き出しに貼る
+d4460444	Stuck to the book	メモを貼った本
+fcd7d67d	Stuck to the list	メモを貼ったリスト
+8f8cd8c5	Stuck to the picture	メモを貼った写真
+2dd27901	Stuck to this book	この本に貼る
+d6748e38	Stuck to this moment	この瞬間に貼る
+f27de347	Stuck to this page	このページに貼る
+3b8667fe	Stuck to this picture	この写真に貼る
+af437662	Stuck to this playlist	このリストに貼る
+7c3f9b4d	Stuck to this song	この曲に貼る
+e4717c6f	Stylus	スタイラス
+a07924ef	Subject	タイトル
+e83d0abb	Subtitles %c%d.%d s	字幕%c%d.%d秒
+02aa14f7	Subtitles off	字幕オフ
+ac104153	Subtitles on	字幕オン
+32d31457	Summer beach	サマービーチ
+42d8d701	Sun	日
+d0f065f9	Sunday	日曜日
+73281b6e	Symmetry and grid	対称性と格子
+78cb8f6e	Symmetry off	左右対称オフ
+6a611c94	Symmetry on	左右対称オン
+c5d77a1b	Symmetry, grid	対称性、格子
+8f3184bc	System	システム
+d10c0b43	T	T
+7a6de0a2	TENA off	TENAオフ
+c4ea1708	TENA on	TENAオン
+8cdbd876	Take	取り込む
+bba89bbd	Take a picture first	先に写真を取り込んでください
+dca8954d	Take another one	別のメモを貼る
+7079ae32	Take it off	はがす
+5e080abf	Take off	背景を外す
+7a8981b6	Take the capsule out	カプセルを取り出す
+0a76035a	Take the disc out	ディスクを取り出す
+7c73a9ea	Take the pencil out	鉛筆を抜く
+a4bb9193	Take this off	この曲を外す
+b2851c43	Takes the screen above %s	カメラなしで上画面を撮影　%s
+bce14d7d	Tall sheet	長い紙
+9ec9ba74	Tap Return  ·  X Turn saver off	タッチで戻る · X セーバー解除
+f92c4fa9	Tap a cover to switch themes.	テーマを変更するにはカバーをタップします。
+170c18d8	Tap it to spin	回転するにはタップ
+d2ab2f36	Tap it: back, and off	タッチで後退してから走る
+23f29840	Tap it: it hops	タッチでぴょんと跳ぶ
+feee49f5	Tap it: it hops and rolls	タッチで弾んで回る
+fa9acbdb	Tap it: it twirls	タッチでくるくる回る
+cceb7d9a	Tap it: slap!	タッチで伸びてぺたり
+498587fd	Tap it: up it goes	タッチで跳ねます
+f88e73e6	Tap the brush to draw here	ここに描画するにはブラシをタップ
+883a02c5	Tap the glass	ガラスを叩く
+7d96b855	Tap the name to browse themes.	テーマ名をタッチしてプレビュー
+ee6ab8c2	Tap the photo to put it there	写真をタッチして貼る
+79bd5204	Tap the print to see all photos	左の写真をタッチすると引き出しが開く
+5ca6657b	Tap to return	戻るにはタップ
+fdf07c68	Tap to return    X Off	タッチで戻る    X オフ
+f391f291	Tap to throw and catch	タッチで投げてキャッチ
+abbf28d5	Tap to unfold	タップして展開
+45325475	Tap where to stamp	スタンプする場所をタップ
+6cf16c65	Tape	カセット
+d70831c1	Tap|pick it up	タッチ|手に取って遊ぶ
+ebaa8c90	Tear off	紙を切り取る
+d94186be	Tempo: %d beats	テンポ：毎分%d拍
+134a5afa	Tempo: %d beats now	現在のテンポ：%d拍
+e6ca7f90	Test canceled	テスト中止
+8992f779	Test the connection and retry	接続をテストして再試行
+0535d93b	Testing	テスト
+3e142d5e	Text	内容
+3abd6e67	Text / Scan / DSPG	内容 / スキャン / DSPG
+e13ae781	Text limit is 2 MiB.	テキストの制限は2MiBです。
+3ded129c	Thank you for listening.	聴いてくれてありがとう。
+f1a67bb4	That name cannot be used	その名前は使えません
+a5bec11c	That name is already taken.	その名前は既に使われています。
+86165d02	That name is not allowed.	その名前は許可されていません。
+82d6cbce	That name is taken	同じ名前があります
+09d98ae6	That song is not on the card	その曲はカードにない
+cd56fc31	That song is playing now.	再生中の曲は移動できません
+261f4372	That song left the queue	その曲はキューにありません
+bd729860	That was the last line	最後の行まで終わりました
+1ac42096	The PC did not recognize it	PCが認識できませんでした
+09842e0f	The PC has the cartridge	PCがカートリッジを使用中です
+5c36124a	The PC is gone	PCとの接続が切れました
+64f84786	The PC is reading the device	PCが機器を確認中です
+0908fca0	The USB connection is lost	USB 接続が失われました
+25c0d961	The bell if the queue is empty	キューが空なら着信音
+7833330d	The bin	ごみ箱
+d66c15da	The bin is empty	ごみ箱は空です
+4a9aaf80	The call has ended	電話は終わりました
+a79ed977	The camera is starting	カメラが始まる
+0edb221d	The capsule is out	カプセルが出ました
+1bde0d0a	The card	カード
+fc565cff	The card is full	カードが満タンです
+2b64c2c2	The cartridge cannot be written now	今はカートリッジに保存できません
+26af8bdd	The cartridge did not answer	カートリッジが応答しませんでした
+71386a1c	The cartridge is silent	カートリッジが応答しません
+8e573217	The coin has dropped	コインが落ちた
+6fed5e73	The console plays along	本体とPCで同時に再生
+ec688830	The date	日付
+6d969d23	The disk is write-protected	ディスクは書き込み保護です
+9d77a973	The drawer opens after the connection	接続を切ると引き出しが開きます
+ed2131e8	The drawer pays the coin	引き出しがコインを払う
+aa3f28c9	The file could not be read	最後まで読み込めませんでした
+8cc25ca9	The file is gone	ファイルが消えた
+3c65bffd	The folding one	折りたたみ
+d423454e	The game is simply there, no bill	ゲームはそのまま、料金は無料
+d29b5474	The key in the middle calls it	中央のキーで接続
+fc1ff1c0	The keys	キーを見る
+943835a8	The keys are locked	キーをロック
+a6f9d912	The label	中紙に書く
+95d49a0f	The line is full.	入力が長すぎます
+042814b9	The list is full	リストが満たされている
+9cb0865d	The lying one	横向きの携帯に切り替え
+1851edc7	The making was not kept	描いた過程が残っていません
+7d64fc3f	The music box from the intro.	オープニングのオルゴール
+908fede0	The note	メモを開く・はがす
+8e4060c7	The note is gone	メモは消えた
+65bf4dc1	The other camera	前後のカメラを切り替え
+f1ef43e2	The page is full	このページはいっぱいです
+1a595156	The photo could not be saved	写真を保存できませんでした
+0ebf0c09	The photo is in the drawer	写真は引き出しの中です
+8019ad4a	The photos taken	撮った写真を見る
+e9137227	The picture is too large	画像が大きすぎます
+fea83065	The printed side	印刷面
+d7a54b10	The queue is empty	キューは空です
+0928ace4	The rest cannot be read.	残りは読めません。
+95133620	The side that is read	読み込む側
+a1a20469	The snowman	スノーマン
+f86bdbd5	The song has changed	歌が変わった
+b22bc392	The song is gone	その曲のファイルがありません
+75746d1d	The sound broke up during the test	測定中に音が途切れました
+b07b6e8d	The sound of the opening picture.	起動時に音を再生します。
+8d8000b6	The test was not finished	テストは完了しませんでした
+cdccad46	The text is damaged. Only the preview is left.	テキストが損傷しています。プレビューのみが残ります。
+25b7209c	The timer is up	タイマーが終了しました
+43d5145d	The timer lasts for this session.	予約は今回の起動中のみ有効
+c3f7ff58	The whole queue	キュー全体
+4eaf7c92	Theme	テーマ
+ff9ed844	Then turn the console off and on	本体の電源を入れ直してください
+343144df	There is a small gap	一瞬音が途切れました
+e1c51761	There is no text here.	ここにはテキストがありません。
+a6493878	There is text here	ここにテキストがあります
+c944ddfd	This PDF is encrypted.	このPDFは暗号化されています。
+c57a3f34	This cannot be undone	これは元に戻せません
+cdc0b082	This card cannot be written	このカードは書き込めません
+f4d203ce	This distribution copy is locked.	この配布コピーはロックされています。
+e6fb7e70	This document has a password.	パスワード付きの文書です
+0425290a	This ink: black	黒に変更
+7f9ca637	This ink: blue	青に変更
+5f15b462	This ink: red	赤に変更
+203af7ec	This ink: white	白に変更
+d9b03025	This is the first page	最初のページです
+b7324c7c	This lap	このラップ
+b4812f9f	This line has no time yet	この行にはまだ時間がありません
+923612c2	This memo is damaged.	このメモは損傷しています。
+e28b5db7	This month	今月の料金
+a494e528	This note cannot be edited	このメモは編集できません
+455aaf34	This note is not kept	このメモは保存されていません
+e8a0d5a5	This one came with the box	最初からあるスタンプです
+6ecf6b46	This one was just read	今読み取ったコードです
+5b2b00a8	This page	このページ
+0e512529	This page has no readable text. Convert it to DSPG on a PC to see it.	このページには読めるテキストがありません。PC で DSPG に変換してください。
+8fe9ff1d	This page is empty.	このページは空です。
+28340ace	This page is new	このページは新しい
+e2f6c547	This recording cannot be opened	この録音は開けません
+c428b4e1	This side is empty	この面はまだ空です
+15f59f6a	This song	この曲
+b4af5fc8	This song fits on it	この曲は1枚に収まります
+1109aa05	This song takes %d disks	この曲は%d枚のディスクが必要です
+78ea2e55	This text cannot be edited here	このテキストはここで編集できません
+1c31ad73	This tune cannot be read	この曲を読み込めません
+02e429c3	Throw away	捨てる
+0699308c	Thu	木
+99eb4fd7	Thursday	木曜日
+eff64655	Tidy	組織化
+b5f34e7a	Tidy up	整理整頓
+4e958d08	Time %s	タイム%s
+aca008f1	Time is up	時間切れだ
+1c9a3d84	Time lyrics	歌詞の同期
+ad6e573d	Time the lyrics	歌詞の同期
+63e3c62e	Time to get up	起きる時間だ
+eb53a5c2	Timer	タイマー
+f206a165	Tiny car	小型車
+24d471a9	Title	タイトル
+78dbde24	Title, artist or album	初声・曲名・歌手・アルバム
+aeed8209	Titles and lyrics stay as written.	タイトルと歌詞は変わらない。
+41f59644	To	終了
+61899fc0	To end: B Release, then unplug	Bで解除してからケーブルを抜く
+a5a4a78c	To tape	テープに
+082e6fd6	To-do	トゥー・ドゥ
+453eabf7	To-do · %s	トゥー・ドゥ · %s
+e7c0775e	Today	今日
+6142a61d	Today's drawer	今日の引き出し
+4d56d846	Tomorrow	明日
+dc9f2da1	Tone	音声モード
+ec8d23f4	Tones, Hz	操作音　Hz
+7c6efcc6	Too blurred to read	読みにくい
+5bd74845	Too long (up to 64 KB)	長すぎます (64 KB まで)
+0f73f72b	Too long. Select a part with L	長すぎます。Lで一部を選択
+308b3688	Too short, not kept	短すぎて保持されない
+d02a481c	Too soon for a photo. The frame is still there	まだ早いです。フィルムはそのまま
+5842d2d4	Took the screen above instead	代わりに上画面を取り込みました
+950196fc	Tools	ツール
+76e2f860	Top screen	上画面
+b6e2919e	Top ▶	上画面 ▶
+20e0d8c5	Touch it	触れろ
+be535b52	Toy box	玩具箱
+bece5c9c	Toys	おもちゃ
+26f8e74e	Trace	透かし
+ae3d4081	Trace 1	透かし1
+ab3d3bc8	Trace 2	透かし2
+a7101c3d	Trace a photo	写真をなぞって描く
+20f8dddc	Track	曲
+8f6e8163	Transfer failed	転送失敗
+46b0499a	Try -3dB when boosting bass.	低音を強めるなら -3dB を推奨。
+d9f0b888	Try the camera again	カメラを再起動
+fab4f425	Tue	火
+fe18fbb0	Tuesday	火曜日
+eae94cb3	Tune	メロディ
+8d43d240	Tunes	曲目
+99b4e017	Turn both screens off after inactivity.	不活動時に両スクリーンをオフにします。
+0b62f22b	Turn it over	裏返す
+8b7bf5a0	Turn on counting to begin	再生回数の記録をオンにするとカードに保存
+9c4e4e6e	Turn over, rings off	裏返して輪を落とす
+4005de3b	Turn the case over	ケースを裏返す
+b7e63e06	Turn the disc	ディスクを裏返す
+7c40e4c1	Turn the handle	ハンドルを回す
+7e4fe7da	Twist the lid	蓋をねじる
+7f2e89b8	Two inks a page	一枚に使える色は二色までです
+d155d06d	Type	テキスト入力
+92084c34	Type here, read above	ここに書くと上に表示
+0470282d	Type them	キーボードで入力
+f86e1c91	UI sounds	操作音
+40935c9a	USB  48 kHz  16 bit	USB  48 kHz  16 bit
+f58fbff7	USB link	USBリンク
+f7c41ccd	USB session lost	USB セッションが失われました
+da4baaa9	Unavailable	非対応
+71fd4acf	Undo	元に戻す
+69fd5e77	Unfinished page found	未完のページが見つかりました
+cc200e59	Unknown	未知
+61e1cbff	Unplug and plug the cable again	ケーブルを抜き 再接続
+3aa43670	Unplug the USB cable first	まずUSBケーブルを抜き出す
+4118ef5d	Unplug, then power off and on	プラグを抜き、電源を切って再起動
+036fe008	Unroll the cylinder	円筒を広げる
+5c25f281	Until %s	%sに終了
+2e35a678	Untitled	無題
+42f35940	Up	上へ
+4b0f2111	Up Next	再生キュー
+3df2979f	Up to 1,024 lines	1,024行まで入力できます
+558e0286	Up to 64 KB	64KBまで
+81bbd842	Up, down: move   ← → other side	上下で移動　←→別の面
+be216e7d	Up, down: move the song	上、下: 曲を移動
+e8480547	Up/down PC volume   /   A mute	上下でPC音量 · A 消音
+8bcadacc	Up/down volume   /   A mute	音量アップ/ダウン   /   A 消音
+9ec68864	Up/down volume   /   Left/right 10 s	音量アップ/ダウン   /   左/右 10秒
+ca3117b5	Up/down, volume keys: PC   /   A mute	上下・音量ボタンでPC音量 · A 消音
+54479dc1	Upside down	上下反転
+ba1c5c94	Use	使う
+9b860aa9	Use a picture	画像を使う
+4929fff6	Use an .lrc file with the same name.	同じ名前の .lrc ファイルを使う。
+83ebe5fd	Use arrows or tap a view to show it.	◀▶か右のボタンで選択
+7c6d9c79	Use arrows. Tap name to preview.	左右で選択 · 名前にタッチで試す
+45268d26	Use as backdrop	背景として使う
+1e77da81	Use it	歌詞に使う
+d257b09c	Use the arrows to apply directly.	左右の矢印ですぐ適用
+9f05fab6	Use the camera	カメラを使う
+f75f7345	Use the same Windows account	同じ Windows アカウントを使う
+030689e8	Vanes|flick them or wave it	羽根|はじいたり振ったりしても回る
+cc9e5846	Vib	バイブ
+5b67c80c	Video	ビデオ
+0e380afe	Video only	映像のみ再生
+5e4baa18	View	上画面
+a997f3e3	View Y	上画面 Y
+c1ad8fb6	View cycle	上画面の切り替え
+9cc5bf1f	Vinyl	レコード
+27d1a499	Voice	音
+b746061f	Vol +	Vol +
+b54602f9	Vol -	Vol -
+18a85161	Volume   /   Seek 10 s   /   L/R skip	上下で音量　左右で10秒　L/Rで選曲
+d384d726	Volume %ddB	ボリューム%ddB
+7535d4f9	Volume %u%%	音量%u%%
+951facd1	Volume 0dB	音量 0dB
+d20c0cd6	W	W
+e94b6415	WPA2 only   /   AES   /   2.4 GHz	WPA2 のみ   /   AES   /   2.4GHz
+98d080b1	Wait a moment after starting.	開始後、少し待ってください。
+871799f9	Waiting for audio	オーディオを待っています
+7031021d	Waiting for the PC	PCを待つ
+ec266ec8	Watch	ストップウォッチ
+566a8f9b	Water rings	水中輪投げ
+66eab633	Weather	天気
+72645431	Web	ウェブ
+8ea5eff1	Web address	ウェブアドレス
+74645757	Wed	水
+e8239b77	Wednesday	水曜日
+aaba2715	What you shot is in the drawer	撮った分を引き出しに入れました
+b1bc63c9	Wheel X|wind to the end	歯車 X|端まで押して巻く
+e819bb9a	Where are you?	どこにいる？
+e7864414	Which day	どの日
+899b9d44	While on the PC no photo is kept	PC接続中は写真が保存されません
+6ceb2d06	White	白い紙
+fb396c84	White paper	このページだけ白い紙
+40e66e5d	Whole song	ホール・ソング
+49e40ec1	Wi-Fi	Wi-Fi
+2d477e81	Wi-Fi startup failed	Wi-Fi 起動に失敗
+77501a0a	Wide	広め
+4c56a665	Wind the key on the left to play.	左のねじを巻いて演奏
+41454f11	Wind the spring	ぜんまいを巻く
+baa0fefb	Wind the wheel	歯車を回して巻いてください
+785ff5e7	Winding, %d teeth to go	巻き上げ中、残り%d目盛り
+93413b94	Wine	ワイン
+6eba5763	With songs: quiet	再生中：小さめ
+ccd5faac	With songs: wait	再生中：休止
+7d970743	With the song	曲に合わせて
+552cd6f8	Without a camera it takes this screen	カメラなしで上画面を撮影
+f76531bb	Without a name	タイトルなし
+0274af2a	Words	歌詞を書く
+65f433f0	Words have times, too	単語ごとに時刻があります
+67872ad8	Words on the photo	写真に文字を書く
+0ab5f196	Words on the picture	絵に文字を入れる
+8e28a006	Words to find	言葉を探す
+a049fe50	Words to use	歌詞に使う文章
+e9e2db80	Words, title or artist	メモ・曲名・歌手
+fd0de908	Work the music	音楽ボタンで
+49949c7d	Works without a camera	カメラなしでも読み取れます
+23739fa7	Wound, ready to shoot	巻き上げ完了、撮影できます
+899cb52b	Write a memo	メモを書く
+0db59bb9	Write a new one	新しいメモを書く
+bcc5a9a1	Write here with the stylus	スタイラスでここに書く
+be04fe4e	Write something first	最初に何か書いて
+34405e6a	Write the words	歌詞を書く
+3c4e7def	Writing	書き込み中
+9e027bca	X  Edit text	X  テキストを編集
+f469edd5	X All on	X すべて
+de30892a	X Del	X 削除
+dd0a87b0	X Force play or convert	X 強制再生またはPCで変換
+b688518c	X Menu  ·  Details / Save logs	X メニュー  ·  詳細 / ログを保存
+06179273	X New tape	X 新しいテープ
+c55962f2	X Next tab    B Back    START Close	X 次へ   B 戻る   START 閉じる
+83ce9600	X Next tab   Y View cycle   B Back	X 次へ   Y 上画面   B 戻る
+8d866bca	X PC remote	X PCリモコン
+b66e5ea0	X Reset	X リセット
+62b986a8	X Save	X 保存
+1d00fbcf	X Y|flick, paper	X Y|フリック 紙
+7fd91de7	X Zoom   Y Invert	X ズーム   Y 反転
+ae74d275	X resets the selected button only.	X 選択したボタンのみをリセットします。
+c7c4e93e	X · Y|lay down · come near	X · Y|横にする · 近くで見る
+2a739548	X, up|another place, lift it	X·上|位置変更 · 持ち上げる
+8786711b	X|bump the drawer	X|引き出しを軽くたたく
+d394364e	Y A X|two buttons, shake	Y·A·X|二つのボタン · 振る
+e4e03389	Y A|pour it left, right	Y A|左右に注いで
+19d696a5	Y Console	Y 本体音声
+de3a6376	Y Day	Y 標準
+b95d988f	Y Find	Y 自動
+00f48c17	Y Go on	Y 続けて
+16a6cf8d	Y IP	Y IP
+37e0e1c0	Y Invert	Y 反転
+fe9a818f	Y Languages	Y 言語
+b20a14e2	Y Night	Y 夜間
+aae20c93	Y PC Link	Y PCリンク
+98734c72	Y Raw	Y 原文
+cbdf81e8	Y Read test  ·  X Menu	Y 読み取り速度テスト  ·  X メニュー
+133fa72b	Y Rotate	Y 回転
+4ce19c91	Y Style	Y タイトル
+a57c1e6a	Y X B A|the four, left to right	Y X B A|左から順に四つのキー
+e99d463a	You heard it on the PC	PCで聴いた曲です
+7fb2ea9c	Z%d 	スリープ%d
+62399752	Zoom	ズーム
+47bf4f67	Zoom / Rotate / Browse	拡大 · 回転 · ページ送り
+a3985109	a tap	タップ
+1a47e90b	abc	abc
+55337483	after the song	歌の後に
+cce8c264	after the tone.	発信音の後から通話料が
+21047f49	are not called	電話をかけません
+45ae647c	at %s	%sに
+ff14ed04	bar %d, beat %d	%d小節%d拍
+a45b6f9d	beep	ビープ音
+85891190	best %d.%d a second	最高毎秒%d.%d回転
+7eed431b	between two hands	両手の間にあります
+1f34232e	calls	電話
+b3711c47	check	チェック柄
+5c7ea86f	click	クリック
+df5c91f2	click both ways	両方クリック
+b1629aa2	clicky	クリッキー
+c70a073f	closes at %s mm	%smmで接触
+5a172136	colours from the cover	曲のジャケットから配色
+97604d61	cutting mat	カッティングマット
+8b030cb8	desk	デスク
+20b2cfa9	dots	水玉模様
+b3b066ba	drums	ドラム
+2b48bc07	edits go to a copy	編集すると別ファイルに保存
+b8f0c7ac	end of the tape	テープの終わり
+68cc9af4	four colours	四つの色
+a20832bc	from the left hand to the right	左から右へ
+8cad376e	from the right hand to the left	右手から左手へ
+f55334b0	fully wound	巻き上げ完了
+57a2ed8e	held by one end	片端を持っています
+4f3acf3f	hr	hr
+3246ed81	it hangs	掛かってる
+af9ee094	it is still moving	まだ動いています
+732379a0	it stands as a bow	弓のように立っています
+18b57ccf	it stands closed	きれいに並んでいます
+6b18c841	its own tempo: %d	元のテンポ：%d拍
+d00594c0	linear	線形
+c9b18210	lining	裏地
+4f516a81	low	低い
+c98f4557	min	分
+28999611	new	新規
+5cb68de8	next	次の曲
+e68b9c52	normal	標準
+6b5d154b	not saved yet	まだ保存されてない
+f74c6c4f	note %s	音名%s
+8bb7d8cf	of its time	ほどほど
+ab3a8a0a	off	切
+617eb240	over to the left	左に倒れます
+d84b6e75	over to the right	右に倒れます
+45e7afde	piano	ピアノ
+3cbf75b7	play, pause	再生 一時停止
+40bbb6cc	pressed %d%%	プレス %d%%
+f45be528	previous	前の曲
+ec467e5e	quilt	キルト
+39f431b8	rainbow colours	虹色
+2e8928b0	rainbow: this song has no cover	レインボー:この曲にはカバーはありません
+08124a06	run down	ぜんまいがほどけました
+bb26f5b2	sec	sec
+a9b449dd	shown %d times slower	%d倍遅くなっています
+63f23804	silent	バイブ
+1ab97f1f	slowly	ゆっくり
+438d3c7e	spring %d:%02d	ぜんまい %d:%02d
+ffd47faf	stairs	階段
+764aa2fd	stripes	ストライプ
+8a91f1ab	tactile	触覚
+07429627	taut	ぴんと張っています
+f40531c2	that is all of them	全部入りました
+db3c9be3	the lid is shut	蓋が閉まってる
+f9c0d2df	the others lie still	残りは底にあります
+4233c0d7	the water is still	水は静かだ
+0699930e	to TENA	TENAへ
+785f46f6	tones	ボタン音
+32ed4824	turning backwards	逆回転中
+62c84fe3	two hands	二つの手
+3a5b6e54	walking down	階段を下ります
+c61c46c1	water %d cm/s	水は%dcm/秒
+6d72e804	while the PC has the cartridge	引き出しを使えるよう一時保存
+365dfc72	wind %d.%d m/s	風速%d.%dm/s
+3cffe23a	wind it the other way	逆回転で巻き戻す
+4f07a971	winding	巻き取り中
+31e7ff4f	winding the spring	ぜんまいを巻いています
+561799c4	wooden desk	木製の机
+6098da3f	worn	使い込んだ
+f27a6375	write a note	メモを書いて
+938a58f7	yellow floor	黄色い床
+608be493	← → choose, A done	← → 選択 · A 追加
+bb4fccb8	→ 47.6kHz  TPDF  Peak %s%s	→ 47.6kHz  TPDF  最大 %s%s
+02bf23c9	≡ List	≡ 一覧
+970fa787	▣ Art	▣ 表紙
+ca2127a6	▲ Up	▲ 上へ
+1a28f41d	▲▼ Volume   ◀▶ Seek   B Files	▲▼ 音量   ◀▶ シーク   B ファイル一覧
+29cd762e	▲▼ Volume   ◀▶ Turn pages   B Files	▲▼ 音量　◀▶ 1枚ずつ　B 一覧
+d60afe15	◀ Back	◀ 戻る
+eb008d69	◀ File   ▶ Speed	◀ 選んだ曲　▶ 速度
+db33ddb3	◀ Move	◀ 移動
+2c49ed8d	◀ Page	◀ ページ
+a30174fb	◀ Prev	◀ 前
+42ad0aef	◀ ▶ Change    A Set	◀ ▶ 変更　A 選択
+e74d2c74	◀ ▶ Languages   B Back	◀ ▶ 言語  B 戻る
+1d5753a4	◀ ▶ Page   A Apply   B Cancel	◀ ▶ ページ   A 適用   B 取消
+83677515	★ Favorite    A Play	★ お気に入り    A 再生
+86473874	♪ Ringtone	♪ リングトン

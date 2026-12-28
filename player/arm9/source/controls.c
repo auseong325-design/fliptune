@@ -233,6 +233,16 @@ static void handle_keys(const app_model_t *m, uint32_t down, uint32_t held, uint
             }
         return;
     }
+    if (m->mode == MODE_SETTINGS && m->language_cursor >= 0)
+    {
+        if (down & (KEY_B | KEY_Y)) app_do(ACT_LANGUAGE_PICKER, 0);
+        else if (down & KEY_A) app_do(ACT_LANGUAGE, language_at(m->language_cursor));
+        else if (rep & KEY_UP) app_do(ACT_LANGUAGE_MOVE, -1);
+        else if (rep & KEY_DOWN) app_do(ACT_LANGUAGE_MOVE, 1);
+        else if (rep & KEY_LEFT) app_do(ACT_LANGUAGE_MOVE, -LANGUAGE_ROWS);
+        else if (rep & KEY_RIGHT) app_do(ACT_LANGUAGE_MOVE, LANGUAGE_ROWS);
+        return;
+    }
     if (m->mode == MODE_SETTINGS && m->cycle_row >= 0)
     {
         int row = m->cycle_row * PREF_STRIDE;
@@ -266,6 +276,8 @@ static void handle_keys(const app_model_t *m, uint32_t down, uint32_t held, uint
     {
         if (m->mode == MODE_SETTINGS && m->settings_page == PAGE_DISPLAY && m->theme_cursor < 0)
             app_do(ACT_CYCLE_OPEN, 1);
+        else if (m->mode == MODE_SETTINGS && m->settings_page == PAGE_INPUT && m->settings_row == 0)
+            app_do(ACT_LANGUAGE_PICKER, 1);
         else if (m->mode == MODE_SETTINGS && m->eq_page) app_do(ACT_TONE_STEP, 1);
         else if (!m->queue_edit) y_tap(m);
         return;

@@ -118,7 +118,7 @@ internal sealed partial class StudioForm
                     notes = list;
                     notesRead = true;
                     FilterNotes(select);
-                    if (problems > 0) Notify(T($"읽지 못한 폴더가 {problems}개 있습니다.", $"{problems} folders could not be read."), 9000);
+                    if (problems > 0) Notify(TF($"읽지 못한 폴더가 {problems}개 있습니다.", $"{problems} folders could not be read."), 9000);
                 });
                 long last = Environment.TickCount64;
                 foreach (var n in list)
@@ -154,7 +154,8 @@ internal sealed partial class StudioForm
         FilterNotes();
         Notify(NoteError(e), 9000);
     }
-    private string NoteError(Exception e) => e is DrawerError d && prefs.English ? d.English : e.Message;
+    private string NoteError(Exception e) => e is DrawerError d ?
+        d.Detail is { } detail ? TF(d.Message, detail) : T(d.Message, d.English) : e.Message;
 
     // A card was put in or taken out.
     private void DrawerDevices()
@@ -180,7 +181,7 @@ internal sealed partial class StudioForm
     // Tapes, stamps and the trash have no months.
     private bool ByMonth => noteKind is AllNotes or >= 0 and <= (int)NoteKind.Photo;
 
-    private static bool Found(Note n, string[] words)
+    private bool Found(Note n, string[] words)
     {
         foreach (string w in words)
         {
@@ -188,7 +189,7 @@ internal sealed partial class StudioForm
                 n.Name.Contains(w, StringComparison.OrdinalIgnoreCase) || n.Words?.Contains(w, StringComparison.OrdinalIgnoreCase) == true) continue;
             if (DrawerStore.Clock(n.Date) is not { } d) return false;
             if (!(d.ToString("yyyy-MM-dd yyyy.MM.dd HH:mm", CultureInfo.InvariantCulture) + $" {d.Month}/{d.Day} {d.Month}월{d.Day}일 {d.Year}년 {d.Month}월 {d.Day}일 " +
-                  d.ToString("MMMM d ddd", CultureInfo.InvariantCulture)).Contains(w, StringComparison.OrdinalIgnoreCase)) return false;
+                  d.ToString("MMMM d ddd", CultureInfo.InvariantCulture) + " " + d.ToString("MMMM d ddd", prefs.Ui.Culture)).Contains(w, StringComparison.OrdinalIgnoreCase)) return false;
         }
         return true;
     }
@@ -252,7 +253,7 @@ internal sealed partial class StudioForm
     {
         "" => T("모든 달", "All months"),
         "-" => T("날짜 없음", "No date"),
-        _ => prefs.English ? DateTime.ParseExact(month, "yyyy-MM", CultureInfo.InvariantCulture).ToString("MMMM yyyy", CultureInfo.InvariantCulture) :
+        _ => prefs.English ? DateTime.ParseExact(month, "yyyy-MM", CultureInfo.InvariantCulture).ToString("MMMM yyyy", prefs.Ui.Culture) :
             $"{month[..4]}년 {int.Parse(month.AsSpan(5), CultureInfo.InvariantCulture)}월"
     };
     private void PickMonth()
@@ -312,7 +313,7 @@ internal sealed partial class StudioForm
     }
 
     private bool Stamping => noteKind == (int)NoteKind.Stamp;
-    private string Things(int n) => T($"{n}개", n == 1 ? "1 item" : $"{n} items");
+    private string Things(int n) => TF($"{n}개", n == 1 ? (FormattableString)$"1 item" : $"{n} items");
 
     private void ThrowNotes()
     {
@@ -324,7 +325,7 @@ internal sealed partial class StudioForm
             int done = 0;
             Exception? why = Each(chosen, stop, report, f => { store.Throw(f, now); done++; });
             if (done == 0 && why != null) throw why;
-            return (T($"{Things(done)}를 휴지통으로 옮겼습니다.", $"{Things(done)} moved to the bin.") + Rest(why), null);
+            return (TF($"{Things(done)}를 휴지통으로 옮겼습니다.", $"{Things(done)} moved to the bin.") + Rest(why), null);
         }, true);
     }
 
@@ -337,7 +338,7 @@ internal sealed partial class StudioForm
             int done = 0;
             Exception? why = Each(chosen, stop, report, f => { store.Restore(f); done++; });
             if (done == 0 && why != null) throw why;
-            return (T($"{Things(done)}를 제자리로 되돌렸습니다.", $"{Things(done)} put back.") + Rest(why), null);
+            return (TF($"{Things(done)}를 제자리로 되돌렸습니다.", $"{Things(done)} put back.") + Rest(why), null);
         }, true);
     }
 
@@ -399,7 +400,7 @@ internal sealed partial class StudioForm
         _ = WorkNotes(T("복사하는 중", "Copying"), (stop, _) =>
         {
             DrawerCopy.Out(store, chosen, folder, english, s => SongOnPc(store, here, s, true), stop);
-            return (T($"{Things(chosen.Length)}를 복사했습니다.  ·  ", $"{Things(chosen.Length)} copied.  ·  ") + folder, null);
+            return (TF($"{Things(chosen.Length)}를 복사했습니다.  ·  ", $"{Things(chosen.Length)} copied.  ·  ") + folder, null);
         }, false);
     }
 
@@ -414,7 +415,7 @@ internal sealed partial class StudioForm
     internal void BackUpDrawer(DrawerStore store, string folder) => _ = WorkNotes(T("백업하는 중", "Backing up"), (stop, report) =>
     {
         var (made, files) = DrawerCopy.BackUp(store, folder, DateTime.Now, report, stop);
-        return (T($"파일 {files:N0}개를 백업했습니다.  ·  ", $"{files:N0} files backed up.  ·  ") + made, null);
+        return (TF($"파일 {files:N0}개를 백업했습니다.  ·  ", $"{files:N0} files backed up.  ·  ") + made, null);
     }, false);
 
     private void RestoreDrawer()
@@ -433,20 +434,20 @@ internal sealed partial class StudioForm
             return ("", null);
         }, false);
         if (plan is not { } p || closing || IsDisposed) return;
-        string trash = p.Trash > 0 ? T($"\n휴지통에 있던 {p.Trash}개는 되돌리지 않습니다.", $"\n{p.Trash} items of the bin are left out.") : "";
+        string trash = p.Trash > 0 ? TF($"\n휴지통에 있던 {p.Trash}개는 되돌리지 않습니다.", $"\n{p.Trash} items of the bin are left out.") : "";
         if (p.Missing.Count + p.Changed.Count == 0) { Notify(T("서랍에 이미 모두 있습니다.", "Everything is already in the drawer.")); return; }
-        if (p.Missing.Count > 0 && !ShowNotice(T($"서랍에 없는 {p.Missing.Count}개를 백업에서 가져올까요?", $"Bring {p.Missing.Count} missing items back from the backup?") + trash, true)) return;
+        if (p.Missing.Count > 0 && !ShowNotice(TF($"서랍에 없는 {p.Missing.Count}개를 백업에서 가져올까요?", $"Bring {p.Missing.Count} missing items back from the backup?") + trash, true)) return;
         bool over = false;
         if (p.Changed.Count > 0)
         {
-            string newer = p.Newer > 0 ? T($"이 가운데 {p.Newer}개는 서랍 쪽이 더 새것입니다.\n", $"{p.Newer} of them are newer in the drawer.\n") : "";
-            over = ShowNotice(T($"내용이 다른 것이 {p.Changed.Count}개 있습니다.\n{newer}백업에 있는 것으로 바꿀까요?", $"{p.Changed.Count} items differ.\n{newer}Replace them with the backup?"), true);
+            string newer = p.Newer > 0 ? TF($"이 가운데 {p.Newer}개는 서랍 쪽이 더 새것입니다.\n", $"{p.Newer} of them are newer in the drawer.\n") : "";
+            over = ShowNotice(TF($"내용이 다른 것이 {p.Changed.Count}개 있습니다.\n{newer}백업에 있는 것으로 바꿀까요?", $"{p.Changed.Count} items differ.\n{newer}Replace them with the backup?"), true);
         }
         if (p.Missing.Count == 0 && !over) return;
         await WorkNotes(T("복원하는 중", "Restoring"), (stop, report) =>
         {
             var (done, failed, why) = DrawerCopy.Apply(p, over, report, stop);
-            return (T($"{Things(done)}를 복원했습니다.", $"{Things(done)} restored.") + (failed > 0 ? T($"  {failed}개는 못 했습니다.", $"  {failed} failed.") : "") + Rest(why), null);
+            return (TF($"{Things(done)}를 복원했습니다.", $"{Things(done)} restored.") + (failed > 0 ? TF($"  {failed}개는 못 했습니다.", $"  {failed} failed.") : "") + Rest(why), null);
         }, true);
     }
 
@@ -464,7 +465,7 @@ internal sealed partial class StudioForm
         {
             var (files, why) = DrawerCopy.AddStamps(store, pictures, stop);
             if (files.Count == 0 && why != null) throw why;
-            return (T($"도장 {files.Count}개를 넣었습니다.", files.Count == 1 ? "1 stamp added." : $"{files.Count} stamps added.") + Rest(why), files.ToArray());
+            return (TF($"도장 {files.Count}개를 넣었습니다.", files.Count == 1 ? (FormattableString)$"1 stamp added." : $"{files.Count} stamps added.") + Rest(why), files.ToArray());
         }, true);
     }
 
@@ -472,7 +473,7 @@ internal sealed partial class StudioForm
     private bool DropStamps(string[] files)
     {
         if (page != Sheet.Drawer || mini || drawer is not { } store || files.Length == 0 || !files.All(f => f.EndsWith(".png", StringComparison.OrdinalIgnoreCase))) return false;
-        if (ShowNotice(T($"그림 {files.Length}개를 도장으로 넣을까요?", files.Length == 1 ? "Add this picture as a stamp?" : $"Add {files.Length} pictures as stamps?"), true)) AddStamps(store, files);
+        if (ShowNotice(TF($"그림 {files.Length}개를 도장으로 넣을까요?", files.Length == 1 ? (FormattableString)$"Add this picture as a stamp?" : $"Add {files.Length} pictures as stamps?"), true)) AddStamps(store, files);
         return true;
     }
 
@@ -497,7 +498,7 @@ internal sealed partial class StudioForm
     {
         AllNotes => T("모두", "All"),
         TrashNotes => T("휴지통", "Bin"),
-        _ => prefs.English ? new[] { "Notes", "Sticky notes", "Drawings", "Diary", "Flipbooks", "Recordings", "Photos", "Files", "Tapes", "Stamps" }[kind] :
+        _ => prefs.English ? prefs.Ui.Translate(new[] { "Notes", "Sticky notes", "Drawings", "Diary", "Flipbooks", "Recordings", "Photos", "Files", "Tapes", "Stamps" }[kind]) :
             DrawerCopy.KindName((NoteKind)kind, false)
     };
     private static int KindIcon(int kind) => kind switch { AllNotes => 14, TrashNotes => 25, _ => 15 + kind };
@@ -528,7 +529,7 @@ internal sealed partial class StudioForm
             c.Mid("×", close, s.Ink, 16, true, "Tahoma");
             c.Hit("clear.filter", T("검색 해제", "Clear search"), close, () => SetNoteQuery(""));
         }
-        if (open && !OneRow) c.Right(T($"{shownNotes.Count:N0}개", shownNotes.Count == 1 ? "1 item" : $"{shownNotes.Count:N0} items"), R(x + 90, y + 11, w - field - 101, 29), s.Subtle, 12.5f);
+        if (open && !OneRow) c.Right(TF($"{shownNotes.Count:N0}개", shownNotes.Count == 1 ? (FormattableString)$"1 item" : $"{shownNotes.Count:N0} items"), R(x + 90, y + 11, w - field - 101, 29), s.Subtle, 12.5f);
 
         float row = OneRow ? y + 15 : y + 47;
         if (drawer == null)
@@ -654,13 +655,13 @@ internal sealed partial class StudioForm
         c.Mid(prompt, R(at.List.X, at.List.Y + 8, at.List.Width, 28), skin.Subtle, 12);
     }
 
-    private string SongCount(int songs) => T($"{songs}곡", songs == 1 ? "1 song" : $"{songs} songs");
+    private string SongCount(int songs) => TF($"{songs}곡", songs == 1 ? (FormattableString)$"1 song" : $"{songs} songs");
     private static string DateText(uint minutes) => DrawerStore.Clock(minutes)?.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture) ?? "";
     private string LabelOf(Note n)
     {
         if (n.Head is { Length: > 0 } head) return head;
         if (n.Kind is NoteKind.Tape or NoteKind.Stamp or NoteKind.Other) return Path.GetFileNameWithoutExtension(n.Name);
-        return n.Title.Length > 0 && n.Pin is 0 or 1 or 6 ? "♪ " + n.Title : n.Title.Length > 0 ? n.Title : DrawerCopy.KindName(n, prefs.English);
+        return n.Title.Length > 0 && n.Pin is 0 or 1 or 6 ? "♪ " + n.Title : n.Title.Length > 0 ? n.Title : prefs.Ui.Translate(DrawerCopy.KindName(n, prefs.English));
     }
 
     // 0-4, as the console offers them.
@@ -691,7 +692,7 @@ internal sealed partial class StudioForm
             for (int i = 0; i < 3; i++) c.Fill(R(sheet.X + 5, sheet.Y + 8 + 6 * i, i == 2 ? 12 : 20, 1), A(Color.Black, 90));
         }
         else c.Icon(KindIcon((int)n.Kind), box.X + 8, box.Y + 2, 32);
-        string kind = n.Kind is NoteKind.Tape or NoteKind.Stamp ? "" : DrawerCopy.KindName(n, prefs.English), date = DateText(n.Trashed ? n.Gone : n.Date);
+        string kind = n.Kind is NoteKind.Tape or NoteKind.Stamp ? "" : prefs.Ui.Translate(DrawerCopy.KindName(n, prefs.English)), date = DateText(n.Trashed ? n.Gone : n.Date);
         if (date.Length == 0) { date = n.Kind == NoteKind.Tape && n.Songs >= 0 ? SongCount(n.Songs) : kind; kind = ""; }
         else if (fonts.Measure(date, 11, false) > w - 62) date = date[..10];
         c.Text(LabelOf(n), date.Length > 0 ? R(58, h / 2 - 18, w - 62, 18) : R(58, 0, w - 62, h), ink, 12.5f);

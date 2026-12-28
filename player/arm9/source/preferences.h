@@ -6,17 +6,22 @@
 // Preferences cross the Rust boundary as bytes. Zero in a key slot means
 // inherit the factory binding. A disabled key has its own explicit action.
 enum { PAGE_SOUND, PAGE_DISPLAY, PAGE_INPUT, PAGE_DEVICE, PAGE_COUNT };
+// IDs are append-only. A missing language field keeps the old English flag.
+enum { LANG_KO, LANG_EN, LANGUAGE_COUNT = 58, LANGUAGE_ROWS = 6 };
 enum { PREF_ROWS = 5, PREF_STRIDE = 16 }; // touch column zero only focuses the row
 enum {
     ROW_HEADROOM, ROW_GAIN, ROW_EFFECTS, ROW_SLEEP, ROW_EQ,
     ROW_THEME, ROW_LIGHT, ROW_TOP, ROW_MOTION, ROW_SAVER,
     ROW_LANGUAGE, ROW_KEYS, ROW_LOCK, ROW_BROWSER, ROW_SIZE,
     ROW_ECONOMY, ROW_TIMEOUT, ROW_DRIVES, ROW_BLOCK, ROW_CHECK,
-    ROW_START,              // a sixth one on the first page
+    ROW_START, ROW_CREDITS, // sixth rows on Sound and Device
     ROW_COUNT
 };
-static inline int page_rows(int page) { return page == PAGE_SOUND ? PREF_ROWS + 1 : PREF_ROWS; }
-static inline int page_item(int page, int row) { return row < PREF_ROWS ? page * PREF_ROWS + row : ROW_START; }
+static inline int page_rows(int page) { return PREF_ROWS + (page == PAGE_SOUND || page == PAGE_DEVICE); }
+static inline int page_item(int page, int row)
+{
+    return row < PREF_ROWS ? page * PREF_ROWS + row : page == PAGE_DEVICE ? ROW_CREDITS : ROW_START;
+}
 enum { BIND_A, BIND_B, BIND_X, BIND_Y, BIND_LEFT, BIND_RIGHT, BIND_UP, BIND_DOWN,
        BIND_L, BIND_R, BIND_HOLD_L, BIND_HOLD_R, BIND_COUNT };
 enum { FN_DEFAULT, FN_PLAY, FN_FOLDER, FN_MENU, FN_VIEW,
@@ -34,6 +39,7 @@ typedef struct {
     uint8_t usb;            // USB_PREF_*: what the USB page remembers
     uint8_t usb_sound;      // equalizer and sound mode of the PC's sound, USB_EQ and USB_TONE
     uint8_t start_sound;    // opening.h
+    uint8_t language;       // 0 for the original pair, 2..57 for additional languages
 } preferences_t;
 
 // The direction used last; the speaker without the remote, or with the remote
@@ -84,6 +90,21 @@ static inline int binding_action(const preferences_t *p, int slot)
 // Translate only UI-owned literals. User data (file names, tags and lyrics)
 // never goes through a dictionary or a character substitution pass.
 extern bool language_en;
+#ifdef MUSIC_LANGUAGES
+extern unsigned language_id;
+unsigned language_at(unsigned row);
+unsigned language_row(unsigned id);
+unsigned language_neighbor(int dir);
+bool language_select(unsigned id);
+bool language_low_memory(void);
+const char *language_name(unsigned id);
+const char *language_description(unsigned id);
+const char *language_code(unsigned id);
+const char *language_text(const char *en);
+// User text is never a key. Do not hash anything on the two built-in paths.
+#define TX(kr, en) (!language_en ? (kr) : language_text(en))
+#else
 #define TX(kr, en) (language_en ? (en) : (kr))
+#endif
 
 #endif

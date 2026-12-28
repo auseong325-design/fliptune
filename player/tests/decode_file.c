@@ -19,6 +19,10 @@
 #include "art.h"
 #include "decoder.h"
 #include "resampler.h"
+#include "song_name.h"
+#if defined(TEST_MDX_BANK)
+#include "../formats.twl/vgm/mdx_bank.h"
+#endif
 
 static decoder_t *open_or_die(const char *path, track_info_t *info)
 {
@@ -152,10 +156,8 @@ static int seeks(const char *path, int count)
     return 0;
 }
 
-static void hold(const char *path)
+static long preload(FILE *f, uint8_t **parts)
 {
-    static uint8_t *parts[1024];
-    FILE *f = fopen(path, "rb");
     long size = 0;
     for (unsigned i = 0; f && i < 1024; i++)
     {
@@ -167,11 +169,48 @@ static void hold(const char *path)
         if (n < DECODER_PART) break;
     }
     if (f) fclose(f);
+    return size;
+}
+
+static void hold(const char *path)
+{
+    static uint8_t *parts[1024];
+    size_t nfile = song_split(path, strlen(path), NULL);
+    char file[512];
+    if (nfile >= sizeof(file)) exit(2);
+    memcpy(file, path, nfile);
+    file[nfile] = 0;
+    long size = preload(fopen(file, "rb"), parts);
+#if defined(TEST_MDX_BANK)
+    // "solo" models a bare MDX already in memory without its neighbour.
+    if (size && strcmp(getenv("IN_PARTS"), "solo"))
+    {
+        int fd = mdx_usb_open(file, parts[0], size < DECODER_PART ? size : DECODER_PART);
+        if (fd < -1) exit(2);
+        if (fd >= 0)
+        {
+            static uint8_t *bank[1024];
+            FILE *f = fdopen(fd, "rb");
+            if (!f) exit(2);
+            long bytes = preload(f, bank);
+            mdx_usb_bank(bank, bytes);
+        }
+    }
+#endif
     decoder_cache_only(path, parts, size);
 }
 
 int main(int argc, char **argv)
 {
+    if (argc == 2 && !strcmp(argv[1], "--target"))
+    {
+#ifdef MUSIC_NTR
+        puts("ntr");
+#else
+        puts("twl");
+#endif
+        return 0;
+    }
     if (argc < 3)
     {
         fprintf(stderr, "usage: see source\n");

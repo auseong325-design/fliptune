@@ -174,7 +174,7 @@ static void draw(bool all)
     heading(head, right);
     title(kind == -2 ? TX("휴지통", "Bin") : TX("꺼내 보기", "Browse"));
     if (all) floor_draw();
-    for (int i = 0; i < KINDS; i++) btn(i, 4 + 31 * i, 25, 30, 18, kind == kinds[i] && !day, language_en ? en[i] : ko[i]);
+    for (int i = 0; i < KINDS; i++) btn(i, 4 + 31 * i, 25, 30, 18, kind == kinds[i] && !day, TX(ko[i], en[i]));
     btn_icon(B_BIN, 222, 25, 30, 18, kind == -2, NULL, IC_TRASH);
     list_draw(&list, all, scanned < notes_count() || !notes_ready() ? TX("찾는 중", "Looking") : kind == -2 ?
               TX("휴지통이 비어 있어요", "The bin is empty") : TX("여기에는 아직 없어요", "Nothing here yet"));

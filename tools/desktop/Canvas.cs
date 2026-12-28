@@ -84,7 +84,7 @@ internal sealed class Canvas
                      StringAlignment align = StringAlignment.Near, string family = "Malgun Gothic")
     {
         if (r.Width <= 0 || r.Height <= 0 || label.Length == 0) return;
-        if (!Skin.Blur)
+        if (!Skin.Blur || faces.Outlines(label))
         {
             // Use native outlines at monitor resolution, including fallback for Hangul.
             string font=Typefaces.Family(Skin.Id,label,family);
@@ -93,8 +93,15 @@ internal sealed class Canvas
                 FormatFlags=StringFormatFlags.NoWrap | StringFormatFlags.MeasureTrailingSpaces, Alignment=align, LineAlignment=StringAlignment.Center,
                 Trimming=StringTrimming.EllipsisCharacter
             };
+            if (Typefaces.Rtl(label)) style.FormatFlags |= StringFormatFlags.DirectionRightToLeft;
+            size = Math.Min(size,r.Height*.84f);
+            if (faces.Localized && size > 10 && label.Length <= 100 && label.Length * size > r.Width)
+            {
+                float width = faces.Measure(label, size, bold);
+                if (width > r.Width) size = Math.Max(Math.Max(10, size * .78f), size * r.Width / width);
+            }
             using var brush=new SolidBrush(ink);
-            G.DrawString(label,faces.Get(Math.Min(size,r.Height*.84f),bold,font),brush,r,style);
+            G.DrawString(label,faces.Get(size,bold,font),brush,r,style);
             return;
         }
         faces.Print(G,label,r,ink,size,bold,align,scale);

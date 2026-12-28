@@ -1,4 +1,4 @@
-// Skin helpers from ui.h: 12 px UF12 bitmap font (player/arm9/data/font12.bin,
+// Skin helpers from ui.h: 12 px UFH2 bitmap font (player/arm9/data/font12.bin,
 // layout from tools/gen_player_fonts.py), rectangles and hit boxes.
 #include <stddef.h>
 #include <string.h>
@@ -6,9 +6,26 @@
 #include "font12_bin.h"
 #include "ui.h"
 
+// Only the 12 px face is kept on the DS. Each record holds a UTF-16
+// code, signed bearing, advance and twelve rows of 16 pixels.
+#include "extra12.inc"
+
+static int extra_index(uint32_t c)
+{
+    unsigned lo = 0, hi = sizeof(extra12) / sizeof(*extra12);
+    while (lo < hi)
+    {
+        unsigned mid = (lo + hi) >> 1;
+        if (extra12[mid].code == c) return (int)mid;
+        if (extra12[mid].code < c) lo = mid + 1;
+        else hi = mid;
+    }
+    return -1;
+}
+
 static struct {
     uint32_t count, height;
-    const uint8_t *cp, *adv, *bmp;
+    const uint8_t *cp, *adv, *index, *halves;
 } font;
 
 static uint32_t rd32(const uint8_t *p)
@@ -26,18 +43,20 @@ static bool font_ready(void)
     if (font.count)
         return true;
     const uint8_t *d = font12_bin;
-    if (memcmp(d, "UF12", 4) != 0)
+    if (memcmp(d, "UFH2", 4) != 0)
         return false;
     uint32_t count = rd32(d + 4), height = rd32(d + 8);
     uint32_t cp = rd32(d + 12), adv = rd32(d + 16), bmp = rd32(d + 20);
     // Reject a table that would read outside the embedded file.
-    if (!count || height == 0 || height > 16 || cp + 2 * count > font12_bin_size ||
-        adv + count > font12_bin_size || bmp + 2 * height * count > font12_bin_size)
+    if (!count || count > 65535 - sizeof(extra12)/sizeof(*extra12) || height != 12 ||
+        cp > font12_bin_size - 2 * count || adv > font12_bin_size - count ||
+        bmp > font12_bin_size - 4 * count)
         return false;
     font.height = height;
     font.cp = d + cp;
     font.adv = d + adv;
-    font.bmp = d + bmp;
+    font.index = d + bmp;
+    font.halves = font.index + 4 * count;
     font.count = count;
     return true;
 }
@@ -46,6 +65,12 @@ static int find(uint32_t c)
 {
     if (c > 0xFFFF)
         return -1;
+    // Use the compact face for Latin extensions, Greek and Cyrillic.
+    if (c >= 0x100 && c < 0x530)
+    {
+        int extra = extra_index(c);
+        if (extra >= 0) return (int)font.count + extra;
+    }
     int lo = 0, hi = (int)font.count - 1;
     while (lo <= hi)
     {
@@ -58,7 +83,8 @@ static int find(uint32_t c)
         else
             hi = mid - 1;
     }
-    return -1;
+    int extra = extra_index(c);
+    return extra < 0 ? -1 : (int)font.count + extra;
 }
 
 // One UTF-8 character; invalid bytes give U+FFFD.
@@ -108,7 +134,8 @@ static int glyph(uint32_t c)
 
 static int advance(int g)
 {
-    return g >= 0 ? font.adv[g] : 0;
+    if (g < 0) return 0;
+    return (unsigned)g < font.count ? font.adv[g] : extra12[g - font.count].advance;
 }
 
 int ui_text_width(const char *s)
@@ -119,6 +146,17 @@ int ui_text_width(const char *s)
     while (*s)
         w += advance(glyph(next_cp(&s)));
     return w;
+}
+
+const char *ui_key_label(const char *s)
+{
+    static char label[8] = "◌";
+    if (!s || (uint8_t)*s < 0xc0 || !font_ready()) return s;
+    const char *p = s;
+    int g = glyph(next_cp(&p));
+    if (*p || g < 0 || advance(g) != 0) return s;
+    memcpy(label + 3, s, (size_t)(p - s) + 1);
+    return label;
 }
 
 int ui_text_fit(const char *s, int w)
@@ -149,13 +187,28 @@ static void draw_glyph(uint16_t *fb, int g, int x, int y, int minx, int maxx, ui
 {
     if (g < 0)
         return;
-    const uint8_t *b = font.bmp + 2 * font.height * g;
-    for (uint32_t r = 0; r < font.height; r++)
+    const uint8_t *b, *bottom;
+    if ((unsigned)g < font.count)
     {
+        // The packer verifies both indices and all 12 rows for every glyph.
+        const uint8_t *ids = font.index + 4 * g;
+        b = font.halves + 12 * rd16(ids);
+        bottom = font.halves + 12 * rd16(ids + 2);
+    }
+    else
+    {
+        unsigned index = g - font.count;
+        x += extra12[index].bearing;
+        b = (const uint8_t *)extra12[index].rows;
+        bottom = b + 12;
+    }
+    for (uint32_t r = 0; r < 12; r++, b += 2)
+    {
+        if (r == 6) b = bottom;
         int yy = y + (int)r;
         if (yy < clip_y0 || yy >= clip_y1)
             continue;
-        uint16_t bits = rd16(b + 2 * r);
+        uint16_t bits = rd16(b);
         if (!bits)
             continue;
         uint16_t *line = fb + yy * UI_W;
@@ -249,6 +302,10 @@ int ui_hit_boxes(const ui_hitbox_t *boxes, int count, int x, int y)
 
 int ui_default_hit(const ui_snapshot_t *s, int x, int y)
 {
+    if (s && x >= 32 && x < 160 && y >= 0 && y < UI_LIST_Y &&
+        (ui_has_menu(s->list_kind) || s->list_kind == UI_LIST_QUEUE)) return UI_CTL_MENU;
+    if (s && s->tools && (unsigned)x < UI_W && y >= UI_LIST_Y && y < UI_TRANSPORT_Y)
+        return UI_CTL_TOOL0 + 2 * ((y-UI_LIST_Y)*4/UI_LIST_H) + (x >= UI_W/2);
     if (s && s->list_count > UI_ROWS && x >= UI_SCROLLBAR_X && x < UI_W &&
         y >= UI_LIST_Y && y < UI_LIST_Y + UI_LIST_H)
         return UI_CTL_SCROLLBAR;

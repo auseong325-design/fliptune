@@ -274,7 +274,7 @@ internal sealed partial class StudioForm
                 fileList.ClearSelected();
                 for (int i = 0; i < fileList.Items.Count; i++)
                     if (fileList.Items[i] is Row row && wanted.Contains(row.Path)) fileList.SetSelected(i, true);
-                Notify(T($"테이프 {all}곡 가운데 {found.Length}곡", $"{found.Length} of {all} songs"));
+                Notify(TF($"테이프 {all}곡 가운데 {found.Length}곡", $"{found.Length} of {all} songs"));
             }));
         });
     }
@@ -487,10 +487,10 @@ internal sealed partial class StudioForm
     private string LongDate(uint minutes)
     {
         if (DrawerStore.Clock(minutes) is not { } d) return "";
-        return prefs.English ? d.ToString("ddd d MMM yyyy  HH:mm", CultureInfo.InvariantCulture) :
+        return prefs.English ? d.ToString("ddd d MMM yyyy  HH:mm", prefs.Ui.Culture) :
             d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) + $" ({"일월화수목금토"[(int)d.DayOfWeek]}) " + d.ToString("HH:mm", CultureInfo.InvariantCulture);
     }
-    private string Sky(int weather) => weather is < 1 or > 5 ? "" : (prefs.English ? new[] { "Sunny", "Cloudy", "Rain", "Snow", "Wind" } : ["맑음", "흐림", "비", "눈", "바람"])[weather - 1];
+    private string Sky(int weather) => weather is < 1 or > 5 ? "" : prefs.Ui.Translate((prefs.English ? new[] { "Sunny", "Cloudy", "Rain", "Snow", "Wind" } : ["맑음", "흐림", "비", "눈", "바람"])[weather - 1]);
 
     private void DrawNote(Canvas c, NoteParts at)
     {
@@ -503,7 +503,7 @@ internal sealed partial class StudioForm
         var n = o.Note;
         int many = fileList.SelectedItems.Count;
         float x = at.Head.X + 9, w = at.Head.Width - 14, back = noteLarge ? 78 : 0;
-        string kind = many > 1 ? T($"{many}개 선택", $"{many} selected") : DrawerCopy.KindName(n, prefs.English), date = LongDate(n.Date), sky = Sky(n.Weather);
+        string kind = many > 1 ? TF($"{many}개 선택", $"{many} selected") : prefs.Ui.Translate(DrawerCopy.KindName(n, prefs.English)), date = LongDate(n.Date), sky = Sky(n.Weather);
         float kw = fonts.Measure(kind, 12, true) + 10;
         c.Text(kind, R(x, at.Head.Y, Math.Min(w, kw), 25), s.Tab, 12, true);
         if (noteLarge) c.Key("note.small", T("목록으로", "Back"), R(at.Head.Right - 76, at.Head.Y + 2, 74, 21), () => Enlarge(false), size: 11.5f);
@@ -645,7 +645,7 @@ internal sealed partial class StudioForm
                 c.Key("note.edit", T("고치기", "Edit"), R(r.X, y, 76, 25), EditText, false, o.Text.Safe && noteWork == null, size: 12);
             if (!editing) DrawMemoKey(c, o, R(r.X + (o.Note.Trashed ? 0 : 80), y, 62, 25));
             int letters = editing ? noteBox.TextLength : o.Text.Text.Length;
-            c.Right(T($"{letters:N0}자", $"{letters:N0} letters"), R(r.X + 154, y, r.Width - 156, 25), s.Subtle, 11.5f);
+            c.Right(TF($"{letters:N0}자", $"{letters:N0} letters"), R(r.X + 154, y, r.Width - 156, 25), s.Subtle, 11.5f);
         }
         else if (o.Tape != null)
             c.Key("note.songs", T("내 음악에 추가", "Add to my music"), R(r.X, y, Math.Min(126, r.Width), 25), TapeToMusic, false, o.Tape.Songs.Count > 0, T("PC나 카드에 있는 곡을 내 음악에 넣습니다.", "Add the songs found on the PC or the card."), 12);

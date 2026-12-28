@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # DS (NTR) tests: host checks, then the ROM on the native NDS console of the
 # pinned melonDS core (no DSi mode, no BIOS/firmware dumps, no network):
-# test_ntr.py, then test_codecs.py, test_drawer.py and test_opening.py, then
-# lid_race.py.
+# test_ntr.py, test_languages.py, test_controls.py, test_codecs.py, test_drawer.py,
+# test_opening.py and lid_race.py.
 #   bash scripts/test_ds.sh [host|emulator|all]
 # The melonDS source must already be in the local mirror (MELONDS_SOURCE,
 # default ../../../research/upstream/melonDS-core from this checkout). The
@@ -22,6 +22,7 @@ stage=$(mktemp -d "$(cd -- "$scratch" && pwd -P)/dsmusic-ntr.XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
 
 if [[ "$what" == host || "$what" == all ]]; then
+    python3 "$root/player/ntr/tools/locales.py"
     bash "$root/player/ntr/tests/host.sh" "$stage/host"
 fi
 [[ "$what" == emulator || "$what" == all ]] || exit 0
@@ -61,6 +62,22 @@ ulimit -c 0
 python3 -u "$root/player/ntr/tests/test_ntr.py" "$stage" "$evidence" | tee "$evidence/summary.txt"
 cmp "$stage/ds_music.nds" "$rom"
 (cd "$evidence" && sha256sum "$rom" | sed "s|  .*/|  |" >> summary.txt)
+
+mkdir "$stage/languages"
+ln -s ../run "$stage/languages/run"
+ln "$stage/ds_music.nds" "$stage/languages/ds_music.nds"
+python3 -u "$root/player/ntr/tests/test_languages.py" "$stage/languages" "$evidence/languages" \
+    >"$evidence/languages.txt" 2>&1 || { tail -30 "$evidence/languages.txt"; exit 1; }
+tail -3 "$evidence/languages.txt"
+cmp "$stage/ds_music.nds" "$rom"
+
+mkdir "$stage/controls"
+ln -s ../run "$stage/controls/run"
+ln "$stage/ds_music.nds" "$stage/controls/ds_music.nds"
+python3 -u "$root/player/ntr/tests/test_controls.py" "$stage/controls" "$evidence/controls" \
+    >"$evidence/controls.txt" 2>&1 || { tail -30 "$evidence/controls.txt"; exit 1; }
+grep '^PASS' "$evidence/controls.txt"
+cmp "$stage/ds_music.nds" "$rom"
 
 # The decoder files, the drawer and the picture at the start, each in its own folder with the same ROM.
 for part in codecs drawer opening; do

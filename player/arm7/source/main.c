@@ -178,20 +178,14 @@ static void spu_fifo_handler(int bytes, void *userdata)
     fifoSendValue32(SPU_FIFO_CHANNEL, m.cmd);
 }
 
+extern void card_prepare(void);
+
 int main(int argc, char *argv[])
 {
     (void)argc;
     (void)argv;
 
-    // Some TWL loaders leave the SD/MMC peripheral disabled even when
-    // SCFG is writable. Turn on just that peripheral before the SDK
-    // installs its storage FIFO handler. Leave locked launches untouched.
-    if (isDSiMode())
-    {
-        uint32_t ext = REG_SCFG_EXT;
-        if ((ext & SCFG_EXT_SCFG_MBK_REG) && !(ext & SCFG_EXT_SDMMC))
-            REG_SCFG_EXT = ext | SCFG_EXT_SDMMC;
-    }
+    if (isDSiMode()) card_prepare();
 
     enableSound();
     readUserSettings();

@@ -1,6 +1,6 @@
 // ARM7 core for the DS (NTR) player: the BlocksDS default services (input,
 // touch, RTC, power/system FIFO) plus a stereo SPU stream. No wireless, no
-// microphone, no DSi registers.
+// microphone. The separate DSID service runs only on explicit request.
 //
 // Based on the BlocksDS default ARM7 core (Zlib; Michael Noland, Jason
 // Rogers, Dave Murphy, Antonio Nino Diaz).
@@ -8,6 +8,7 @@
 #include <nds.h>
 
 #include "ntr_ipc.h"
+#include "sd.h"
 #include "pen.h"
 #include "spu_ipc.h"
 
@@ -28,6 +29,8 @@ static void set_master(unsigned v)
 {
     REG_SOUNDCNT = SOUNDCNT_ENABLE | SOUNDCNT_VOL(v);
 }
+
+#include "roll_audio.h"
 
 // About 0.25 ms per step at 33.5 MHz. Called from the FIFO handler: the
 // longest fade (64 steps, 16 ms) only delays input polling.
@@ -59,6 +62,7 @@ static void spu_stop(unsigned steps)
 // channel stage unchanged. The master volume is the user volume.
 static void spu_start(const ntr_msg_t *m)
 {
+    roll_stop();
     SCHANNEL_CR(NTR_CH_LEFT) = 0;
     SCHANNEL_CR(NTR_CH_RIGHT) = 0;
     master = m->volume;
@@ -143,8 +147,8 @@ static void cue_handler(int bytes, void *userdata)
         return;
     }
     if (cue.source && (SCHANNEL_CR(SPU_CH_CUE) & SOUNDXCNT_ENABLE)) return;
-    if (!(SCHANNEL_CR(NTR_CH_LEFT) & SOUNDXCNT_ENABLE) && master < 96) set_master(master = 96);
-    unsigned volume = cue.volume * 96 / (master ? master : 1);
+    if (!roll_level && !(SCHANNEL_CR(NTR_CH_LEFT) & SOUNDXCNT_ENABLE) && master < 96) set_master(master = 96);
+    unsigned volume = roll_level ? cue.volume : cue.volume * 96 / (master ? master : 1);
     if (volume > 127) volume = 127;
     if (!cue.source)
     {
@@ -202,9 +206,11 @@ int main(int argc, char *argv[])
     fifoInit();
 
     installSystemFIFO();
+    dsid_init();
     fifoSetValue32Handler(FIFO_PM, pm_handler, NULL);
     fifoSetDatamsgHandler(NTR_FIFO, fifo_handler, NULL);
     fifoSetDatamsgHandler(CUE_FIFO_CHANNEL, cue_handler, NULL);
+    fifoSetValue32Handler(NTR_ROLL_FIFO, roll_handler, NULL);
     pen_init();
 
     setPowerButtonCB(power_button_callback);
@@ -216,6 +222,7 @@ int main(int argc, char *argv[])
     while (!exit_loop)
         swiWaitForVBlank();
 
+    roll_stop();
     spu_stop(16);
     return 0;
 }

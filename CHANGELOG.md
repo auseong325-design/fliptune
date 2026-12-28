@@ -1,3 +1,100 @@
+# Fliptune 1.1.0 · DS, DS Lite, DSi & Windows
+
+**Fliptune 1.1.0 adds 58-language menus on DS, DS Lite, DSi and Windows, 66 new music file extensions on both handheld editions, and a Credits Room with its own music box.** It also improves startup through TWiLight Menu++, fixes a screen saver crash and recovers stalled microphone input. [한국어 변경 사항](#한국어-변경-사항)
+
+| Choose one download · 기기에 맞는 파일 하나를 받으세요 | Archive · 다운로드 | Open · 실행 |
+|---|---|---|
+| DS · DS Lite · DS mode | [DS-Music-1.1.0-NTR.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/DS-Music-1.1.0-NTR.zip) | `roms/ds_music.nds` |
+| DSi · DSi XL · DSi mode | [DSi-Music-1.1.0-SD.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/DSi-Music-1.1.0-SD.zip) | `roms/dsi_music.nds` |
+| Both players on one card · 한 카드에 두 기종 | [Fliptune-1.1.0-Card.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/Fliptune-1.1.0-Card.zip) | Choose the ROM for the current mode · 모드에 맞춰 실행 |
+| DSi + Windows x64 | [DSi-Music-1.1.0.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/DSi-Music-1.1.0.zip) | `SD/roms/dsi_music.nds` · `PC/DSi-Music.exe` |
+
+**Updating from 1.0.0** · Back up the card, including custom themes. Merge the contents of `SD/` from the Windows bundle, or the top-level folders from a card ZIP, into the card root. Keep your launcher, `BOOT.NDS`, songs, `Drawer/`, settings, favorites and pairing files. **On DS, update `_dsmusic/codecs/` and `_dsmusic/languages.bin` together with the ROM.** The DSi ROM includes its languages and toys. The combined ZIP contains the DS and DSi ROMs. There is no separate Small build.
+
+**1.0.0에서 업데이트** · 사용자 테마를 포함해 카드를 먼저 백업하세요. Windows 동봉판은 `SD/` 안의 내용만, 카드용 ZIP은 최상위 폴더를 카드 루트에 합칩니다. 런처와 `BOOT.NDS`, 음악, `Drawer/`, 설정, 즐겨찾기와 페어링 파일은 그대로 두세요. **DS는 ROM과 함께 같은 ZIP의 `_dsmusic/codecs/`와 `_dsmusic/languages.bin`을 갱신하세요.** DSi는 언어와 장난감이 ROM에 들어 있습니다. 통합 카드에는 두 ROM만 들어가며 별도 Small판은 없습니다.
+
+| DS · DS Lite | DSi · DSi XL |
+|:---:|:---:|
+| ![Scrolling credits on two DS screens](docs/DSi-Music/images/ds-credits.png) | ![The DSi music box and brass clasp under the spotlight](docs/DSi-Music/images/dsi-credits.png) |
+
+## Changes since 1.0.0
+
+### Music playback
+
+- **DS now recognizes 173 music file extensions, up from 107. DSi recognizes 176, up from 110.** Both gain S98, AHX, HVL, WebA, MKA, QOA, Musepack, Speex, Shorten and more. We also expanded playback within AIFC, CAF, IMF, M4A, Ogg, Opus and SAP. MT2, PSF and miniPSF remain DSi-only. See the [format guide](docs/DSi-Music/Formats.md#english) for supported variants.
+- WebA and MKA accept a single active mono or stereo Opus or Vorbis track without video. For audio-only WebM, use the `.weba` extension. S98 covers uncompressed v1 and v3 and part of v2. USF is unsupported. Keep an MDX file with its matching PDX.
+- **Music with multiple tracks** · Open an AHX, HVL or XMI file to see the tracks in order. Use **L** and **R** to change tracks. Favorites and resume positions remember the individual track. A playlist entry such as `game.nsf*3` opens the third track.
+- **Tracker playback** · Both editions handle four-channel Amiga AHX. DSi supports up to 16 HVL channels at all four speeds. DS and DS Lite support 16 channels at 1× or 2×, 10 at 3× and 8 at 4×.
+
+### Languages and controls
+
+- **First launch** · Choose from 58 menu languages, including Spanish, before opening the player. English is highlighted by default. Confirm with **A**. Updates keep your saved language.
+- **Changing the language** · Use left/right on **Settings → Language** on DS or **Settings → Input → Language** on DSi. Tap the name or press **A** to see all languages. Press **X** while typing to cycle through available keyboards. Search for `Café` by typing `cafe`, or use hiragana to find katakana. Chinese search accepts pinyin, zhuyin and initials. Some technical terms and text in artwork remain in English.
+- The file list distinguishes the highlighted item from the track playing or paused. Long names leave room for the track number and extension.
+- **DS touch menu** · Tap a folder, favorites or playlist title or **≡** for search, the play queue, the current track, lyrics, spectrum, mute and the sleep timer. The queue follows shuffle order. **B** returns to your previous selection. The same menu offers bookmarks in books and a slideshow in photos. Existing shortcuts still work.
+- **Windows x64 for DS and DSi** · Click the language control at the top of the window. Search the same 58 languages by local name, English name or language code. The app remembers its own selection independently of the handheld. The picker supports right-to-left layouts.
+- **Windows transfers** · The app recognizes the new formats and puts companion files such as PDX, SF2 and PSFlib with music without listing them as songs. Local PC playback remains MP3 and FLAC. The bundle now includes the [English Windows guide](docs/DSi-Music/Desktop.en.md) and its screenshots.
+
+### Credits Room
+
+- **DSi · Settings → Device → Credits Room** brings the opening music box onto a small wooden stage. Tap the brass clasp, wind the key, turn the box or play the six teeth by hand. Twelve cards accompany the original piece *A Light Left On*.
+- **DS · Settings → Credits Room** scrolls the credits up both screens. The smaller box plays a lighter arrangement of the same melody. Tap it to pause or drag the bar to find a favorite passage. Both editions show the song title and acknowledge the additional audio components. The final two lines follow your menu language.
+
+### Fixes and compatibility
+
+- **TWiLight Menu++ and nds-bootstrap** · To reduce blank screens and stalls while mounting storage, the DSi player retries the launch drive, checks the other drive if needed and shows the startup step on slow launches. Holding **L** during launch limits it to the console SD. Release **L** for a cartridge. DS handles the SD driver passed by nds-bootstrap and retries the first card read. DSi now reserves 32 KiB for DLDI instead of 16 KiB, matching DS.
+- **DSi screen saver** · Fixed a crash when previewing or automatically starting a saver before any song had been selected. Returning to the player also works after the queue ends.
+- **Microphone** · DSi retries stalled input and has alternate recording paths when DMA is unavailable or the older touch controller is active. The normal input gain is unchanged. Recording and the pinwheel use the recovered input.
+- **Ring Toss** · Restored the missing inner surface at the top and left edge of the water tank.
+- **DS controls** · Short taps during card reads are less likely to be lost. Closing a menu or waking from sleep clears stale input. If a language file cannot be loaded at startup, DS uses English without erasing the saved choice.
+
+## 한국어 변경 사항
+
+### 음악 재생
+
+- **DS·DS Lite는 107개에서 173개로, DSi는 110개에서 176개로** 인식하는 음악 파일 확장자가 늘었습니다. 양쪽에 S98, AHX, HVL, WebA, MKA, QOA, Musepack, Speex, Shorten 등을 추가했습니다. 기존 AIFC, CAF, IMF, M4A, Ogg, Opus, SAP도 더 다양한 파일을 엽니다. MT2·PSF·miniPSF는 DSi 전용입니다.
+- WebA·MKA는 영상 없이 활성 오디오 트랙이 하나인 모노·스테레오 Opus 또는 Vorbis를 재생합니다. 소리만 담은 WebM은 확장자를 `.weba`로 바꾸세요. S98은 비압축 v1·v3과 일부 v2를 지원합니다. USF는 지원하지 않습니다. MDX가 참조하는 PDX는 같은 폴더에 두세요. [형식별 재생 조건](docs/DSi-Music/Formats.md#한국어)
+- **한 파일에 여러 곡이 담긴 음악** · AHX·HVL·XMI 파일을 열면 안에 든 곡들이 순서대로 표시됩니다. **L·R**로 곡을 넘길 수 있고, 즐겨찾기와 이어 듣기는 곡마다 따로 기억합니다. 재생목록에 `game.nsf*3`처럼 적으면 세 번째 곡부터 엽니다.
+- **트래커 재생** · 두 기종 모두 Amiga AHX 4채널을 지원합니다. HVL은 DSi에서 1~4배속 모두 최대 16채널, DS·DS Lite에서 1~2배속 16채널, 3배속 10채널, 4배속 8채널까지 재생합니다.
+
+### 언어와 조작
+
+- **첫 실행 언어 선택** · 처음 실행하면 플레이어보다 언어 선택 화면이 먼저 열립니다. 영어가 기본으로 선택되어 있고, 스페인어를 포함한 58개 언어 중 원하는 항목을 골라 **A**로 확정할 수 있습니다. 업데이트하면 기존 설정을 유지합니다.
+- **언어 변경과 검색** · DS는 **설정 → 언어**, DSi는 **설정 → 조작 → 언어**에서 좌우로 바꾸세요. 언어 이름을 누르거나 **A**를 누르면 전체 목록이 열립니다. 글자를 입력할 때 **X**로 자판을 전환할 수 있습니다. `cafe`로 `Café`를, 히라가나로 가타카나를 찾을 수 있습니다. 중국어는 병음·주음과 첫 글자 검색도 지원합니다. 일부 기술 용어와 그림 속 글자는 영어로 남습니다.
+- 재생하거나 일시정지한 곡과 커서로 선택한 곡을 구별하기 쉽게 표시합니다. 긴 파일명에서도 곡 번호와 확장자가 잘 보이도록 배치를 조정했습니다.
+- **DS 터치 메뉴**가 생겼습니다. 폴더·즐겨찾기·재생목록의 제목이나 **≡**를 누르면 검색, 대기열, 현재 곡 찾기, 가사, 스펙트럼, 음소거와 취침 예약을 쓸 수 있습니다. 대기열은 셔플 순서를 따르며 **B**로 원래 보던 곳에 돌아갑니다. 책에서는 책갈피, 사진에서는 슬라이드 쇼를 조작합니다. 기존 단축키도 그대로 쓸 수 있습니다.
+- **DS·DSi용 Windows x64 앱** · 창 위쪽의 언어 버튼을 누르면 본체와 같은 58개 언어를 고를 수 있습니다. 현지어 이름, 영어 이름 또는 언어 코드로 검색하세요. PC에서 고른 언어는 본체와 별도로 저장됩니다. 오른쪽에서 왼쪽으로 읽는 언어에 맞춰 선택창 배치도 바뀝니다.
+- **Windows 파일 전송** · 새 확장자를 음악으로 분류해 전송합니다. PDX, SF2, PSFlib 같은 보조 파일은 음악 폴더로 보내되 곡 목록에서는 제외합니다. PC 자체 재생은 기존과 같이 MP3·FLAC을 지원합니다. 동봉판에 영문 Windows 설명서와 화면도 추가했습니다.
+
+### 크레딧 룸
+
+- **DSi의 설정 → 기기 → 크레딧 룸**에서 시작 화면의 오르골을 나무 무대 위에 올렸습니다. 놋쇠 걸쇠로 뚜껑을 열고 태엽을 감거나, 오르골을 돌려 보고 여섯 개의 금속 빗살을 직접 연주해 보세요. 창작곡 〈불이 꺼진 뒤에도〉와 함께 제작 정보가 열두 장에 걸쳐 나옵니다.
+- **DS의 설정 → 크레딧 룸**에서는 두 화면을 따라 자막이 올라갑니다. 작은 오르골은 같은 선율을 더 담백하게 편곡해 연주합니다. 오르골을 누르면 잠시 멈추고 아래 막대를 끌면 원하는 부분으로 이동합니다. 두 기종 모두 곡명을 구분해 표시하고 새 오디오 구성 요소를 크레딧에 반영했습니다. 마지막 두 줄의 인사도 선택한 언어로 표시됩니다.
+
+### 버그 수정과 호환성
+
+- **TWiLight Menu++와 nds-bootstrap** · 실행할 때 흰 화면이 뜨거나 저장 장치 연결이 지연되는 문제를 줄이기 위해 DSi는 시작 드라이브를 다시 읽고, 열리지 않으면 다른 드라이브도 확인합니다. 시작이 길어지면 진행 단계를 표시합니다. 본체 SD만 확인하려면 실행할 때 **L**을 길게 누르세요. 슬롯 카드는 **L**을 놓고 실행합니다. DS는 nds-bootstrap이 전달하는 본체 SD 드라이버를 처리하고 첫 읽기에 실패하면 다시 시도합니다. DSi의 DLDI 드라이버 공간을 16 KiB에서 DS와 같은 32 KiB로 늘렸습니다.
+- **DSi 화면 보호기**를 첫 곡 선택 전에 미리 보거나 자동으로 시작하면 멈추던 오류를 고쳤습니다. 대기열이 끝난 뒤에도 화면 보호기에서 플레이어로 돌아올 수 있습니다.
+- **DSi 마이크**는 입력이 멈추면 다시 초기화합니다. DMA 사용이 제한되거나 구형 터치 회로가 활성화된 환경에서는 다른 입력 경로를 사용합니다. 기존 경로의 감도는 유지했습니다. 녹음과 바람개비에 모두 적용됩니다.
+- **고리걸기** 수조 왼쪽과 위쪽에서 안쪽 면이 빠져 보이던 부분을 복원했습니다.
+- **DS 입력과 설정**에서 카드를 읽는 중 짧게 누른 입력이 빠지는 문제와 메뉴를 닫거나 절전에서 깨어날 때 이전 입력이 남는 문제를 줄였습니다. 시작할 때 언어 파일을 읽지 못해도 저장된 선택은 지우지 않고 영어로 엽니다.
+
+## All 66 additions · 추가 확장자 전체
+
+| Family · 분류 | File extensions · 확장자 |
+|---|---|
+| Sound chips and scores · 음원칩과 악보 (12) | s98, ym, vtx, psg, dro, wlf, cmf, mdx, mus, xmi, hmi, hmp |
+| ZX and AdLib · ZX·애드립 (13) | pt1, pt2, pt3, stc, stp, asc, psc, sqt, ftc, rad, hsc, lds, rix |
+| Trackers · 트래커 (13) | digi, ims, dtm, plm, c67, dmf, ams, gt2, j2b, symmod, mptm, ahx, hvl |
+| Console streams · 콘솔 스트림 (14) | idsp, hps, bns, mca, rwsd, brwsd, ads, ss2, vgs, msf, xvag, ktss, lopus, nop |
+| Audio files · 오디오 파일 (14) | weba, mka, qoa, mpc, mpp, mp+, spx, m4r, shn, 8svx, aud, hcom, nist, sph |
+
+These are file extensions. Several can share a decoder, and a container may carry an unsupported stream. 확장자 수를 기준으로 셌습니다. 같은 디코더를 쓰는 확장자도 있고, 파일 안에 담긴 방식에 따라 재생할 수 없는 경우도 있습니다.
+
+[Quick start](distribution/QuickStart.en.md) · [빠른 시작](distribution/QuickStart.ko.md) · [DS guide](docs/DSi-Music/DS.md) · [Theme gallery](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/Theme-Gallery.html) · [Source.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/Source.zip) · [SHA256SUMS.txt](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/SHA256SUMS.txt) · [Build](BUILD.md) · [Credits](distribution/CREDITS.md) · [Notices](NOTICE.txt)
+
+Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved. Independent homebrew project with no affiliation to Nintendo.
+
 # DSi Fliptune · DS Fliptune · Windows 1.0.0
 
 A music player for the Nintendo DSi and the 3DS family, a smaller edition for the DS and DS Lite, and an app for Windows. [See what it does, with pictures](https://github.com/auseong325-design/fliptune/blob/main/README.md)

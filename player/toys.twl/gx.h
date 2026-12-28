@@ -28,6 +28,7 @@ void rot_spin(rot_t *r, const float w[3], float dt);        // by w: radians/s, 
 void rot_home(const rot_t *r, const rot_t *home, float out[3]);     // the turn that would bring r back
 
 void gx_open(void);                     // the 3D circuit for the toys, dark at first
+void gx_stage(void);                    // full lower screen, concert lighting and the lens of the DSi intro
 void gx_close(void);
 void gx_show(bool on);                  // the 3D layer
 // The lists, pictures (at most 128 KB, kept in main RAM until the next call

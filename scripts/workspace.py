@@ -12,6 +12,8 @@ from urllib.parse import quote
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "player/tools"))
+from pack_font import pack as packed_font
 VAULT = ROOT / "docs" / "DSi-Music"
 BACKUP = ROOT / ".local" / "legacy-v0.23.0"
 SNAPSHOT = (ROOT / "BUILD.md").is_file() and not (VAULT / "Resume.md").exists()
@@ -81,10 +83,17 @@ def check_standard(outputs):
     binary = rom.read_bytes()
     if not version or f"DSi Music {version[1]} unified ".encode() not in binary:
         raise SystemExit("Expected the integrated player with USB and Wi-Fi")
+    # Old integrated builds contain both raw UF12 fonts. Newer builds
+    # contain their deterministic UFH2 equivalents and a glyph supplement.
+    packed = None
     for height in (12, 16):
         table = (ROOT / f"player/arm9/data/font{height}.bin").read_bytes()
-        if binary.count(table) != 1:
+        raw, compact = binary.count(table), binary.count(packed_font(table))
+        if raw + compact != 1 or (packed is not None and compact != packed):
             raise SystemExit(f"Missing or duplicated {height}px screen font in the integrated player")
+        packed = compact
+    if packed and binary.count((ROOT / "player/arm9/data/world.twl.bin").read_bytes()) != 1:
+        raise SystemExit("Missing or duplicated DSi language glyphs")
     if b"Helix DNA Client technology included." not in binary or b"RPSL 1.0 source:" not in binary:
         raise SystemExit("Missing embedded RPSL notice")
     if (ROOT / "player/codecs/xvid").exists() or b"Xvid Core" in binary:
@@ -97,6 +106,16 @@ def check_standard(outputs):
         title = binary[start:start + 256].decode("utf-16le").rstrip("\0").splitlines()
         if title != ["DSi Fliptune", "Player / USB / Wi-Fi", "v" + version[1]]:
             raise SystemExit(f"Unexpected title in language slot {language}")
+    # The DSi build must carry all language and toy assets. Never rely on
+    # an earlier installation to supply missing or mismatched files.
+    run(sys.executable, "player/tools/locale_build.py", "--check")
+    for pattern, count in (("lang/*.bin", 56), ("toys/*.toy", 14)):
+        paths = sorted((ROOT / "player/assets").glob(pattern))
+        if len(paths) != count:
+            raise SystemExit(f"Expected {count} assets under {pattern}")
+        for path in paths:
+            if binary.count(path.read_bytes()) != 1:
+                raise SystemExit(f"Missing or duplicated DSi asset: {path.name}")
     print(f"Checked unified ROM and {len(theme_ids)} themes:", digests[rom.name])
     return version[1], digests
 
@@ -229,6 +248,7 @@ def desktop_inventory(outputs, digests):
     for dest, path in [
         ("START.txt", ROOT / "scripts/desktop-guide.txt"),
         ("Desktop.md", VAULT / "Desktop.md"),
+        ("Desktop.en.md", VAULT / "Desktop.en.md"),
         ("Media.ko.txt", ROOT / "scripts/media-guide.ko.txt"),
         *((f"images/{name}.png", VAULT / f"images/{name}.png") for name in
           ("pc-itunes", "pc-ipod", "pc-ipod-songs", "pc-amp98", "pc-diner", "pc-themes", "pc-themes-sharp", "pc-mini", "pc-player", "pc-library", "pc-search", "pc-link", "pc-usb", "pc-sync", "pc-now", "pc-month", "pc-lyrics", "pc-level", "pc-drawer", "pc-drawer-tape", "pc-drawer-ds",
@@ -241,9 +261,14 @@ def desktop_inventory(outputs, digests):
         ("PC/Converter/to_dpg.py", ROOT / "player/ntr/tools/to_dpg.py"),
     ]:
         add_text(entries, dest, path, outputs if path.is_relative_to(outputs) else ROOT)
-    for link in re.findall(r"\]\(([^)#\s]+)", (VAULT / "Desktop.md").read_text("utf8")):
-        if "://" not in link and link not in entries:
-            raise SystemExit(f"Desktop.md links to a file outside the package: {link}")
+    for guide in ("Desktop.md", "Desktop.en.md"):
+        for link in re.findall(r"\]\(([^)#\s]+)", (VAULT / guide).read_text("utf8")):
+            if "://" in link or link in entries:
+                continue
+            if guide == "Desktop.en.md" and re.fullmatch(r"images/en/(?:pc-[a-z0-9-]+|usb|pclink)\.png", link):
+                add_text(entries, link, VAULT / link)
+                continue
+            raise SystemExit(f"{guide} links to a file outside the package: {link}")
     return entries
 
 
@@ -254,10 +279,12 @@ def stage_desktop(outputs):
 
 DS_ROM = "ds_music.nds"
 # Include only the decoders linked by the NTR build and the exact optional skin set.
-DS_NOTICES = ("licenses/TJpgDec.txt", "licenses/toolchain/", "licenses/fonts/", "licenses/codecs/helix/", "licenses/codecs/drflac/")
+DS_NOTICES = ("licenses/Unicode.txt", "licenses/TJpgDec.txt", "licenses/toolchain/", "licenses/fonts/", "licenses/codecs/helix/", "licenses/codecs/drflac/")
 DS_NOTICES += ("licenses/kjmp2.txt", "licenses/codecs/kjmp2/",
                "licenses/codecs/plmpeg/", "licenses/codecs/wuffs/", "licenses/codecs/helix_aac/", "licenses/codecs/opus/")
-DS_NOTICES += tuple(f"licenses/formats.twl/{name}/" for name in ("alac", "ape", "gme", "midi", "sid", "vgm", "wma", "wv", "xmp"))
+DS_NOTICES += tuple(f"licenses/formats.twl/{name}/" for name in (
+    "aac", "alac", "ape", "gme", "gsf", "hvl", "midi", "mpc", "pcm", "qoa", "sdat", "shn", "sid", "speex", "stream", "vgm",
+    "web", "wma", "wv", "xmp"))
 DS_EXTRAS = {
     "Formats.md": FORMATS,
     "tools/to_dpg.py": "player/ntr/tools/to_dpg.py",
@@ -266,7 +293,7 @@ DS_EXTRAS = {
        for name in ("arcade berry crystal diner folder ion ipod itunes matte matrix "
                     "metro orbit pop prism pulse soda stride studio").split()},
 }
-DS_SHOTS = 23
+DS_SHOTS = 29
 PNG = b"\x89PNG\r\n\x1a\n"
 
 
@@ -284,21 +311,21 @@ def ds_name(version):
 
 def ds_rom(outputs, version):
     """The NTR ROM from its own build folder. It never needs a DSi build."""
-    from check_ds import CODECS, codec_files, verify
+    from check_ds import CODECS, rom_files, verify
     folder = outputs / "ds"
     codecs = [f"codecs/{name}.bin" for name in CODECS]
-    digest = verify_manifest(folder, "ds_music.sha256", {DS_ROM, *codecs})[DS_ROM]
+    digest = verify_manifest(folder, "ds_music.sha256", {DS_ROM, "languages.bin", *codecs})[DS_ROM]
     entries = {}
     add_text(entries, "roms/" + DS_ROM, folder / DS_ROM, folder)
     if entries["roms/" + DS_ROM][1] != digest:
         raise SystemExit("DS ROM changed after its manifest was checked")
     data = (folder / DS_ROM).read_bytes()
     verify(data, version)
-    # Launchers that do not tell the program where its ROM is need the decoders on the card.
-    inside = codec_files(data)
-    for name in codecs:
+    # Launchers without a ROM path need a matching copy of every NitroFS resource.
+    inside = rom_files(data)
+    for name in ("languages.bin", *codecs):
         add_text(entries, "_dsmusic/" + name, folder / name, folder)
-        if (folder / name).read_bytes() != inside[Path(name).name]:
+        if (folder / name).read_bytes() != inside[name]:
             raise SystemExit(f"{name} differs from the one in the ROM")
     print(f"Checked DS ROM {version} with a 32 KiB DLDI stub:", digest)
     return entries
@@ -310,7 +337,7 @@ def ds_images(guide):
     for dest in re.findall(r"\]\(([^)#]+)", guide):
         if "://" in dest:
             continue
-        if not re.fullmatch(r"images/ds-[a-z0-9-]+\.png", dest):
+        if not re.fullmatch(r"images/(?:en/)?ds-[a-z0-9-]+\.png", dest):
             raise SystemExit(f"Unexpected local link in DS.md: {dest}")
         if dest not in images:
             images.append(dest)
@@ -358,6 +385,40 @@ def stage_ds(outputs, root=ROOT):
     stage_archive(outputs, ds_name(version), entries)
 
 
+def card_name(version):
+    return f"Fliptune-{version}-Card.zip"
+
+
+def card_package(outputs, version, digests):
+    """One card for both modes. Each launcher still sees its normal path."""
+    entries = sd_package(outputs, digests)
+    entries["DSi-START.txt"] = entries.pop("START.txt")
+    ds_version, ntr = ds_package(outputs)
+    if ds_version != version:
+        raise SystemExit("DS and DSi version mismatch")
+    ntr["DS-START.txt"] = ntr.pop("START.txt")
+    for name, item in ntr.items():
+        if name in entries and entries[name][1] != item[1]:
+            raise SystemExit(f"Conflicting card files: {name}")
+        entries.setdefault(name, item)
+    add_text(entries, "START.txt", DIST / "Card-START.txt")
+    if len({name.casefold() for name in entries}) != len(entries):
+        raise SystemExit("Card file names collide on FAT")
+    if {name for name in entries if name.lower().endswith(".nds")} != {"roms/ds_music.nds", "roms/dsi_music.nds"}:
+        raise SystemExit("Expected exactly one DS and one DSi ROM")
+    # Only the DSi ROM contains the 3D Credits Room.
+    scene = (ROOT / "player/arm9/data/curtain.twl.bin").read_bytes()
+    for name, (path, _) in entries.items():
+        if name.endswith(".nds") and path.read_bytes().count(scene) != int(name != "roms/ds_music.nds"):
+            raise SystemExit(f"Unexpected DSi credits data in {name}")
+    return dict(sorted(entries.items()))
+
+
+def stage_card(outputs):
+    version, digests = check_standard(outputs)
+    stage_archive(outputs, card_name(version), card_package(outputs, version, digests))
+
+
 def ds_outputs(outputs):
     return (outputs / "ds").exists() or any(outputs.glob("DS-Music-*-NTR.zip*"))
 
@@ -396,6 +457,11 @@ def check_dsi_artifacts(outputs):
         entries = sd_package(outputs, digests)
         digest = verify_archive(outputs / name, entries)
         print(f"Checked {len(entries)} SD package entries:", digest)
+    name = card_name(version)
+    if (outputs / name).exists() or (outputs / (name + ".sha256")).exists():
+        verify_manifest(outputs, name + ".sha256", {name})
+        digest = verify_archive(outputs / name, card_package(outputs, version, digests))
+        print("Checked combined DS and DSi card:", digest)
     name = f"DSi-Music-{version}.zip"
     if (outputs / name).exists() or (outputs / (name + ".sha256")).exists():
         verify_manifest(outputs, name + ".sha256", {name})
@@ -412,6 +478,7 @@ def check_dsi_artifacts(outputs):
 
 
 def check():
+    run(sys.executable, "scripts/check_transfer.py")
     docs = sorted(VAULT.glob("*.md"))
     extra = [ROOT / "BUILD.md", ROOT / "README.en.md", ROOT / "README.ko.md", ROOT / "CHANGELOG.md"] if SNAPSHOT else [ROOT / "AGENTS.md"]
     for path in [*extra, ROOT / "README.md", *docs, *DIST.glob("*.md")]:
@@ -455,7 +522,8 @@ def main():
     private = () if SNAPSHOT else ("resume", "open", "backup-check")
     parser.add_argument("action", choices=(*private, "check", "build", "rust", "teak", "usb", "reproduce",
                                           "emulate", "emulate-video", "emulate-media", "emulate-formats", "emulate-drawer", "emulate-labs", "emulate-all",
-                                          "emulate-usb", "emulate-usb-local", "desktop", "emulate-teak-dma", "stage", "stage-desktop", "stage-ds", "gallery",
+                                          "emulate-bootstrap", "emulate-twilight", "emulate-languages", "emulate-mic", "emulate-startup", "emulate-credits",
+                                          "emulate-usb", "emulate-usb-local", "desktop", "emulate-teak-dma", "stage", "stage-desktop", "stage-ds", "stage-card", "gallery",
                                           "wifi", "test-wifi", "test-desktop", "emulate-wifi", "emulate-wifi-local", "reproduce-desktop"))
     action = parser.parse_args().action
     if action == "resume":
@@ -478,6 +546,8 @@ def main():
         stage_sd(ROOT / "artifacts/music")
     elif action == "stage-ds":
         stage_ds(ROOT / "artifacts/music")
+    elif action == "stage-card":
+        stage_card(ROOT / "artifacts/music")
     elif action == "open":
         uri = "obsidian://open?path=" + quote(str(VAULT / "Home.md"), safe="")
         if os.name == "nt":
@@ -490,10 +560,21 @@ def main():
         if action.startswith("emulate"):
             flavor = {"emulate": "spu", "emulate-video": "video", "emulate-media": "media", "emulate-formats": "formats",
                       "emulate-drawer": "drawer",
+                      "emulate-bootstrap": "bootstrap", "emulate-twilight": "twilight",
+                      "emulate-languages": "languages", "emulate-mic": "mic", "emulate-startup": "startup",
+                      "emulate-credits": "credits",
                       "emulate-labs": "labs", "emulate-all": "all",
                       "emulate-usb": "usb", "emulate-usb-local": "usb-local",
                       "emulate-wifi": "wifi", "emulate-wifi-local": "wifi-local",
                       "emulate-teak-dma": "teak-dma"}[action]
+            if prefix and flavor in ("bootstrap", "twilight"):
+                # Let WSL translate launcher paths supplied by PowerShell.
+                fields = os.environ.get("WSLENV", "").split(":")
+                names = {s.split("/")[0] for s in fields}
+                for key in ("NDS_BOOTSTRAP_HB", "NTR_ROM", "TWL_MENU", "FLIPTUNE_MENU_LOCKED", "FLIPTUNE_INSTALL"):
+                    if os.environ.get(key) and key not in names:
+                        fields.append(key if key.startswith("FLIPTUNE_") else key + "/p")
+                os.environ["WSLENV"] = ":".join(filter(None, fields))
             run(*prefix, "bash", "scripts/test_melonds.sh", flavor)
         elif action == "reproduce":
             run(*prefix, "bash", "scripts/reproduce_player.sh")

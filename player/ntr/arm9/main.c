@@ -1,6 +1,6 @@
 // DS Fliptune (NTR): standalone MP3/FLAC player for Nintendo DS and DS Lite.
 // DS mode only (unit code 0), storage through the DLDI driver on fat:/.
-// No wireless, no USB, no DSi hardware.
+// No wireless or USB. nds-bootstrap's DSID is handled by sd.c.
 //
 // Main loop, in priority order: input (once per VBlank), player state, audio
 // refill (8 ms steps, up to PUMP_LIMIT while the ring is below LOW_LEVEL),
@@ -8,9 +8,11 @@
 // as DMA started from the VBlank interrupt, so drawing never waits for the
 // display. Card writes (settings, resume point) wait for a moment when
 // nothing is audible or enough audio is queued.
+#include <dirent.h>
 #include <fat.h>
 #include <malloc.h>
 #include <nds.h>
+#include <nds/arm9/dldi.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,6 +24,7 @@
 #include "drawer.h"
 #include "formats.h"
 #include "ntr_ipc.h"
+#include "sd.h"
 #include "lang.h"
 #include "library.h"
 #include "../../arm9/source/opening.h"
@@ -29,6 +32,7 @@
 #include "pages.h"
 #include "pocket.h"
 #include "profile.h"
+#include "resource.h"
 #include "settings.h"
 #include "ui.h"
 #include "util.h"
@@ -88,10 +92,10 @@ static uint16_t *vram_top, *vram_bottom;
 static volatile bool present_req;
 static ui_rows_t present_top, present_bottom;
 static volatile uint32_t vblanks;
-static volatile uint32_t film_presses;
 static bool screens_on = true;
 static bool force_all = true;
 static bool ui_ready;               // skin_init() done: frames may be drawn
+static bool first_language;
 
 static ui_snapshot_t snap, prev_snap;
 static char row_text[UI_ROWS][128];
@@ -112,7 +116,7 @@ typedef struct {
 } hold_t;
 static hold_t hold;
 static int touch_ctl = UI_CTL_NONE;
-static int touch_y0, touch_top0;
+static int touch_x0, touch_y0, touch_top0;
 static bool touch_drag;
 static uint32_t touch_since, touch_repeat;
 static uint32_t last_input_ms;
@@ -157,48 +161,56 @@ static struct {
 static void pump(void);
 static bool pumping;                // inside pump(): no drawing from there
 
-// A pass of the main loop can take longer than a tap while a heavy song plays
-// or a page saves. The keys and the stylus are therefore looked at whenever
-// the sound is served, and each change waits here for its turn.
+// A single card read or decode step can outlast a tap. Sample once per
+// VBlank, even during a save. libnds latches the latest ARM7 report and the
+// hardware keypad together. No file, player or UI work belongs in this IRQ.
 typedef struct { uint32_t down, held, up, rep; touchPosition at; } pad_t;
-static pad_t pads[8], pad;
-static int pad_first, pad_count;
-static uint32_t pad_scanned;
+enum { PAD_CAPACITY = 8 };
+static volatile pad_t pads[PAD_CAPACITY];
+static volatile unsigned pad_first, pad_count;
+static pad_t pad;
 
-static void pads_look(void)
+static void pads_vblank(void)
 {
-    if (vblanks == pad_scanned) return;
-    pad_scanned = vblanks;
+    static touchPosition at;
     scanKeys();
-    pad_t *last = pad_count ? &pads[(pad_first + pad_count - 1) % 8] : NULL;
-    pad_t p = {keysDown(), keysHeld(), keysUp(), keysDownRepeat(), last ? last->at : pad.at};
-    if (p.held & KEY_TOUCH) touchRead(&p.at);
+    const uint32_t held = keysHeld();
+    if (held & KEY_TOUCH) touchRead(&at);
+    pad_t p = {keysDown(), held, keysUp(), keysDownRepeat(), at};
+    const unsigned count = pad_count;
+    volatile pad_t *last = &pads[(pad_first + count - 1) % PAD_CAPACITY];
     const bool same = !(p.down | p.up);
-    if (last && same && !(last->down | last->up)) p.rep |= last->rep;
-    else if (pad_count < 8) last = &pads[(pad_first + pad_count++) % 8];
+    if (count && same && !(last->down | last->up)) p.rep |= last->rep;
+    else if (count < PAD_CAPACITY)
+    {
+        last = &pads[(pad_first + count) % PAD_CAPACITY];
+        pad_count = count + 1;
+    }
     else if (same) return;
     *last = p;
 }
 
-// keysCurrent() has X, Y and the stylus only as the last scanKeys() found them.
 uint32_t pads_now(void)
 {
-    pads_look();
-    return keysCurrent();
+    return keysHeld();
 }
 
 static void pads_forget(void)
 {
-    pads_look();
+    int irq = enterCriticalSection();
     pad_count = 0;
+    leaveCriticalSection(irq);
 }
 
 static bool pads_next(void)
 {
     if (!pad_count) return false;
+    // The IRQ may merge idle frames or a repeat into the last slot.
+    int irq = enterCriticalSection();
     pad = pads[pad_first];
-    pad_first = (pad_first + 1) % 8;
+    pad_first = (pad_first + 1) % PAD_CAPACITY;
     pad_count--;
+    leaveCriticalSection(irq);
     return true;
 }
 
@@ -207,18 +219,15 @@ static uint32_t now_ms(void)
     return (uint32_t)((uint64_t)vblanks * 1000000 / 59826);
 }
 
+static volatile unsigned card_wait;
 static void vblank_irq(void)
 {
+    dsid_frame();
+    if (card_wait && !--card_wait) setBrightness(1, 0);
     vblanks++;
     audio_vblank();
     drawer_vblank();
     opening_vblank();
-    // Decoding an MPEG picture can span several VBlanks. Remember short
-    // transport presses without calling libnds input or the player in IRQ.
-    static uint32_t previous;
-    uint32_t pad=~REG_KEYINPUT;
-    if (!(pad&KEY_SELECT)) film_presses |= (pad & ~previous) & (KEY_START|KEY_B);
-    previous=pad;
     if (present_req)
     {
         // Line-sized DMA stays ahead of the beam when started at VBlank.
@@ -232,6 +241,7 @@ static void vblank_irq(void)
         present_req = false;
         opening_reveal();
     }
+    pads_vblank();
 }
 
 static void say(const char *text)
@@ -301,6 +311,7 @@ static bool write_window(uint32_t need)
 
 static void save_now(void)
 {
+    if (first_language) return;  // A sleep or idle save must not dismiss setup on reboot.
     uint32_t t = now_ms();
     if (!lib_card_ok)
     {
@@ -312,7 +323,7 @@ static void save_now(void)
         return;         // settings_changed / save_wanted stay set for the retry
     save_wanted = false;
     update_resume_point();
-    if (!settings_dirty())
+    if (settings_recorded() && !settings_dirty())
     {
         settings_changed = false;
         return;
@@ -451,16 +462,17 @@ static bool drawer_start(int page)
 {
     const char *error;
     close_page();
-    if (!lib_card_ok) { say(T(T_NO_CARD)); return false; }
+    if (page != DRAWER_PAGE_CREDITS && !lib_card_ok) { say(T(T_NO_CARD)); return false; }
     bool ok = drawer_open(page, &error);
-    if (!ok && lib.count)
+    if (!ok && lib.count && page != DRAWER_PAGE_CREDITS)
     {
         // A long list in memory may be what is in the way.
         lib_open_folder(LIB_ROOT, NULL);
         ok = drawer_open(page, &error);
     }
+    if (ok) hold.active = hold.seeking = false;
     drawer_error = !ok;
-    if (!ok) say(decoder_reason(error, settings.english));
+    if (!ok) say(lang_reason(error));
     drawer_drawn = 0;
     touch_ctl = UI_CTL_NONE;
     select_used = true;
@@ -563,11 +575,7 @@ static void toggle_setting(int i)
 {
     switch (i)
     {
-    case SET_LANGUAGE:
-        settings.english = !settings.english;
-        lang_set(settings.english);
-        force_all = true;
-        break;
+    case SET_LANGUAGE: lib_open_languages(); return;
     case SET_RESUME: settings.resume = (settings.resume + 1) % RESUME_MODES; break;
     case SET_LID: settings.lid = (settings.lid + 1) % LID_MODES; break;
     case SET_SOUND:
@@ -581,6 +589,7 @@ static void toggle_setting(int i)
     case SET_SAVER: pocket_saver(); break;
     case SET_VISUAL: pocket_visual(); break;
     case SET_START: pocket_start(); break;
+    case SET_CREDITS: drawer_start(DRAWER_PAGE_CREDITS); return;
     case SET_FIND: lib_open_folder(LIB_ROOT,NULL); pocket_search(); force_all=true; return;
     default: return;
     }
@@ -588,9 +597,42 @@ static void toggle_setting(int i)
     mark_settings();
 }
 
+static void choose_language(unsigned id)
+{
+    if (!lang_set(id, pump))
+    {
+        say(language_low_memory() ? T(T_LOW_MEMORY) :
+            TX("언어 자료를 읽을 수 없습니다", "Cannot read language data"));
+        return;
+    }
+    // Do not leave notifications pointing into the preceding word pool.
+    say("");
+    player_take_message();
+    if (settings.language != id)
+    {
+        settings.language = id;
+        mark_settings();
+    }
+    if (first_language)
+    {
+        first_language = false;
+        touch_ctl = UI_CTL_NONE;
+        lib_open_folder(LIB_ROOT, NULL);
+        save_now();
+    }
+    else if (lib.kind == LIST_LANGUAGES) lib_open_settings();
+    else lib.serial++;
+    force_all = true;
+}
+
 static void activate(int i)
 {
     close_page();
+    if (lib.kind == LIST_LANGUAGES)
+    {
+        if ((unsigned)i < LANGUAGE_COUNT) choose_language(language_at(i));
+        return;
+    }
     if (lib.kind == LIST_SETTINGS)
     {
         toggle_setting(i);
@@ -623,7 +665,7 @@ static void activate(int i)
         static char path[512];
         snprintf(path,sizeof(path),"%s%s",lib.cwd,lib.entries[e].name);
         if (!pages_open(path,kind))
-            say(settings.english ? "Cannot open file" : "파일 열기 실패");
+            say(TX("파일 열기 실패", "Cannot open file"));
         force_all=true;
         return;
     }
@@ -688,8 +730,15 @@ static void hold_end(void)
     save_now();
 }
 
+#include "quick.h"
+
 static void control(int ctl)
 {
+    if (first_language && ctl == UI_CTL_BACK)
+    {
+        choose_language(LANG_EN);
+        return;
+    }
     switch (ctl)
     {
     case UI_CTL_PLAY_PAUSE:
@@ -698,20 +747,32 @@ static void control(int ctl)
         break;
     case UI_CTL_VOL_DOWN: change_volume(-1); break;
     case UI_CTL_VOL_UP: change_volume(1); break;
-    case UI_CTL_BACK: if (page.mode) close_page(); else lib_up(); break;
+    case UI_CTL_BACK:
+        if (tool || queue_cursor >= 0) hide_tools();
+        else if (page.mode) close_page();
+        else lib_up();
+        break;
+    case UI_CTL_MENU: menu_title(); break;
     case UI_CTL_FAVORITE: toggle_favorite(); break;
     case UI_CTL_SHUFFLE: set_shuffle(!settings.shuffle); break;
     case UI_CTL_REPEAT: cycle_repeat(); break;
     case UI_CTL_PALETTE: next_palette(); break;
     case UI_CTL_NOW_PLAYING: show_playing(); break;
     default:
-        if (ctl >= UI_CTL_ROW0 && ctl <= UI_CTL_ROW_LAST)
+        if (tool && ctl >= UI_CTL_TOOL0 && ctl <= UI_CTL_TOOL_LAST)
+            run_tool(ctl - UI_CTL_TOOL0);
+        else if (!tool && ctl >= UI_CTL_ROW0 && ctl <= UI_CTL_ROW_LAST)
         {
+            if (queue_cursor >= 0)
+            {
+                queue_choose(queue_top + ctl - UI_CTL_ROW0);
+                break;
+            }
             int i = lib.top + (ctl - UI_CTL_ROW0);
-            int total = lib.kind == LIST_SETTINGS ? SET_ROWS : lib_total();
+            int total = lib_total();
             if (i >= total)
                 break;
-            if (i == lib.cursor)
+            if (first_language || i == lib.cursor)
                 activate(i);
             else
                 lib_set_cursor(i);
@@ -722,10 +783,11 @@ static void control(int ctl)
 
 static void scrollbar(int y)
 {
-    int total = lib.kind == LIST_SETTINGS ? SET_ROWS : lib_total();
+    int total = queue_cursor >= 0 ? player_queue_count() : lib_total();
     if (total <= UI_ROWS)
         return;
-    lib_scroll_to(scroll_top_at(y, total));
+    if (queue_cursor >= 0) queue_scroll(scroll_top_at(y,total));
+    else lib_scroll_to(scroll_top_at(y, total));
 }
 
 static void touch_input(uint32_t down, uint32_t held, uint32_t up)
@@ -735,9 +797,17 @@ static void touch_input(uint32_t down, uint32_t held, uint32_t up)
     if (down & KEY_TOUCH)
     {
         tp = pad.at;
+        // If another command just replaced the list, wait for that view's
+        // first paint. Never apply a press to the list behind a menu.
+        if (!!tool != !!snap.tools || (queue_cursor >= 0) != (snap.list_kind == UI_LIST_QUEUE))
+            return;
         touch_ctl = skin_hit(&snap, tp.px, tp.py);
+        if (first_language && touch_ctl != UI_CTL_BACK && touch_ctl != UI_CTL_SCROLLBAR &&
+            (touch_ctl < UI_CTL_ROW0 || touch_ctl > UI_CTL_ROW_LAST))
+            touch_ctl = UI_CTL_NONE;
+        touch_x0 = tp.px;
         touch_y0 = tp.py;
-        touch_top0 = lib.top;
+        touch_top0 = queue_cursor >= 0 ? queue_top : lib.top;
         touch_drag = false;
         touch_since = touch_repeat = t;
         if (touch_ctl == UI_CTL_SCROLLBAR)
@@ -759,7 +829,15 @@ static void touch_input(uint32_t down, uint32_t held, uint32_t up)
             if (!touch_drag && (dy > 8 || dy < -8))
                 touch_drag = true;
             if (touch_drag)
-                lib_scroll_to(touch_top0 - dy / UI_ROW_H);
+            {
+                int top = touch_top0 - dy / UI_ROW_H;
+                if (queue_cursor >= 0) queue_scroll(top);
+                else lib_scroll_to(top);
+            }
+        }
+        else if (touch_ctl == UI_CTL_MENU || (touch_ctl >= UI_CTL_TOOL0 && touch_ctl <= UI_CTL_TOOL_LAST))
+        {
+            if (skin_hit(&snap,tp.px,tp.py) != touch_ctl) touch_drag = true;
         }
         else if ((touch_ctl == UI_CTL_VOL_DOWN || touch_ctl == UI_CTL_VOL_UP) &&
                  t - touch_since >= HOLD_MS && t - touch_repeat >= 120)
@@ -777,6 +855,13 @@ static void touch_input(uint32_t down, uint32_t held, uint32_t up)
             hold_end();
         else if (ctl == UI_CTL_VOL_DOWN || ctl == UI_CTL_VOL_UP || ctl == UI_CTL_SCROLLBAR)
             ;
+        else if (!touch_drag && ctl == UI_CTL_ROW0 && lib.kind == LIST_SETTINGS && !lib.top)
+        {
+            lib_set_cursor(SET_LANGUAGE);
+            if (touch_x0 >= UI_LANG_NEXT) choose_language(language_neighbor(1));
+            else if (touch_x0 >= UI_LANG_PREV && touch_x0 < UI_LANG_NAME) choose_language(language_neighbor(-1));
+            else activate(SET_LANGUAGE);
+        }
         else if (!touch_drag)
             control(ctl);
     }
@@ -784,6 +869,17 @@ static void touch_input(uint32_t down, uint32_t held, uint32_t up)
 
 static void keys_input(uint32_t down, uint32_t held, uint32_t rep, uint32_t up, bool lid)
 {
+    if (first_language)
+    {
+        if (lid) return;
+        if (down & KEY_A) activate(lib.cursor);
+        else if (down & (KEY_B | KEY_START)) choose_language(LANG_EN);
+        else if (rep & KEY_UP) lib_move(-1, true);
+        else if (rep & KEY_DOWN) lib_move(1, true);
+        else if (rep & KEY_LEFT) lib_move(-UI_ROWS, false);
+        else if (rep & KEY_RIGHT) lib_move(UI_ROWS, false);
+        return;
+    }
     if (lid)
     {
         // Closed lid: shoulder buttons only.
@@ -811,6 +907,7 @@ static void keys_input(uint32_t down, uint32_t held, uint32_t rep, uint32_t up, 
         select_used=true;
         return;
     }
+    if ((tool || queue_cursor >= 0) && (down & KEY_SELECT)) hide_tools();
     if (down & KEY_SELECT) select_used=false;
     if (held & KEY_SELECT)
     {
@@ -823,9 +920,7 @@ static void keys_input(uint32_t down, uint32_t held, uint32_t rep, uint32_t up, 
         }
         if (down&KEY_UP)
         {
-            close_page();
-            if (!pocket_search()) say(settings.english ? "Open a folder first" : "폴더에서 검색하세요");
-            force_all=true;
+            find_here();
             return;
         }
         if (down&KEY_START)
@@ -845,21 +940,12 @@ static void keys_input(uint32_t down, uint32_t held, uint32_t rep, uint32_t up, 
         {
             close_page();
             pocket_saver();
-            say(settings.english ? (const char *[]){"Saver off","Station clock","Vinyl","Starlight"}[saver] :
-                (const char *[]){"보호기 끔","벽시계","레코드","별밤"}[saver]);
+            say(saver ? lang_saver(saver) : TX("보호기 끔", "Saver off"));
             lib.serial++;
             return;
         }
         if (down & (KEY_A|KEY_B|KEY_DOWN)) close_page();
-        if (down & KEY_DOWN)
-        {
-            static const int minutes[]={0,15,30,60};
-            static char timer[48];
-            sleep_choice=(sleep_choice+1)%4;
-            sleep_end=now_ms()+60000*minutes[sleep_choice];
-            snprintf(timer,sizeof(timer),settings.english ? "Sleep in %d min" : "취침 예약  %d분",minutes[sleep_choice]);
-            say(sleep_choice ? timer : settings.english ? "Sleep off" : "취침 예약 해제");
-        }
+        if (down & KEY_DOWN) sleep_step();
         if (down & KEY_A) show_playing();
         if (down & KEY_B) lib_open_folder(LIB_ROOT, NULL);
         if (down & KEY_X) toggle_favorite();
@@ -872,13 +958,13 @@ static void keys_input(uint32_t down, uint32_t held, uint32_t rep, uint32_t up, 
     {
         select_used=true;
         if (page.mode) close_page();
-        else
-        {
-            pl_now_t now;
-            player_now(&now);
-            if (now.loaded) { pages_words(&now); force_all=true; }
-            else say(T(T_NOTHING));
-        }
+        else song_words();
+    }
+    if (tool || queue_cursor >= 0)
+    {
+        quick_keys(down,rep);
+        down &= ~(KEY_A | KEY_B);
+        rep &= ~(KEY_LEFT | KEY_RIGHT | KEY_UP | KEY_DOWN);
     }
     if (page.mode && (down & KEY_B)) { close_page(); down&=~KEY_B; }
     if (page.mode==VIEW_BOOK && (rep & (KEY_LEFT|KEY_RIGHT|KEY_UP|KEY_DOWN)))
@@ -889,9 +975,19 @@ static void keys_input(uint32_t down, uint32_t held, uint32_t rep, uint32_t up, 
     }
     if (rep & KEY_UP) lib_move(-1, true);
     if (rep & KEY_DOWN) lib_move(1, true);
-    if (rep & KEY_LEFT) lib_move(-UI_ROWS, false);
-    if (rep & KEY_RIGHT) lib_move(UI_ROWS, false);
+    if (lib.kind == LIST_SETTINGS && lib.cursor == SET_LANGUAGE)
+    {
+        // One load per press. Holding a key must not cycle through card
+        // tables faster than the player can refill its audio buffers.
+        if (down & (KEY_LEFT | KEY_RIGHT)) choose_language(language_neighbor(down & KEY_LEFT ? -1 : 1));
+    }
+    else
+    {
+        if (rep & KEY_LEFT) lib_move(-UI_ROWS, false);
+        if (rep & KEY_RIGHT) lib_move(UI_ROWS, false);
+    }
     if (down & KEY_A) activate(lib.cursor);
+    if (drawer_active()) return;
     if (down & KEY_B) lib_up();
     if (down & KEY_START) control(UI_CTL_PLAY_PAUSE);
     if (rep & KEY_X) change_volume(1);
@@ -919,9 +1015,8 @@ static void sleep_until_open(void)
     do
     {
         swiWaitForVBlank();
-        scanKeys();
     } while (keysHeld() & KEY_LID);
-    pad_count = 0;                      // nothing from before the sleep
+    pads_forget();                      // nothing from before the sleep
     pad.held = keysHeld();
 }
 
@@ -932,6 +1027,8 @@ static void lid_and_screens(bool lid, bool any_input)
     bool playing = now.state == PL_PLAYING || now.state == PL_BUFFERING;
     if (lid && !lid_was_closed)
     {
+        if (touch_ctl == UI_CTL_PREV || touch_ctl == UI_CTL_NEXT) hold.active = hold.seeking = false;
+        touch_ctl = UI_CTL_NONE;
         if (lib_card_ok && !pocket_save()) say(T(T_SAVE_FAILED));
         if (settings.lid == LID_PAUSE_SLEEP && playing)
         {
@@ -1053,7 +1150,7 @@ static void build_snapshot(void)
     snap.volume = settings.volume;
     int pals = skin_palette_count();
     snap.palette = pals > 0 && settings.palette < pals ? settings.palette : 0;
-    snap.english = settings.english;
+    snap.language = language_id;
 
     const track_info_t *info = now.info;
     if (now.serial != prev_track_serial)
@@ -1073,7 +1170,7 @@ static void build_snapshot(void)
         }
     }
     snap.favorite = now.path && now.path[0] && fav_contains(now.path);
-    snap.title = title_buf;
+    snap.title = first_language ? "Choose your language" : title_buf;
     snap.file = file_buf;
     snap.artist = info ? info->tags.artist : "";
     snap.album = info ? info->tags.album : "";
@@ -1094,34 +1191,75 @@ static void build_snapshot(void)
     snap.message = message_text;
     snap.scan_seen = scan.shown;
 
-    snap.list_kind = lib.kind;
     snap.no_card = !lib_card_ok;
-    snap.list_truncated = lib.truncated;
-    if (lib.kind==LIST_PLAYLIST)
-        snprintf(folder_buf,sizeof(folder_buf),"%s",lib_playlist_name());
-    else if (lib.kind == LIST_FOLDER)
-        snprintf(folder_buf, sizeof(folder_buf), "%s", lib.cwd);
-    else
-        snprintf(folder_buf, sizeof(folder_buf), "%s", T(lib.kind == LIST_FAVORITES ? T_FAVORITES : T_SETTINGS));
-    snap.folder = folder_buf;
-    int total = lib.kind == LIST_SETTINGS ? SET_ROWS : lib_total();
-    snap.list_count = (uint16_t)total;
-    snap.list_top = (uint16_t)lib.top;
-    snap.cursor = (uint16_t)lib.cursor;
-    // A playlist can repeat a path. Use the original slot even in shuffle mode.
-    bool exact_row = lib.kind == LIST_PLAYLIST && from_playlist && now.count == lib.count &&
-                     now.index >= 0 && now.index < lib.count &&
-                     !strncmp(now.path, LIB_ROOT, sizeof(LIB_ROOT)-1) &&
-                     !strcmp(now.path+sizeof(LIB_ROOT)-1, lib.entries[now.index].name);
-    snap.row_count = 0;
-    for (int i = 0; i < UI_ROWS && lib.top + i < total; i++)
+    snap.first_language = first_language;
+    snap.tools = tool;
+    snap.slides = slides;
+    snap.sleep_seconds = sleep_choice && (int32_t)(sleep_end-t)>0 ? (sleep_end-t+999)/1000 : 0;
+    if (queue_cursor >= 0 && !player_queue_count()) hide_tools();
+    if (queue_cursor >= 0)
     {
-        lib_row(lib.top + i, &snap.rows[i], row_text[i],
-                exact_row && lib.top+i != now.index ? NULL : now.path);
-        if (touch_ctl == UI_CTL_ROW0 + i && !touch_drag)
-            snap.rows[i].flags |= UI_ROWF_PRESSED;
-        snap.row_count++;
+        if (queue_revision != player_queue_serial()) show_queue();
+        snap.list_kind = UI_LIST_QUEUE;
+        snap.list_truncated = false;
+        snap.folder = TX("대기열","Queue");
+        snap.list_count = player_queue_count();
+        snap.list_top = queue_top;
+        snap.cursor = queue_cursor;
+        int n = snap.list_count - queue_top;
+        snap.row_count = n < UI_ROWS ? n : UI_ROWS;
+        // Rebuild visible names only on a window/order change. No card I/O.
+        if (force_all || prev_snap.list_kind != UI_LIST_QUEUE || prev_snap.list_top != queue_top ||
+            lib.serial != prev_list_serial)
+        {
+            char path[512];
+            for (int i = 0; i < snap.row_count; ++i)
+            {
+                if (!player_queue_at(queue_top+i,path)) path[0] = 0;
+                utf8_copy(row_text[i],sizeof(row_text[i]),format_label(path),SIZE_MAX);
+                snap.rows[i] = (ui_row_t){row_text[i],UI_ROW_MP3,fav_contains(path) ? UI_ROWF_FAVORITE : 0};
+            }
+        }
+        for (int i = 0; i < snap.row_count; ++i)
+        {
+            int at = queue_top+i;
+            snap.rows[i].flags = (snap.rows[i].flags & UI_ROWF_FAVORITE) |
+                (queue_cursor == at ? UI_ROWF_CURSOR : 0) | (now.order == at+1 ? UI_ROWF_PLAYING : 0);
+        }
     }
+    else
+    {
+        snap.list_kind = lib.kind;
+        snap.list_truncated = lib.truncated;
+        if (first_language)
+            snprintf(folder_buf, sizeof(folder_buf), "Choose language");
+        else if (lib.kind==LIST_PLAYLIST)
+            snprintf(folder_buf,sizeof(folder_buf),"%s",lib_playlist_name());
+        else if (lib.kind == LIST_FOLDER)
+            snprintf(folder_buf, sizeof(folder_buf), "%s", lib.cwd);
+        else
+            snprintf(folder_buf, sizeof(folder_buf), "%s", T(lib.kind == LIST_FAVORITES ? T_FAVORITES : lib.kind == LIST_LANGUAGES ? T_SET_LANGUAGE : T_SETTINGS));
+        snap.folder = folder_buf;
+        int total = lib_total();
+        snap.list_count = (uint16_t)total;
+        snap.list_top = (uint16_t)lib.top;
+        snap.cursor = (uint16_t)lib.cursor;
+        // A playlist can repeat a path. Use the original slot even in shuffle mode.
+        bool exact_row = lib.kind == LIST_PLAYLIST && from_playlist && now.count == lib.count &&
+                         now.index >= 0 && now.index < lib.count &&
+                         !strncmp(now.path, LIB_ROOT, sizeof(LIB_ROOT)-1) &&
+                         !strcmp(now.path+sizeof(LIB_ROOT)-1, lib.entries[now.index].name);
+        snap.row_count = 0;
+        for (int i = 0; i < UI_ROWS && lib.top + i < total; i++)
+        {
+            lib_row(lib.top + i, &snap.rows[i], row_text[i],
+                    exact_row && lib.top+i != now.index ? NULL : now.path);
+            snap.row_count++;
+        }
+    }
+    if (touch_ctl >= UI_CTL_ROW0 && touch_ctl <= UI_CTL_ROW_LAST &&
+        touch_ctl - UI_CTL_ROW0 < snap.row_count && !touch_drag)
+        snap.rows[touch_ctl - UI_CTL_ROW0].flags |= UI_ROWF_PRESSED;
     snap.pressed = (uint8_t)touch_ctl;
 
     if (!drawer_active()) update_meters(snap.state == UI_STATE_PLAYING);
@@ -1159,7 +1297,9 @@ static void build_snapshot(void)
         c |= UI_CHANGED_STATE;
     if (snap.volume != p->volume)
         c |= UI_CHANGED_VOLUME;
-    if (lib.serial != prev_list_serial || snap.list_kind != p->list_kind)
+    if (lib.serial != prev_list_serial || snap.list_kind != p->list_kind || snap.cursor != p->cursor ||
+        snap.list_top != p->list_top || snap.tools != p->tools ||
+        (tool && (snap.sleep_seconds != p->sleep_seconds || snap.slides != p->slides)))
         c |= UI_CHANGED_LIST;
     if (snap.pressed != p->pressed)
         c |= UI_CHANGED_PRESS | UI_CHANGED_LIST;
@@ -1168,7 +1308,7 @@ static void build_snapshot(void)
     if (snap.hour != p->hour || snap.minute != p->minute || snap.battery != p->battery ||
         snap.charging != p->charging)
         c |= UI_CHANGED_CLOCK;
-    if (snap.palette != p->palette || snap.english != p->english)
+    if (snap.palette != p->palette || snap.language != p->language)
         c |= UI_CHANGED_ALL;
     if (memcmp(snap.levels,p->levels,sizeof(levels))) c|=UI_CHANGED_LEVEL;
     if (page.mode==VIEW_SCOPE && (c&(UI_CHANGED_LEVEL|UI_CHANGED_TRACK|UI_CHANGED_STATE|UI_CHANGED_VOLUME))) page_dirty=true;
@@ -1295,12 +1435,10 @@ static void frame(void)
 static void pump(void)
 {
     pumping = true;
-    pads_look();
     player_tick();
     uint32_t t0 = cpuGetTiming();
     while (player_hungry() && player_step())
     {
-        pads_look();
         uint32_t dt = cpuGetTiming() - t0;
         if (dt >= PUMP_LIMIT || (dt >= STEP_BUDGET && audio_level() >= LOW_LEVEL))
             break;
@@ -1410,11 +1548,13 @@ static void update_probe(void)
         snprintf(lib_info_cpu, sizeof(lib_info_cpu), "%s %lu%% / UI %lu%% / %s %lu", T(T_INFO_CPU),
                  (unsigned long)(ntr_probe.cpu_decode_permille + 5) / 10,
                  (unsigned long)(ntr_probe.cpu_ui_permille + 5) / 10,
-                 settings.english ? "gaps" : "끊김", (unsigned long)as.underruns);
+                 TX("끊김", "gaps"), (unsigned long)as.underruns);
+        unsigned long used = (unsigned long)mi.uordblks / 1024;
+        unsigned long ms = (unsigned long)((uint64_t)audio_level() * 1000 * AUDIO_MIXER_HZ_DEN / AUDIO_MIXER_HZ_NUM);
         snprintf(lib_info_memory, sizeof(lib_info_memory), "%s %lu KB / %s %lu ms",
-                 T(T_INFO_MEMORY), (unsigned long)mi.uordblks / 1024,
-                 settings.english ? "buffer" : "버퍼",
-                 (unsigned long)((uint64_t)audio_level() * 1000 * AUDIO_MIXER_HZ_DEN / AUDIO_MIXER_HZ_NUM));
+                 T(T_INFO_MEMORY), used, TX("버퍼", "buffer"), ms);
+        if (ui_text_width(lib_info_memory) > UI_SCROLLBAR_X - 35)
+            snprintf(lib_info_memory, sizeof(lib_info_memory), "%s %lu KB / %lu ms", T(T_INFO_MEMORY), used, ms);
         if (lib.kind == LIST_SETTINGS)
             lib.serial++;
     }
@@ -1439,19 +1579,19 @@ static void update_probe(void)
     ntr_probe.max_step_us = ps.max_step_us;
     ntr_probe.max_io_us = (uint32_t)((uint64_t)prof_max_io * 1000000 / BUS_CLOCK);
     ntr_probe.bad_frames = decoder_bad_frames;
-    ntr_probe.list_kind = lib.kind;
-    ntr_probe.list_count = lib.kind == LIST_SETTINGS ? SET_ROWS : lib_total();
-    ntr_probe.cursor = lib.cursor;
+    ntr_probe.list_kind = queue_cursor >= 0 ? UI_LIST_QUEUE : (int)lib.kind;
+    ntr_probe.list_count = queue_cursor >= 0 ? player_queue_count() : lib_total();
+    ntr_probe.cursor = queue_cursor >= 0 ? queue_cursor : lib.cursor;
     ntr_probe.list_serial = lib.serial;
     ntr_probe.volume = settings.volume;
     ntr_probe.palette = settings.palette;
-    ntr_probe.english = settings.english;
+    ntr_probe.english = language_id;
     ntr_probe.direct = audio_timer() != NTR_TIMER_MIXER; // actual output path
     ntr_probe.timer = audio_timer();
     ntr_probe.played_lo = (uint32_t)audio_played();
     ntr_probe.written_lo = (uint32_t)audio_written();
     ntr_probe.loops++;
-    ntr_probe.list_top = lib.top;
+    ntr_probe.list_top = queue_cursor >= 0 ? queue_top : lib.top;
     uint32_t flags = 0;
     for (int i = 0; i < prev_snap.row_count && i < UI_ROWS; i++)
         flags |= (uint32_t)(prev_snap.rows[i].flags & 15) << (4 * i);
@@ -1509,8 +1649,7 @@ static void layers(void)
 
 int main(int argc, char **argv)
 {
-    (void)argc;
-    (void)argv;
+    resource_init(argc > 0 && argv ? argv[0] : NULL);
     notices();
     defaultExceptionHandler();
     cpuStartTiming(0);
@@ -1531,19 +1670,33 @@ int main(int argc, char **argv)
     layers();
     dmaCopyWords(3, fb_bottom, vram_bottom, sizeof(fb_bottom));
 
+    keysSetRepeat(20, 4);
+    irqSet(IRQ_VBLANK, vblank_irq);
+    irqEnable(IRQ_VBLANK);
+    setBrightness(3, -16);
+    ui_text_draw(vram_top, 16, 69, 224, "DS Fliptune   /   DLDI", 0xffe0);
+    ui_text_draw(vram_top, 16, 91, 224, "Opening storage...", 0xffff);
+    card_wait = 30;
+    lib_card_ok = fatInitDefault();
+    if (!lib_card_ok && (io_dldi_data->ioInterface.features & FEATURE_MEDIUM_CANREAD))
+    {
+        // fatInit caches failure. A registered FAT volume can retry the
+        // first read after the launcher has handed over the slot.
+        for (int f = 0; f < 6; f++) swiWaitForVBlank();
+        DIR *dir = opendir("fat:/");
+        if (dir) { closedir(dir); lib_card_ok = true; }
+    }
+    if (lib_card_ok) pocket_load();
+    card_wait = 0;
+    opening_begin(NTR_VERSION, layers, !start_quiet);
+
+    // Do this CPU work during the animation, off the card startup path.
     for (int v = 0; v <= UI_VOLUME_MAX; v++)
         master_curve[v] = v ? (uint8_t)lrintf(127.0f * powf(10.0f, -(UI_VOLUME_MAX - v) * 1.5f / 20.0f)) : 0;
     for (int m = 0; m < UI_METER_MAX; m++)
         meter_thr[m] = (uint16_t)lrintf(32767.0f * powf(10.0f, (m + 1 - UI_METER_MAX) * 1.5f / 20.0f));
     for (int v = 1; v <= UI_VOLUME_MAX; v++)
         if (!master_curve[v]) master_curve[v] = 1;
-
-    keysSetRepeat(20, 4);
-    irqSet(IRQ_VBLANK, vblank_irq);
-    irqEnable(IRQ_VBLANK);
-    lib_card_ok = fatInitDefault();
-    if (lib_card_ok) pocket_load();
-    opening_begin(NTR_VERSION, layers, !start_quiet);
 
     audio_init();
     player_init();
@@ -1552,7 +1705,13 @@ int main(int argc, char **argv)
     player_waiting = seek_wait;
 
     settings_load();
-    lang_set(settings.english);
+    first_language = lib_card_ok && !settings_recorded();
+    if (!lang_set(settings.language, NULL))
+    {
+        // Keep the saved ID for a subsequent boot with the complete card.
+        lang_set(LANG_EN, NULL);
+        say(TX("언어 자료를 읽을 수 없습니다", "Cannot read language data"));
+    }
     player_set_shuffle(settings.shuffle);
     player_set_repeat(settings.repeat);
     player_set_sound(settings.sound);
@@ -1567,31 +1726,24 @@ int main(int argc, char **argv)
     opening_end(NULL, pads_now);
     pads_forget();      // a press that ended the picture is not for the player
     ui_ready = true;
-    lib_open_folder(LIB_ROOT, NULL);
-    resume();
+    if (first_language) lib_open_languages();
+    else
+    {
+        lib_open_folder(LIB_ROOT, NULL);
+        resume();
+    }
     last_input_ms = last_save_ms = now_ms();
 
     for (;;)
     {
         bool fresh = false;
-        // The ARM7 reports buttons, touch and lid once per frame. Scanning
-        // once per VBlank keeps the repeat rate steady when a pass is short.
         uint32_t down = 0, rep = 0, up = 0;
-        pads_look();
         if (pads_next())
         {
             fresh = true;
             down = pad.down;
             rep = pad.rep;
             up = pad.up;
-            int irq=enterCriticalSection();
-            uint32_t missed=film_presses;
-            film_presses=0;
-            leaveCriticalSection(irq);
-            // The ARM7 report can trail the physical edge by a frame.
-            // Use a single source for transport edges to avoid two toggles.
-            if (page.mode==VIEW_FILM && !(pad.held&KEY_SELECT))
-                down=(down & ~(KEY_START|KEY_B)) | missed;
         }
         uint32_t held = pad.held;
         bool lid = (held & KEY_LID) != 0;
@@ -1620,9 +1772,9 @@ int main(int argc, char **argv)
             up &= ~KEY_TOUCH;
             touch_ctl = UI_CTL_NONE;
         }
-        else if (drawer_active() && !lid)
+        else if (drawer_active() && (!lid || drawer_credits()))
         {
-            if (fresh && screens_on)
+            if (fresh && screens_on && !lid)
             {
                 do
                 {
@@ -1651,20 +1803,27 @@ int main(int argc, char **argv)
         if (sleep_choice && (int32_t)(now_ms()-sleep_end)>=0)
         {
             sleep_choice=0;
+            if (drawer_credits()) { drawer_cancel_resume(); drawer_stop(); }
             player_pause();
             save_wanted=true;
-            say(settings.english ? "Sleep timer" : "취침 예약 종료");
+            say(TX("취침 예약 종료", "Sleep timer"));
         }
         if (drawer_ring())
         {
+            hide_tools();
             close_page();
             screens_power(!lid);
             last_input_ms = now_ms();
             drawer_drawn = 0;
         }
         if (drawer_active() && (lid || !screens_on)) drawer->rest();
-        if (frame_due() && !drawer_active()) frame();
-        else if (frame_due()) drawer_frame();
+        // Audio level and time can change between reads. Decide once, then
+        // dispatch by the owner of the screens, even across a VBlank.
+        if (frame_due())
+        {
+            if (drawer_active()) drawer_frame();
+            else frame();
+        }
         if (files_changed && !drawer_active())
         {
             files_changed = false;

@@ -143,7 +143,10 @@ static int scene(int num, int x, int y, int w, int h, int tick, int c)
     static const std::vector<u8> photos[2] = {photo("camera0.pgm"), photo("camera1.pgm")};
     if (const std::vector<u8> &p = photos[num & 1]; !p.empty()) return p[y * 480 / h * 640 + x * 640 / w];
     static const int disc[3] = {230, 80, 60};
-    const int dx = x - w / 2 - tick % 40, dy = y - h / 2;
+    // A lid cycle can be exactly 40 captures. Shift to another row on
+    // each pass so a new picture is distinguishable from the stale one.
+    const int dx = x - w / 2 - tick % 40;
+    const int dy = y - h / 2 - ((tick / 40) % 5 - 2) * 3;
     if (dx * dx + dy * dy < w * w / 36) return disc[c];
     if (y > h * 3 / 4 && ((x >> 2) & 1)) return 40;
     return c == 0 ? 80 + x * 120 / w : c == 1 ? 120 + y * 100 / h : num ? 90 : 200;

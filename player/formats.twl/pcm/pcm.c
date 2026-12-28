@@ -1,11 +1,14 @@
-// Uncompressed audio, G.711 and block ADPCM in RIFF/RF64 WAVE, Wave64, AIFF,
-// AIFF-C, AU, CAF and Creative Voice files. Any channel count up to 8.
+// Sampled audio. See README.md for the streaming formats and their limits.
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
 #include "tags.h"
 
-typedef enum { U8, S8, S16, S24, S32, F32, F64, ALAW, ULAW, IMA_WAV, IMA_QT, MS_ADPCM, VOC4, VOC3, VOC2 } code_t;
+typedef enum {
+    U8, S8, S16, S24, S32, F32, F64, ALAW, ULAW,
+    IMA_WAV, IMA_QT, MS_ADPCM, VOC4, VOC3, VOC2,
+    FIB, SDX2, CBD2, HCOM, HCOM_DELTA, AUD_PCM, AUD_SND1, AUD_IMA
+} code_t;
 
 enum { MAX_CHANNELS = 8, SEGMENTS = 64, CHUNK = 6144 };
 
@@ -33,6 +36,7 @@ typedef struct {
     int16_t *held;
     uint32_t held_at, held_count;
     uint8_t *raw;
+    struct pcm_stream *stream;
 } pcm_t;
 
 static const int16_t ima_step[89] = {
@@ -47,16 +51,21 @@ static const int8_t ima_index[8] = {-1, -1, -1, -1, 2, 4, 6, 8};
 
 static inline int clip16(int v) { return v > 32767 ? 32767 : v < -32768 ? -32768 : v; }
 
+static inline int ima_update(int *value, int *index, unsigned n, int diff)
+{
+    *value = clip16(n & 8 ? *value - diff : *value + diff);
+    int i = *index + ima_index[n & 7];
+    *index = i < 0 ? 0 : i > 88 ? 88 : i;
+    return *value;
+}
+
 static inline int ima_nibble(int *value, int *index, unsigned n)
 {
     int step = ima_step[*index], diff = step >> 3;
     if (n & 4) diff += step;
     if (n & 2) diff += step >> 1;
     if (n & 1) diff += step >> 2;
-    *value = clip16(n & 8 ? *value - diff : *value + diff);
-    int i = *index + ima_index[n & 7];
-    *index = i < 0 ? 0 : i > 88 ? 88 : i;
-    return *value;
+    return ima_update(value, index, n, diff);
 }
 
 static int law(unsigned c, bool alaw)
@@ -260,6 +269,8 @@ static bool hold(decoder_t *d, pcm_t *s, uint32_t index)
 
 // --- Reading ---------------------------------------------------------------
 
+#include "streams.inc"
+
 // Bytes of plain sample data across the segments of a voice file.
 static size_t fetch(decoder_t *d, pcm_t *s, uint32_t at, uint8_t *dst, size_t n)
 {
@@ -283,6 +294,7 @@ static int read_narrow(decoder_t *d, int16_t *out, int max)
     pcm_t *s = d->priv;
     uint32_t left = s->frames - s->pos, n = left < (uint32_t)max ? left : (uint32_t)max;
     if (!n) return 0;
+    if (s->stream) return read_stream(d, s, out, n);
     if (s->code >= VOC4)
     {
         // Codes per byte: 2, 3 (2.6 bit) or 4.
@@ -373,6 +385,7 @@ static uint64_t seek(decoder_t *d, uint64_t frame)
 {
     pcm_t *s = d->priv;
     if (frame > s->frames) frame = s->frames;
+    if (s->stream) return seek_stream(d, s, frame);
     if (s->code >= VOC4)
     {
         int16_t skip[64];
@@ -393,11 +406,20 @@ static void close_pcm(decoder_t *d)
     free(s->segment);
     free(s->held);
     free(s->raw);
+    free(s->stream);
     free(s);
     d->priv = NULL;
 }
 
 // --- Containers ------------------------------------------------------------
+
+// The DS keeps this decoder resident. Use compact Thumb code for header
+// parsers only. The mixers and sample loops above stay in ARM state.
+#if defined(MUSIC_NTR) && defined(__arm__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC push_options
+#pragma GCC target("thumb")
+#pragma GCC optimize("Os")
+#endif
 
 static bool fail(decoder_t *d, const char *why)
 {
@@ -411,6 +433,8 @@ static bool integer(pcm_t *s, unsigned bits, bool byte_signed)
     s->code = bits <= 8 ? byte_signed ? S8 : U8 : bits <= 16 ? S16 : bits <= 24 ? S24 : S32;
     return bits >= 1 && bits <= 32;
 }
+
+#include "containers.inc"
 
 static bool wave_format(decoder_t *d, pcm_t *s, const uint8_t *f, uint32_t n)
 {
@@ -550,19 +574,48 @@ static uint32_t extended(const uint8_t *p)
     return e < 0 || e > 31 ? 0 : (m >> e) + (e && (m >> (e - 1) & 1));
 }
 
-static bool open_aiff(decoder_t *d, track_info_t *info, pcm_t *s, bool compressed)
+static bool open_iff(decoder_t *d, track_info_t *info, pcm_t *s, const uint8_t *head)
 {
     uint8_t h[32], text[128];
+    bool svx = head[8] == '8', compressed = head[11] == 'C';
+    uint32_t form = be32(head + 4), end = d->file_size;
+    bool sized = form >= 4 && form <= end - 8;
+    if (sized) end = form + 8;
+    else if (svx) return false;
     long at = 12;
     bool have = false;
     s->big = true;
-    for (int i = 0; i < 256; i++)
+    for (int i = 0; i < 256 && at < end; i++)
     {
+        if (end - at < 8) return false;
         if (dio_seek(d, at, SEEK_SET) || dio_read(d, h, 8) != 8) break;
-        uint32_t n = be32(h + 4), room = d->file_size - at - 8;
+        uint32_t n = be32(h + 4), room = end - at - 8;
         long body = at + 8;
-        if (!memcmp(h, "COMM", 4) && n >= 18)
+        if (n > room && (svx || sized || memcmp(h, "SSND", 4))) return false;
+        if (svx && !memcmp(h, "VHDR", 4))
         {
+            if (have || n < 20 || dio_read(d, h, 20) != 20 || h[14] != 1 || h[15] > 1) return false;
+            s->rate = be16(h + 12);
+            s->in = 1;
+            s->valid = 8;
+            s->code = h[15] ? FIB : S8;
+            s->declared = be32(h) + be32(h + 4);
+            if (s->declared < be32(h)) return false;
+            have = true;
+        }
+        else if (svx && !memcmp(h, "CHAN", 4))
+        {
+            if (n < 4 || dio_read(d, h, 4) != 4 || (be32(h) != 2 && be32(h) != 4)) return false;
+        }
+        else if (svx && !memcmp(h, "BODY", 4))
+        {
+            if (!have || s->start || !n) return false;
+            s->start = body;
+            s->bytes = n;
+        }
+        else if (!svx && !memcmp(h, "COMM", 4))
+        {
+            if (have || n < (compressed ? 22u : 18u)) return false;
             uint32_t take = n < 22 ? n : 22;
             if (dio_read(d, h, take) != take) return false;
             unsigned bits = be16(h + 6);
@@ -595,12 +648,19 @@ static bool open_aiff(decoder_t *d, track_info_t *info, pcm_t *s, bool compresse
                 s->block = 34 * s->in;
                 s->declared = s->declared > UINT32_MAX / 64 ? 0 : s->declared * 64;
             }
+            else if (!memcmp(type, "SDX2", 4) || !memcmp(type, "CBD2", 4))
+            {
+                if (!sized || !s->in || s->in > 2 || (bits != 8 && bits != 16)) return false;
+                s->code = type[0] == 'S' ? SDX2 : CBD2;
+                s->valid = 16;
+            }
             else return fail(d, "Unsupported AIFF-C coding");
             if (!ok) return false;
             have = true;
         }
-        else if (!memcmp(h, "SSND", 4) && n >= 8 && dio_read(d, h, 8) == 8)
+        else if (!svx && !memcmp(h, "SSND", 4))
         {
+            if (s->start || n < 8 || room < 8 || dio_read(d, h, 8) != 8) return false;
             uint32_t skip = be32(h);
             if (n > room) n = room;
             if (skip > n - 8) return false;
@@ -615,10 +675,20 @@ static bool open_aiff(decoder_t *d, track_info_t *info, pcm_t *s, bool compresse
                 format_tag(info, name ? "TITLE" : "ARTIST", TEXT_LEGACY, text, take);
         }
         else if (!memcmp(h, "ID3 ", 4) && n <= room) id3v2_tags(d, info, body);
-        if (n + (n & 1) >= room) break;
+        if (n >= room || room - n == (n & 1)) break;
         at = body + n + (n & 1);
     }
-    return have && s->start;
+    if (!have || !s->start) return false;
+    if (svx || s->code == SDX2 || s->code == CBD2)
+    {
+        if (s->code == FIB && s->bytes < 3) return false;
+        if (s->bytes % s->in) return false;
+        s->frames = s->code == FIB ? (s->bytes - 2) * 2 : s->bytes / s->in;
+        if (s->declared > s->frames) return false;
+        if (s->declared) s->frames = s->declared;
+        if (s->code == S8) s->bytes = s->frames;
+    }
+    return true;
 }
 
 static bool open_au(decoder_t *d, track_info_t *info, pcm_t *s, const uint8_t *h)
@@ -822,26 +892,35 @@ static const decoder_ops_t narrow_ops, wide_ops;
 
 static bool open_pcm(decoder_t *d, track_info_t *info)
 {
-    uint8_t h[40];
+    uint8_t h[26] = {0};
     pcm_t *s = d->priv = calloc(1, sizeof(*s));
-    if (!s || dio_read(d, h, 24) != 24) return false;
+    if (!s || dio_read(d, h, 24) < 13) return false;
     s->per_block = 1;
     const char *name = "WAV";
     bool ok = false;
     if (!memcmp(h + 8, "WAVE", 4) && (!memcmp(h, "RIFF", 4) || !memcmp(h, "RF64", 4) || !memcmp(h, "BW64", 4)))
         ok = open_wave(d, info, s, false);
     else if (!memcmp(h, "riff\x2e\x91\xcf\x11", 8)) ok = open_wave(d, info, s, true);
-    else if (!memcmp(h, "FORM", 4) && !memcmp(h + 8, "AIF", 3) && (h[11] == 'F' || h[11] == 'C'))
+    else if (!memcmp(h, "FORM", 4) && (!memcmp(h + 8, "8SVX", 4) ||
+             !memcmp(h + 8, "AIFF", 4) || !memcmp(h + 8, "AIFC", 4)))
     {
-        name = "AIFF";
-        ok = open_aiff(d, info, s, h[11] == 'C');
+        ok = open_iff(d, info, s, h);
+        name = h[8] == '8' ? "8SVX" : s->code == SDX2 ? "SDX2" : s->code == CBD2 ? "CBD2" : "AIFF";
     }
-    else if (!memcmp(h, ".snd", 4)) name = "AU", ok = open_au(d, info, s, h);
+    else if (!memcmp(h, ".snd", 4) && d->file_size >= 24) name = "AU", ok = open_au(d, info, s, h);
     else if (!memcmp(h, "caff", 4)) name = "CAF", ok = open_caf(d, info, s);
     else if (!memcmp(h, "Creative Voice File", 19))
     {
         name = "VOC";
         ok = dio_read(d, h + 24, 2) == 2 && open_voc(d, s, h);
+    }
+    else if (!memcmp(h, "NIST_1A\n", 8)) name = "NIST", ok = open_sphere(d, s, h);
+    else if (!memcmp(h, "HCOM", 4)) name = "HCOM", ok = open_hcom(d, s, false);
+    else
+    {
+        const char *ext = strrchr(d->path, '.');
+        if (ext && !strcasecmp(ext, ".aud")) name = "AUD", ok = open_aud(d, s, h);
+        else if (ext && !strcasecmp(ext, ".hcom")) name = "HCOM", ok = open_hcom(d, s, true);
     }
     if (!ok || !s->rate || s->in < 1 || s->in > MAX_CHANNELS) return false;
 
@@ -852,7 +931,12 @@ static bool open_pcm(decoder_t *d, track_info_t *info)
         static const uint8_t size[] = {1, 1, 2, 3, 4, 4, 8, 1, 1};
         s->block = size[s->code] * s->in;
     }
-    if (s->code >= VOC4) s->frames = 1 + (s->bytes - 1) * (s->code - VOC4 + 2);
+    bool stream = s->code >= FIB;
+    if (stream)
+    {
+        if (s->in > 2) return false;
+    }
+    else if (s->code >= VOC4) s->frames = 1 + (s->bytes - 1) * (s->code - VOC4 + 2);
     else if (!block) s->frames = s->bytes / s->block;
     else
     {
@@ -865,7 +949,7 @@ static bool open_pcm(decoder_t *d, track_info_t *info)
     if (!s->frames) return fail(d, "No audio data");
     bool wide = s->in > 2 || (s->code >= S24 && s->code <= F64);
     s->out = s->in > 2 ? 2 : s->in;
-    snprintf(info->codec, sizeof(info->codec), "%s", block || s->code >= VOC4 ? "ADPCM" : name);
+    snprintf(info->codec, sizeof(info->codec), "%s", !stream && s->code >= IMA_WAV ? "ADPCM" : name);
     info->rate = s->rate;
     info->channels = s->out;
     info->bits = wide ? s->in > 2 && s->valid <= 16 ? 24 : s->valid > 16 ? s->valid : 24 : s->valid <= 8 ? 8 : 16;
@@ -873,6 +957,21 @@ static bool open_pcm(decoder_t *d, track_info_t *info)
     info->gapless = true;
     info->kbps = (uint64_t)s->bytes * s->rate / s->frames / 125;
     if (d->probing) return true;
+    if (stream)
+    {
+        if (!s->stream) s->stream = calloc(1, sizeof(*s->stream));
+        pcm_stream_t *e = s->stream;
+        if (!e) return fail(d, "Out of memory");
+        if (s->code == FIB)
+        {
+            if (dio_seek(d, s->start, SEEK_SET) || dio_read(d, h, 2) != 2) return false;
+            e->cursor.value[0] = h[1];
+            e->cursor.at = 2;
+        }
+        e->spacing = (s->frames - 1) / MARKS + 1;
+        e->mark[e->marks++] = e->cursor;
+        return true;
+    }
     if (s->in > 2) mixdown(s);
     s->raw = malloc(block ? s->block : CHUNK);
     if (block) s->held = malloc(s->per_block * s->in * 2 + 16);
@@ -880,6 +979,10 @@ static bool open_pcm(decoder_t *d, track_info_t *info)
     if (!s->raw || (block && !s->held)) return fail(d, "Out of memory");
     return true;
 }
+
+#if defined(MUSIC_NTR) && defined(__arm__) && defined(__GNUC__) && !defined(__clang__)
+#pragma GCC pop_options
+#endif
 
 static const decoder_ops_t narrow_ops = {.open = open_pcm, .seek = seek, .close = close_pcm, .read16 = read_narrow};
 static const decoder_ops_t wide_ops = {.open = open_pcm, .read = read_wide, .seek = seek, .close = close_pcm};

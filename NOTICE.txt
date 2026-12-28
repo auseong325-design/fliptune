@@ -1,4 +1,4 @@
-DSi Fliptune 1.0.0
+DSi Fliptune 1.1.0
 Formerly DSi Music and DS Music.
 Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 

@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -36,7 +37,7 @@ def copy_sources(src, compare):
     else:
         names = [p.relative_to(ROOT).as_posix() for sub in ("", "usb", "converter")
                  for p in (ROOT / "tools/desktop" / sub).glob("*") if p.is_file()]
-    for name in sorted([p for p in names if p.endswith((".cs", ".csproj", ".ico"))] + SOURCES):
+    for name in sorted([p for p in names if p.endswith((".cs", ".csproj", ".ico", "/Languages.json"))] + SOURCES):
         data = (subprocess.check_output(["git", "show", "HEAD:" + name], cwd=ROOT)
                 if compare else (ROOT / name).read_bytes())
         dest = src / name
@@ -44,10 +45,31 @@ def copy_sources(src, compare):
         dest.write_bytes(data if name.endswith((".bin", ".ico")) else data.replace(b"\r\n", b"\n"))
 
 
+def check_languages(file):
+    # Header rows map menu positions to stable codes, native and English names.
+    # Korean and English use the two literals in the UI. Only the other
+    # columns supply translations, including the original format placeholders.
+    codes, native, english, *rows = json.loads(file.read_text("utf8"))
+    reference = (ROOT / "player/lang/languages.tsv").read_text("utf8").splitlines()[1:]
+    if sorted("\t".join(values) for values in zip(codes, native, english, strict=True)) != sorted(reference):
+        raise ValueError("Desktop languages differ from the player")
+    if not rows or len({r[0] for r in rows}) != len(rows):
+        raise ValueError("Missing or duplicate desktop keys")
+    for key, *translations in rows:
+        for code, text in zip(codes, translations, strict=True):
+            if code in ("ko", "en"):
+                continue
+            if (not text.strip() or sorted(re.findall(r"{[^}]*}", key)) != sorted(re.findall(r"{[^}]*}", text))
+                    or text.split("|")[1::2] != key.split("|")[1::2]):
+                raise ValueError(f"Invalid {code} translation for {key!r}")
+
+
 def build(work, compare):
     src, dst = work / "src", work / "out"
     copy_sources(src, compare)
     project = src / "tools/desktop"
+    if not compare:
+        check_languages(project / "Languages.json")
     subprocess.run(["dotnet", "publish", "DSi-Music.csproj", "-c", "Release", "-r", "win-x64",
                     "--self-contained", "true", "-p:PublishSingleFile=true", "-p:EnableCompressionInSingleFile=true",
                     "-p:IncludeNativeLibrariesForSelfExtract=true", "-p:PathMap=" + str(src) + "=/src",

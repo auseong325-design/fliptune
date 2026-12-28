@@ -1,20 +1,31 @@
-# DS Fliptune · DS / DS Lite · 1.0.0
+# DS Fliptune · DS / DS Lite · 1.1.0
 
-[홈](../../README.ko.md) · [음악 형식](Formats.md#한국어) · [서랍](Drawer.md) · [English](#getting-started-on-a-ds-or-ds-lite)
+[홈](https://github.com/auseong325-design/fliptune/blob/v1.1.0/README.ko.md) · [음악 형식](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/Formats.md#한국어) · [서랍](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/Drawer.md) · [English](#getting-started-on-a-ds-or-ds-lite)
 
 ## 내 기기에서 시작하기
 
-**DS·DS Lite용입니다.** 음악 파일을 폴더에 넣고 아래 화면에서 곡을 선택하면 위 화면에 제목, 가수, 앨범, 재생 시간과 좌우 레벨이 표시됩니다. DS 모드의 4 MiB 메모리를 재생에 우선 배정합니다. 곡 정보에는 비트레이트나 원본 비트 깊이가 나옵니다. 한국어와 영어를 지원합니다.
+**DS·DS Lite용입니다.** 음악 파일을 폴더에 넣고 아래 화면에서 곡을 선택하면 위 화면에 제목, 가수, 앨범, 재생 시간과 좌우 레벨이 표시됩니다. DS 모드의 4 MiB 메모리를 재생에 우선 배정합니다. 곡 정보에는 비트레이트나 원본 비트 깊이가 나옵니다. DS판은 스페인어를 포함한 58개 언어를 지원합니다.
 
-1. 카드를 백업한 뒤 **DS-Music-1.0.0-NTR.zip**을 풉니다. 압축 안의 `roms/ds_music.nds`를 카드의 실행 가능한 위치에 복사하세요. 본체 파일 하나에 글꼴과 테마 네 가지가 들어 있습니다. 18개를 더 쓰려면 ZIP의 `_dsmusic/skins/`만 카드 최상위의 같은 경로로 복사하세요. 기존 설정과 즐겨찾기는 보존하세요.
-2. 카드의 `Music` 같은 폴더에 직접 준비한 음악 파일을 넣으세요. DSi판이 여는 형식 가운데 PSF와 MT2를 뺀 나머지를 재생합니다. 자세한 목록은 ZIP의 Formats.md에 있습니다. 홈브루를 실행할 때 카드 저장 장치에 접근할 수 있도록 **DLDI** 드라이버를 적용하는 런처가 필요합니다. 카트리지 펌웨어는 바꾸지 않습니다.
-3. 런처에서 **DS Fliptune**을 선택하세요. 처음에는 카드 최상위의 **즐겨찾기**, **설정**, **서랍**, 폴더와 음악 파일이 보입니다. 음악이 있는 폴더로 들어가 **A**로 한 곡을 열면 현재 폴더의 곡들이 재생 목록이 됩니다.
+1. 카드를 백업한 뒤 **DS-Music-1.1.0-NTR.zip**을 풉니다. 압축 안의 `roms/ds_music.nds`를 카드의 실행 가능한 위치에 복사하세요. 글꼴과 테마 네 가지는 내장입니다. ZIP의 `_dsmusic/` 폴더를 카드 최상위에 합치면 나머지 테마 18개와 언어·디코더의 예비 파일이 설치됩니다. 기존 설정과 즐겨찾기는 보존하세요.
+2. 카드의 `Music` 같은 폴더에 직접 준비한 음악 파일을 넣으세요. DSi판이 여는 형식 가운데 PSF·miniPSF와 MT2를 뺀 나머지를 재생합니다. 자세한 목록은 ZIP의 Formats.md에 있습니다. 홈브루를 실행할 때 카드 저장 장치에 접근할 수 있도록 **DLDI** 드라이버를 적용하는 런처가 필요합니다. 카트리지 펌웨어는 바꾸지 않습니다.
+3. 런처에서 **DS Fliptune**을 선택하세요. 처음 실행하면 언어 선택 화면이 열립니다. 기본 선택은 영어이며 업데이트하면 저장한 언어를 유지합니다. 카드 최상위에는 **Favorites(즐겨찾기)**, **Settings(설정)**, **Drawer(서랍)**, 폴더와 음악 파일이 보입니다. 음악이 있는 폴더로 들어가 **A**로 한 곡을 열면 현재 폴더의 곡들이 재생 목록이 됩니다.
 
-DS Fliptune은 표준 DLDI 방식으로 카드에 접근합니다. 드라이버를 넣을 공간은 32 KiB입니다. 이전 버전의 시험용 ROM 복사본에 서로 다른 드라이버 42개를 적용하고 패치 위치와 주소를 확인했습니다. 개별 카트리지에서 부팅·재생이 되는지는 실기 확인이 필요합니다. 카드 읽기 오류가 뜨면 런처의 홈브루 파일 접근 지원을 먼저 확인하세요. 저장이 되지 않으면 카드의 쓰기 보호와 여유 공간을 확인하세요.
+DS Fliptune은 표준 DLDI 드라이버용으로 32 KiB를 예약합니다. 시험용 ROM 복사본에 서로 다른 드라이버 53개를 적용하고 패치 위치와 주소를 확인했습니다. 실제 부팅·재생은 개별 카트리지 확인이 필요합니다. 1.1.0은 TWiLight Menu++에서 nds-bootstrap이 본체 SD용 DSID를 제공하는 경우도 처리합니다. 런처가 카드 접근을 제공하지 않으면 읽을 수 없습니다. 저장이 되지 않으면 카드의 쓰기 보호와 여유 공간을 확인하세요.
 
 | Lagoon CD | Amp 98 | Luna XP |
 |:---:|:---:|:---:|
 | ![DS에서 MP3 재생](images/ds-lagoon.png) | ![Amp 98 재생](images/ds-amp.png) | ![Luna XP 재생](images/ds-luna.png) |
+
+## 폴더 메뉴와 크레딧 룸
+
+| 폴더 메뉴 | 재생 대기열 | 두 화면 크레딧 룸 |
+|:---:|:---:|:---:|
+| ![폴더 메뉴](images/ds-menu.png) | ![재생 대기열](images/ds-queue.png) | ![DS 오르골](images/ds-credits.png) |
+
+- 폴더·즐겨찾기·재생목록의 제목이나 **≡**를 눌러 메뉴를 엽니다. 제목을 다시 누르거나 **B**로 돌아갑니다. 기존 단축키도 그대로 쓸 수 있습니다.
+- **대기열**에는 셔플을 반영한 순서가 나옵니다. 곡을 선택한 뒤 한 번 더 누르면 그 곡부터 재생합니다. **B**로 돌아가도 원래 보던 폴더와 선택한 줄이 유지됩니다.
+- **음소거**를 누른 뒤 메뉴를 다시 열어 **음소거 해제**를 누르면 이전 음량으로 돌아옵니다. **취침 예약**은 누를 때마다 15분, 30분, 60분, 해제 순으로 바뀝니다. 문서를 읽을 때는 쪽 넘기기와 책갈피, 사진을 볼 때는 슬라이드 쇼를 조작할 수 있습니다.
+- 카드 최상위에서 **설정 → 크레딧 룸**을 선택하세요. 작은 오르골이 〈불이 꺼진 뒤에도〉의 DS 편곡을 연주하고 제작 정보가 아래에서 위로 올라갑니다. 오르골을 누르거나 **A**로 연주와 자막을 멈추거나 이어 갑니다. 아래 막대를 끌어 원하는 부분으로 이동합니다. **←·→**는 5초씩 이동, **↑·↓**는 음량, **Y**는 처음부터 재생입니다. **B**, **START** 또는 왼쪽 아래 화살표로 나가면 들어가기 전에 재생 중이던 곡만 이어집니다.
 
 ## 음악을 찾고 듣기
 
@@ -22,7 +33,7 @@ DS Fliptune은 표준 DLDI 방식으로 카드에 접근합니다. 드라이버�
 |:---:|:---:|:---:|
 | ![달빛 검색](images/ds-search.png) | ![16대역](images/ds-scope.png) | ![변환한 시험 영상](images/ds-movie.png) |
 
-- 폴더나 즐겨찾기, 재생목록에서 **SELECT + ↑**를 누릅니다. 파일 이름에 ‘달빛’이 있다면 ‘ㄷㅂ’이나 ‘달빛’을 입력하세요. X로 한영 전환, Y로 지우기, L·R로 커서 이동을 합니다. 방향키로 고르고 A로 재생하거나 B로 닫습니다. 하위 폴더와 태그는 검색 범위에서 빠집니다.
+- 폴더나 즐겨찾기, 재생목록에서 **≡ → 검색** 또는 **SELECT + ↑**를 누릅니다. 검색창 양옆의 **▲▼**로 결과를 고르고 **재생**을 누를 수 있습니다. 파일 이름에 ‘달빛’이 있다면 ‘ㄷㅂ’이나 ‘달빛’을 입력하세요. X로 자판을 바꾸고 Y로 지우며 L·R로 커서를 옮깁니다. 방향키로 고르고 A로 재생하거나 B로 닫습니다. 하위 폴더와 태그는 검색 범위에서 빠집니다.
 - **SELECT + →**로 전체 스펙트럼을 엽니다. 설정의 시각화 항목으로 재생 화면에 작은 스펙트럼을 띄울 수도 있습니다.
 - **AAC·Opus·Vorbis·WMA·APE·WavPack**, **MIDI**, **트래커**, **NSF·GBS·SPC·VGM** 같은 게임기 음원과 **SDAT·2SF·GSF**도 A로 엽니다. NSF·GBS·SDAT처럼 여러 곡이 든 파일은 담긴 곡이 차례로 목록이 되고 L·R로 넘깁니다. 메모리나 계산량이 모자란 파일은 이유를 화면에 알립니다.
 - **디코더 파일**은 `ds_music.nds` 안에 들어 있습니다. ‘카드에 _dsmusic/codecs를 넣으세요’가 나오면 ZIP의 `_dsmusic/codecs/`를 카드 최상위의 같은 위치에 복사하세요. ROM을 바꿀 때는 이 폴더도 함께 바꾸세요. MP3·FLAC·WAV는 이 폴더 없이 재생됩니다.
@@ -81,10 +92,16 @@ DS Fliptune은 표준 DLDI 방식으로 카드에 접근합니다. 드라이버�
 | 이전 곡, 다음 곡 | L, R | 재생 키 좌우의 ◀◀, ▶▶ |
 | 앞뒤로 탐색 | L 또는 R 길게 | 이전·다음 키 길게 |
 | 음량 | X 높이기, Y 낮추기 | 오른쪽 아래 스피커 −와 ＋ |
-| 현재 곡 찾기, 카드 최상위 | SELECT + A, SELECT + B | — |
+| 현재 곡 찾기, 카드 최상위 | SELECT + A, SELECT + B | ≡ → 현재 곡, 메모리 카드 |
 | 현재 곡 즐겨찾기 | SELECT + X | 오른쪽 위 별 |
 | 셔플, 반복 | SELECT + L, SELECT + R | 위쪽 교차 화살표, 순환 화살표 |
 | 테마 전환 | SELECT + Y | 설정에서 테마 선택 |
+
+**설정 → 언어(Settings → Language)**에서 좌우로 바로 바꾸거나 가운데 이름 또는 **A**로 목록을 여세요. 각 언어 이름은 원래 문자로 표기합니다. ↑·↓로 언어를 고르고 ←·→로 여섯 줄씩 움직입니다. **A** 또는 선택한 줄을 한 번 더 눌러 적용합니다. 체크 표시는 현재 언어이고 **B**로 취소합니다. 예를 들어 스페인어는 **Español**입니다.
+
+검색이나 서랍의 일반 자판에서 **X**로 선택한 언어의 추가 자판과 한글·영문을 오갑니다. **↑** 키를 터치하면 다음 한 글자에 Shift가 적용됩니다. `cafe`로 `Café`를, 중국어에서는 병음·주음과 그 첫 글자로 한자 파일 이름을 찾을 수 있습니다. 한자 변환 입력기는 없으며 휴대폰 자판은 한국어와 영어로 쓸 수 있습니다. 일부 기술 용어와 그림 속 글자는 원문으로 남습니다.
+
+추가 언어를 읽지 못하면 변경 중에는 기존 선택을 유지하고, 시작할 때는 저장한 언어를 지우지 않고 영어로 엽니다. 같은 ZIP의 `_dsmusic/languages.bin`을 카드 최상위의 같은 경로에 복사하고 다시 시작하세요. 구버전으로 돌아갈 때는 먼저 한국어나 영어로 바꾸고 저장을 마치세요. 구버전은 추가 언어가 기록된 설정을 읽지 못합니다.
 
 설정에서 언어, 이어 듣기, 덮개를 닫았을 때의 동작, 소리 출력과 화면 자동 끄기를 바꿀 수 있습니다. **시작 소리**를 끄면 켤 때 나오는 그림이 조용해집니다. 기본 출력은 소리를 약 32 kHz로 변환합니다. 음악 재생이 자주 끊기면 원본 속도 출력을 시험해 보세요. 변환 부하가 줄지만 고음이 다르게 들릴 수 있습니다.
 
@@ -112,7 +129,7 @@ DS Fliptune은 표준 DLDI 방식으로 카드에 접근합니다. 드라이버�
 
 ## Getting started on a DS or DS Lite
 
-[Home](../../README.md) · [Music formats](Formats.md#english) · [Drawer](Drawer.md#drawer) · [Themes](Themes.en.md)
+[Home](https://github.com/auseong325-design/fliptune/blob/v1.1.0/README.md) · [Music formats](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/Formats.md#english) · [Drawer](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/Drawer.md#drawer) · [Themes](https://github.com/auseong325-design/fliptune/blob/v1.1.0/docs/DSi-Music/Themes.en.md)
 
 | Lagoon CD | Amp 98 | Tape Deck |
 |:---:|:---:|:---:|
@@ -120,11 +137,11 @@ DS Fliptune은 표준 DLDI 방식으로 카드에 접근합니다. 드라이버�
 
 **For DS mode.** This small player uses the original DS memory budget. Open a music file from the lower screen. The upper screen shows the song, artist, album, playback time and stereo levels, with the bit rate or the original bit depth.
 
-1. Back up your card. Extract **DS-Music-1.0.0-NTR.zip** and copy `roms/ds_music.nds` to a location your launcher can start. Four themes are built in. Merge the optional _dsmusic/skins directory into the same location at the card root for 18 more.
-2. Place your music files in a folder such as `Music`. The player opens the formats of the DSi edition except PSF and MT2. Formats.md in the ZIP has the list. Use a homebrew launcher that supplies a working DLDI storage driver. This program does not modify firmware.
-3. Launch **DS Fliptune**. At the card root, choose **설정** and press **A** on **언어** to switch to English. Open a folder and press **A** on a song to play the folder.
+1. Back up your card. Extract **DS-Music-1.1.0-NTR.zip** and copy `roms/ds_music.nds` to a location your launcher can start. Four themes are built in. Merge `_dsmusic/` at the card root for 18 more themes and backup copies of the language and codec files. Preserve your settings and favorites.
+2. Place your music files in a folder such as `Music`. The player opens the formats of the DSi edition except PSF, miniPSF and MT2. Formats.md in the ZIP has the list. Use a homebrew launcher that supplies a working DLDI storage driver. This program does not modify firmware.
+3. Launch **DS Fliptune**. On first launch, choose your language. English is highlighted by default. Updates keep your selection. Open a folder and press **A** on a song to play the folder.
 
-The player reserves 32 KiB for a standard DLDI driver. In an earlier build we applied 42 different drivers to disposable ROM copies and checked the patch boundaries and relocated addresses. Boot and playback still need testing on individual cartridges. If the card cannot be read, check your launcher's homebrew storage support. If settings do not persist, check for write protection and free space.
+The player reserves 32 KiB for a standard DLDI driver. We applied 53 different drivers to disposable test ROMs and checked patch boundaries and relocated addresses. Boot and playback still need testing on individual cartridges. Version 1.1.0 also handles the DSID driver supplied by nds-bootstrap for the console SD. If the card cannot be read, check your launcher's homebrew storage support. If settings do not persist, check for write protection and free space.
 
 | Action | Buttons | Touch |
 |---|---|---|
@@ -133,10 +150,16 @@ The player reserves 32 KiB for a standard DLDI driver. In an earlier build we ap
 | Pause or resume | START | Play key |
 | Previous, next, seek | L, R, hold either to seek | Skip keys on either side of play, hold to seek |
 | Volume | X up, Y down | Speaker − and ＋ at bottom right |
-| Locate the track, go to root | SELECT + A, SELECT + B | — |
+| Locate the track, go to root | SELECT + A, SELECT + B | ≡ → 현재 곡, 메모리 카드 |
 | Favorite the playing song | SELECT + X | Star at top right |
 | Shuffle, repeat | SELECT + L, SELECT + R | Crossed and looping arrows |
 | Change theme | SELECT + Y | Theme in Settings |
+
+### Folder menu and credits
+
+Tap **≡** or the title in a folder, Favorites or a playlist. Tap the title again or press **B** to return. The menu keeps the existing controls and shortcuts. The queue follows shuffle order. Tap a song twice to play it. Press **B** to return to your previous selection. After muting, choose **Sound on** to restore the volume. In a book the menu includes pages and bookmarks. On a photo it includes the slide show.
+
+Open **Settings → Credits Room** at the card root. The credits scroll from the lower screen to the upper one while a small music box plays the DS arrangement of “A Light Left On”. Tap the box or press **A** to pause or resume. Drag the bar or press **Left/Right** to seek. **Up/Down** adjusts volume. **Y** restarts. **B**, **START** or the back arrow closes the credits and resumes the previous track if it was playing.
 
 ### While listening
 
@@ -146,6 +169,12 @@ The player reserves 32 KiB for a standard DLDI driver. In an earlier build we ap
 - Use A to view a baseline JPEG (up to 2,048 pixels per side) or uncompressed 24/32-bit BMP (up to 1,024 per side). B closes it. The player reads up to 8 MiB per picture. For artwork, use an embedded baseline JPEG or cover.jpg in the album folder, up to 1,024 pixels per side and 512 KiB.
 - WAV playback supports integer and floating-point PCM, A-law, μ-law, IMA and MS ADPCM. The display reports source precision.
 - Hold SELECT and press ↓ to cycle through 15, 30, 60 minutes and off. The timer counts awake time and pauses playback without shutting down. Restarting clears it.
+
+Use left/right on **Settings → Language** to switch. Tap the current language or press **A** to open the list of 58 native names. Up and down move one row. Left and right move six rows. A check marks the active language. Press **A** or tap a selected row again to apply, or **B** to cancel. For Spanish, choose **Español**.
+
+Press **X** in search or on the full drawer keyboard to cycle through the extra pages for the chosen language, Korean and English. Tap **↑** to shift one key. Try `cafe` for `Café`. Chinese search accepts pinyin, zhuyin and initials. The keyboard does not convert readings to Han characters. The phone keypad supports Korean and English. Some technical terms and text in pictures retain their original wording.
+
+If a switch fails, the current language stays active. If the selected language fails to load at startup, the player uses English and retains your choice. Restore `_dsmusic/languages.bin` from the matching ZIP and restart. Before going back to a two-language ROM, select Korean or English and let the settings save. Older builds skip records with newer language IDs.
 
 Settings include language, resume, lid behavior, sound and automatic screen blanking. **Start sound** silences the picture at the start. The default output resamples to about 32 kHz. If playback stutters, try direct output. It uses less CPU and can change the sound of high frequencies.
 
@@ -159,7 +188,7 @@ Use DSi Fliptune in TWL mode for Wi-Fi, DSpico USB and PC control.
 
 ### New controls and playback limits
 
-- SELECT + Up searches file names in the current list. Type Korean initials, Hangul or Latin characters. X changes language, Y erases, L/R moves the caret. Pick a result with the D-pad and A. B closes search.
+- **≡ → Search** or **SELECT + Up** searches the current list. Tap ▲ or ▼ beside the query to select a result, then tap Play. Korean initials also work. X changes keyboard layouts, Y erases, L/R moves the caret. Pick a result with the D-pad and A. B closes search.
 - SELECT + Right opens the full spectrum. Settings can also show a small spectrum on the player. SELECT + Left cycles the 30-second idle saver. SELECT + START previews it. Left and Right switch designs, any other key wakes the player.
 - In a document, SELECT + X sets or clears a bookmark. SELECT + A recalls it. The player remembers your last page and one mark for up to 24 paths in _dsmusic/pocket.bin.
 - Small PNG and GIF files work best around 256 by 192. GIF animation needs a canvas of at most 65,536 pixels. SELECT + START on a photo toggles a five-second slide show. B closes it.

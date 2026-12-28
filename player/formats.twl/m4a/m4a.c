@@ -7,6 +7,13 @@
 #include "../alac/alac.h"
 #include "../ogg/opus_state.h"
 
+#if defined(MUSIC_NTR) && defined(__NDS__)
+#include "../../ntr/codec_api.h"
+#define OPUS_CALL(s, fn) ((s)->provider->fn)
+#else
+#define OPUS_CALL(s, fn) opus_state_##fn
+#endif
+
 enum { PAD = 16, MOST = 512 << 10, OPUS_MOST = 5760 };
 
 typedef struct {
@@ -14,6 +21,9 @@ typedef struct {
     aac_t *aac;
     alac_t *alac;
     opus_state_t *opus;
+#if defined(MUSIC_NTR) && defined(__NDS__)
+    const ntr_opus_t *provider;
+#endif
     unsigned channels, spf, warm;       // warm: packets to decode before the target of a seek
     uint32_t start, end, next;          // First and last frame to play, and next packet
     uint32_t have, used;
@@ -37,7 +47,10 @@ static void m4a_close(decoder_t *d)
     track_close(&s->track);
     aac_close(s->aac);
     if (s->alac) alac_close(s->alac);
-    opus_state_close(s->opus);
+    if (s->opus) OPUS_CALL(s, close)(s->opus);
+#if defined(MUSIC_NTR) && defined(__NDS__)
+    if (s->provider) ntr_opus_release();
+#endif
     free(s->packet);
     free(s->pcm);
     free(s);
@@ -75,7 +88,7 @@ static bool step(decoder_t *d, int32_t *pcm)
     if (bytes <= 0) return false;
     if (s->aac) n = aac_decode(s->aac, s->packet, bytes, pcm);
     else if (s->alac) n = alac_decode(s->alac, s->packet, bytes, pcm);
-    else n = opus_state_decode(s->opus, s->packet, bytes, (int16_t *)pcm, OPUS_MOST);
+    else n = OPUS_CALL(s, decode)(s->opus, s->packet, bytes, (int16_t *)pcm, OPUS_MOST);
     if (n < 0)
     {
         decoder_bad_frames++;
@@ -94,7 +107,7 @@ static void go_to(decoder_t *d, uint64_t frame)
     s->next = target > s->warm ? target - s->warm : 0;
     s->have = s->used = 0;
     if (s->aac) aac_restart(s->aac, s->next);
-    if (s->opus) opus_state_restart(s->opus);
+    if (s->opus) OPUS_CALL(s, restart)(s->opus);
     while (s->next < target && step(d, s->pcm)) {}
     s->have = s->used = 0;
     if (s->next == target && raw % s->spf && step(d, s->pcm)) s->used = raw % s->spf < s->have ? raw % s->spf : s->have;
@@ -196,22 +209,27 @@ static bool open_alac(decoder_t *d, track_info_t *info)
 static bool open_opus(decoder_t *d, track_info_t *info)
 {
     m4a_t *s = d->priv;
-    if (!HAVE_OPUS) return message(d, "Opus in MP4 needs a DSi");
     const uint8_t *h = s->track.setup;
     bool caf = s->track.setup_bytes < 11;
-    if (!caf && h[10]) return message(d, "This Opus channel layout is not supported");
-    s->channels = (caf ? s->track.channels : h[1]) == 1 ? 1 : 2;
+    unsigned channels = caf ? s->track.channels : h[1];
+    if ((!caf && (h[0] || h[10])) || !channels || channels > 2)
+        return message(d, "This Opus channel layout is not supported");
+    s->channels = channels;
+#if defined(MUSIC_NTR) && defined(__NDS__)
+    if (!(s->provider = ntr_opus_acquire(d))) return false;
+#else
+    if (!HAVE_OPUS) return message(d, "Opus decoder not available");
+#endif
     info->rate = 48000;
     strcpy(info->codec, "Opus");
-    s->spf = 960;
     int bytes = fetch(d);
-    if (bytes > 0) s->spf = opus_state_frames(s->packet, bytes);
-    if (!s->spf) return message(d, "Damaged Opus packet");
+    s->spf = bytes > 0 ? OPUS_CALL(s, frames)(s->packet, bytes) : 0;
+    if (!s->spf || s->spf > OPUS_MOST) return message(d, "Damaged Opus packet");
     // Like the Ogg reader: the speech coder takes longer to settle than the music one.
     s->warm = ((bytes > 0 && s->packet[0] >= 0x80 ? 9600 : 19200) + s->spf - 1) / s->spf;
     if (d->probing) return true;
-    if (!(s->opus = opus_state_open(s->channels)) || !(s->pcm = malloc(OPUS_MOST * s->channels * 2))) return message(d, "Out of memory");
-    if (!caf) opus_state_gain(s->opus, (int16_t)be16(h + 8));
+    if (!(s->opus = OPUS_CALL(s, open)(s->channels)) || !(s->pcm = malloc(OPUS_MOST * s->channels * 2))) return message(d, "Out of memory");
+    if (!caf) OPUS_CALL(s, gain)(s->opus, (int16_t)be16(h + 8));
     return true;
 }
 

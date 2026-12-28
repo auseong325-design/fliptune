@@ -8,7 +8,8 @@ qemu="$HOME/qemu/root/usr/bin/qemu-arm"
 if [[ -n "${QEMU:-}" ]]; then qemu="$QEMU"; fi
 tool="$WONDERFUL_TOOLCHAIN/toolchain/gcc-arm-none-eabi"
 opts=(-std=gnu11 -O2 -fwrapv -fno-strict-aliasing -ffunction-sections -fdata-sections
-      -Inds_mock -I../arm9/source -I../engine -I../common -Wl,--gc-sections spu_selftest.c)
+      -Inds_mock -I../arm9/source -I../engine -I../common -DMUSIC_USB -I../experiments/usb
+      -Wl,--gc-sections spu_selftest.c)
 gcc "${opts[@]}" -fsanitize=address,undefined -fno-sanitize-recover=all -o "$out/output.host"
 "$tool/bin/arm-none-eabi-gcc" "${opts[@]}" -marm -mcpu=arm946e-s+nofp -fshort-enums \
     -DARM_SPU_TEST -DARM -nostdlib -Wl,-z,noexecstack,-e,_start,-Ttext=0x10000 \

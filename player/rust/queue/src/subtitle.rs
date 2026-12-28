@@ -45,7 +45,7 @@ struct Info {
     count: u32, // Languages with at least one cue
     first: [u32; LANGS + 1],
     name: [[u8; NAME]; LANGS],
-    code: [u8; LANGS], // 1 Korean, 2 English, 0 others
+    code: [u8; LANGS], // 1 + menu language ID, or 0 for an unknown tag
 }
 
 #[derive(Clone, Copy)]
@@ -247,12 +247,101 @@ fn before(c: Option<char>, stop: &str) -> bool {
     c.is_some_and(|c| c != '\n' && !stop.contains(c))
 }
 
+// Two- and three-letter codes in the order of lang/languages.tsv.
+// Distinguish regional preferences without depending on the UI's strings.
+// Each entry is five bytes, with no pointers or heap allocation.
+#[rustfmt::skip]
+const CODES: [&[u8; 5]; 58] = [
+    b"kokor", b"eneng", b"jajpn", b"frfra", b"dedeu", b"itita", b"esspa", b"nlnld",
+    b"ptpor", b"pbpob", b"rurus", b"zhzho", b"ztzht", b"svswe", b"dadan", b"nbnob",
+    b"fifin", b"isisl", b"plpol", b"csces", b"skslk", b"huhun", b"roron", b"hrhrv",
+    b"slslv", b"srsrp", b"bgbul", b"mkmkd", b"ukukr", b"bebel", b"elell", b"trtur",
+    b"etest", b"lvlav", b"ltlit", b"sqsqi", b"cacat", b"glglg", b"eueus", b"idind",
+    b"msmsa", b"tlfil", b"vivie", b"afafr", b"swswa", b"gagle", b"cycym", b"eoepo",
+    b"kkkaz", b"mnmon", b"uzuzb", b"azaze", b"kakat", b"hyhye", b"ththa", b"heheb",
+    b"arara", b"fafas",
+];
+
 fn language_code(s: &[u8]) -> u8 {
-    match s.get(..2) {
-        Some(b"ko" | b"kr") => 1,
-        Some(b"en" | b"eg" | b"us" | b"uk") => 2,
-        _ => 0,
+    let mut parts = s.split(|&c| matches!(c, 0 | b'-' | b'_' | b'.'));
+    let mut tag = parts.next().unwrap_or_default();
+    // SAMI class names often end in CC. The legacy UKCC class is
+    // English, whereas lang=uk and film.uk.srt denote Ukrainian.
+    if tag == b"ukcc" {
+        return 2;
     }
+    if let Some(prefix) = tag.strip_suffix(b"cc") {
+        tag = prefix;
+    }
+    tag = match tag {
+        b"kr" | b"korean" => b"ko",
+        b"us" | b"eg" | b"english" => b"en",
+        b"jp" => b"ja",
+        b"fre" => b"fr",
+        b"ger" => b"de",
+        b"dut" => b"nl",
+        b"pt" | b"por" if parts.next() == Some(b"br") => b"pb",
+        b"cht" => b"zt",
+        b"zh" | b"zho" | b"chi" => match parts.next() {
+            Some(b"hant" | b"tw" | b"hk" | b"mo") => b"zt",
+            _ => b"zh",
+        },
+        b"chs" | b"zhs" => b"zh",
+        b"no" | b"nor" => b"nb",
+        b"ice" => b"is",
+        b"cze" => b"cs",
+        b"slo" => b"sk",
+        b"rum" => b"ro",
+        b"mac" => b"mk",
+        b"gre" => b"el",
+        b"alb" => b"sq",
+        b"baq" => b"eu",
+        b"may" => b"ms",
+        b"tgl" => b"tl",
+        b"wel" => b"cy",
+        b"geo" => b"ka",
+        b"arm" => b"hy",
+        b"iw" => b"he",
+        b"per" => b"fa",
+        _ => tag,
+    };
+    if !(2..=3).contains(&tag.len()) {
+        return 0;
+    }
+    CODES
+        .iter()
+        .position(|pair| tag == &pair[..2] || tag == &pair[2..])
+        .map_or(0, |i| (i + 1) as u8)
+}
+
+/// Share the parser's language codes with the file chooser.
+/// # Safety
+/// A non-null input must be readable for n bytes.
+#[no_mangle]
+unsafe extern "C" fn music_subtitle_tag(src: *const u8, n: usize) -> u8 {
+    if src.is_null() || !(2..=NAME).contains(&n) {
+        return 0;
+    }
+    let mut tag = [0; NAME];
+    tag[..n].copy_from_slice(unsafe { slice::from_raw_parts(src, n) });
+    tag[..n].make_ascii_lowercase();
+    language_code(&tag[..n])
+}
+
+#[test]
+fn subtitle_tags_follow_menu_ids() {
+    let table = include_str!("../../../lang/languages.tsv");
+    assert_eq!(table.lines().count(), CODES.len() + 1);
+    for (i, row) in table.lines().skip(1).enumerate() {
+        let code = row.split('\t').next().unwrap().to_ascii_lowercase();
+        assert_eq!(language_code(code.as_bytes()), (i + 1) as u8, "{code}");
+        assert_eq!(language_code(&CODES[i][2..]), (i + 1) as u8, "{code}");
+    }
+    assert_eq!(language_code(b"forced"), 0);
+    assert_eq!(language_code(b"zh-tw"), 13);
+    assert_eq!(language_code(b"encc\0"), 2);
+    assert_eq!(language_code(b"ukcc"), 2);
+    assert_eq!(language_code(b"uk-ua"), 29);
 }
 
 impl Parser<'_> {

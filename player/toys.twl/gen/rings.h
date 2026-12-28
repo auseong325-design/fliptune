@@ -2,24 +2,24 @@
 #ifndef TOY_GEN_RINGS_H
 #define TOY_GEN_RINGS_H
 #include "../gx.h"
-#define RINGS_MAKE 0x1AC20793u
+#define RINGS_MAKE 0xFB9AEEC5u
 enum { RINGS_FRONT, RINGS_WALL, RINGS_TANK, RINGS_LABEL_KO, RINGS_LABEL_EN, RINGS_PRINT, RINGS_COLLARS, RINGS_BUTTON, RINGS_FILL_KO, RINGS_FILL_EN, RINGS_BACK, RINGS_PANE, RINGS_SHEEN, RINGS_AIR, RINGS_SHADOW, RINGS_PARTS };
 static const part_t rings_part[RINGS_PARTS] = {
     {0, 80, 320},    // FRONT
     {4480, 20, 80},    // WALL
-    {5504, 124, 468},    // TANK
-    {11488, 1, 4},    // LABEL_KO
-    {11584, 1, 4},    // LABEL_EN
-    {11680, 2, 8},    // PRINT
-    {11840, 56, 224},    // COLLARS
-    {14752, 96, 360},    // BUTTON
-    {19904, 6, 24},    // FILL_KO
-    {20320, 6, 24},    // FILL_EN
-    {20736, 91, 352},    // BACK
-    {25664, 2, 8},    // PANE
-    {25856, 2, 8},    // SHEEN
-    {26048, 1, 4},    // AIR
-    {26144, 1, 4},    // SHADOW
+    {5504, 132, 500},    // TANK
+    {12128, 1, 4},    // LABEL_KO
+    {12224, 1, 4},    // LABEL_EN
+    {12320, 2, 8},    // PRINT
+    {12480, 56, 224},    // COLLARS
+    {15392, 96, 360},    // BUTTON
+    {20544, 6, 24},    // FILL_KO
+    {20960, 6, 24},    // FILL_EN
+    {21376, 91, 352},    // BACK
+    {26304, 2, 8},    // PANE
+    {26496, 2, 8},    // SHEEN
+    {26688, 1, 4},    // AIR
+    {26784, 1, 4},    // SHADOW
 };
 #define RINGS_DY -1.5500f
 #define RINGS_DZ 0.2800f

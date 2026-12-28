@@ -8,15 +8,22 @@ use miniz_oxide::inflate::{
 
 const BOTH: &[&str] = &[
     "mp3", "flac", "mp2", "mp1", "mpa", "m2a", "m1a", "wav", "wave", "w64", "aif", "aiff", "aifc", "au",
-    "snd", "caf", "voc", "ogg", "oga", "opus", "m4a", "m4b", "alac", "aac", "adts", "tta", "wv", "ape", "mac", "wma",
-    "asf", "mid", "midi", "rmi", "kar", "rcp", "r36", "g36", "g18", "mod", "xm", "s3m", "it",
-    "mtm", "669", "med", "stm", "amf", "gdm", "ult", "uni", "asy", "imf", "okt", "stx", "far",
-    "ptm", "dbm", "mmd", "mmd0", "mmd1", "mmd2", "mmd3", "nst", "wow", "psm", "mdl", "umx", "rtm", "liq", "sfx", "dsm", "nsf",
-    "nsfe", "gbs", "spc", "hes", "ay", "sap", "kss", "gym", "sid", "psid", "rsid", "vgm", "vgz", "brstm", "bcstm",
-    "bfstm", "brwav", "bcwav", "bfwav", "dsp", "strm", "swav", "adx", "vag", "bwav", "ast",
-    "sdat", "sseq", "ncsf", "minincsf", "2sf", "mini2sf", "gsf", "minigsf",
+    "snd", "caf", "voc", "8svx", "aud", "hcom", "nist", "sph", "ogg", "oga", "opus", "spx", "mpc", "mpp",
+    "mp+", "m4a", "m4b", "alac", "m4r", "qoa", "weba", "mka", "lopus", "nop", "aac", "adts", "shn", "tta", "wv",
+    "ape", "mac", "wma", "asf", "mid", "midi", "rmi", "kar", "rcp", "r36", "g36", "g18", "mus", "xmi",
+    "hmi", "hmp", "mod", "xm", "s3m", "it", "mtm", "669", "med", "stm", "amf", "gdm", "ult", "uni", "asy",
+    "imf", "okt", "stx", "far", "ptm", "dbm", "mmd", "nst", "wow", "psm", "mdl", "umx", "rtm", "liq",
+    "mmd0", "mmd1", "mmd2", "mmd3", "sfx", "dsm", "ims", "digi", "dtm", "plm", "c67", "dmf", "ams", "gt2",
+    "j2b", "symmod", "mptm", "ahx", "hvl", "nsf", "nsfe", "gbs", "spc", "hes", "ay", "sap", "kss", "gym",
+    "sid", "psid", "rsid", "vgm", "vgz", "s98", "dro", "wlf", "ym", "vtx", "psg", "cmf", "mdx", "pt3",
+    "pt2", "pt1", "stc", "stp", "asc", "psc", "sqt", "ftc", "rad", "hsc", "lds", "rix", "brstm", "bcstm",
+    "bfstm", "brwav", "bcwav", "bfwav", "dsp", "strm", "swav", "adx", "vag", "bwav", "ast", "idsp", "hps",
+    "bns", "mca", "rwsd", "brwsd", "ads", "ss2", "vgs", "msf", "xvag", "ktss", "sdat", "sseq", "ncsf",
+    "minincsf", "2sf", "mini2sf", "gsf", "minigsf",
 ];
-const DSI: &[&str] = &["mt2", "psf", "minipsf"];
+const DSI: &[&str] = &[
+    "mt2", "psf", "minipsf",
+];
 
 pub(crate) fn music(ext: &[u8]) -> bool {
     let has = |list: &[&str]| list.iter().any(|s| s.as_bytes().eq_ignore_ascii_case(ext));
@@ -87,6 +94,10 @@ mod tests {
         assert_eq!(split(b"a/b.nsf*0"), (&b"a/b.nsf*0"[..], 0));
         assert_eq!(split(b"a/b12"), (&b"a/b12"[..], 0));
         assert!(playable(b"x/Song.NSF*3") && playable(b"b.Wv") && playable(b"c.669"));
+        assert!(playable(b"chip/Suite.XmI*2") && playable(b"a.HVL*12"));
+        assert!(playable(b"c.mp+") && playable(b"d.SYMMOD") && playable(b"e.MpTm"));
+        assert!(playable(b"f.WeBa") && playable(b"g.LOPUS") && playable(b"h.StP"));
+        assert!(!playable(b"bank.pdx") && !playable(b"track.usf"));
         assert!(!playable(b"cover.jpg") && !playable(b"none") && !playable(b"x.mp4"));
         assert_eq!(playable(b"a.minipsf"), !cfg!(feature = "ntr"));
         for (i, e) in BOTH.iter().chain(DSI).enumerate() {

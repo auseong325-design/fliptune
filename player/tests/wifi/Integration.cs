@@ -350,6 +350,12 @@ internal static partial class TestLink
         Check(TransferPaths.Destination("사진.dspg",stems)=="photo" && TransferPaths.Destination("책.dspg",stems)=="books" &&
               TransferPaths.Classify("글.HWPX")=="documents" && TransferPaths.Classify("녹화.M2TS")=="video" &&
               TransferPaths.Classify("가사.LRC")=="music","media and matching page sidecars");
+        foreach (string file in new[] {"A.S98","A.weba","A.MKA","A.MP+","A.ShN","A.KTSS","A.HVL","A.mdx"})
+            Check(TransferPaths.Playable(file) && !TransferPaths.Audio(file) &&
+                  TransferPaths.Destination(file,stems)=="music","handheld music "+file);
+        foreach (string file in new[] {"samples.PDX","A.sf2","A.ncsflib","A.2sflib","A.gsflib","A.psflib"})
+            Check(!TransferPaths.Playable(file) && TransferPaths.Destination(file,stems)=="music","music companion "+file);
+        Check(!TransferPaths.Playable("A.mp") && TransferPaths.Classify("A.webm")=="video","music boundaries");
         Console.WriteLine("PASS LAN scope, path policy and media classification");
         DrawerPaths();
         Directory.CreateDirectory("send");

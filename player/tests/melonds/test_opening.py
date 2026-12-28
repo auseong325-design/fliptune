@@ -10,17 +10,19 @@ from PIL import Image
 
 from opening_film import FADES, artwork, check, check_sound, pixels
 from test_drawer import Tour
-from test_rom import A, Card, make_song
+from test_rom import A, L, Card, make_song
 
 FRAMES = 330
 os.environ["OPENING"] = "1"                     # the console starts at the first frame
 
 
-def film(mode, name, press=None, config=None):
+def film(mode, name, press=None, config=None, hold_l=False):
     card = Card(mode, f"opening-{name}")
     if config:
         (card.root / "_dsimusic.cfg").write_bytes(b"#DSM1 %08X %08X\n" % (len(config), zlib.crc32(config)) + config)
     t = Tour(FRAMES)
+    if hold_l:
+        t.press(0, L, 45)
     if press:
         t.press(press, A)
     card.run("opening", t, {}, capture=range(FRAMES))
@@ -54,6 +56,16 @@ def main():
         assert (done - begun, there - begun) == (whole - first, ready - first), (mode, begun, done, there)
         card.silence(0, FRAMES - 1)
         print(line + ", silent when switched off")
+        if mode == "sd":
+            # A settings file predating the language switch keeps the
+            # original Korean default. A new installation starts in English.
+            card, old = film(mode, "legacy", config=b"volume=0\nenglish=0\nstart_sound=0\n")
+            assert not pixels(old[-1], quiet[-1]).any(), "legacy language changed"
+            assert pixels(old[-1,192:], raw[-1,192:]).any(), "fresh install should start in English"
+            card, safe = film(mode, "cpu", config=b"english=1\nstart_sound=0\n", hold_l=True)
+            assert not pixels(safe[-1], raw[-1]).any(), "SD-only launch did not reach the same player"
+            card.silence(0, FRAMES - 1)
+            print("held L PASS: internal SD, saved silent setting, fresh English and legacy Korean")
     # Without a card the reason is on the screen at once.
     card, raw = film("bare", "bare")
     text = pixels(raw[-1, :192])

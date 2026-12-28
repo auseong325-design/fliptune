@@ -1,8 +1,18 @@
-DSi Fliptune 1.0.0
+DSi Fliptune 1.1.0
 Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 RPSL 1.0  /  Source.zip  /  LICENSE.txt  /  NOTICE.txt
 
-DSi Fliptune 1.0.0  /  SD
+DSi Fliptune 1.1.0  /  SD
+
+처음 실행하면 언어 선택 화면이 열립니다. 기본 선택은 영어이며 업데이트하면 저장한 언어를 유지합니다.
+START → X → X로 조작 설정을 엽니다. 언어 행에서 좌우로 바꾸거나 이름, A 또는 Y로 58개 목록을 여세요.
+언어와 장난감은 DSi ROM에 들어 있습니다. 기존 BOOT.NDS는 그대로 두세요.
+본체 SD에서 시작이 멈추면 L을 누른 채 실행해 보세요. 슬롯 카드에서는 L을 놓고 시작합니다.
+
+On first launch, choose your language. English is highlighted by default. Updates keep your selection.
+Press START → X → X for Input. On Language use left/right, or tap the name or press A or Y for all 58.
+Languages and toys are built into the DSi ROM. Keep your existing BOOT.NDS.
+If launching from the console SD stalls, hold L during startup. Release L when launching from the slot.
 
 처음 설치하는 분
   1. PC에 카드 내용을 백업합니다.
@@ -14,6 +24,10 @@ DSi Fliptune 1.0.0  /  SD
      방향키로 곡을 고르고 A로 재생합니다. START는 설정, X는 메뉴입니다.
      X 메뉴 둘째 쪽(→)의 서랍에서 메모를 쓰고 그림을 그립니다. 재생 화면의 연필은 듣는 노래에 메모를 붙입니다.
      쓴 것은 카드의 Drawer 폴더에 남습니다. 백업할 때 함께 복사하세요. 서랍 맨 아래 칸에는 장난감이 있습니다.
+
+DSi  ·  설정 → 기기 → 크레딧 룸
+  왼쪽 태엽을 감거나 은빛 빗살을 훑어 보세요. 뚜껑은 X, 연주는 A, 처음부터는 Y입니다.
+  L·R로 상자를 돌리고 ←·→로 제작 정보를 넘깁니다. B나 START로 설정에 돌아갑니다.
 
 이전 버전을 쓰던 분
   0.54에서 갱신하면 roms/dsi_music.nds만 바꾸면 됩니다. 테마 폴더는 그대로입니다.
@@ -29,20 +43,23 @@ PC 연결
   PC 앱의 F5 → 지금 듣는 곡을 켜면 노래 제목과 표지, 가사가 DSi에 나옵니다.
   끝낼 때는 B를 누르고 "해제 완료"를 확인한 뒤 케이블을 뽑습니다.
 
-설치·조작·실기 확인 범위는 QuickStart.ko.md, 제작자와 고지는 CREDITS.md를 보세요.
-USB 소리는 실제 DSi에서 확인했습니다. 0.61 뒤에 더한 것과 실제 공유기의 Wi-Fi 접속은 PC와 에뮬레이터에서만 시험했습니다.
+설치와 조작 방법는 QuickStart.ko.md, 제작자와 고지는 CREDITS.md를 보세요.
 
 English
 
 Back up the card first. Merge roms and _dsimusic (22 theme folders) into the root of a FAT32 card.
 Keep the documentation on the PC. Do not write anything to RPI-RP2.
-Copy some music files such as MP3 or FLAC (see Formats.md), eject the card, and launch roms/dsi_music.nds in DSi (TWL) mode
+Copy your own music files (see Formats.md), eject the card and launch roms/dsi_music.nds in DSi mode
 from a DSpico or a launcher such as TWiLight Menu++. For DS, DS Lite and DS mode use the separate DS Fliptune download (ds_music.nds).
 The file list opens after a short logo. Select a track, then press A.
 START opens settings. X opens the menu. Its second page (Right) has the Drawer for notes and pictures.
-They go to the Drawer folder on the card. The bottom drawer has toys. To switch to English on first use, press START, X, X, A.
+They go to the Drawer folder on the card. The bottom drawer has toys. On the Language row, press A for the full list.
 
-From 0.54, replace roms/dsi_music.nds. The theme folders are the same.
+DSi  ·  Settings → Device → Credits Room
+  Wind the key on the left or brush the silver teeth. X opens the lid, A pauses and Y starts over.
+  Turn with L/R, browse with Left/Right, then return to Settings with B or START.
+
+Update from 0.54 by replacing roms/dsi_music.nds. The theme folders are the same.
 From 0.54.0-alpha.2, replace roms/dsi_music.nds and add ipod, itunes, classicamp, luna and diner under _dsimusic/themes/.
 From 0.53, also add folder, soda and orbit. Back up custom skins before merging folders.
 Keep _dsimusic.cfg, _dsimusic/wifi/, your custom themes, library data and music.
@@ -53,5 +70,4 @@ with Up/Down, press A, then attach the USB data cable when prompted. Press B and
 "Released. Safe to unplug." before removing the cable.
 While the DSi plays PC sound, L, R and START control the PC. With F5, Now playing in the Windows app,
 the DSi also shows title, cover and lyrics.
-See QuickStart.en.md and CREDITS.md. USB sound was confirmed on a real DSi. What came after 0.61 and Wi-Fi with a real
-router were only tested on a PC and in emulation.
+See QuickStart.en.md for setup and controls and CREDITS.md for acknowledgments.

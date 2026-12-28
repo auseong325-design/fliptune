@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Default tests use the unmodified upstream core. The explicit teak-dma
-# run uses a temporary copy and a different output directory for its evidence.
+# Some tests use temporary emulator changes for the menu, the virtual
+# card formatter, fault injection or Teak DMA. See melonds_core.sh.
 set -euo pipefail
 # Parse this run as one unit so later edits cannot change it midway.
 {
@@ -22,6 +22,29 @@ case "$flavor" in
     formats) builds=(spu); evidence=emulator-formats ;;
     video) builds=(spu); evidence=emulator-video ;;
     drawer) builds=(spu); evidence=emulator-drawer ;;
+    mic) builds=(spu); evidence=emulator-mic ;;
+    startup) builds=(spu); evidence=emulator-startup; flags=(-DTEST_STARTUP) ;;
+    languages) builds=(spu); evidence=emulator-languages ;;
+    credits) builds=(spu); evidence=emulator-credits ;;
+    bootstrap|twilight)
+        builds=(spu); evidence=emulator-bootstrap; flags=(-DTEST_BOOTSTRAP)
+        case "${FLIPTUNE_INSTALL:-}" in
+            ""|SD|Card) ;;
+            *) echo "FLIPTUNE_INSTALL must be SD or Card" >&2; exit 2 ;;
+        esac
+        NDS_BOOTSTRAP_HB="$(realpath -e "${NDS_BOOTSTRAP_HB:?provide a local nds-bootstrap-hb-release.nds}")"
+        NTR_ROM="$(realpath -e "${NTR_ROM:-$music/ds/ds_music.nds}")"
+        export NDS_BOOTSTRAP_HB NTR_ROM
+        if [[ "$flavor" == twilight ]]; then
+            evidence=emulator-twilight; flags=(-DTEST_TWILIGHT)
+            if [[ -n "${FLIPTUNE_MENU_LOCKED:-}" ]]; then evidence+=-locked; fi
+            TWL_MENU="$(realpath -e "${TWL_MENU:?provide a local dsimenu.srldr}")"
+            export TWL_MENU
+        else
+            unset TWL_MENU
+        fi
+        if [[ -n "${FLIPTUNE_INSTALL:-}" ]]; then evidence+="-$FLIPTUNE_INSTALL"; fi
+        if [[ "${FLIPTUNE_CARD_MATRIX:-}" == 1 ]]; then evidence+="-cards"; fi ;;
     usb) builds=(spu); evidence=emulator-usb; flags=(-DTEST_PICO) ;;
     usb-local) echo "The USB-only ROM is retired: run '$0 usb' on the standard build" >&2; exit 2 ;;
     wifi) builds=(spu); evidence=emulator-wifi ;;
@@ -29,7 +52,7 @@ case "$flavor" in
     labs) builds=(teak) ;;
     all) builds=(spu teak) ;;
     teak-dma) builds=(teak); evidence=emulator-dma ;;
-    *) echo "usage: $0 [spu|media|formats|video|drawer|usb|usb-local|wifi|wifi-local|labs|all|teak-dma]" >&2; exit 2 ;;
+    *) echo "usage: $0 [spu|media|formats|video|drawer|mic|startup|languages|credits|bootstrap|twilight|usb|usb-local|wifi|wifi-local|labs|all|teak-dma]" >&2; exit 2 ;;
 esac
 
 . "$root/scripts/melonds_core.sh"
@@ -54,17 +77,23 @@ for build in "${builds[@]}"; do
     mkdir "$stage/$build"
     cd "$stage/$build"
     cp "$stage/run" .
-    cp "$dir/$name.nds" dsi_music.nds
+    image="$dir/$name.nds"
+    cp "$image" dsi_music.nds
     cp "$music/player-files.sha256" .
     testmode="$build"
     if [[ "$flavor" == teak-dma ]]; then testmode=teak-dma; fi
     echo "$testmode on $commit" >summary.txt
     sha256sum dsi_music.nds >>summary.txt
     casefile=test_rom.py
+    if [[ "$flavor" == bootstrap || "$flavor" == twilight ]]; then casefile=test_bootstrap.py; fi
     if [[ "$flavor" == usb ]]; then casefile=test_usb_audio.py; fi
     if [[ "$flavor" == wifi ]]; then casefile=test_wifi.py; fi
     if [[ "$flavor" == video ]]; then casefile=profile_movies.py; fi
     if [[ "$flavor" == formats ]]; then casefile=test_reading_formats.py; fi
+    if [[ "$flavor" == languages ]]; then casefile=test_languages.py; fi
+    if [[ "$flavor" == credits ]]; then casefile=test_credits.py; fi
+    if [[ "$flavor" == mic ]]; then casefile=test_mic.py; fi
+    if [[ "$flavor" == startup ]]; then casefile=test_startup.py; fi
     if [[ "$flavor" == media ]]; then
         python3 -u "$src/test_reading.py" "$music" "$testmode" | tee -a summary.txt
         python3 -u "$src/test_movie_formats.py" "$music" "$testmode" | tee -a summary.txt
@@ -82,7 +111,7 @@ for build in "${builds[@]}"; do
             python3 -u "$src/test_movie_returns.py" "$music" "$testmode" | tee -a summary.txt
         fi
     fi
-    cmp dsi_music.nds "$dir/$name.nds"
+    cmp dsi_music.nds "$image"
     cmp player-files.sha256 "$music/player-files.sha256"
     (cd "$music" && sha256sum --check --quiet player-files.sha256)
     mkdir -p "$dir/$evidence"

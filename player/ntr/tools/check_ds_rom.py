@@ -16,10 +16,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
-from check_ds import crc16, icon_problems
+from check_ds import crc16, icon_problems, rom_files
 
 HEAP_MIN = 1536 * 1024          # free main RAM required after the image
-ARM7_BASE = 0x02380000          # ds_arm7.specs: ARM7 binary in main RAM
+HEAP_LIMIT = 0x02380000         # conservative DS main RAM budget (ARM7 runs in private IWRAM)
 DTCM_STACK_MIN = 6 * 1024       # sbss in DTCM leaves this for the stacks
 DLDI_LOG2 = 15                  # 32 KiB driver area (ntr/Makefile: DLDI_SIZE)
 DLDI_MAGIC = b"\xED\xA5\x8D\xBF Chishm\0"
@@ -50,6 +50,18 @@ def main():
 
     need(data[0x12] == 0, f"unit code 0 (DS only), got {data[0x12]}")
     need(struct.unpack_from("<H", data, 0x15E)[0] == crc16(data[:0x15E]), "header CRC")
+    languages = Path(__file__).resolve().parents[1] / "data/languages.bin"
+    need(rom_files(data).get("languages.bin") == languages.read_bytes(), "matching DS language data")
+    off, entry, dest, size = struct.unpack_from("<4I", data, 0x20)
+    code = off + entry - dest
+    # TWiLight's iconTitle.cpp recognises the ordinary SDK prologue
+    # before checking the ARM7 address and starting a DS-mode DLDI.
+    twl = (0xe3a00301, 0xe5800208, 0xe3a00013, 0xe129f000)
+    need(dest <= entry <= dest + size - 16 and code + 16 <= len(data) and
+         struct.unpack_from("<4I", data, code) != twl, "DS-mode ARM9 entry for TWiLight Menu++")
+    _, entry, dest, size = struct.unpack_from("<4I", data, 0x30)
+    need(0x03800000 <= dest <= entry < dest + size <= 0x0380ffc0,
+         "ARM7 starts and fits in DS private IWRAM")
     for text in (b"Helix DNA Client technology included.",
                  b"RPSL 1.0 source: Source.zip in DS Fliptune ", b"DS Fliptune "):
         need(text in data, f"notice present: {text.decode()}")
@@ -67,7 +79,7 @@ def main():
     need(16384 - 256 - dtcm >= DTCM_STACK_MIN, f"DTCM data {dtcm} bytes, stacks keep >= {DTCM_STACK_MIN}")
     end = max(a + s for n, (a, s) in secs.items()
               if 0x02000000 <= a < 0x02400000 and not n.startswith(".twl"))
-    heap = ARM7_BASE - end
+    heap = HEAP_LIMIT - end
     need(heap >= HEAP_MIN, f"image ends at 0x{end:08x}; {heap // 1024} KiB main RAM left for the heap")
 
     # DLDI: launchers look for the stub in the ARM9 binary and refuse a driver
@@ -92,7 +104,7 @@ def main():
              f"(want 0x{address:08x} + {area})")
         need(start == address and address < end <= address + area,
              f"DLDI stub linked at 0x{start:08x}..0x{end:08x}, area ends at 0x{address + area:08x}")
-        need(address + area <= ARM7_BASE, "DLDI area below the ARM7 binary")
+        need(address + area <= HEAP_LIMIT, "DLDI area within the DS main RAM budget")
         used = stub + max(end - address, 0x80)
         need(not any(data[used:stub + area]),
              f"DLDI area behind the {used - stub}-byte built-in stub is empty")

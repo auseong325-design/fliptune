@@ -8,9 +8,8 @@ from functools import partial
 
 import numpy as np
 
-from common import SAMPLES, SAN, WORK, Failure, check, decode, fuzz, info, snr, stress
+from common import SYNTH_RATE as RATE, SAMPLES, SAN, WORK, Failure, check, decode, fuzz, info, snr, stress
 
-RATE = 47605
 CLOCK = 1 << 24
 TOOLS = (shutil.which("arm-none-eabi-gcc") or "/opt/wonderful/toolchain/gcc-arm-none-eabi/bin/arm-none-eabi-gcc")[:-3]
 
@@ -110,7 +109,7 @@ def square():
     p = np.abs(np.fft.rfft(x * np.blackman(n))) ** 2
     f = np.arange(len(p)) * RATE / n
     near = np.abs(f / want - np.round(f / want)) * want < 4
-    dirt = 10 * np.log10(p[(~near) & (f > 100) & (f < 16000)].sum() / p.sum())
+    dirt = 10 * np.log10(p[(~near) & (f > 100) & (f < 16000 * RATE / 47605)].sum() / p.sum())
     check(dirt < -55, f"aliases {dirt:.1f} dB")
     return f"aliases {dirt:.0f} dB"
 

@@ -26,6 +26,13 @@
 #define NTR_CH_LEFT         0
 #define NTR_CH_RIGHT        1
 
+// The DS credits use their own value32 channel. A pin carries only a gain,
+// velocity and key (7 bits each). Gain alone adjusts notes already sounding.
+// Zero stops the pins. A barrier stops them and echoes the word after silence.
+#define NTR_ROLL_FIFO       FIFO_USER_07
+#define NTR_ROLL_BARRIER    (1u << 23)
+#define NTR_ROLL_PIN(gain, velocity, key) ((gain) | (velocity) << 7 | (key) << 14)
+
 // SPU timer for one sample per mixer output (33513982 / 1024 Hz).
 #define NTR_TIMER_MIXER     512
 

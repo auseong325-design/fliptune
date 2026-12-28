@@ -33,19 +33,15 @@ internal sealed partial class StudioForm
             HeaderLight(c, strip.X, 69, "Wi-Fi", remote.Connected, remote.Listening, () => DevicePage(false));
             c.Fill(R(strip.X + 68, y - 6, 1, 12), A(skin.Bar, 58));
             HeaderLight(c, strip.X + 69, 60, "USB", USB, false, () => DevicePage(true));
-            TitleTool(c, "lang", R(start - 197 - gap, y - 13, 79, 26), T("English", "한국어"),
-                T("Switch to English", "한국어로 전환"), () =>
-                {
-                    prefs.English = !prefs.English;
-                    messageUntil = 0;       // the last notice is in the other language
-                    Remember(); ShowFiles();
-                });
+            TitleTool(c, "lang", R(start - 197 - gap, y - 13, 79, 26), prefs.Ui.ShortName,
+                T("언어", "Language") + "  ·  " + prefs.Ui.Native, ChooseLanguage);
             Divider(c, start - 117 - gap, y);
         }
         bool compact = mini && width < 305;
         float span = compact ? 34 : mini ? 86 : 98 + gap;
         string mode = mini ? T("펼치기", "Expand") : T("미니 모드", "Mini player");
-        TitleTool(c, "mini", R(start - span - 11, y - 13, span, 26), compact ? "" : mode,
+        string shortMode = !mini && fonts.Measure(mode, 12, true) > span - 28 ? "Mini" : mode;
+        TitleTool(c, "mini", R(start - span - 11, y - 13, span, 26), compact ? "" : shortMode,
             mode + "   Ctrl + M", Mini);
         Divider(c, start - 7, y);
         WindowKey(c, "_", R(start, y - 13, 29, 26), T("최소화", "Minimize"),

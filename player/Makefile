@@ -23,9 +23,9 @@ GAME_TITLE := DSi Fliptune Wi-Fi
 GAME_SUBTITLE := WPA2 / PC Link
 endif
 endif
-# DSi-exclusive header (unit code 3). The toys (tools/toys) travel in the
-# file system of the ROM.
-TOYS := $(wildcard assets/toys/*.toy)
-NDSTOOL_ARGS := -uc 3 $(if $(TOYS),-d assets)
+# DSi-exclusive header (unit code 3). Only the selected language and
+# current toy are read from the file system of the ROM.
+ROM_FILES := $(wildcard assets/toys/*.toy assets/lang/*.bin)
+NDSTOOL_ARGS := -uc 3 -d assets
 include $(BLOCKSDS)/sys/default_makefiles/rom_arm9arm7teak/Makefile
-$(ROM): $(TOYS)
+$(ROM): $(ROM_FILES)

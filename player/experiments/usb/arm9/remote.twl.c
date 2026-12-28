@@ -71,7 +71,7 @@ const char *pico_usb_closed(int page)
         default: return TX("카트리지에는 지금 저장할 수 없어요", "The cartridge cannot be written now");
         }
     // These need the output, the microphone's timer or the player's own song.
-    if (page != STUDIO_VOICE && page != STUDIO_SYNC && page != STUDIO_TAPE) return NULL;
+    if (page != STUDIO_VOICE && page != STUDIO_SYNC && page != STUDIO_TAPE && page != STUDIO_CREDITS) return NULL;
     return pico_usb_speaker() ? TX("PC 연결을 끝내면 열 수 있어요", "Opens after the PC connection") :
            remote() ? TX("PC 리모컨을 닫으면 열 수 있어요", "Opens without the PC remote") : NULL;
 }

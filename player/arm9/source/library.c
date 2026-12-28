@@ -153,12 +153,12 @@ const char *library_heading(void)
     switch (view.page)
     {
     case LIB_HOME: return TX("음악 보관함","Music library");
-    case LIB_TITLES: return home[language_en][0];
-    case LIB_GROUPS: return home[language_en][view.order];
+    case LIB_TITLES: return TX(home[0][0], home[1][0]);
+    case LIB_GROUPS: return TX(home[0][view.order], home[1][view.order]);
     case LIB_ALBUM: return catalog_field(catalog_index(view.order,catalog_boundary(view.order,view.group)),view.order);
-    case LIB_STARS: return home[language_en][4];
-    case LIB_RECENT: return home[language_en][5];
-    case LIB_LISTS: return home[language_en][6];
+    case LIB_STARS: return TX(home[0][4], home[1][4]);
+    case LIB_RECENT: return TX(home[0][5], home[1][5]);
+    case LIB_LISTS: return TX(home[0][6], home[1][6]);
     case LIB_KEYBOARD: return view.naming ? TX("재생목록 이름","Playlist name") : TX("한글 초성 · 영문 검색","Song search");
     case LIB_RESULTS: return *view.query ? view.query : TX("검색 결과","Search results");
     }
@@ -190,7 +190,7 @@ const char *library_row(int pos, int *count)
     if (view.page == LIB_HOME)
     {
         *count = home_count(pos);
-        return pos == 7 && library_scanning() ? TX("찾기 중단","Stop scan") : home[language_en][pos];
+        return pos == 7 && library_scanning() ? TX("찾기 중단","Stop scan") : TX(home[0][pos], home[1][pos]);
     }
     if (view.page == LIB_GROUPS)
     {
@@ -213,6 +213,9 @@ static bool start_query(void)
     // While a syllable is open at the end, it may still grow or split.
     bool live = view.composing && view.caret == (int)strlen(view.query);
     if (!(live ? music_query_live(&query,view.query) : music_query(&query,view.query))) return false;
+#ifdef MUSIC_LANGUAGES
+    if (!strncmp(language_code(language_id), "zh-", 3)) music_query_chinese(&query);
+#endif
     if (match_cap < n)
     {
         uint16_t *b = realloc(matches,n*sizeof(*b));
@@ -229,7 +232,11 @@ static bool start_query(void)
 
 static void keyboard_open(void)
 {
+#ifdef MUSIC_LANGUAGES
+    view.keyboard = letters = keycap_start();
+#else
     view.keyboard = letters = language_en ? KBD_EN : KBD_KO;
+#endif
     view.key = 10;
     view.shifted = view.composing = false;
     view.caret = (int)strlen(view.query);
@@ -282,7 +289,15 @@ static library_result_t edit(int key)
     type_edit_t e = {view.query, sizeof(view.query), view.caret, view.composing};
     bool changed;
     if (key == CAP_DEL) changed = type_erase(&e);
-    else if (key == CAP_LEFT || key == CAP_RIGHT) changed = type_step(&e, key == CAP_LEFT ? -1 : 1);
+    else if (key == CAP_LEFT || key == CAP_RIGHT)
+    {
+        int dir = key == CAP_LEFT ? -1 : 1;
+#ifdef MUSIC_LANGUAGES
+        const key_order_t *line = keycap_order(view.query);
+        if (line && line->rtl) dir = -dir;
+#endif
+        changed = type_step(&e, dir);
+    }
     else
     {
         changed = type_put(&e, keycap_glyph(view.keyboard, view.shifted, key));
@@ -314,7 +329,11 @@ library_result_t library_type(int key)
         view.shifted = !view.shifted;
         break;
     case CAP_LANGUAGE:
+#ifdef MUSIC_LANGUAGES
+        view.keyboard = letters = keycap_next(view.keyboard);
+#else
         view.keyboard = letters = view.keyboard == KBD_KO ? KBD_EN : KBD_KO;
+#endif
         view.shifted = false;
         break;
     case CAP_SYMBOL:

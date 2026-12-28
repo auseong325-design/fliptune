@@ -12,6 +12,8 @@ static int wear;
 static float master = 1;
 static int free_at[16];                 // tick when a channel is silent again
 static bool keep[16];                   // a loop or a tone lives there
+static unsigned ringing;
+static struct { int at; unsigned level, decay; } release[16];
 static int now_, loop_on[SND_LOOPS] = {-1, -1, -1, -1}, loop_of[SND_LOOPS], tone_on[SND_TONES] = {-1, -1};
 static uint8_t last_take[GROUPS];
 // A tone is a whole number of waves in a short loop at the rate of the sound
@@ -100,7 +102,7 @@ static int channel(void)
     return best;
 }
 
-static int start(const clip_t *k, float loud, float pitch, float pan)
+static int start_at(const clip_t *k, float loud, float pitch, float pan, int point)
 {
     const int c = channel(), v = level(loud * k->volume);
     int p = 64 + (int)(pan * 50);
@@ -109,10 +111,16 @@ static int start(const clip_t *k, float loud, float pitch, float pan)
     if (hz > 65000) hz = 65000;
     if (hz < 1000) hz = 1000;
     p = p < 0 ? 0 : p > 127 ? 127 : p;
-    hw_play(c, bank.sound + k->at, ADPCM, k->loop ? k->size - 4 : k->size, hz, v, p, k->loop, k->loop ? 1 : 0);
+    ringing &= ~(1u << c);              // this channel may replace a long release
+    hw_play(c, bank.sound + k->at, ADPCM, k->size - point*4, hz, v, p, point != 0, point);
     free_at[c] = now_ + (int)(k->size * 2 / hz * 240) + 2;
     snd_count++;
     return c;
+}
+
+static int start(const clip_t *k, float loud, float pitch, float pan)
+{
+    return start_at(k, loud, pitch, pan, k->loop ? 1 : 0);
 }
 
 static const clip_t *clip_of(int group, int take)
@@ -132,6 +140,35 @@ int snd_take(int group, int take, float loud, float pitch, float pan)
 }
 
 void snd_exact(int group, int take, float loud, float pan) { snd_take(group, take, loud, 1, pan); }
+
+void snd_ring(int group, int take, float loud, float pan, int point, unsigned decay)
+{
+    const clip_t *k = clip_of(group, take);
+    if (!k || point < 1 || point >= (int)(k->size/4) || decay >= 1024) return;
+    int c = start_at(k, loud, 1, pan, point);
+    if (c < 0) return;
+    // Same channel allocator as one-shot toys. Allow an older tail to
+    // yield to a fresh attack when eleven notes are ringing together.
+    ringing |= 1u << c;
+    release[c].level = (unsigned)level(loud*k->volume) << 12;
+    release[c].decay = decay;
+    release[c].at = now_ + (int)((point-1)*8 * (240.f/SPU_HZ) * k->timer);
+    free_at[c] = release[c].at + 3*240;
+}
+
+static void fade_rings(void)
+{
+    for (int c = FIRST; c <= LAST; c++)
+    {
+        if (!(ringing & (1u << c)) || now_ < release[c].at) continue;
+        unsigned prev = release[c].level;
+        unsigned next = (prev * release[c].decay) >> 10;
+        release[c].level = next;
+        unsigned v = (next+2048)>>12;
+        if (!v) snd_stop(c);
+        else if (v != (prev+2048)>>12) hw_volume(c, v);
+    }
+}
 
 void snd(int group, float loud, float pitch, float pan)
 {
@@ -160,6 +197,7 @@ void snd_tick(void)
 {
     now_++;
     hw_read(false);
+    if (ringing && !(now_ & 3)) fade_rings();
     for (int i = 0; i < SND_TONES; i++)
         if (tone_fade[i])                                   // four steps down in 16 ms instead of a crack
         {
@@ -177,6 +215,7 @@ void snd_tick(void)
 void snd_stop(int c)
 {
     if (c < FIRST || c > LAST) return;
+    ringing &= ~(1u << c);
     hw_kill(c);
     free_at[c] = now_;
     keep[c] = false;

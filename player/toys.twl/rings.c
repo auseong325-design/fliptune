@@ -378,9 +378,9 @@ static void top(bool all)
         for (int i = sum; i < RINGS_N; i++) { const int x = 19 + (i - sum) * 9; line2(x, 176, x + 6, 176, T->sub); line2(x, 177, x + 6, 177, T->sub); }
     }
     const int water = (int)(tank_swirl(tank) / 65536.f + .5f);
-    snprintf(s, sizeof(s), language_en ? "%d on the pegs" : "막대에 걸린 고리 %d개", sum);
+    snprintf(s, sizeof(s), TX("막대에 걸린 고리 %d개", "%d on the pegs"), sum);
     row(1, 104, 122, 136, s, T->text, LEFT);
-    if (afloat) snprintf(s, sizeof(s), language_en ? "%d on their way down" : "가라앉는 고리 %d개", afloat);
+    if (afloat) snprintf(s, sizeof(s), TX("가라앉는 고리 %d개", "%d on their way down"), afloat);
     else snprintf(s, sizeof(s), "%s", TX("나머지는 바닥에 있어요", "the others lie still"));
     row(2, 104, 137, 136, sum == RINGS_N ? TX("모두 걸렸어요", "that is all of them") : s, T->sub, LEFT);
     if (water) snprintf(s, sizeof(s), TX("물살 초속 %d cm", "water %d cm/s"), water);

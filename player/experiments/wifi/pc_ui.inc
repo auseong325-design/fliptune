@@ -170,7 +170,7 @@ USB_CODE static void usb_lines(const app_model_t *m,char *l1,char *l2,size_t len
         return;
     }
     clip_text(l1,len,s->player);
-    if (!pc_desk_air()) snprintf(l2,len,TX("USB  48 kHz  16비트","USB  48 kHz  16 bit"));
+    if (!pc_desk_air()) snprintf(l2,len,"%s", TX("USB  48 kHz  16비트","USB  48 kHz  16 bit"));
     else snprintf(l2,len,*s->name?"Wi-Fi  ·  %s":"Wi-Fi",s->name);
 }
 

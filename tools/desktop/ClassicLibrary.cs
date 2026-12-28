@@ -155,7 +155,7 @@ internal sealed partial class StudioForm
         }
         Link("mini",T("미니","Mini"),width-232,50,Mini);
         Link("scale",T("배율","Scale"),width-182,48,ChooseScale);
-        Link("lang",T("English","한국어"),width-134,61,()=>{prefs.English=!prefs.English;Remember();ShowFiles();});
+        Link("lang",prefs.Ui.ShortName,width-134,61,ChooseLanguage);
         PlayerMenu(c,R(width-73,3,65,19),1);
         DrawDeck(c);
         DrawSources(c);
@@ -193,7 +193,7 @@ internal sealed partial class StudioForm
                ()=>{if(usb) DevicePage(true); else TransportKey(Transport.Repeat);},!usb&&mode>0);
         int count=fileList.Items.Count;
         string info=remote.Busy || remote.Pending>0 ? TransferLabel() : messageUntil>0?status:
-            T($"{count:N0}곡",$"{count:N0} songs");
+            TF($"{count:N0}곡",$"{count:N0} songs");
         c.Mid(info,R(268,height-29,width-536,28),skin.Ink,12);
         Button("remove",T("빼기","Remove"),width-261,63,RemoveSelected);
         Button("music.send",T("보내기에 추가","Add to Send"),width-195,98,()=>QueueForSend(Selected().Select(r=>r.Path)));
@@ -224,8 +224,15 @@ internal sealed partial class StudioForm
             y+=row;
         }
         Group(T("보관함","LIBRARY"));
-        string[] names=prefs.English?["Music","Send","Receive","Convert","Connect","Skins","Drawer"]:
-            ["음악","보내기","받기","미디어 변환","기기 연결","테마","서랍"];
+        string[] names=[
+            T("음악", "Music"),
+            T("보내기", "Send"),
+            T("받기", "Receive"),
+            T("미디어 변환", "Convert"),
+            T("기기 연결", "Connect"),
+            T("테마", "Skins"),
+            T("서랍", "Drawer")
+        ];
         for(int i=0;i<names.Length;i++)
         {
             var dest=(Sheet)i;

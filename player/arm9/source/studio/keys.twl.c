@@ -13,7 +13,7 @@ enum { LETTERS, SIGNS, FACES, DIGITS };
 enum { AREA = 52, PAD_W = 62, PAD_H = 34, FACE_COLS = 5, FACE_ROWS = 4 };
 
 static struct {
-    int language, board;            // KBD_KO or KBD_EN; LETTERS..DIGITS
+    int language, board;            // full keyboard page; LETTERS..DIGITS
     bool shifted, phone, touching, dead;
     int focus, hold;                // key under the stylus or the D-pad
     uint32_t since, repeat_at;
@@ -45,6 +45,11 @@ void keys_reset(bool phone)
     k.hold = k.last = -1;
     k.stroke[0] = 0;
     k.focus = phone ? 4 : 10;
+#ifdef MUSIC_LANGUAGES
+    if (phone && k.language >= KBD_EXTRA) k.language = KBD_EN;
+    if (!phone && (language_id > LANG_EN || k.language >= KBD_EXTRA)) k.language = keycap_start();
+    else
+#endif
     if (language_en && !shown.enter) k.language = KBD_EN;
 }
 
@@ -214,7 +219,11 @@ static int press_full(int id, const char **text)
     {
     case CAP_SHIFT: k.shifted = !k.shifted; return KEYS_NONE;
     case CAP_LANGUAGE:
+#ifdef MUSIC_LANGUAGES
+        k.language = keycap_next(k.board == LETTERS ? k.language : KBD_SYMBOL);
+#else
         k.language = k.board == LETTERS && k.language == KBD_KO ? KBD_EN : KBD_KO;
+#endif
         k.board = LETTERS;
         k.shifted = false;
         return KEYS_NONE;
@@ -402,7 +411,11 @@ int keys_input(const pad_t *p, const char **text)
     {
         rest();
         if (k.board != LETTERS) { k.board = LETTERS; return KEYS_NONE; }
+#ifdef MUSIC_LANGUAGES
+        k.language = k.phone ? (k.language == KBD_KO ? KBD_EN : KBD_KO) : keycap_next(k.language);
+#else
         k.language = k.language == KBD_KO ? KBD_EN : KBD_KO;
+#endif
         k.shifted = false;
     }
     else if (p->up & KEY_L) { rest(); return KEYS_LEFT; }
@@ -452,8 +465,17 @@ bool keys_apply(type_edit_t *e, int what, const char *text)
         return ok;
     }
     case KEYS_ERASE: return type_erase(e);
+#ifdef DRAWER_DS
+    case KEYS_LEFT: case KEYS_RIGHT:
+    {
+        const key_order_t *line = ds_order(e->text, strcspn(e->text, "\n"));
+        int step = what == KEYS_LEFT ? -1 : 1;
+        return type_step(e, line && line->rtl ? -step : step);
+    }
+#else
     case KEYS_LEFT: return type_step(e, -1);
     case KEYS_RIGHT: return type_step(e, 1);
+#endif
     case KEYS_CLOSE: { bool was = e->composing; type_commit(e); return was; }
     }
     return false;
@@ -496,8 +518,47 @@ static void look(const char *text, int *caret, int *len)
     view.width = utext_width_font(FONT_16, s);
 }
 
+#ifdef DRAWER_DS
+// Use one ordered line for display and stylus hit testing. The editor
+// continues to address bytes in the logical UTF-8 buffer.
+static bool ordered_field(const char *text, int caret, int *hit)
+{
+    int len = strcspn(text, "\n");
+    if (caret > len) caret = len;
+    int skip = len >= 4 && caret >= 4 && check_mark(text) ? 4 : 0;
+    int from = caret > KEY_LINE - 48 ? caret - (KEY_LINE - 48) : skip;
+    while (from < caret && ((uint8_t)text[from] & 0xc0) == 0x80) from++;
+    int end = from + KEY_LINE < len ? from + KEY_LINE : len;
+    while (end > caret && ((uint8_t)text[end] & 0xc0) == 0x80) end--;
+    const key_order_t *line = ds_order(text + from, end - from);
+    if (!line) return false;
+    int left = skip ? 44 : 30, room = 242 - left;
+    int pos = ds_column(line, caret - from, 0), crop = 0;
+    const char *p = line->text;
+    while (pos - crop > room - 5 && *p)
+    {
+        char letter[5] = {0};
+        int n = 0;
+        do letter[n++] = *p++; while (n < 4 && ((uint8_t)*p & 0xc0) == 0x80);
+        crop += utext_width(letter);
+    }
+    if (hit)
+        *hit = from + ds_nearest(line, text + from, end - from, *hit - left + crop, 0);
+    else
+    {
+        if (skip) draw_check(BOT, 30, 33, check_mark(text), T->text, T->panel);
+        label16(BOT, left, 29, room, p, T->text, LEFT);
+        rect(BOT, left + pos - crop, 29, 1, 16, T->accent);
+    }
+    return true;
+}
+#endif
+
 int keys_line_at(const char *text, int caret, int x)
 {
+#ifdef DRAWER_DS
+    if (ordered_field(text, caret, &x)) return x;
+#endif
     int len, best, gap;
     look(text, &caret, &len);
     best = caret;
@@ -522,6 +583,9 @@ void keys_line(const char *text, int caret, bool composing, const char *hint)
     rrect(BOT, 5, 26, 246, 23, T->panel);
     for (int i = 0; i < 10; i++) rect(BOT, 12 + i, 40 - i, 3, 3, T->accent);
     rect(BOT, 11, 43, 12, 1, T->sub);
+#ifdef DRAWER_DS
+    if (ordered_field(text, caret, NULL)) return;
+#endif
     int len;
     look(text, &caret, &len);
     const int left = view.left, width = view.width;

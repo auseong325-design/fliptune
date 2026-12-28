@@ -30,51 +30,6 @@ static bool page_indexed(library_page_t p)
 
 #include "ui_type.inc"
 
-// 11 x 11 LCD glyphs. Draw them with the skin's own selected/normal ink.
-enum library_icon {
-    IC_SONG, IC_ARTIST, IC_DISC, IC_TAG, IC_STAR, IC_CLOCK, IC_LIST, IC_SCAN,
-    IC_DIR, IC_PLAY, IC_PLUS, IC_NEXT, IC_FIND, IC_SAVE, IC_MOVE, IC_REMOVE,
-    IC_LOOP, IC_MUTE, IC_REWIND, IC_DRIVE, IC_METER, IC_PAUSE, IC_VOLUME,
-    IC_DRAWER, IC_WRITE, IC_BIN, IC_MEMO, IC_STICKY, IC_PALETTE
-};
-static void lcd_icon(int x,int y,int id,uint16_t c)
-{
-    static const uint16_t bits[][11]={
-        [IC_SONG]  ={0x003,0x03f,0x1ff,0x103,0x101,0x101,0x107,0x10f,0x707,0x780,0x300},
-        [IC_ARTIST]={0x070,0x088,0x088,0x088,0x070,0,0x1fc,0x202,0x401,0x401,0x7ff},
-        [IC_DISC]  ={0x0f8,0x104,0x212,0x421,0x471,0x451,0x471,0x421,0x212,0x104,0x0f8},
-        [IC_TAG]   ={0x7e0,0x410,0x508,0x404,0x402,0x401,0x202,0x104,0x088,0x050,0x020},
-        [IC_STAR]  ={0x020,0x020,0x070,0x070,0x7ff,0x3fe,0x1fc,0x0f8,0x1dc,0x18c,0x104},
-        [IC_CLOCK] ={0x0f8,0x104,0x222,0x421,0x421,0x439,0x401,0x401,0x202,0x104,0x0f8},
-        [IC_LIST]  ={0,0x5ff,0,0,0x5ff,0,0,0x5ff,0,0,0},
-        [IC_SCAN]  ={0x0f0,0x10a,0x206,0x21e,0,0,0,0x3c2,0x302,0x284,0x078},
-        [IC_DIR]   ={0,0x3c0,0x420,0x7ff,0x401,0x401,0x401,0x401,0x401,0x7ff,0},
-        [IC_PLAY]  ={0,0x100,0x1c0,0x1f0,0x1fc,0x1ff,0x1fc,0x1f0,0x1c0,0x100,0},
-        [IC_PLUS]  ={0,0x070,0x070,0x070,0x3fe,0x3fe,0x3fe,0x070,0x070,0x070,0},
-        [IC_NEXT]  ={0,0x202,0x382,0x3e2,0x3fa,0x3fe,0x3fa,0x3e2,0x382,0x202,0},
-        [IC_FIND]  ={0x1c0,0x220,0x410,0x410,0x410,0x220,0x1f0,0x018,0x00c,0x006,0x003},
-        [IC_SAVE]  ={0x7fe,0x492,0x492,0x4f9,0x401,0x5fd,0x505,0x505,0x505,0x505,0x7ff},
-        [IC_MOVE]  ={0x020,0x070,0x0f8,0x020,0x020,0x020,0x020,0x020,0x0f8,0x070,0x020},
-        [IC_REMOVE]={0,0,0,0,0x3fe,0x3fe,0x3fe,0,0,0,0},
-        [IC_LOOP]  ={0x008,0x1fc,0x202,0x408,0x400,0x401,0x001,0x081,0x202,0x1fc,0x080},
-        [IC_MUTE]  ={0,0x040,0x0c0,0x1d1,0x7ca,0x7c4,0x7ca,0x1d1,0x0c0,0x040,0},
-        [IC_REWIND]={0,0x021,0x063,0x0e7,0x1ef,0x3ff,0x1ef,0x0e7,0x063,0x021,0},
-        [IC_DRIVE] ={0x1fc,0x204,0x404,0x404,0x404,0x404,0x404,0x57c,0x554,0x554,0x7fc},
-        [IC_METER] ={0,0x00c,0x00c,0x00c,0x30c,0x30c,0x36c,0x36c,0x36c,0x36c,0},
-        [IC_PAUSE] ={0,0x198,0x198,0x198,0x198,0x198,0x198,0x198,0x198,0x198,0},
-        [IC_VOLUME]={0,0x044,0x0c2,0x1d1,0x7c9,0x7c9,0x7c9,0x1d1,0x0c2,0x044,0},
-        [IC_DRAWER]={0,0x7ff,0x401,0x471,0x401,0x7ff,0x401,0x471,0x401,0x7ff,0},
-        [IC_WRITE] ={0x006,0x009,0x015,0x022,0x044,0x088,0x110,0x220,0x340,0x380,0},
-        [IC_BIN]   ={0x070,0x3fe,0,0x1fc,0x154,0x154,0x154,0x154,0x154,0x1fc,0},
-        [IC_MEMO]  ={0x2aa,0x7ff,0x401,0x5fd,0x401,0x5fd,0x401,0x5f1,0x401,0x401,0x7ff},
-        [IC_STICKY]={0x7ff,0x401,0x5f9,0x401,0x5e1,0x401,0x40f,0x409,0x40a,0x40c,0x7f8},
-        [IC_PALETTE]={0x1f8,0x204,0x492,0x401,0x505,0x401,0x51e,0x420,0x490,0x210,0x1e0}
-    };
-    for (int j=0;j<11;j++)
-        for (unsigned b=bits[id][j],k=0;b;b>>=1,k++)
-            if (b&1) rect(BOT,x+10-k,y+j,1,1,c);
-}
-
 static void collection_page(const library_view_t *v)
 {
     const catalog_status_t *s=catalog_status();
@@ -118,8 +73,11 @@ static void collection_page(const library_view_t *v)
         }
         else
         {
-            snprintf(stats,sizeof(stats),TX("%d곡   앨범 %d",catalog_count()==1 ? "%d track   Albums %d" : "%d tracks   Albums %d"),
-                     catalog_count(),catalog_groups(SORT_ALBUM));
+            if (language_id > LANG_EN)
+                snprintf(stats,sizeof(stats),"♪ %d   %s %d",catalog_count(),TX("앨범","Albums"),catalog_groups(SORT_ALBUM));
+            else
+                snprintf(stats,sizeof(stats),TX("%d곡   앨범 %d",catalog_count()==1 ? "%d track   Albums %d" : "%d tracks   Albums %d"),
+                         catalog_count(),catalog_groups(SORT_ALBUM));
             line1=stats;
             line2=*catalog_root() ? catalog_root() : TX("카트리지 · 본체 SD","Cartridge + SD");
         }
@@ -131,7 +89,10 @@ static void collection_page(const library_view_t *v)
         int start=catalog_boundary(v->order,v->cursor);
         line1=catalog_field(catalog_index(v->order,start),SORT_TITLE);
         if (total>1) line2=catalog_field(catalog_index(v->order,start+1),SORT_TITLE);
-        snprintf(summary,sizeof(summary),TX("%d곡    A 곡 목록",total==1 ? "%d track    A Open" : "%d tracks    A Open"),total);
+        if (language_id > LANG_EN)
+            snprintf(summary,sizeof(summary),"♪ %d    %s",total,TX("A 열기","A Open"));
+        else
+            snprintf(summary,sizeof(summary),TX("%d곡    A 곡 목록",total==1 ? "%d track    A Open" : "%d tracks    A Open"),total);
         foot=summary;
     }
     else if (lists)
@@ -162,13 +123,11 @@ static void collection_page(const library_view_t *v)
         line1=scanning ? catalog_state() : TX("등록된 음악 없음","No tracks");
         foot=TX("A 음악 찾기    Y 검색","A Scan    Y Find");
     }
-    draw_title(116,25,132,*name ? name : library_heading());
-    stext(TOP,FONT_12,116,61,132,line1,T->text);
-    stext(TOP,FONT_12,116,75,132,line2,T->sub);
+    track_card(*name ? name : library_heading(),line1,line2);
     if (v->count)
     {
         snprintf(pos,sizeof(pos),"%d / %d",v->cursor+1,v->count);
-        stext(TOP,FONT_12,116,89,132,pos,T->accent);
+        text_right(TOP,FONT_12,116,100,130,pos,blend(T->accent,T->text,96));
     }
     int w=v->count ? (240*(v->cursor+1)+v->count-1)/v->count : 0;
     if (w && !put_bar(TOP,"prog_fill",8,128,w)) rect(TOP,8,128,w,6,T->accent);
@@ -209,16 +168,14 @@ static void draw_library_top(const app_model_t *m)
             {
                 fill(TOP,0,16,256,176,T->bg);
                 draw_art(NULL,false,false);
-                if (one) search_shortcuts();
+                if (one) search_shortcuts(false);
             }
             clear_title_panel();
-            draw_title(116,25,132,match.title);
-            stext(TOP,FONT_12,116,61,132,match.artist,T->text);
-            stext(TOP,FONT_12,116,75,132,match.album,T->sub);
+            track_card(match.title,match.artist,match.album);
             char position[40];
             snprintf(position,sizeof(position),"%d / %d",pos+1,v->matches);
-            stext(TOP,FONT_12,116,89,132,v->searching ? TX("검색 중","Searching...") :
-                  one ? TX("검색 결과  1곡","1 song") : position,T->accent);
+            text_right(TOP,FONT_12,116,100,132,v->searching ? TX("검색 중","Searching...") :
+                  one ? TX("검색 결과  1곡","1 song") : position,blend(T->accent,T->text,96));
             fill(TOP,0,124,256,30,T->bg);
             int w=240*(pos+1)/v->matches;
             if (!put_bar(TOP,"prog_fill",8,128,w)) rect(TOP,8,128,w,6,T->accent);
@@ -240,14 +197,24 @@ static void draw_library_top(const app_model_t *m)
     collection_page(v);
 }
 
+// Favorites and history can contain several cues from one file.
+static bool library_playing(int pos, const now_playing_t *np)
+{
+    song_t song;
+    return np->valid && library_song(pos,&song) && song.first==np->first_cd &&
+           song.end==np->end_cd && !strcasecmp(song.path,np->path);
+}
+
 static void draw_library(const app_model_t *m)
 {
     const library_view_t *v = m->library;
     if (v->page==LIB_KEYBOARD) { type_deck(m); return; }
     const catalog_status_t *s = catalog_status();
     const bool filling = library_filling(), indexed = page_indexed(v->page);
+    bool categories=v->page==LIB_HOME || v->page==LIB_GROUPS || v->page==LIB_LISTS;
     uint32_t key = hi(hi(hi(hi(31,v->revision),s->phase),s->quiet),filling);
     if (!v->count && filling && indexed) key = hi(key,s->found);
+    if (!categories) key = playing_row_key(hi(key,collection_revision()), &m->np);
     if (!changed(BOT, 1, key)) return;
     fill(BOT,0,22,256,170,T->bg);
     button(BOT,"pill46",2,25,46,14,false,TX("◀ 뒤로","◀ Back"));
@@ -274,11 +241,11 @@ static void draw_library(const app_model_t *m)
     const char *id=use_skin ? skin_id(cur_theme) : "";
     bool striped=!strcmp(id,"itunes"), diner=!strcmp(id,"diner"), amp=!strcmp(id,"classicamp");
     bool numbered=diner || amp || motif==REELS;
-    bool categories=v->page==LIB_HOME || v->page==LIB_GROUPS || v->page==LIB_LISTS;
     for (int i=0; i<8 && v->top+i<v->count; i++)
     {
         int pos=v->top+i, y=42+18*i, count;
         const char *name=library_row(pos,&count);
+        bool now=!categories && library_playing(pos,&m->np);
         bool sel=pos==v->cursor;
         uint16_t ink=T->text, color=T->accent;
         if (sel)
@@ -288,11 +255,15 @@ static void draw_library(const app_model_t *m)
             else { rect(BOT,0,y,246,18,T->accent); ink=T->on_accent; }
             gfx_noclip();
             color=ink;
+            rect(BOT,1,y+2,2,14,ink);
         }
         else if (striped && (i&1)) rect(BOT,0,y,246,18,blend(T->panel,T->accent,23));
         else if (diner || motif==REELS) rect(BOT,5,y+17,235,1,T->line);
+        else if (!striped && pos+1<v->count) rect(BOT,6,y+17,234,1,blend(T->panel,T->line,135));
         int x=25;
-        if (numbered && pos<99)
+        if (now)
+            lcd_icon(8,y+3,playback_mark(&m->np),sel ? ink : blend(T->accent,T->text,96));
+        else if (numbered && pos<99)
         {
             char mark[16];
             if (diner) snprintf(mark,sizeof(mark),"%c%d",'A'+pos/9,1+pos%9);
@@ -306,7 +277,10 @@ static void draw_library(const app_model_t *m)
                      v->page==LIB_GROUPS ? (int)v->order : v->page==LIB_STARS ? IC_STAR : IC_SONG;
             lcd_icon(8,y+3,icon,color);
         }
-        text(BOT,FONT_12,x,y+3,(count>=0 ? 183 : categories ? 223 : 241)-x,name,ink);
+        if (v->page == LIB_HOME)
+            text(BOT,FONT_12,x,y+3,(count>=0 ? 183 : 223)-x,name,ink);
+        else
+            list_label(BOT,x,y+3,count>=0 ? 183 : categories ? 223 : 241,name,ink,now ? &m->np : NULL);
         if (count>=0)
         {
             char size[16];
@@ -343,7 +317,7 @@ static int keyboard_hit(int px, int py)
 
 static int keyboard_width(const char *s, int from, int to)
 {
-    char part[sizeof(((library_view_t *)0)->query)];
+    char part[sizeof(((key_order_t *)0)->text)];
     memcpy(part, s + from, to - from);
     part[to - from] = 0;
     return utext_width_font(FONT_16, part);
@@ -353,28 +327,29 @@ static int keyboard_width(const char *s, int from, int to)
 // the text ends at the caret, the rest follows the caret 4 px later.
 static int keyboard_caret_at(const library_view_t *v, int px)
 {
-    const int x = 31, w = 207;
-    int n = (int)strlen(v->query), caret = v->caret < 0 ? 0 : v->caret > n ? n : v->caret;
-    while (caret > 0 && ((uint8_t)v->query[caret] & 0xc0) == 0x80) --caret;
+    int x, w, caret;
+    const key_order_t *order;
+    const char *line = key_line(v,&order,&caret,&x,&w);
+    int n = (int)strlen(line);
     int first = 0;
-    if (keyboard_width(v->query, 0, caret) > w - 5)
+    if (keyboard_width(line, 0, caret) > w - 5)
     {
-        while (first < caret && keyboard_width(v->query, first, caret) > w - 5)
+        while (first < caret && keyboard_width(line, first, caret) > w - 5)
         {
             first++;
-            while (((uint8_t)v->query[first] & 0xc0) == 0x80) first++;
+            while (((uint8_t)line[first] & 0xc0) == 0x80) first++;
         }
     }
-    int width = keyboard_width(v->query, first, caret);
-    int best = caret, gap = abs(px - (x + width + 1));
-    for (int i = first; i <= n;)
+    int width = keyboard_width(line, first, caret);
+    int best = order ? v->caret : caret, gap = abs(px - (x + width + 1));
+    for (int p = 0, end = (int)strlen(v->query); p <= end; ++p)
     {
-        int edge = i < caret ? x + keyboard_width(v->query, first, i) :
-                   i > caret ? x + width + 4 + keyboard_width(v->query, caret, i) : -1000;
-        if (edge > -1000 && abs(px - edge) < gap) { gap = abs(px - edge); best = i; }
-        if (i == n) break;
-        i++;
-        while (((uint8_t)v->query[i] & 0xc0) == 0x80) i++;
+        if (((uint8_t)v->query[p] & 0xc0) == 0x80) continue;
+        int i = order ? order->edge[p] : p;
+        if (i < first || i > n || i == caret) continue;
+        int edge = i < caret ? x + keyboard_width(line, first, i) :
+                   x + width + 4 + keyboard_width(line, caret, i);
+        if (abs(px - edge) < gap) { gap = abs(px - edge); best = p; }
     }
     return best;
 }

@@ -7,6 +7,7 @@ internal static class LinkMessages
     private const string Sep = "  ·  ";
     private static readonly Dictionary<string, string> Exact = new()
     {
+        ["재생목록 파일을 확인해 주세요."] = "Check the playlist file.",
         // Connection and pairing (DeviceLink)
         ["Wi-Fi 등록 정보를 열 수 없습니다. 원래 등록한 Windows 계정과 백업을 확인하세요."] = "Cannot open the Wi-Fi pairing data. Check the Windows account used for pairing and your backup.",
         ["연결 대기를 멈춘 뒤 카드를 등록해 주세요."] = "Stop listening before pairing the card.",
@@ -90,28 +91,29 @@ internal static class LinkMessages
         ("보내기  ", "Sending  "),
     };
 
-    internal static string English(string message)
+    internal static string English(string message, Func<string, string>? translate = null)
     {
+        string L(string key) => translate?.Invoke(key) ?? key;
         if (string.IsNullOrEmpty(message)) return message;
-        if (Exact.TryGetValue(message, out var exact)) return exact;
+        if (Exact.TryGetValue(message, out var exact)) return L(exact);
         foreach (var (korean, english) in Prefixes)
             if (message.StartsWith(korean, StringComparison.Ordinal))
             {
                 string rest = message[korean.Length..]; // only a listening failure wraps another message
-                return english + (korean.StartsWith("대기 실패", StringComparison.Ordinal) ? English(rest) : rest);
+                return L(english) + (korean.StartsWith("대기 실패", StringComparison.Ordinal) ? English(rest, translate) : rest);
             }
         // "{n}건 완료" or "{n}건 완료 · {m}건 실패 · {first error}"
         if (Count(message, "건 완료", out int done, out string tail))
         {
-            string result = $"{done} done";
+            string result = string.Format(L("{0} done"), done);
             if (tail.Length == 0) return result;
             if (tail.StartsWith(" · ", StringComparison.Ordinal) && Count(tail[3..], "건 실패", out int failed, out string error))
-                return $"{result} · {failed} failed" + (error.StartsWith(" · ", StringComparison.Ordinal) ? " · " + English(error[3..]) : error);
+                return string.Format(L("{0} · {1} failed"), result, failed) + (error.StartsWith(" · ", StringComparison.Ordinal) ? " · " + English(error[3..], translate) : error);
             return message;
         }
         // "{known error}  ·  {path}" from a failed transfer job.
         int split = message.IndexOf(Sep, StringComparison.Ordinal);
-        if (split > 0 && Exact.TryGetValue(message[..split], out var head)) return head + message[split..];
+        if (split > 0 && Exact.TryGetValue(message[..split], out var head)) return L(head) + message[split..];
         return message;
     }
 
