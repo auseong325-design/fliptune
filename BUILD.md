@@ -2,9 +2,9 @@
 
 [한국어](README.ko.md) · [English](README.md) · [구성 요소와 고지 / Credits](distribution/CREDITS.md)
 
-이미 빌드한 파일은 [릴리스](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.0)에 있습니다. 사용자는 개발 도구를 설치하지 않아도 됩니다. 이 문서는 플레이어와 Windows 앱을 직접 만들 때 사용하세요.
+이미 빌드한 파일은 [릴리스](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.1)에 있습니다. 사용자는 개발 도구를 설치하지 않아도 됩니다. 이 문서는 플레이어와 Windows 앱을 직접 만들 때 사용하세요.
 
-The [release](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.0) contains ready-to-run files. These steps are for building from source. Use a clean checkout in a short path without spaces, such as `C:\src\dsimusic`. Run PowerShell commands from its root.
+The [release](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.1) contains ready-to-run files. These steps are for building from source. Use a clean checkout in a short path without spaces, such as `C:\src\dsimusic`. Run PowerShell commands from its root.
 
 ## 구성 · Components
 
@@ -94,7 +94,7 @@ FORMAT_JOBS=4 make -C player/tests/formats -j4 check-twl
 NTR_LONG_TESTS=1 bash scripts/test_ds.sh
 ```
 
-`stage-ds` creates `artifacts/music/DS-Music-1.1.0-NTR.zip` with the ROM, its matching `_dsmusic/languages.bin`, decoder files, themes, quick start, illustrated guide and third-party notices. You can run it without the DSi or desktop build. Run `python3 -X utf8 scripts/workspace.py check` to verify the current outputs. No cartridge driver is distributed. The launcher supplies one at boot.
+`stage-ds` creates `artifacts/music/DS-Music-1.1.1-NTR.zip` with the ROM, its matching `_dsmusic/languages.bin`, decoder files, themes, quick start, illustrated guide and third-party notices. You can run it without the DSi or desktop build. Run `python3 -X utf8 scripts/workspace.py check` to verify the current outputs. No cartridge driver is distributed. The launcher supplies one at boot.
 
 The build checks the DS-only unit code, header CRC, six banner titles, memory layout, embedded notices and link map. The host run compares complete and partial screen rendering, with an optional ARMv5TE comparison using QEMU. For the native DS emulator suite, point `MELONDS_SOURCE` at a local Git checkout containing melonDS commit `068ef39083b4983819ee4ee25c748ff4be59f049`. The test uses generated audio and a temporary DLDI card. The full suite boots every language, searches and plays a track, saves multilingual text in the drawer and checks language recovery. Set `NTR_LONG_TESTS=1` for the 15-minute sleep timer and four button timings during codec changes.
 
@@ -195,7 +195,14 @@ python -X utf8 scripts/workspace.py emulate-twilight
 $env:FLIPTUNE_MENU_LOCKED = '1'
 python -X utf8 scripts/workspace.py emulate-twilight
 Remove-Item Env:FLIPTUNE_MENU_LOCKED
+$env:FLIPTUNE_HIGH_WRAM = '1'
+python -X utf8 scripts/workspace.py emulate-twilight
+Remove-Item Env:FLIPTUNE_HIGH_WRAM
 ```
+
+마지막 명령은 ARM7 설정을 잠그고 WRAM-A를 `0x037C0000`에 둔 상태에서 메뉴를 시작합니다. `emulate-startup`은 같은 배치에서 일반 실행과 L을 누른 실행을 모두 검사합니다.
+
+The last menu test locks ARM7 SCFG with WRAM-A at `0x037C0000`. This leaves 32 KiB of mirrored shared WRAM at `0x03000000`. The `emulate-startup` suite covers this layout both with and without L held.
 
 After `stage`, `stage-ds` and `stage-card`, set `$env:FLIPTUNE_INSTALL = 'SD'` or `'Card'` and repeat either loader test. It verifies the archives, starts the actual files under `roms/` and checks that every installed theme, skin, codec and companion file stays intact. Use `Remove-Item Env:FLIPTUNE_INSTALL` to return to the minimal installation with a renamed ROM.
 

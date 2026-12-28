@@ -571,7 +571,8 @@ def main():
                 # Let WSL translate launcher paths supplied by PowerShell.
                 fields = os.environ.get("WSLENV", "").split(":")
                 names = {s.split("/")[0] for s in fields}
-                for key in ("NDS_BOOTSTRAP_HB", "NTR_ROM", "TWL_MENU", "FLIPTUNE_MENU_LOCKED", "FLIPTUNE_INSTALL"):
+                for key in ("NDS_BOOTSTRAP_HB", "NTR_ROM", "TWL_MENU", "FLIPTUNE_MENU_LOCKED",
+                            "FLIPTUNE_HIGH_WRAM", "FLIPTUNE_INSTALL"):
                     if os.environ.get(key) and key not in names:
                         fields.append(key if key.startswith("FLIPTUNE_") else key + "/p")
                 os.environ["WSLENV"] = ":".join(filter(None, fields))

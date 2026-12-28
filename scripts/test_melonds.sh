@@ -38,6 +38,7 @@ case "$flavor" in
         if [[ "$flavor" == twilight ]]; then
             evidence=emulator-twilight; flags=(-DTEST_TWILIGHT)
             if [[ -n "${FLIPTUNE_MENU_LOCKED:-}" ]]; then evidence+=-locked; fi
+            if [[ -n "${FLIPTUNE_HIGH_WRAM:-}" ]]; then evidence+=-high-wram; fi
             TWL_MENU="$(realpath -e "${TWL_MENU:?provide a local dsimenu.srldr}")"
             export TWL_MENU
         else

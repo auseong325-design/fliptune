@@ -1,8 +1,8 @@
-DSi Fliptune 1.1.0
+DSi Fliptune 1.1.1
 Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 RPSL 1.0  /  Source.zip  /  LICENSE.txt  /  NOTICE.txt
 
-DSi Fliptune 1.1.0  /  SD
+DSi Fliptune 1.1.1  /  SD
 
 처음 실행하면 언어 선택 화면이 열립니다. 기본 선택은 영어이며 업데이트하면 저장한 언어를 유지합니다.
 START → X → X로 조작 설정을 엽니다. 언어 행에서 좌우로 바꾸거나 이름, A 또는 Y로 58개 목록을 여세요.

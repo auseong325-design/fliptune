@@ -1,13 +1,15 @@
-> **DSi Fliptune 1.1.0**
+> **DSi Fliptune 1.1.1**
 > Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 
 변환(F4)을 쓸 때만 Windows용 Python 3.12 x64를 설치하고 인터넷에 연결한 뒤 `PC/Install-Converter.cmd`를 한 번 실행하세요. 쓰기 가능한 폴더에서 PC 폴더 전체를 유지하세요. Xvid·DivX 영상은 352×288까지 본체에서 바로 재생됩니다. 더 크거나 화면이 끊기면 F4로 줄여 넣으세요.
 
-# DSi Fliptune 1.1.0 빠른 시작
+# DSi Fliptune 1.1.1 빠른 시작
 
 DSi Fliptune은 Nintendo DSi에서 음악을 듣는 플레이어입니다. MP3와 FLAC 외에도 AAC, Opus, WMA, WebA, QOA, Musepack, MIDI, 트래커, S98 같은 게임기·컴퓨터 음원을 변환 없이 재생합니다. 전체 목록은 Formats.md에 있습니다. DSi용 ROM 하나(`roms/dsi_music.nds`)로 일반 재생, Wi-Fi PC 연결, DSpico USB 오디오를 모두 씁니다. PC에서는 Windows x64용 프로그램 하나(`DSi-Music.exe`)로 모든 기능을 다룹니다. 카트리지나 본체의 펌웨어는 바꾸지 않습니다.
 
 > 시작하기 전에 카드를 PC에 백업해 두세요. 기존 음악, 설정, 등록 정보는 지우지 않습니다.
+
+1.1.0에서 업데이트할 때는 `roms/dsi_music.nds`만 교체한 뒤 L을 누르지 않고 실행하세요. 일부 DSi에서 로고가 뜨기 전 흰 화면에 멈추던 문제를 고쳤습니다.
 
 ## 실행 환경
 
@@ -17,7 +19,7 @@ DSi Fliptune은 Nintendo DSi에서 음악을 듣는 플레이어입니다. MP3�
 | TWiLight Menu++ 등에서 DSi 모드로 실행 | 사용 가능. DSi 모드에서 카드를 읽을 수 있어야 합니다. 3DS 계열도 이 방법으로 실행합니다 | DSpico DLDI가 확인될 때만 표시 |
 | DS·DS Lite 또는 DS 모드 | 별도 `ds_music.nds`로 거의 같은 형식 재생 | 미지원 |
 
-DS·DS Lite는 같은 릴리스의 **DS-Music-1.1.0-NTR.zip**을 받으세요. 아래의 설치 절차는 **DSi판** 기준입니다.
+DS·DS Lite는 같은 릴리스의 **DS-Music-1.1.1-NTR.zip**을 받으세요. 아래의 설치 절차는 **DSi판** 기준입니다.
 
 `dsi_music.nds`를 DS 모드로 열면 `DS / DS Lite or DS mode. Run this in DSi (TWL) mode.`가 표시되고 멈춥니다. 런처를 DSi 모드로 바꿔 다시 실행하세요.
 
@@ -25,9 +27,9 @@ DS·DS Lite는 같은 릴리스의 **DS-Music-1.1.0-NTR.zip**을 받으세요. �
 
 | 파일 | 들어 있는 것 | 이런 분께 |
 |---|---|---|
-| `DSi-Music-1.1.0.zip` | `SD/`(카드에 넣을 파일)와 `PC/`(Windows 프로그램) | 처음 쓰거나 PC 프로그램도 함께 쓰려는 분 |
-| `DSi-Music-1.1.0-SD.zip` | 최상위의 `roms/`와 `_dsimusic/`, 설명서와 고지문 | 카드만 갱신하려는 분 |
-| `Fliptune-1.1.0-Card.zip` | DS판과 DSi판을 함께 설치하는 카드용 파일 | 두 기기에서 같은 카드를 쓰는 분 |
+| `DSi-Music-1.1.1.zip` | `SD/`(카드에 넣을 파일)와 `PC/`(Windows 프로그램) | 처음 쓰거나 PC 프로그램도 함께 쓰려는 분 |
+| `DSi-Music-1.1.1-SD.zip` | 최상위의 `roms/`와 `_dsimusic/`, 설명서와 고지문 | 카드만 갱신하려는 분 |
+| `Fliptune-1.1.1-Card.zip` | DS판과 DSi판을 함께 설치하는 카드용 파일 | 두 기기에서 같은 카드를 쓰는 분 |
 
 통합판은 `roms/`, `_dsimusic/`, `_dsmusic/`를 카드 루트에 함께 복사합니다. DS·DS Lite와 DS 모드에서는 `roms/ds_music.nds`를 실행합니다. 개인 음악 파일, 설정과 재생 기록은 포함하지 않습니다. 1.0.0에서 업데이트할 때는 ROM과 같은 ZIP의 폴더를 함께 복사하세요. DS판은 특히 `_dsmusic/codecs/`와 `_dsmusic/languages.bin`이 필요합니다.
 

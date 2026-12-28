@@ -121,6 +121,15 @@ int main(int argc,char** argv)
         console->SCFG_EXT[1]=(console->SCFG_EXT[1] | (1u<<31)) & ~((1u<<18) | (1u<<16));
     const bool mask_sd=std::getenv("FLIPTUNE_NO_SDIRQ");
 #endif
+#if defined(TEST_STARTUP) || defined(TEST_TWILIGHT)
+    // A locked DSiWare hand-off can keep WRAM-A at 037c0000 instead of
+    // the ROM header's 03000000. Leave NDMA and SD interrupts intact.
+    if (std::getenv("FLIPTUNE_HIGH_WRAM"))
+    {
+        console->MapNWRAMRange(1, 0, 0x080037c0);
+        console->SCFG_EXT[1]=(console->SCFG_EXT[1] | (1u<<18)) & ~(1u<<31);
+    }
+#endif
     // Model a loader that enabled the card but locked SCFG without NDMA.
     // Only change the initial hardware state, before either CPU runs.
     if (std::getenv("FLIPTUNE_LOCKED"))

@@ -39,7 +39,7 @@ int main(int argc, char **argv)
     }
     paint("");
     const int bare = count(mem.art, 0, SIZE);
-    paint(argc > 1 ? argv[1] : "1.1.0");
+    paint(argc > 1 ? argv[1] : "1.1.1");
     const int lines = count(mem.line, 0, SIZE), art = count(mem.art, 0, SIZE), end = opening_length();
     assert(lines > 1000 && bare > 5000 && art > bare + 20);
     assert(end > 40 && end <= 60);                                  // about a second, no more

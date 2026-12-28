@@ -17,7 +17,7 @@
 #include "profile.h"
 #include "library.h"
 
-#define APP_VERSION "1.1.0"
+#define APP_VERSION "1.1.1"
 
 typedef enum { MODE_BROWSER, MODE_PLAYER, MODE_SETTINGS, MODE_QUEUE, MODE_LIBRARY, MODE_READER, MODE_MOVIE,
                MODE_STUDIO } app_mode_t;

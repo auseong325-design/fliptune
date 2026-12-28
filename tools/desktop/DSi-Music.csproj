@@ -17,8 +17,8 @@
     <RootNamespace>DsiMusic.Desktop</RootNamespace>
     <AssemblyTitle>DSi Fliptune</AssemblyTitle>
     <Product>DSi Fliptune</Product>
-    <Version>1.1.0</Version>
-    <InformationalVersion>1.1.0+ds.dsi</InformationalVersion>
+    <Version>1.1.1</Version>
+    <InformationalVersion>1.1.1+ds.dsi</InformationalVersion>
     <Deterministic>true</Deterministic>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ArtPack>$(MSBuildProjectDirectory)\obj\Art</ArtPack>

@@ -2,7 +2,7 @@
 
 [Home](../../README.md) · [Guide](Guide.en.md) · [Windows app](Desktop.en.md) · [On-screen keyboard](Keyboard.md#find-a-song-and-save-the-queue) · [한국어](Themes.md)
 
-Each theme has its own background, buttons, cover, a small motion and four button sounds. The DSi and the Windows app use the same artwork. The [offline gallery](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/Theme-Gallery.html) runs in a browser. It shows six screens of every theme, plays its motion and sounds and compares it with Windows.
+Each theme has its own background, buttons, cover, a small motion and four button sounds. The DSi and the Windows app use the same artwork. The [offline gallery](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/Theme-Gallery.html) runs in a browser. It shows six screens of every theme, plays its motion and sounds and compares it with Windows.
 
 ## Choose one
 

@@ -14,6 +14,7 @@
 #include "watch.h"
 #ifdef MUSIC_WIFI
 #include <dswifi7.h>
+#include <string.h>
 #endif
 #ifdef MUSIC_USB
 #include "pico.h"
@@ -185,7 +186,21 @@ int main(int argc, char *argv[])
     (void)argc;
     (void)argv;
 
-    if (isDSiMode()) card_prepare();
+    if (isDSiMode())
+    {
+#ifdef MUSIC_WIFI
+        // On some DSiWare launches the SDK's 256 KiB WRAM window
+        // repeats after just 32 KiB. Never grow the heap into its mirror.
+        // The linker keeps the static section below that boundary.
+        const uintptr_t limit = (uintptr_t)getHeapLimit();
+        if (limit > 0x03008000u && reduceHeapSize(limit - 0x03008000u) != 0)
+            return 1;
+        extern unsigned char __wifi_workspace_start[], __wifi_workspace_end[];
+        memset(__wifi_workspace_start, 0, (uintptr_t)__wifi_workspace_end -
+                                          (uintptr_t)__wifi_workspace_start);
+#endif
+        card_prepare();
+    }
 
     enableSound();
     readUserSettings();

@@ -1798,6 +1798,14 @@ int main(int argc, char **argv)
     ui_repaint();
     assert(kept_bottom == !direct_mode);
     frame();
+    // A fresh card opens the language picker before the browser.
+    if (m.first_language)
+    {
+        assert(m.mode == MODE_SETTINGS && m.settings_page == PAGE_INPUT);
+        assert(m.language_cursor == (int)language_row(LANG_EN));
+        press(KEY_A);
+        assert(!m.first_language && m.mode == MODE_BROWSER && language_id == LANG_EN);
+    }
     if (argc > 1 && !strcmp(argv[1], "languages")) { languages(); return 0; }
     if (argc > 1 && !strcmp(argv[1], "drawer")) { script_run(); return 0; }
     if (argc > 1 && !strcmp(argv[1], "compose")) { compose_tour(); return 0; }

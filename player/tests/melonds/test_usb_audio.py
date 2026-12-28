@@ -892,7 +892,10 @@ def cut():
     # Lost is what the screen called unsaved. Everything else is as it was.
     now={p:p.read_bytes() for p in card.root.rglob("*") if p.is_file()}
     changed=sorted(p.name for p in {*before,*now} if before.get(p)!=now.get(p))
-    assert not drawer_files(card) and set(changed)<={"_dsimusic.cfg","theme.txt","dsi_music.nds"},changed     # of its start
+    # The backup is written at startup. Check that it is exactly the prior settings.
+    backup=card.root/"_dsimusic.cfg.bak"
+    assert backup not in before and now[backup]==before[card.root/"_dsimusic.cfg"]
+    assert not drawer_files(card) and set(changed)<={"_dsimusic.cfg","_dsimusic.cfg.bak","theme.txt","dsi_music.nds"},changed     # of its start
     s=Tour(700)
     s.press(120,A)
     s.press(300,X); s.press(400,B)

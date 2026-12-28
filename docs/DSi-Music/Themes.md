@@ -2,7 +2,7 @@
 
 [홈](../../README.ko.md) · [조작법](Guide.md) · [English](Themes.en.md) · [설계도](../../BUILD.md#구성--components) · [검증](../../BUILD.md)
 
-[오프라인 테마 갤러리](https://github.com/auseong325-design/fliptune/releases/download/v1.1.0/Theme-Gallery.html)를 브라우저에서 열면 테마별 화면 여섯 가지, 움직임과 조작음, Windows 화면을 비교할 수 있다.
+[오프라인 테마 갤러리](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/Theme-Gallery.html)를 브라우저에서 열면 테마별 화면 여섯 가지, 움직임과 조작음, Windows 화면을 비교할 수 있다.
 
 재생 중 **START → X → A**를 누르면 첫 줄의 테마 선택창이 열린다. 방향키로 고른 뒤 A로 적용하거나 그림을 터치한다. B 또는 X는 취소다. 화면 탭의 테마 줄에서 좌우를 누르면 하나씩 바로 바꿀 수 있다.
 

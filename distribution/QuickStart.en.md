@@ -1,13 +1,15 @@
-> **DSi Fliptune 1.1.0**
+> **DSi Fliptune 1.1.1**
 > Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 
 For conversion (F4) only, install Python 3.12 x64 and run `PC/Install-Converter.cmd` once while online. Keep the PC folder together in a writable location. The player opens Xvid and DivX video up to 352×288. Use Convert (F4) to shrink larger files or those that stutter.
 
-# DSi Fliptune 1.1.0 quick start
+# DSi Fliptune 1.1.1 quick start
 
 DSi Fliptune is a music player for Nintendo DSi. Besides MP3 and FLAC it plays AAC, Opus, WMA, WebA, QOA, Musepack, MIDI, trackers and sound chip files such as S98 without conversion. Formats.md has the full list. A single ROM (`roms/dsi_music.nds`) covers normal playback, the Wi-Fi link to a PC and DSpico USB audio. A single Windows x64 program (`DSi-Music.exe`) covers every PC feature. Nothing changes the firmware of your console or cartridge.
 
 > Back up your card to a PC before you start. Keep your existing music, settings and pairing files.
+
+Updating from 1.1.0? Replace only `roms/dsi_music.nds` and launch normally, without holding L. This update fixes a white screen before the logo on some DSi systems.
 
 ## Launch environments
 
@@ -17,7 +19,7 @@ DSi Fliptune is a music player for Nintendo DSi. Besides MP3 and FLAC it plays A
 | DSi mode from a launcher such as TWiLight Menu++ | Available. The launcher must give access to the card in DSi mode. The 3DS family runs it this way too | Shown only when the DSpico DLDI is identified |
 | DS, DS Lite or DS mode | Nearly the same formats via the separate `ds_music.nds` | Unsupported |
 
-For DS and DS Lite use **DS-Music-1.1.0-NTR.zip** from the same release. The rest of this guide covers **DSi Fliptune**.
+For DS and DS Lite use **DS-Music-1.1.1-NTR.zip** from the same release. The rest of this guide covers **DSi Fliptune**.
 
 In DS mode `dsi_music.nds` shows `DS / DS Lite or DS mode. Run this in DSi (TWL) mode.` and stops. Switch the launcher to DSi mode and start it again.
 
@@ -25,9 +27,9 @@ In DS mode `dsi_music.nds` shows `DS / DS Lite or DS mode. Run this in DSi (TWL)
 
 | File | What it holds | Choose it if |
 |---|---|---|
-| `DSi-Music-1.1.0.zip` | `SD/` for the card and `PC/` for the Windows program | You are new or want the PC program too |
-| `DSi-Music-1.1.0-SD.zip` | Top-level `roms/` and `_dsimusic/` folders, guides and notices | You only need to update the card |
-| `Fliptune-1.1.0-Card.zip` | DS and DSi on one card | You share a card across consoles |
+| `DSi-Music-1.1.1.zip` | `SD/` for the card and `PC/` for the Windows program | You are new or want the PC program too |
+| `DSi-Music-1.1.1-SD.zip` | Top-level `roms/` and `_dsimusic/` folders, guides and notices | You only need to update the card |
+| `Fliptune-1.1.1-Card.zip` | DS and DSi on one card | You share a card across consoles |
 
 For the combined package, merge `roms/`, `_dsimusic/` and `_dsmusic/` into the card root. Use `roms/ds_music.nds` on DS, DS Lite and in DS mode. The packages contain no personal music files, settings or history. When upgrading from 1.0.0, copy the folders from the same ZIP as the ROM. DS needs both `_dsmusic/codecs/` and `_dsmusic/languages.bin`.
 

@@ -17,6 +17,7 @@ DEFINES += -DMUSIC_WIFI
 LIBDIRS += $(BLOCKSDS)/libs/dswifi
 LIBS := -ldswifi7 -lnds7
 CFLAGS += -fstack-usage
+LDFLAGS += -specs=arm7/wifi.specs
 LDFLAGS += -Wl,--wrap=Wifi_AccessPointAdd,--wrap=Wifi_NTR_GetWfcSettings
 endif
 include $(BLOCKSDS)/sys/default_makefiles/rom_arm9arm7teak/Makefile.arm7
@@ -28,4 +29,8 @@ ifeq ($(MUSIC_USB),1)
 build/arm7/experiments/usb/arm7/mirror.arm.c.o: build/usb_taps.h
 build/usb_taps.h: experiments/usb/gen_taps.py
 	python3 $<
+endif
+
+ifeq ($(MUSIC_WIFI),1)
+$(ELF): arm7/wifi-workspace.ld arm7/wifi.specs
 endif

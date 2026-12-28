@@ -1,0 +1,4 @@
+%rename link fliptune_sdk_link
+
+*link:
+-T arm7/wifi-workspace.ld %(fliptune_sdk_link)

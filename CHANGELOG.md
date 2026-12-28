@@ -1,3 +1,30 @@
+# Fliptune 1.1.1 · DSi startup fix / DSi 부팅 수정
+
+**Fliptune 1.1.1 fixes a white screen that could leave DSi and DSi XL systems stuck before the logo appeared.** On some launch paths, ARM7 startup code could overwrite itself before the player could display diagnostics or check the L button. The fix moves the Wi-Fi library’s working memory and keeps startup code and data within the available memory.
+
+**Updating from 1.1.0** · Replace only `roms/dsi_music.nds` with the copy from the DSi SD download. Launch in DSi mode without holding L. Keep your launcher, `BOOT.NDS`, music, themes, settings and pairing files. If you tried `Fliptune-WRAM.nds`, launch the new `dsi_music.nds` instead.
+
+The [original reporter](https://gbatemp.net/threads/release-dsi-fliptune-1-0-0-a-music-player-for-dsi-ds-and-ds-lite.687917/post-10975449) confirmed that the test build reached language selection and played music through both Memory Pit and Flipnote Lenny without Unlaunch. A short white screen before the logo can be normal. The reporter has not yet tested Wi-Fi sync with the PC app.
+
+| Device · 기기 | Download · 다운로드 | Run · 실행 파일 |
+|---|---|---|
+| DSi · DSi XL · DSi mode | [DSi-Music-1.1.1-SD.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/DSi-Music-1.1.1-SD.zip) | `roms/dsi_music.nds` |
+| DS · DS Lite · DS mode | [DS-Music-1.1.1-NTR.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/DS-Music-1.1.1-NTR.zip) | `roms/ds_music.nds` |
+| Both players on one card · 통합 카드 | [Fliptune-1.1.1-Card.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/Fliptune-1.1.1-Card.zip) | Choose the player for the current mode |
+| DSi + Windows x64 | [DSi-Music-1.1.1.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/DSi-Music-1.1.1.zip) | `SD/roms/dsi_music.nds` · `PC/DSi-Music.exe` |
+
+DS, DS Lite and Windows users can keep 1.1.0. The version numbers match across the packages for this release.
+
+### 한국어
+
+**일부 DSi·DSi XL에서 로고가 나오기 전에 흰 화면으로 멈추던 문제를 수정했습니다.** 시작할 때 ARM7이 실행 코드를 덮어쓰지 않도록 Wi-Fi 작업 공간을 옮기고 메모리 사용 범위를 제한했습니다.
+
+**1.1.0에서 업데이트** · DSi 카드용 ZIP에서 `roms/dsi_music.nds`만 교체하고 L을 누르지 않은 채 DSi 모드로 실행하세요. 시험본을 사용했다면 `Fliptune-WRAM.nds` 대신 새 `dsi_music.nds`를 실행하세요. 기존 런처, `BOOT.NDS`, 음악, 테마, 설정과 페어링 파일은 그대로 두세요. DS·DS Lite와 Windows 앱은 1.1.0을 계속 사용해도 됩니다.
+
+제보자가 Unlaunch를 설치하지 않은 DSi XL에서 Memory Pit과 Flipnote Lenny 양쪽으로 시험본을 실행해 정상 부팅과 음악 재생을 확인했습니다. 로고가 뜨기 전 약 1초간 흰 화면이 보일 수 있습니다. 제보자의 PC Wi-Fi 동기화 시험은 아직 남아 있습니다.
+
+[English guide](https://github.com/auseong325-design/fliptune/blob/v1.1.1/distribution/QuickStart.en.md) · [한국어 가이드](https://github.com/auseong325-design/fliptune/blob/v1.1.1/distribution/QuickStart.ko.md) · [Theme-Gallery.html](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/Theme-Gallery.html) · [Source.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/Source.zip) · [SHA256SUMS.txt](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/SHA256SUMS.txt)
+
 # Fliptune 1.1.0 · DS, DS Lite, DSi & Windows
 
 **Fliptune 1.1.0 adds 58-language menus on DS, DS Lite, DSi and Windows, 66 new music file extensions on both handheld editions, and a Credits Room with its own music box.** It also improves startup through TWiLight Menu++, fixes a screen saver crash and recovers stalled microphone input. [한국어 변경 사항](#한국어-변경-사항)

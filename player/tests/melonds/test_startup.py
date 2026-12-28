@@ -21,6 +21,8 @@ CASES = {
     "stale-sd": ("slot", "sd:/old/music.nds", ()),
     "stale-slot": ("sd", "fat:/other/player.nds", ()),
     "locked": ("sd", "sd:/BOOT.NDS", ("LOCKED",)),
+    "high-wram": ("sd", "sd:/BOOT.NDS", ("HIGH_WRAM",)),
+    "high-wram-l": ("sd", "sd:/BOOT.NDS", ("HIGH_WRAM", "HOLD_L")),
     "recovery": ("sd", "fat:/other/player.nds", ("HOLD_L", "NO_SDIRQ")),
     "locked-irq": ("sd", "sd:/BOOT.NDS", ("LOCKED", "NO_SDIRQ")),
 }
@@ -61,7 +63,7 @@ def launch(name):
     (card.root / "_dsimusic.cfg").write_bytes(b"#DSM1 %08X %08X\n" % (len(body), zlib.crc32(body)) + body)
     env = {k: v for k, v in os.environ.items() if not k.startswith("FLIPTUNE_")}
     env.update(OPENING="1", FLIPTUNE_SD32="1", FLIPTUNE_ARGV=argv)
-    for key in ("COLD", "LOCKED", "NO_SDIRQ"):
+    for key in ("COLD", "LOCKED", "NO_SDIRQ", "HIGH_WRAM"):
         if key in flags:
             env["FLIPTUNE_" + key] = "1"
     # Skip the animation after the drive is ready. Play, change to Japanese

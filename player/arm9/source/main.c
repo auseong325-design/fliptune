@@ -175,7 +175,18 @@ int main(int argc, char **argv)
     defaultExceptionHandler();
     crash_report = exceptionC;
     setExceptionHandler(on_crash);
+#ifdef MUSIC_WIFI
+    // Reserve 02ff0000..02ff3fff for the ARM7 DSi Wi-Fi workspace
+    // before allocating the frame buffers. The SDK heap ends at 02ff4000.
+    const uintptr_t limit = (uintptr_t)getHeapLimit();
+    const bool memory_ok = !isDSiMode() || limit <= 0x02ff0000u ||
+                           reduceHeapSize(limit - 0x02ff0000u) == 0;
+#endif
     ui_init();
+#ifdef MUSIC_WIFI
+    if (!memory_ok)
+        ui_fatal("ARM7 memory reservation failed.");
+#endif
 
     // Must precede every access to DSi-only hardware.
     if (!isDSiMode())

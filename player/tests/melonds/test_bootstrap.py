@@ -4,6 +4,7 @@ NDS_BOOTSTRAP_HB=... [NTR_ROM=...] bash scripts/test_melonds.sh bootstrap
 Add TWL_MENU=/path/to/dsimenu.srldr and use the 'twilight' target to
 actually select the title in TWiLight Menu++ with default game settings.
 FLIPTUNE_MENU_LOCKED=1 models a launcher that cannot change ARM7 SCFG.
+FLIPTUNE_HIGH_WRAM=1 in the menu test also puts WRAM-A at 0x037c0000 and locks ARM7 SCFG.
 FLIPTUNE_INSTALL=SD tests the verified card files in the staged
 DSi and NTR archives instead of the minimal, renamed ROM installation.
 Use Card to test both ROMs installed together on one card.
@@ -316,7 +317,10 @@ def test(ds, layout, package=None):
 
 if __name__ == "__main__":
     print("nds-bootstrap", digest(Path(os.environ["NDS_BOOTSTRAP_HB"])))
-    print("ARM7 SCFG", "locked" if os.environ.get("FLIPTUNE_MENU_LOCKED") else "open")
+    high_wram = MENU and os.environ.get("FLIPTUNE_HIGH_WRAM")
+    print("ARM7 SCFG", "locked" if high_wram or os.environ.get("FLIPTUNE_MENU_LOCKED") else "open")
+    if high_wram:
+        print("ARM7 WRAM-A at 0x037c0000")
     if MENU:
         print("TWiLight Menu++", digest(Path(MENU)))
     print("NTR", digest(Path(os.environ["NTR_ROM"])))

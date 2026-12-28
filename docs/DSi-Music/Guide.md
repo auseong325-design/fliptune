@@ -24,9 +24,9 @@ X 메뉴는 두 쪽이다. 오른쪽 칸에서 **→**를 누르거나 맨 위 �
 
 ## 처음 켜기
 
-**1.1.0**에는 DSi 모드(TWL)와 저장 장치 접근이 필요하다. TWiLight Menu++ 같은 런처에서 실행해도 된다. 3DS 계열은 New 3DS XL에서 이 방법으로 실행했다. DSpico 없이 실행하면 USB가 숨겨진다. DS 모드와 DS·DS Lite에서는 별도 [DS Fliptune](DS.md)을 사용한다. 설치 전 원본 카드를 백업한다. 기존 DSpico의 펌웨어를 바꿀 필요가 없다. 실제 런처별 호환성은 확인이 필요하다.
+**1.1.1**에는 DSi 모드(TWL)와 저장 장치 접근이 필요하다. TWiLight Menu++ 같은 런처에서 실행해도 된다. 3DS 계열은 New 3DS XL에서 이 방법으로 실행했다. DSpico 없이 실행하면 USB가 숨겨진다. DS 모드와 DS·DS Lite에서는 별도 [DS Fliptune](DS.md)을 사용한다. 설치 전 원본 카드를 백업한다. 기존 DSpico의 펌웨어를 바꿀 필요가 없다. 실제 런처별 호환성은 확인이 필요하다.
 
-1. 통합본 `DSi-Music-1.1.0.zip`을 풀고 `SD/` **안의 내용**을 카드 루트에 합친다. `PC/` 폴더는 Windows에 둔다. 카드 전용 `DSi-Music-1.1.0-SD.zip`에서는 최상위 `roms/`와 `_dsimusic/` 두 폴더만 합친다. 설명과 고지문은 PC에 둔다. [설치 도구](../../scripts/deploy_sd.ps1)는 교체할 원본을 PC에 먼저 보관한다.
+1. 통합본 `DSi-Music-1.1.1.zip`을 풀고 `SD/` **안의 내용**을 카드 루트에 합친다. `PC/` 폴더는 Windows에 둔다. 카드 전용 `DSi-Music-1.1.1-SD.zip`에서는 최상위 `roms/`와 `_dsimusic/` 두 폴더만 합친다. 설명과 고지문은 PC에 둔다. [설치 도구](../../scripts/deploy_sd.ps1)는 교체할 원본을 PC에 먼저 보관한다.
 2. MP3, FLAC 등 [지원하는 음악 파일](Formats.md)을 원하는 폴더에 넣는다. 아래의 `Music`은 예시다. 설치 ZIP에는 음악, 사용자 설정, 재생 기록, 실험판이 없다.
 3. `roms/dsi_music.nds`를 TWL 모드로 실행한다. 폴더와 곡을 방향키로 고르고 A를 누른다. 이전 기록이 복원되면 일시정지 상태에서 A로 이어 듣는다.
 
