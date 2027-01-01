@@ -22,7 +22,9 @@ DS Fliptune은 표준 DLDI 드라이버용으로 32 KiB를 예약합니다. 시�
 |:---:|:---:|:---:|
 | ![폴더 메뉴](images/ds-menu.png) | ![재생 대기열](images/ds-queue.png) | ![DS 오르골](images/ds-credits.png) |
 
-- 폴더·즐겨찾기·재생목록의 제목이나 **≡**를 눌러 메뉴를 엽니다. 제목을 다시 누르거나 **B**로 돌아갑니다. 기존 단축키도 그대로 쓸 수 있습니다.
+- 폴더·즐겨찾기·재생목록의 제목이나 **≡**를 눌러 메뉴를 엽니다. 제목을 다시 누르거나 **B**로 돌아갑니다. **SELECT + B**로 카드 최상위에 바로 갈 수 있습니다.
+- **여러 곡 선택**을 누른 뒤 원하는 순서대로 **A**나 터치로 곡을 표시하세요. 다시 고르면 표시가 풀립니다. 제목이나 **SELECT**로 선택 메뉴를 열어 **재생** 또는 **M3U8 저장**을 고르세요. 선택한 순서대로 `/_dsimusic/DS-0001.m3u8`처럼 번호가 붙은 파일에 저장됩니다.
+- 선택 도중 다른 폴더로 가려면 선택 메뉴의 **메모리 카드**를 누르세요. **선택 취소**로 선택을 끝내면 일반 메뉴의 **현재 곡**을 다시 쓸 수 있습니다.
 - **대기열**에는 셔플을 반영한 순서가 나옵니다. 곡을 선택한 뒤 한 번 더 누르면 그 곡부터 재생합니다. **B**로 돌아가도 원래 보던 폴더와 선택한 줄이 유지됩니다.
 - **음소거**를 누른 뒤 메뉴를 다시 열어 **음소거 해제**를 누르면 이전 음량으로 돌아옵니다. **취침 예약**은 누를 때마다 15분, 30분, 60분, 해제 순으로 바뀝니다. 문서를 읽을 때는 쪽 넘기기와 책갈피, 사진을 볼 때는 슬라이드 쇼를 조작할 수 있습니다.
 - 카드 최상위에서 **설정 → 크레딧 룸**을 선택하세요. 작은 오르골이 〈불이 꺼진 뒤에도〉의 DS 편곡을 연주하고 제작 정보가 아래에서 위로 올라갑니다. 오르골을 누르거나 **A**로 연주와 자막을 멈추거나 이어 갑니다. 아래 막대를 끌어 원하는 부분으로 이동합니다. **←·→**는 5초씩 이동, **↑·↓**는 음량, **Y**는 처음부터 재생입니다. **B**, **START** 또는 왼쪽 아래 화살표로 나가면 들어가기 전에 재생 중이던 곡만 이어집니다.
@@ -92,7 +94,8 @@ DS Fliptune은 표준 DLDI 드라이버용으로 32 KiB를 예약합니다. 시�
 | 이전 곡, 다음 곡 | L, R | 재생 키 좌우의 ◀◀, ▶▶ |
 | 앞뒤로 탐색 | L 또는 R 길게 | 이전·다음 키 길게 |
 | 음량 | X 높이기, Y 낮추기 | 오른쪽 아래 스피커 −와 ＋ |
-| 현재 곡 찾기, 카드 최상위 | SELECT + A, SELECT + B | ≡ → 현재 곡, 메모리 카드 |
+| 현재 곡 찾기 | SELECT + A | 일반 메뉴에서 ≡ → 현재 곡 |
+| 카드 최상위 | SELECT + B | 여러 곡 선택 중 ≡ → 메모리 카드 |
 | 현재 곡 즐겨찾기 | SELECT + X | 오른쪽 위 별 |
 | 셔플, 반복 | SELECT + L, SELECT + R | 위쪽 교차 화살표, 순환 화살표 |
 | 테마 전환 | SELECT + Y | 설정에서 테마 선택 |
@@ -150,14 +153,19 @@ The player reserves 32 KiB for a standard DLDI driver. We applied 53 different d
 | Pause or resume | START | Play key |
 | Previous, next, seek | L, R, hold either to seek | Skip keys on either side of play, hold to seek |
 | Volume | X up, Y down | Speaker − and ＋ at bottom right |
-| Locate the track, go to root | SELECT + A, SELECT + B | ≡ → 현재 곡, 메모리 카드 |
+| Locate the track | SELECT + A | In the normal menu, ≡ → Now playing |
+| Go to the card root | SELECT + B | While selecting tracks, ≡ → Memory card |
 | Favorite the playing song | SELECT + X | Star at top right |
 | Shuffle, repeat | SELECT + L, SELECT + R | Crossed and looping arrows |
 | Change theme | SELECT + Y | Theme in Settings |
 
 ### Folder menu and credits
 
-Tap **≡** or the title in a folder, Favorites or a playlist. Tap the title again or press **B** to return. The menu keeps the existing controls and shortcuts. The queue follows shuffle order. Tap a song twice to play it. Press **B** to return to your previous selection. After muting, choose **Sound on** to restore the volume. In a book the menu includes pages and bookmarks. On a photo it includes the slide show.
+Tap **≡** or the title in a folder, Favorites or a playlist. Tap the title again or press **B** to return. Press **SELECT + B** to go straight to the card root. The queue follows shuffle order. Tap a song twice to play it. Press **B** to return to your previous selection. After muting, choose **Sound on** to restore the volume. In a book the menu includes pages and bookmarks. On a photo it includes the slide show.
+
+Choose **Select tracks**, then mark songs in order with **A** or the stylus. Choose a marked song again to remove it. Tap the title or press **SELECT** to open the selection menu. Choose **Play** or **Save M3U8**. Saved playlists use numbered names such as `/_dsimusic/DS-0001.m3u8` and keep the order you chose.
+
+Use **Memory card** in the selection menu to reach other folders. **Cancel selection** returns you to the normal menu, where you can choose **Now playing** again.
 
 Open **Settings → Credits Room** at the card root. The credits scroll from the lower screen to the upper one while a small music box plays the DS arrangement of “A Light Left On”. Tap the box or press **A** to pause or resume. Drag the bar or press **Left/Right** to seek. **Up/Down** adjusts volume. **Y** restarts. **B**, **START** or the back arrow closes the credits and resumes the previous track if it was playing.
 

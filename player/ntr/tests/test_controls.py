@@ -98,13 +98,33 @@ def tools(work, evidence):
     s.shot('spectrum')
     s.press(B)
     title()
-    s.tap(190, 134)
+    s.tap(190, 134)    # Select tracks
+    s.wait(25)
+    s.shot('select')
+    for action, y in (('empty_play', 40), ('empty_save', 72)):
+        title()
+        s.tap(60, y)
+        s.wait(24)
+        s.shot(action)
+    title()
+    s.tap(190, 103)    # Memory card in the selection menu
     s.wait(30)
     s.shot('root')
     title()
-    s.tap(60, 72)
+    s.tap(190, 134)    # Cancel selection
+    title()
+    s.tap(60, 72)      # Now playing
     s.wait(45)
     s.shot('located')
+    title()
+    s.tap(190, 134)
+    s.press(A)
+    s.press(DOWN)
+    s.press(A)
+    title()
+    s.tap(60, 72)      # Save the two selected songs in order.
+    s.wait(90)
+    s.shot('saved')
     b = capture(work, evidence, 'tools', s)
     q = b.shot
     assert q('player')['count'] == 9 and q('player')['state'] == 2
@@ -118,7 +138,14 @@ def tools(work, evidence):
     assert q('end')['path'] == 'fat:/Album/01-Song.mp3' and q('end')['state'] == 2
     assert q('root')['list_count'] == 4 and q('located')['cursor'] == q('end')['cursor']
     assert q('located')['list_count'] == 9 and q('located')['serial'] == q('end')['serial']
+    for name in ('select', 'empty_play', 'empty_save', 'root', 'located', 'saved'):
+        assert q(name)['state'] == 2 and q(name)['serial'] == q('end')['serial'], name
+    saved = list((sd.parent / '_dsimusic').glob('*.m3u8'))
+    assert len(saved) == 1, saved
+    assert saved[0].read_text(encoding='utf8').splitlines() == [
+        '#EXTM3U', '#FLIPTUNE-LIST-1', '/Album/01-Song.mp3', '/Album/02-Song.mp3']
     print('PASS title, drag cancellation, queue, return, mute, timer, touch search in folder, root and locate')
+    print('PASS empty selection keeps playback, cancel, two ordered songs saved in one M3U8')
 
 
 def pages(work, evidence):

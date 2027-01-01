@@ -23,7 +23,9 @@ DS mode recognizes 173 music extensions. MT2, PSF and miniPSF require DSi mode.
   언어 자료를 읽지 못하면 같은 ZIP의 _dsmusic/languages.bin을 카드에 다시 복사하세요.
 
   폴더 이름 옆의 ≡ 또는 이름을 누르면 목록 자리에 메뉴가 열립니다. B나 제목을 눌러 닫으세요.
-  폴더 검색, 대기열, 현재 곡 찾기, 가사, 스펙트럼, 음소거·복원, 취침 예약, 최상위 이동을 지원합니다.
+  폴더 검색, 대기열, 현재 곡 찾기, 가사, 스펙트럼, 음소거·복원, 취침 예약, 여러 곡 선택을 지원합니다.
+  여러 곡 선택에서 A나 터치로 표시한 뒤 제목이나 SELECT를 눌러 재생 또는 M3U8 저장을 고르세요.
+  선택 중에는 이 메뉴의 메모리 카드로 최상위에 갈 수 있습니다. 선택 취소로 일반 메뉴로 돌아갑니다.
   검색창 양옆의 ▲▼로 결과를 고르고 재생을 누르세요. 문서에서는 쪽 넘기기와 책갈피를 쓸 수 있습니다.
 
   설정 → 크레딧 룸(Settings → Credits Room)에서 작은 오르골과 함께 두 화면을 따라 올라가는 자막을 보세요.
@@ -70,7 +72,9 @@ Listening on a DS or DS Lite
      No firmware update is needed.
 
   Tap ≡ or the folder name for search, queue, locate song, lyrics, spectrum,
-  mute/restore, sleep timer and card root. Tap the title or press B to return.
+  mute/restore, sleep timer and Select tracks. Tap the title or press B to return.
+  In Select tracks, mark songs with A or the stylus. Tap the title or press SELECT
+  for Play, Save M3U8 or Memory card (card root). Cancel selection ends this mode.
   Tap ▲ or ▼ beside the search field and then Play to pick a result.
   In a book the menu also lets you turn pages and use bookmarks.
 

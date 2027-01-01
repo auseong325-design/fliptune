@@ -89,7 +89,7 @@ On first launch, choose your language. English is highlighted by default. Update
 
 Tap the arrows beside the current language or press **Left/Right** to switch. Tap the name or press **A** for all 58 choices, sorted by their native names. **Y** also opens the list on DSi. In the list, up/down moves one row and left/right moves six. Press **A** to apply or **B** to cancel.
 
-On DS, tap **≡** or the folder name to open the menu. Tap Search, use **▲▼** beside the search field to pick a result and tap Play. **SELECT + Up** also searches the current folder. Other actions include queue, locate song, lyrics, spectrum, mute/restore, sleep timer and card root. Update `_dsmusic/languages.bin` and `_dsmusic/codecs/` from the same ZIP as the ROM.
+On DS, tap **≡** or the folder name to open the menu. Tap Search, use **▲▼** beside the search field to pick a result and tap Play. **SELECT + Up** also searches the current folder. Other actions include queue, locate song, lyrics, spectrum, mute/restore, sleep timer and Select tracks. Press **SELECT + B** to go to the card root. While selecting tracks, you can also tap **≡ → Memory card**. Update `_dsmusic/languages.bin` and `_dsmusic/codecs/` from the same ZIP as the ROM.
 
 Changing the interface leaves song titles, lyrics and filenames intact. Additional languages include machine-assisted translations. Technical terms, dates and lettering in pictures may remain in English. A failed switch retains the previous selection. At startup, missing data falls back to a built-in language. On DSi, check the path to `roms/dsi_music.nds`. The PC app has its own selector for the same 58 languages.
 

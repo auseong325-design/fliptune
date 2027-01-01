@@ -46,11 +46,16 @@ static void set_sleeve(ui_tool_t op)
     bool group=op==TOOL_ALBUM_ART;
     if (op==TOOL_RESET_ART) {
         group=!sleeve_get(song,album,false,file);
-        if (group && !sleeve_get(song,album,true,file)) { say(T(T_NOTHING)); return; }
+        if (group && !sleeve_get(song,album,true,file)) {
+            static char notice[96];
+            snprintf(notice,sizeof(notice),"%s · %s",TX("표지","Cover"),TX("찾을 수 없음","Not found"));
+            say(notice);
+            return;
+        }
     } else {
         const char *name=pages_photo_path();
         if (!name) name=pick_row_path(lib.cursor);
-        if (!name) { say(T(T_NOTHING)); return; }
+        if (!name) { say(TX("그림을 열 수 없습니다","Cannot open the picture")); return; }
         snprintf(file,sizeof(file),"%s",name);
         // Reject unsupported formats before changing a previous choice.
         static art_src_t src;
@@ -155,7 +160,7 @@ static void marked_label(int at,ui_row_t *row,char *buf)
 
 static void picked_play(void)
 {
-    if (!picks.n) { say(T(T_NOTHING)); return; }
+    if (!picks.n) { say(TX("곡을 선택하세요","Select tracks")); return; }
     entry_t *entries=malloc(picks.n*sizeof(*entries));
     if (!entries) { say(T(T_LOW_MEMORY)); return; }
     for (unsigned i=0;i<picks.n;i++)
@@ -182,7 +187,7 @@ static void picked_play(void)
 
 static void picked_save(bool append)
 {
-    if (!picks.n) { say(T(T_NOTHING)); return; }
+    if (!picks.n) { say(TX("곡을 선택하세요","Select tracks")); return; }
     if (!ntr_list_save(&picks,pending_list,append,pump)) {
         say(T(T_SAVE_FAILED));
         return;
