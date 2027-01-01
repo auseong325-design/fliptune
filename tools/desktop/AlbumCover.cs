@@ -7,7 +7,7 @@ namespace DsiMusic.Desktop;
 
 internal static class AlbumCover
 {
-    internal const int Limit = 4 * 1024 * 1024;
+    internal const int Limit = 12 * 1024 * 1024;
     private static readonly string[] Neighbors =
         ["cover.jpg", "folder.jpg", "front.jpg", "album.jpg", "cover.png", "folder.png", "front.png", "album.png",
          "cover.jpeg", "folder.jpeg"];
@@ -20,6 +20,7 @@ internal static class AlbumCover
         if (block.Length < 8) return -1;
         if (flac)
         {
+            if (block.Length < 40 || block.Slice(8, 3).SequenceEqual("-->"u8)) return -1;
             int pos = 4;
             for (int i = 0; i < 2; i++)
             {
@@ -48,15 +49,27 @@ internal static class AlbumCover
             using var input = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
             long size = part?.Size ?? input.Length;
             long offset = part?.Offset ?? 0;
-            if (size is < 12 or > Limit || offset < 0 || offset > input.Length - size) return null;
+            bool encoded = part is { Encoded: true };
+            if (size < 12 || size > (encoded ? 0xffffff : Limit) || offset < 0 || offset > input.Length - size) return null;
             stop.ThrowIfCancellationRequested();
             input.Position = offset;
-            var raw = new byte[(int)size];
-            input.ReadExactly(raw);
-            int start = part.HasValue ? ImageStart(raw, part.Value.Flac) : 0;
-            if (start < 0 || start > size - 8) return null;
+            var raw = new byte[(int)size + (encoded ? 3 : 0)];
+            input.ReadExactly(raw.AsSpan(0, (int)size));
+            int used = (int)size;
+            if (encoded)
+            {
+                int n = 0;
+                foreach (byte ch in raw.AsSpan(0, used))
+                    if (ch is not (9 or 10 or 11 or 12 or 13 or 32)) raw[n++] = ch;
+                if (n % 4 == 1) return null;
+                while (n % 4 != 0) raw[n++] = (byte)'=';
+                if (System.Buffers.Text.Base64.DecodeFromUtf8InPlace(raw.AsSpan(0, n), out used) !=
+                    System.Buffers.OperationStatus.Done || used > Limit) return null;
+            }
+            int start = part.HasValue && (!encoded || part.Value.Flac) ? ImageStart(raw.AsSpan(0, used), part.Value.Flac) : 0;
+            if (start < 0 || start > used - 8) return null;
             stop.ThrowIfCancellationRequested();
-            using var data = new MemoryStream(raw, start, raw.Length - start, false);
+            using var data = new MemoryStream(raw, start, used - start, false);
             // Limit codecs to the two cover formats, check dimensions before requesting pixels.
             const BitmapCreateOptions opts = BitmapCreateOptions.IgnoreColorProfile | BitmapCreateOptions.DelayCreation;
             BitmapDecoder decoder;
@@ -89,14 +102,33 @@ internal static class AlbumCover
             InvalidOperationException or NotSupportedException or FormatException or COMException) { return null; }
     }
 
-    internal static Bitmap? Load(string song, FileTags.Picture? part, CancellationToken stop, bool sharp = false)
+    internal static bool Accepts(string path, CancellationToken stop)
+    {
+        slot.Wait(stop);
+        try { using var sample = TryRead(path, null, stop, 512); return sample != null; }
+        finally { slot.Release(); }
+    }
+
+    internal static Bitmap? Load(string song, FileTags.Picture? part, CancellationToken stop, bool sharp = false,
+        string? root = null, string album = "")
     {
         int edge = sharp ? 512 : 192;
         // Skipping quickly between songs must never spin up concurrent image decoders.
         slot.Wait(stop);
         try
         {
+            if (root != null && Directory.Exists(root))
+            {
+                if (JacketFiles.Get(root, song, null) is { } own && TryRead(own, null, stop, edge) is { } selected) return selected;
+                if (JacketFiles.Get(root, song, album) is { } common && TryRead(common, null, stop, edge) is { } record) return record;
+            }
             if (part != null && TryRead(song, part, stop, edge) is { } embedded) return embedded;
+            if (part?.More is { } more)
+                foreach (var other in more)
+                {
+                    stop.ThrowIfCancellationRequested();
+                    if (TryRead(song, other, stop, edge) is { } alternate) return alternate;
+                }
             if (Path.GetDirectoryName(song) is not { Length: > 0 } dir) return null;
             foreach (var name in Neighbors)
             {

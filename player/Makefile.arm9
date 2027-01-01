@@ -96,7 +96,10 @@ $(patsubst %,build/arm9/%.o,$(SMALL)): CFLAGS += -mthumb -Os
 # Keep the 8 MiB USB song reservation. Match NTR's Wuffs configuration
 # for the image viewer. Cover art uses its own JPEG and PNG readers.
 # These score, document and QR readers are outside the audio loop.
-COLD := arm9/source/picture.c studio.twl/qr_read.c \
+# Registration and the Wi-Fi state machines are control paths. Keep the
+# codecs, cryptographic library, USB and transfer loops at their native flags.
+COLD := experiments/wifi/pc_link.twl.c experiments/wifi/tls.twl.c \
+    arm9/source/picture.c studio.twl/qr_read.c \
     $(addprefix formats.twl/midi/,rcp.c smf.c sf2.c) \
     $(addprefix formats.twl/vgm/,mdx.c zx.c asc.c psc.c adlib.c logs_lh5.c) formats.twl/xmp/mptm.c \
     arm9/source/reader.c arm9/source/ebook.c arm9/source/catalog.c

@@ -170,7 +170,7 @@ def stage_sd(outputs):
 
 
 LINK_NOTICES = ("DSWifi-LICENSE.txt", "lwip-LICENSE.txt", "DSWifi-Mbed-TLS-LICENSE.txt", "Mbed-TLS-LICENSE.txt")
-PC_NOTICES = ("DotNet-LICENSE.txt", "WindowsDesktop-LICENSE.txt", "DotNet-THIRD-PARTY-NOTICES.txt")
+PC_NOTICES = ("DotNet-LICENSE.txt", "WindowsDesktop-LICENSE.txt", "DotNet-THIRD-PARTY-NOTICES.txt", "QRCoder-LICENSE.txt")
 PC_NAME = "DSi-Music.exe"
 DIST = ROOT / "distribution"
 FORMATS = "docs/DSi-Music/Formats.md"
@@ -291,7 +291,7 @@ DS_EXTRAS = {
     "tools/pack_skins.py": "player/ntr/tools/pack_skins.py",
     **{f"_dsmusic/skins/{name}.dsk": f"player/ntr/skins/{name}.dsk"
        for name in ("arcade berry crystal diner folder ion ipod itunes matte matrix "
-                    "metro orbit pop prism pulse soda stride studio").split()},
+                    "metro orbit pop prism pulse soda stride studio wheelblack year2027 year2027n").split()},
 }
 DS_SHOTS = 29
 PNG = b"\x89PNG\r\n\x1a\n"

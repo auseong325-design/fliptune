@@ -6,6 +6,15 @@ namespace DsiMusic.Desktop;
 
 internal sealed partial class StudioForm
 {
+    // The silver album stage is black. Keep its dark labels on the LCD and
+    // source-list colours from the music page, including partial redraws.
+    private void LibraryBackdrop(Canvas c, RectangleF box, bool lcd = false)
+    {
+        if (skin.Id != "itunes") c.Sprite("bot_flow", box, R(4,60,248,48));
+        else if (lcd) c.Grad(box, SilverLcdTop, SilverLcdBottom);
+        else c.Fill(box, SilverSource);
+    }
+
     // A horizontal transport, a source selector and a large working list.
     // The DSi layout and this one share the player, theme bank and hot spots.
     private void DrawLibraryPlayer(Canvas c, string title, string artist, string album, string level,
@@ -48,7 +57,7 @@ internal sealed partial class StudioForm
 
         // A recessed song window. Reserve the timer width before trimming the title.
         var display = R(x+146, y+7, right-x-356, 74);
-        c.Sprite("bot_flow",display,R(4,60,248,48));
+        LibraryBackdrop(c, display, lcd: true);
         c.Frame(display, rim);
         c.Line(display.X+1, display.Y+1, display.Right-1, display.Y+1, A(Color.Black, 35));
         c.Line(display.X, display.Bottom, display.Right, display.Bottom, A(Color.White, s.Dark ? 48 : 218));
@@ -168,7 +177,7 @@ internal sealed partial class StudioForm
             wall.Bliss(c,In(rail,2),.18f,.82f);
             c.Fill(In(rail,2),A(Color.White,145));
         }
-        else c.Sprite("bot_flow",In(rail,2),R(4,60,248,48));
+        else LibraryBackdrop(c, In(rail,2));
         float x=rail.X+2, w=rail.Width-4;
         float itemH = Math.Clamp((rail.Height-110)/10, 25, 38);
         float y = rail.Y+3;

@@ -14,6 +14,7 @@
 extern const uint16_t *const builtin_skins[];
 static char names[32][48];
 static int count;
+static int classic, black;
 static char title[32];
 static uint16_t palette[14];
 const char *theme_title(void) { return title; }
@@ -24,6 +25,8 @@ void themes_init(bool card)
 {
     vramSetBankB(VRAM_B_LCD);
     vramSetBankD(VRAM_D_LCD);
+    count=0;
+    classic=black=-1;
     DIR *dir=card ? opendir(SKIN_DIR) : NULL;
     if (!dir) return;
     struct dirent *e;
@@ -41,6 +44,26 @@ void themes_init(bool card)
         strcpy(names[pos],e->d_name);
     }
     closedir(dir);
+    for (int i=0; i<count; ++i)
+    {
+        if (!strcasecmp(names[i],"ipod.dsk")) classic=i+4;
+        if (!strcasecmp(names[i],"wheelblack.dsk")) black=i+4;
+    }
+}
+
+// The settings record stores the alphabetical slot. Change only the path
+// through those slots so both old and new players restore the same finish.
+int theme_next(int index)
+{
+    int n=theme_count();
+    if (index<0 || index>=n) return 0;
+    if (classic>=4 && black>classic+1)
+    {
+        if (index==classic) return black;
+        if (index==black) return classic+1;
+        if (index==black-1) return (black+1)%n;
+    }
+    return (index+1)%n;
 }
 
 static bool unpack(const uint16_t **src,const uint16_t *end,uint16_t *out,unsigned total,void (*pump)(void))
@@ -119,6 +142,6 @@ void theme_select(void (*pump)(void))
         bool ok=index<4 ? apply(builtin_skins[index],builtin_skins[index+1],pump) :
                          external(index-4,pump);
         if (ok) { settings.palette=index; return; }
-        index++;
+        index=theme_next(index);
     }
 }

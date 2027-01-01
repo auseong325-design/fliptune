@@ -122,7 +122,7 @@ internal sealed partial class StudioForm
         c.Frame(table, s.Edge);
         if (fileList.Items.Count == 0)
         {
-            c.Sprite("bot_flow", In(table, 1), R(4,60,248,48));
+            LibraryBackdrop(c, In(table, 1));
             var promptRow=R(x+3,table.Y+3,w-6,32);
             c.Fill(promptRow,A(s.Panel,142));
             c.Icon((int)page,x+12,table.Y+8,22);

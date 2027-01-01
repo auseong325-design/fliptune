@@ -145,8 +145,9 @@ int main(void)
         {
             // Solid-color baseline JPEG. Guard the last partial MCU column and row.
             unsigned w,h,s=0;
-            assert(sscanf(src.path,"photo-%u-%u.jpg",&w,&h)==2);
-            while (s<3 && (w>>(s+1)) && (h>>(s+1)) &&
+            bool progressive=!strncmp(src.path,"dc-",3);
+            assert(sscanf(src.path,progressive ? "dc-%u-%u.jpg" : "photo-%u-%u.jpg",&w,&h)==2);
+            while (!progressive && s<3 && (w>>(s+1)) && (h>>(s+1)) &&
                   ((w>h?w:h)>>(s+1)) >= (unsigned)box) s++;
             w>>=s; h>>=s;
             int dw=w>=h?box:(box*w+h/2)/h;
@@ -156,6 +157,11 @@ int main(void)
             int x0=(box-dw)/2,y0=(box-dh)/2;
             uint16_t color=output[1+y0*box+x0];
             assert(color!=BG);
+            if (progressive) {
+                int red=color&31, green=(color>>5)&31, blue=(color>>10)&31;
+                if (w==79) assert(red==green && green==blue && abs(red-14)<=1);
+                else assert(abs(red-25)<=1 && abs(green-7)<=1 && abs(blue-5)<=1);
+            }
             for (int y=0;y<box;y++)
                 for (int x=0;x<box;x++)
                     assert(output[1+y*box+x]==((x>=x0 && x<x0+dw && y>=y0 && y<y0+dh)?color:BG));

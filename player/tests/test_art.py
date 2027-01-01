@@ -144,8 +144,13 @@ with open("expect.txt","w") as manifest:
         Path(name+".out").write_bytes(render(w,h,box,colors))
         print(name,0,0,box,1,"~"+name+".out",file=manifest)
         scenes.append(name)
-    Image.new("RGB",(31,29)).save("progressive.jpg",progressive=True)
-    record("progressive.jpg",64,ok=0)
+    for w,h,mode,ss in [(31,29,"RGB",2),(1000,971,"RGB",2),(221,91,"RGB",1),
+                         (179,295,"RGB",0),(79,119,"L",0)]:
+        name=f"dc-{w}-{h}.jpg"
+        Image.new(mode,(w,h),(201,54,39) if mode=="RGB" else 113).save(name,progressive=True,quality=92,subsampling=ss)
+        record(name,96)
+    Path("cut.jpg").write_bytes(Path("dc-1000-971.jpg").read_bytes()[:270])
+    record("cut.jpg",96,ok=0)
     img, colors = png(95,97,6,8,False,127)
     Path("cover.png").write_bytes(img)
     Path("fake.mp3").write_bytes(b"x" * 12)

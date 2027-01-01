@@ -18,7 +18,7 @@ APP = "DSi-Music.exe"
 SOURCES = [
     "player/arm9/data/font12.bin", "player/arm9/data/font16.bin",
     "player/tools/themes.txt", "player/tools/chimes.py", "player/tools/make_theme.py", "scripts/desktop_assets.py",
-    *(f"player/tools/pocket/{file}.py" for file in ("__init__", "covers", "era", "handset", "keys", "paint", "west")),
+    *(f"player/tools/pocket/{file}.py" for file in ("__init__", "covers", "era", "handset", "keys", "paint", "west", "firstlight", "winternight")),
     "scripts/prepare_media.py", "scripts/prepare_documents.py",
     *(f"tools/wifi/{file}.cs" for file in ("DeviceLink", "IDeviceLink", "Pairing", "Wire")),
     *(f"tools/usb-audio/{file}.cs" for file in ("WindowsAudio", "AudioLink", "AudioRing")),
@@ -93,6 +93,10 @@ def build(work, compare):
         data = (subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT)
                 if compare else (ROOT / path).read_bytes())
         (dst / notice).write_bytes(data)
+    qrcode = "tools/desktop/QRCoder-LICENSE.txt"
+    (dst / "QRCoder-LICENSE.txt").write_bytes(
+        subprocess.check_output(["git", "show", "HEAD:" + qrcode], cwd=ROOT)
+        if compare else (ROOT / qrcode).read_bytes())
     value = digest(binary)
     (dst / (APP + ".sha256")).write_bytes(f"{value}  {APP}\n".encode("ascii"))
     (dst / (APP + ".inputs")).write_bytes(

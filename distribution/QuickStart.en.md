@@ -1,15 +1,14 @@
-> **DSi Fliptune 1.1.1**
+# DSi Fliptune 1.1.27 quick start
+
 > Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 
 For conversion (F4) only, install Python 3.12 x64 and run `PC/Install-Converter.cmd` once while online. Keep the PC folder together in a writable location. The player opens Xvid and DivX video up to 352×288. Use Convert (F4) to shrink larger files or those that stutter.
-
-# DSi Fliptune 1.1.1 quick start
 
 DSi Fliptune is a music player for Nintendo DSi. Besides MP3 and FLAC it plays AAC, Opus, WMA, WebA, QOA, Musepack, MIDI, trackers and sound chip files such as S98 without conversion. DSi mode recognizes 176 music extensions. DS mode recognizes 173 and leaves out MT2, PSF and miniPSF. See `Formats.md` for supported codecs and limits. A single ROM (`roms/dsi_music.nds`) covers normal playback, the Wi-Fi link to a PC and DSpico USB audio. A single Windows x64 program (`DSi-Music.exe`) covers every PC feature. Nothing changes the firmware of your console or cartridge.
 
 > Back up your card to a PC before you start. Keep your existing music, settings and pairing files.
 
-Updating from 1.1.0? Replace only `roms/dsi_music.nds` and launch normally, without holding L. This update fixes a white screen before the logo on some DSi systems.
+Back up your card. Merge the new `roms/` and `_dsimusic/themes/` folders into the card root, and replace the entire `PC/` folder on Windows. For DS or DS Lite, merge `roms/` and `_dsmusic/` from the DS package. Keep your music, settings, playlists and pairing data.
 
 ## Launch environments
 
@@ -19,7 +18,7 @@ Updating from 1.1.0? Replace only `roms/dsi_music.nds` and launch normally, with
 | DSi mode from a launcher such as TWiLight Menu++ | Available. The launcher must give access to the card in DSi mode. The 3DS family runs it this way too | Shown only when the DSpico DLDI is identified |
 | DS, DS Lite or DS mode | Nearly the same formats via the separate `ds_music.nds` | Unsupported |
 
-For DS and DS Lite use **DS-Music-1.1.1-NTR.zip** from the same release. The rest of this guide covers **DSi Fliptune**.
+For DS and DS Lite use **DS-Music-1.1.27-NTR.zip** from the same release. The rest of this guide covers **DSi Fliptune**.
 
 In DS mode `dsi_music.nds` shows `DS / DS Lite or DS mode. Run this in DSi (TWL) mode.` and stops. Switch the launcher to DSi mode and start it again.
 
@@ -27,19 +26,19 @@ In DS mode `dsi_music.nds` shows `DS / DS Lite or DS mode. Run this in DSi (TWL)
 
 | File | What it holds | Choose it if |
 |---|---|---|
-| `DSi-Music-1.1.1.zip` | `SD/` for the card and `PC/` for the Windows program | You are new or want the PC program too |
-| `DSi-Music-1.1.1-SD.zip` | Top-level `roms/` and `_dsimusic/` folders, guides and notices | You only need to update the card |
-| `Fliptune-1.1.1-Card.zip` | DS and DSi on one card | You share a card across consoles |
+| `DSi-Music-1.1.27.zip` | `SD/` for the card and `PC/` for the Windows program | You are new or want the PC program too |
+| `DSi-Music-1.1.27-SD.zip` | Top-level `roms/` and `_dsimusic/` folders, guides and notices | You only need to update the card |
+| `Fliptune-1.1.27-Card.zip` | DS and DSi on one card | You share a card across consoles |
 
 For the combined package, merge `roms/`, `_dsimusic/` and `_dsmusic/` into the card root. Use `roms/ds_music.nds` on DS, DS Lite and in DS mode. The packages contain no personal music files, settings or history. When upgrading from 1.0.0, copy the folders from the same ZIP as the ROM. DS needs both `_dsmusic/codecs/` and `_dsmusic/languages.bin`.
 
-**DSi** runs `roms/dsi_music.nds`. The ROM contains 56 additional languages and 13 toys. Copy the 22 themes to `_dsimusic/themes/`.
+**DSi** runs `roms/dsi_music.nds`. The ROM contains 56 additional languages and 13 toys. Copy the 25 themes to `_dsimusic/themes/`.
 
 ## First-time setup
 
 1. Extract the ZIP on your PC.
 2. Merge just the **`roms/` and `_dsimusic/` folders** into the root of a FAT32 card. They are inside `SD/` in the full ZIP and at the top level of the SD-only ZIP. Keep any existing folders.
-3. Check that the card has `roms/dsi_music.nds` and 22 theme folders under `_dsimusic/themes/`. Each theme folder holds a `theme.ini` and a `theme.pak`.
+3. Check that the card has `roms/dsi_music.nds` and 25 theme folders under `_dsimusic/themes/`. Each theme folder holds a `theme.ini` and a `theme.pak`.
 4. Put some music files, such as MP3 or FLAC, in any folder, for example `Music/`.
 5. Keep `PC/DSi-Music.exe` from the full ZIP on your Windows PC. Do not copy it to the card.
 6. Launch `roms/dsi_music.nds` on the DSi in **DSi (TWL) mode**. Pick a folder and track with the D-pad and press A.
@@ -52,7 +51,7 @@ Card root
 │  └─ dsi_music.nds
 ├─ _dsimusic
 │  └─ themes
-│     └─ 22 theme folders
+│     └─ 25 theme folders
 └─ Music
    └─ Favourite song.flac
 ```
@@ -95,6 +94,14 @@ On DS, tap **≡** or the folder name to open the menu. Tap Search, use **▲▼
 Changing the interface leaves song titles, lyrics and filenames intact. Additional languages include machine-assisted translations. Technical terms, dates and lettering in pictures may remain in English. A failed switch retains the previous selection. At startup, missing data falls back to a built-in language. On DSi, check the path to `roms/dsi_music.nds`. The PC app has its own selector for the same 58 languages.
 
 Press **X** during search or playlist naming to cycle through Korean, English and the extra pages for the selected language. Search for `Café` with `cafe`, or type hiragana to find katakana. Both Chinese menus allow searches by the main Mandarin reading in pinyin or zhuyin, including initials. The keyboard does not convert those spellings into Chinese characters.
+
+## DS and DSi playlists and cover art
+
+- On DSi press X in a folder or the library and choose Select tracks. Mark songs with A or the stylus. Press X again for playback, queue, Save M3U8 or Add to playlist. The selection survives folder changes.
+- Open Selection, focus a track and choose X → Reorder. Move it with the D-pad. A keeps the move, B undoes it. Save your edits with Save M3U8. Under Music library → Playlists press X to create, edit, rename or move a list to the bin. Editing an imported list creates a new copy.
+- On DS tap the title bar and choose Select tracks. Pick songs with A or the stylus. Open the title menu again or press SELECT to play or save. Use Playlists to append to an existing M3U8. DS automatically numbers lists in /_dsimusic/. Open the same card in the DSi edition to edit the order and name.
+- DSi lets you choose JPG or PNG artwork from X → Cover. When the album tag is missing you can set a folder cover. On DS play a song, highlight an image and use the title menu to pick the song or album cover. Use Reset cover to undo a choice. Both editions remember the picture path in /_dsimusic/sleeves/ and leave the music untouched.
+- FLAC handling now covers multiple pictures, embedded comment art and reduced previews of common progressive JPEG files.
 
 ## Find a song and save a playlist on DSi
 
@@ -149,7 +156,7 @@ Closing the console suspends the box. Returning to Settings resumes only a track
 ## Changing the theme on the DSi
 
 1. From the player press **START → X → A**.
-2. Move with the D-pad to preview each theme on the upper screen. Nine themes fit on a page, so the 22 themes span three pages.
+2. Move with the D-pad to preview each theme on the upper screen. Nine themes fit on a page, so the 25 themes span three pages.
 3. Press A or tap a cover to apply it. Press B or X to cancel and keep your current theme.
 
 **Upgrading from 0.54.0-alpha.2** Replace the ROM and PC app, then add `ipod`, `itunes`, `classicamp`, `luna` and `diner` under `_dsimusic/themes/`. Keep your music and settings.
@@ -173,7 +180,7 @@ Open `DSi-Music.exe` on Windows x64. The basic player needs no installation or s
 | F3 | Receive | Browses the DSi folders, downloads files and plays tracks on the DSi |
 | F4 | Convert | Prepares video, pictures and documents that the DSi cannot open directly |
 | F5 | Connect | Handles Wi-Fi pairing and the listener, DSpico USB audio, sync with the card and sending the song you hear |
-| F6 | Skins | Applies the 22 themes on the PC and on the DSi |
+| F6 | Skins | Applies the 25 themes on the PC and on the DSi |
 | F7 | Drawer | Shows the notes and pictures on the card, edits text and makes a backup |
 
 ### Two layouts and zoom
@@ -212,7 +219,19 @@ Open `DSi-Music.exe` on Windows x64. The basic player needs no installation or s
 ### One-time setup
 
 1. Register your router on the DSi. The network must be **2.4 GHz WPA2-PSK (AES)** with DHCP. In DSi System Settings choose **Internet → Connection Settings → Advanced Setup → an empty connection 4, 5 or 6 → WPS → Push-button**, then press the WPS button on the router. Run the connection test on the console.
-2. Pair the card. Insert the card in a card reader on your PC. In the PC program open **Connect (F5) → Wi-Fi link → Pair / check SD** and choose the card root. When it finishes, eject the card safely and put it back in the DSi.
+
+Use **DSi-Music.exe 1.1.27** on Windows and **DSi Fliptune 1.1.27**. The initial player installation still requires copying the player and themes to your card. Once installed, you can leave the card in the DSi while pairing. Wi-Fi requires DSi mode.
+
+1. Set up a 2.4 GHz WPA2-PSK (AES) router in DSi Advanced Setup slots 4–6. Connect the PC to the same LAN. On Windows, choose **Connect (F5) → Wi-Fi link**, select the private network and click **QR / PIN**.
+2. From Files, press **X → Y** to open PC Link, then **X** once more. Draw freely inside the box until the bar fills. This supplies randomness for the first connection. The drawing is never saved to a file.
+3. Press **A** to scan and **X** to switch between the outer and inner cameras. Press **Y** before or during scanning to use PIN without a camera.
+4. For PIN, select the PC address and press **A**. If it is missing, use **Y** to enter the PC IP address. Enter all six digits from the PC, including leading zeroes. Use touch or the D-pad and **A**, **X** to erase and **OK** or **START** to confirm.
+5. Click **Codes match** on the PC only when the two screens agree and your DSi is waiting for approval. The invitation lasts two minutes, with up to 45 seconds to confirm. Start again after three mistakes or a timeout. Existing files are left intact.
+6. Next time use the same Windows account, click **Start listener** and press **X → Y → A** on the DSi. You can still pair or check the SD card using a reader.
+
+**Optional SD pairing**
+
+To use an SD reader, insert the card in your PC. In the PC program open **Connect (F5) → Wi-Fi link → Pair / check SD** and choose the card root. When it finishes, eject the card safely and put it back in the DSi.
 
 A card already paired on the same Windows account needs no new pairing. If you use both a DSpico and the internal SD, pair the card the player reads its settings from, which is the card you launch it from.
 
@@ -292,7 +311,7 @@ Tick each item you confirm. If something fails, note the step and what the scree
 ### Setup
 
 - [ ] The card is backed up on a PC
-- [ ] The card has `roms/dsi_music.nds` and 22 theme folders
+- [ ] The card has `roms/dsi_music.nds` and 25 theme folders
 - [ ] Existing `_dsimusic.cfg`, `_dsimusic/` and music are still there
 - [ ] The player opens in DSi mode and goes straight to the file list
 - [ ] You noted the launcher used, such as DSpico or TWiLight Menu++
@@ -348,7 +367,7 @@ Tick each item you confirm. If something fails, note the step and what the scree
 ### Wi-Fi
 
 - [ ] The router is registered by WPS in DSi Advanced Setup 4–6 and the connection test passes
-- [ ] Card pairing on the PC is complete
+- [ ] I have paired the DSi by QR, PIN or SD card
 - [ ] After Start listener on the PC, X → Y → A on the DSi connects
 - [ ] When discovery fails, entering the address with Y connects
 - [ ] A file sent from the PC opens on the card

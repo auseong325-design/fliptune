@@ -1,8 +1,16 @@
-# 22 themes
+# 25 themes
+
+## Dawn 2027 and Snowfall 2027
+
+Use a harbour postcard and its stamp in Dawn 2027 (`year2027`), or a snow globe over the village in Snowfall 2027 (`year2027n`).
+
+## Wheel Collection
+
+This edition adds Wheel Black and refines Wheel Classic and SilverMix 7. Select a theme in the DSi display settings or with F6 on Windows. Both wheels share four button sounds. On DS the four built-in themes and 21 external skins use the standard controls.
 
 [Home](../../README.md) · [Guide](Guide.en.md) · [Windows app](Desktop.en.md) · [On-screen keyboard](Keyboard.md#find-a-song-and-save-the-queue) · [한국어](Themes.md)
 
-Each theme has its own background, buttons, cover, a small motion and four button sounds. The DSi and the Windows app use the same artwork. The [offline gallery](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/Theme-Gallery.html) runs in a browser. It shows six screens of every theme, plays its motion and sounds and compares it with Windows.
+Each theme has its own background, buttons, cover, a small motion and four button sounds. The DSi and the Windows app use the same artwork. The [offline gallery](https://github.com/auseong325-design/fliptune/releases/download/v1.1.27/Theme-Gallery.html) runs in a browser. It shows six screens of every theme, plays its motion and sounds and compares it with Windows.
 
 ## Choose one
 
@@ -134,7 +142,7 @@ The lists have small touches of their own. Diner 45 numbers songs like a jukebox
 
 ## Files
 
-- Each theme is a pair of files, `_dsimusic/themes/<folder>/theme.ini` and `theme.pak`. The standard ZIP has 22 pairs. When you update from 0.53, copy the new folders too.
+- Each theme is a pair of files, `_dsimusic/themes/<folder>/theme.ini` and `theme.pak`. The standard ZIP has 25 pairs. When you update from 0.53, copy the new folders too.
 - The player remembers the theme by its name, so the order of the folders does not matter. Without a saved choice it reads the first valid line of `_dsimusic/theme.txt`, then takes Crystal or the first theme it finds.
 - It lists up to 32 themes. If a pack is damaged, the current look stays. With no packs on the card it falls back to a plain light and a plain dark screen.
 - The sources are in the repository: the [list](../../player/tools/themes.txt), the [generator](../../player/tools/make_theme.py), the [artwork code](../../player/tools/pocket/__init__.py) and the [sound synthesizer](../../player/tools/chimes.py). All artwork is drawn by this code.

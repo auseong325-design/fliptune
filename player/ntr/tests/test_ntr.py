@@ -1123,6 +1123,11 @@ def group_pocket(work, album, check):
         if skin.stem not in names:
             shutil.copyfile(skin, skins/skin.name)
             names.append(skin.stem)
+    saved_slot = {name: i for i, name in enumerate(names)}
+    # Wheel Black is shown next to Classic, while its saved slot stays put.
+    if "wheelblack" in names and "ipod" in names:
+        names.remove("wheelblack")
+        names.insert(names.index("ipod")+1, "wheelblack")
     (skins/"zz-broken.dsk").write_bytes(b"DSK1"+bytes(96))
     tone(sd/"01 바다.mp3", 520, 44100, 80, "libmp3lame",
          meta={"title":"저녁의 파도", "artist":"DS Music", "album":"Summer Mix 2007"})
@@ -1213,7 +1218,8 @@ def group_pocket(work, album, check):
     def pix(name):
         raw=(b.out/f"shot-{s.shots[name]}.raw").read_bytes()
         return np.frombuffer(raw,dtype=np.uint8).reshape(384,256,4)[:192,:,2::-1]
-    check("all skins", len(names)==22 and all(b.shot(n)["palette"]==i for i,n in enumerate(names)),
+    check("all skins", len(names)==25 and names[-2:]==["year2027","year2027n"] and
+          all(b.shot(n)["palette"]==saved_slot[n] for n in names),
           [b.shot(n)["palette"] for n in names])
     check("invalid skin falls back", b.shot("fallback")["palette"]==0 and
           np.array_equal(pix("fallback")[24:120,8:104],pix("lagoon")[24:120,8:104]))
@@ -1400,6 +1406,156 @@ def group_covers(work, album, check):
     check("no underruns during cover reads", b.rows[-1]["underruns"] == 0)
 
 
+def group_records(work, album, check):
+    """The retail NTR ROM saves portable M3U8, plays in pick order and changes a sleeve."""
+    for name in ("records", "append"):
+        sd = work / name / "sd"
+        sd.mkdir(parents=True)
+        for i, letter in enumerate("ABC"):
+            tone(sd / f"{letter}.wav", 405+100*i, 32000, 20, "pcm_s16le")
+    s = Seq()
+    s.wait(150)
+    s.files()
+    s.tap(90, 12)
+    s.tap(180, 134)
+    for key in (DOWN, A, UP, A, DOWN, DOWN, A):
+        s.press(key)
+    s.wait(36)
+    s.shot("marks")
+    s.press(SELECT)
+    s.wait(24)
+    s.shot("choose")
+    s.tap(68, 71)
+    s.wait(54)
+    s.shot("saved")
+    s.press(A)
+    s.wait(26)
+    s.shot("opened")
+    s.press(A)
+    s.wait(124)
+    s.shot("play")
+    s.press(R)
+    s.wait(110)
+    s.shot("second")
+    b = check.boot(work, "records", "ordered", s)
+    lists = list((work/"records/sd/_dsimusic").glob("*.m3u8"))
+    check("New portable M3U8 with pick order", len(lists)==1 and
+          lists[0].read_text("utf-8-sig").splitlines()==["#EXTM3U","#FLIPTUNE-LIST-1","/B.wav","/A.wav","/C.wav"])
+    heard = b.tones(s.shots["opened"], s.frame-1, [405,505,605])
+    check("Playlist plays B then A", heard==[505,405], heard)
+    check("All three saved tracks playable", b.shot("second")["count"]==3 and b.rows[-1]["underruns"]==0)
+
+    sd = work / "append" / "sd"
+    dest = sd / "_dsimusic" / "Road.m3u8"
+    dest.parent.mkdir()
+    original = b"#EXTM3U\r\n#keep 00\r\n/C.wav"
+    dest.write_bytes(original)
+    Image.new("RGB",(180,180),(217,28,44)).save(sd/"Red.jpg")
+    s = Seq()
+    s.wait(150)
+    s.files()
+    s.press(A)
+    s.wait(50)
+    s.shot("before")
+    for _ in range(3):
+        s.press(DOWN)
+    s.tap(90, 12)
+    s.shot("photo")
+    s.tap(69, 40)
+    s.wait(96)
+    s.shot("chosen")
+    for _ in range(2):
+        s.press(UP)
+    s.tap(90, 12)
+    s.tap(180, 134)
+    for key in (A, UP, A):
+        s.press(key)
+    s.wait(24)
+    s.shot("marks")
+    s.press(SELECT)
+    s.wait(16)
+    s.tap(180, 70)
+    s.wait(42)
+    s.shot("lists")
+    s.press(A)
+    s.wait(30)
+    s.shot("offer")
+    s.tap(185, 76)                 # preview is inert
+    s.press(DOWN)                 # stays on the two-button confirmation
+    s.shot("still")
+    s.tap(180, 40)
+    s.wait(54)
+    s.shot("saved")
+    b = check.boot(work, "append", "cover", s)
+    def pix(shot):
+        raw = (b.out / f"shot-{s.shots[shot]}.raw").read_bytes()
+        return np.frombuffer(raw, dtype=np.uint8).reshape(384,256,4)
+    rgb = pix("chosen")[72,56,2::-1]
+    check("Manual cover overrides default", rgb[0]>175 and rgb[1]<60 and
+          len(list((sd/"_dsimusic/sleeves").glob("*.cvr")))==1, rgb)
+    check("No extra buttons on confirmation", np.array_equal(pix("offer")[216:341],pix("still")[216:341]))
+    added=dest.read_bytes()
+    check("Append keeps earlier rows and order", added.startswith(original) and
+          added[len(original):].strip().splitlines()==[b"/B.wav",b"/A.wav"], added)
+    heard=b.tones(210,s.frame-1,[405,505,605])
+    check("Choosing art and appending keep the active song", heard==[405] and b.rows[-1]["underruns"]==0, heard)
+
+
+    check_large_covers(work, check)
+
+
+def check_large_covers(work, check):
+    """Use generated signals and high-entropy art to exercise real NTR pacing."""
+    from base64 import encodebytes
+    from io import BytesIO
+    sd = work/"images"/"sd"
+    sd.mkdir(parents=True)
+
+    def picture(fmt, w, h, channel):
+        pixels = np.random.default_rng(2027).integers(0, 8 if channel else 44, (h, w, 3), dtype=np.uint8)
+        pixels[:, :, channel] += 196
+        buf = BytesIO()
+        Image.fromarray(pixels).save(buf, fmt, quality=90, progressive=True)
+        raw = buf.getvalue()
+        mime = b"image/png" if fmt == "PNG" else b"image/jpeg"
+        return (struct.pack(">II", 3, len(mime)) + mime +
+                struct.pack(">IIIIII", 0, w, h, 24, 0, len(raw)) + raw)
+
+    red = picture("JPEG", 1000, 971, 0)
+    blue = picture("PNG", 1230, 1400, 2)
+    comment = b"METADATA_BLOCK_PICTURE=" + encodebytes(red)
+    tags = struct.pack("<III", 0, 1, len(comment)) + comment
+    for i, (kind, payload) in enumerate([(6, red), (6, blue), (4, tags), (6, blue)]):
+        path = sd/f"{i}.flac"
+        tone(path, 605+100*i, 32000, 26, "flac", extra=["-sample_fmt", "s16"])
+        data = path.read_bytes()
+        assert data[:8] == b"fLaC\0\0\0\x22"
+        pos = 4
+        while True:
+            last = data[pos] & 128
+            pos += 4 + int.from_bytes(data[pos+1:pos+4], "big")
+            if last:
+                break
+        path.write_bytes(data[:42]+bytes([128 | kind])+len(payload).to_bytes(3,"big")+payload+data[pos:])
+
+    s = Seq()
+    s.wait(150)
+    s.files()
+    for i, (name, delay) in enumerate([("jpeg",300), ("png",1320), ("comment",370), ("cached",56)]):
+        s.press(A if not i else R)
+        s.wait(delay)
+        s.shot(name)
+    s.wait(90)
+    b = check.boot(work, "images", "embedded", s)
+    for name, channel in [("jpeg",0), ("png",2), ("comment",0), ("cached",2)]:
+        frame = (b.out/f"shot-{s.shots[name]}.raw").read_bytes()
+        rgb = np.frombuffer(frame, dtype=np.uint8).reshape(384,256,4)[72,56,2::-1]
+        check(f"Embedded FLAC {name} visible", rgb[channel]>150 and rgb[2-channel]<60, rgb)
+    check("One thumbnail per unique embedded image", (sd/"_dsmusic/covers.bin").stat().st_size==2048+19456*3)
+    heard = b.tones(220, s.frame-1, [605,705,805,905])
+    check("No underruns with large pictures", b.rows[-1]["underruns"]==0 and heard==[605,705,805,905], heard)
+
+
 def group_media(work, album, check):
     # The browser and play queue share an entry array. Only sound files
     # may reach the queue, even when pictures sort between two tracks.
@@ -1496,7 +1652,7 @@ def main():
     evidence.mkdir(parents=True, exist_ok=True)
     album = work / "tones" / "Album"
     make_album(album)
-    groups = [("convert", group_convert), ("pocket", group_pocket), ("synth", group_synth), ("cinema", group_cinema), ("covers", group_covers), ("media", group_media), ("main", group_main), ("persist", group_persist), ("scan", group_scan), ("load", group_load),
+    groups = [("convert", group_convert), ("pocket", group_pocket), ("synth", group_synth), ("cinema", group_cinema), ("covers", group_covers), ("records", group_records), ("media", group_media), ("main", group_main), ("persist", group_persist), ("scan", group_scan), ("load", group_load),
               ("longpath", group_longpath), ("readonly", group_readonly), ("nocard", group_nocard)]
     if os.environ.get("NTR_LONG_TESTS") == "1":
         groups.append(("timer", group_timer))

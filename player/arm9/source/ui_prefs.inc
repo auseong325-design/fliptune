@@ -207,7 +207,8 @@ static const char *theme_caption(int n)
         {"luna",{"파란 작업 표시줄","Blue taskbar"}},
         {"diner",{"45회전 주크박스","45 rpm jukebox"}},
         {"itunes",{"은빛 음악 보관함","Silver jukebox"}},
-        {"ipod",{"클릭 휠 플레이어","Click wheel"}}
+        {"ipod",{"클릭 휠 플레이어","Click wheel"}},
+        {"wheelblack",{"클릭 휠 플레이어","Click wheel"}}
     };
     for (unsigned i=0;i<sizeof(notes)/sizeof(*notes);i++)
         if (!strcmp(skin_id(n),notes[i].id)) return local_label(notes[i].caption);

@@ -37,12 +37,14 @@ enum link_result { LINK_OK, LINK_AGAIN, LINK_INVALID, LINK_REJECTED, LINK_DISK,
                    LINK_EXISTS, LINK_MISMATCH, LINK_STOP, LINK_SPACE, LINK_EMPTY };
 enum link_phase { LINK_HANDSHAKE, LINK_SIGNIN, LINK_CONNECTED };
 enum link_failure { LINK_ENDED, LINK_NOT_PAIRED, LINK_RANDOM, LINK_TLS,
-                    LINK_AUTH, LINK_LOST, LINK_PROTOCOL, LINK_MEMORY };
+                    LINK_AUTH, LINK_LOST, LINK_PROTOCOL, LINK_MEMORY,
+                    LINK_WRITE, LINK_PAIRED, LINK_SAVED };
 
 typedef struct link_client {
     char root[64]; // With trailing slash
     uint8_t pairing[68+LINK_DER];
     size_t der_size;
+    struct link_enrollment *enroll; // NULL after the initial registration
     int fd;
     bool writing, cancel, dirty;
     uint32_t total, done;

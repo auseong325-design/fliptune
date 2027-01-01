@@ -31,7 +31,8 @@ typedef struct {
     cell_t *cells;
     // Pictures inside Ogg packets: what is left of the page, of the coded block and of
     // the image, and the bytes of an open base64 group
-    unsigned coding, held;
+    unsigned coding, held, next_code, codes;
+    uint8_t base64[128];
     uint32_t serial, left, rest, image, group;
     bool (*enough)(void);   // In pieces: stops between two blocks and nothing is given up
 } reader_t;
@@ -40,6 +41,7 @@ struct art_job {
     reader_t r;             // First: the decoders only know the reader
     JDEC jd;
     void *pool, *png;
+    bool dc;
     int box;
     uint16_t bg;
 };
@@ -114,40 +116,34 @@ static size_t page_bytes(reader_t *r,uint8_t *dst,size_t n)
 
 static size_t block_bytes(reader_t *r,uint8_t *dst,size_t n)
 {
-    if (r->coding!=ART_OGG_BASE64) return page_bytes(r,dst,n);
+    if (r->coding==ART_OGG) return page_bytes(r,dst,n);
     size_t done=0;
-    while (done<n)
-    {
-        if (r->held)
-        {
-            dst[done++]=r->group>>16;
-            r->group<<=8;
-            r->held--;
-            continue;
-        }
-        uint8_t t[128];
-        size_t want=(n-done+2)/3*4, got=page_bytes(r,t,want<sizeof(t) ? want : sizeof(t));
-        if (got<4) break;
-        for (size_t i=0;i+4<=got;i+=4)
-        {
-            uint32_t v=0;
-            unsigned real=3;
-            for (unsigned k=0;k<4;k++)
-            {
-                unsigned c=t[i+k], d=c>='A' && c<='Z' ? c-'A' : c>='a' && c<='z' ? c-'a'+26 :
+    while (done<n) {
+        if (!r->held) {
+            unsigned count=0;
+            uint32_t value=0;
+            while (count<4) {
+                if (r->next_code==r->codes) {
+                    r->codes=(unsigned)page_bytes(r,r->base64,sizeof(r->base64));
+                    r->next_code=0;
+                    if (!r->codes) break;
+                }
+                unsigned c=r->base64[r->next_code++];
+                if (c==' ' || c=='\r' || c=='\n' || c=='\t') continue;
+                if (c=='=') { r->next_code=r->codes; r->rest=0; break; }
+                unsigned d=c>='A' && c<='Z' ? c-'A' : c>='a' && c<='z' ? c-'a'+26 :
                     c>='0' && c<='9' ? c-'0'+52 : c=='+' ? 62 : c=='/' ? 63 : 64;
-                if (d==64) { if (c!='=' || k<2) return done; real--; d=0; }
-                v=v<<6|d;
+                if (d==64) return done;
+                value=(value<<6)|d;
+                ++count;
             }
-            r->group=v;
-            r->held=real;
-            while (r->held && done<n)
-            {
-                dst[done++]=r->group>>16;
-                r->group<<=8;
-                r->held--;
-            }
+            if (count<2) break;
+            r->group=value<<((4-count)*6);
+            r->held=count-1;
         }
+        dst[done++]=(uint8_t)(r->group>>16);
+        r->group<<=8;
+        --r->held;
     }
     return done;
 }
@@ -178,12 +174,17 @@ static bool rewind_image(reader_t *r,const art_src_t *src)
     r->coding=src->coding;
     r->pos=src->page;
     r->rest=src->size;
-    r->held=0;
-    if (!next_page(r,true) || src->offset<(uint32_t)r->pos || src->offset-r->pos>=r->left) return false;
-    r->left-=src->offset-r->pos;
+    r->held=r->next_code=r->codes=0;
+    if (src->coding==ART_FLAC_BASE64 || src->coding==ART_COVER_BASE64) {
+        r->left=src->size;
+    } else {
+        if (!next_page(r,true) || src->offset<(uint32_t)r->pos || src->offset-r->pos>=r->left) return false;
+        r->left-=src->offset-r->pos;
+    }
     r->pos=src->offset;
     // Kind, type, description, four numbers, size
     r->image=UINT32_MAX;
+    if (src->coding==ART_COVER_BASE64) return true;
     uint8_t h[4];
     if (get_bytes(r,NULL,4)!=4) return false;
     for (int i=0;i<3;i++)
@@ -191,7 +192,7 @@ static bool rewind_image(reader_t *r,const art_src_t *src)
         if (i==2 && get_bytes(r,NULL,16)!=16) return false;
         if (get_bytes(r,h,4)!=4) return false;
         uint32_t n=(uint32_t)h[0]<<24|h[1]<<16|h[2]<<8|h[3];
-        if (n>src->size) return false;
+        if (n>src->size || (i<2 && n>65536u)) return false;
         if (i==2) r->image=n;
         else if (get_bytes(r,NULL,n)!=n) return false;
     }
@@ -259,6 +260,8 @@ static bool row(reader_t *r,const uint8_t *rgb)
     r->y++;
     return true;
 }
+
+#include "art_dc.h"
 
 static size_t jpeg_read(JDEC *jd,uint8_t *dst,size_t n)
 {
@@ -413,7 +416,11 @@ art_job_t *art_begin(const art_src_t *src,uint16_t *out,int box,uint16_t bg,bool
     r->buf=aligned_alloc(32,BUF_SIZE);
     uint8_t magic[8];
     if (!r->buf || !rewind_image(r,src) || get_bytes(r,magic,sizeof(magic))!=sizeof(magic) || !rewind_image(r,src)) goto done;
-    if (magic[0]==0xff && magic[1]==0xd8) ok=jpeg_begin(job);
+    if (magic[0]==0xff && magic[1]==0xd8) {
+        ok=jpeg_begin(job);
+        if (!ok && job->pool && !r->cells && !r->aborted && art_last_error==100+JDR_FMT3 &&
+            rewind_image(r,src)) ok=dc_begin(job);
+    }
     else if (!memcmp(magic,"\x89PNG\r\n\x1a\n",8))
     {
         job->png=music_png_open(r,bg,png_read,png_setup,png_row);
@@ -432,7 +439,11 @@ int art_more(art_job_t *job)
 {
     reader_t *r=&job->r;
     int done;
-    if (job->png)
+    if (job->dc) {
+        done=dc_more(job);
+        art_last_error=done ? 500 : 501;
+    }
+    else if (job->png)
     {
         done=music_png_more(job->png,png_enough);
         art_last_error=done?300:301;

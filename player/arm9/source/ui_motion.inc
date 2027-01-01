@@ -3,7 +3,7 @@
 // The audio and input loops own the frame rate. No animation asks for a tick.
 typedef enum {
     GLASS, SCANNER, WAVE, REELS, WATER, LCD, HEART, PIXEL, RADIO,
-    TILES, SONAR, DOTS, CONSOLE, GLIDER, SIGNAL_BARS, BEACH_WAVE, ORBIT_DIAL
+    TILES, SONAR, DOTS, CONSOLE, GLIDER, SIGNAL_BARS, BEACH_WAVE, ORBIT_DIAL, DAWN, SNOW_VILLAGE
 } motif_t;
 static motif_t motif;
 static uint32_t motion_step, motion_last;
@@ -12,11 +12,11 @@ static bool motion_on;
 static motif_t skin_motif(const char *id)
 {
     static const struct { const char *id; motif_t motif; } map[] = {
-        {"crystal",GLASS},{"matte",SCANNER},{"pulse",WAVE},{"tape",REELS},
+        {"year2027n",SNOW_VILLAGE},{"year2027",DAWN},{"crystal",GLASS},{"matte",SCANNER},{"pulse",WAVE},{"tape",REELS},
         {"lagoon",WATER},{"matrix",LCD},{"berry",HEART},{"arcade",PIXEL},{"metro",RADIO},
         {"stride",TILES},{"ion",SONAR},{"pop",DOTS},{"studio",CONSOLE},{"prism",GLIDER},
         {"folder",SIGNAL_BARS},{"soda",BEACH_WAVE},{"orbit",ORBIT_DIAL},
-        {"classicamp",LCD},{"itunes",WAVE},{"ipod",SCANNER},{"luna",SCANNER},{"diner",GLASS}
+        {"classicamp",LCD},{"itunes",WAVE},{"ipod",SCANNER},{"wheelblack",SCANNER},{"luna",SCANNER},{"diner",GLASS}
     };
     for (unsigned i = 0; i < sizeof(map)/sizeof(*map); i++)
         if (!strcmp(id, map[i].id)) return map[i].motif;
@@ -67,6 +67,10 @@ static void glint(int x, int y, int r, uint16_t color)
     }
 }
 
+#define DAWN_TARGET int
+#define DAWN_SPAN(x,y,w,c) rect(target,(x),(y),(w),1,(c))
+#include "../../common/dawn_2027.h"
+
 static void animate_now(const app_model_t *m)
 {
     bool run = motion_on && m->np.state == PS_PLAYING && !m->menu_count;
@@ -78,6 +82,12 @@ static void animate_now(const app_model_t *m)
     static const int8_t wave[24] = {0,2,3,4,5,6,6,6,5,4,3,2,0,-2,-3,-4,-5,-6,-6,-6,-5,-4,-3,-2};
     switch (motif)
     {
+    case SNOW_VILLAGE:
+        snow_village(TOP, t);
+        break;
+    case DAWN:
+        dawn_harbour(TOP, t);
+        break;
     case GLASS:
         for (int i = 0; i < 5; i++)
         {

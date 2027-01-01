@@ -1,4 +1,4 @@
-DSi Fliptune 1.1.1
+DSi Fliptune 1.1.27
 Formerly DSi Music and DS Music.
 Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 
@@ -45,3 +45,7 @@ player/tools/toys/SOURCES.md에 있습니다.
 수정한 Helix 코드와 빌드 방법을 받을 수 있습니다. 설치 ZIP에는 LICENSE.txt와
 구성 요소별 고지가 있습니다. PC 앱과 설명서, 그림을 포함한 모든 자료에
 일괄적으로 RPSL을 적용하지 않습니다. 각 원저작자의 조건을 확인하세요.
+
+Windows QR pairing / Windows QR 페어링
+The Windows app uses QRCoder under the MIT license. See licenses/QRCoder-LICENSE.txt.
+Windows 앱의 QR 코드는 MIT 라이선스의 QRCoder를 사용합니다. licenses/QRCoder-LICENSE.txt를 참조하세요.

@@ -10,7 +10,7 @@
 #include <nds.h>
 #include "arm9/pocket.h"
 #endif
-#if UI_API_VERSION != 4
+#if UI_API_VERSION != 5
 #error Check the NTR snapshot layout before rebuilding this skin.
 #endif
 
@@ -521,10 +521,21 @@ static void triangle(px *fb,int x,int y,int sign,int n,px color)
     for (int i=0;i<n;i++) box(fb,x+i*sign,y-i,1,1+2*i,color);
 }
 
-static const char *tool_label(ui_tool_t tool,bool muted,bool marked)
+static const char *tool_label(ui_tool_t tool,bool muted,bool marked,unsigned marks)
 {
     switch (tool)
     {
+    case TOOL_SONG_ART: return TR("곡 표지","Song cover");
+    case TOOL_ALBUM_ART: return TR("앨범 표지","Cover of the album");
+    case TOOL_RESET_ART: return TR("표지 초기화","Reset cover");
+    case TOOL_PICK: return TR("여러 곡 선택","Select tracks");
+    case TOOL_PICK_ALL: return TR("모두 선택","Select all");
+    case TOOL_PICK_PLAY: return TR("재생","Play");
+    case TOOL_PICK_SAVE: return TR("M3U8 저장","Save M3U8");
+    case TOOL_LISTS: return TR("재생목록","Playlists");
+    case TOOL_APPEND: return TR("목록에 추가","Add to playlist");
+    case TOOL_CANCEL: return marks==MARK_APPEND ? TR("취소","Cancel") : TR("선택 취소","Cancel selection");
+    case TOOL_CLEAR: return TR("선택 해제","Clear");
     case TOOL_SEARCH: return TR("검색","Search");
     case TOOL_QUEUE: return TR("대기열","Queue");
     case TOOL_NOW: return TR("현재 곡","Now playing");
@@ -545,16 +556,33 @@ static const char *tool_label(ui_tool_t tool,bool muted,bool marked)
 static void tool_panel(px *fb,const ui_snapshot_t *s)
 {
     static const uint8_t marks[TOOL_COUNT]={
-        FIND,SONGS,NOTE,LINES,LEVELS,MUTED,CLOCK,HOME,UP,UP,TAG,RESUME,SCREEN
+        FIND,SONGS,NOTE,LINES,LEVELS,MUTED,CLOCK,HOME,UP,UP,TAG,RESUME,SCREEN,
+        TAG,TAG,NOTE,RESUME,SONGS,SONGS,UP,LINES,NOTE,SCREEN,UP
     };
     int view=s->page ? s->page->mode : VIEW_DECK;
     int bookmark=view==VIEW_BOOK ? s->page->bookmark : 0;
     bool marked=bookmark && bookmark==s->page->page+1;
     box(fb,0,UI_LIST_Y,UI_W,UI_LIST_H,f->rule);
-    for (int slot=0;slot<UI_TOOLS;++slot)
+    bool confirm=s->marks==MARK_APPEND;
+    if (confirm) {
+        int base=UI_LIST_Y+34;
+        box(fb,2,base,252,UI_LIST_H-36,f->paper);
+        box(fb,2,base,252,21,mix(f->paper,f->focus,3));
+        symbol(fb,10,base+5,SONGS,f->ink);
+        label(fb,28,base+5,217,ds_display(s->folder),f->ink);
+        for (int i=0;i<s->row_count && i<3;i++) {
+            int y=base+21+i*20;
+            box(fb,9,y,238,1,f->rule);
+            symbol(fb,13,y+5,NOTE,mix(f->focus,f->ink,8));
+            label(fb,29,y+5,215,ds_display(s->rows[i].name),f->ink);
+        }
+        if (s->list_count>3)
+            for (int i=0;i<3;i++) box(fb,121+i*6,base+84,3,2,f->ink);
+    }
+    for (int slot=0;slot<(confirm ? 2 : UI_TOOLS);++slot)
     {
         int x=2+(slot&1)*128, y=UI_LIST_Y+2+((slot/2)*UI_LIST_H+3)/4;
-        ui_tool_t action=ui_tool(slot,view);
+        ui_tool_t action=ui_tool(slot,view,s->marks);
         bool down=s->pressed==UI_CTL_TOOL0+slot, focus=down || s->tools==slot+1;
         bool inactive=(action==TOOL_RECALL && !bookmark) || (action==TOOL_PREV && s->page->page==0) ||
                       (action==TOOL_NEXT && s->page->page+1>=s->page->pages);
@@ -569,7 +597,7 @@ static void tool_panel(px *fb,const ui_snapshot_t *s)
         if (active) box(fb,x+4,y+6,2,16,focus ? ink : f->focus);
         int dy=y+8+(int)down;
         char value[96];
-        const char *name=tool_label(action,!s->volume,marked);
+        const char *name=tool_label(action,!s->volume,marked,s->marks);
         if (action==TOOL_SLEEP && s->sleep_seconds)
         {
             snprintf(value,sizeof(value),"%u:%02u",s->sleep_seconds/60u,s->sleep_seconds%60u);
@@ -593,6 +621,60 @@ static void tool_panel(px *fb,const ui_snapshot_t *s)
     }
 }
 
+#ifdef MUSIC_NTR
+// Original hit regions are 51 by 42. There is room to depress each face by
+// one pixel without changing either its hit test or the list above it.
+static void keepsake_key(px *fb,int cx,bool main,bool down)
+{
+    const int y=171+(int)down, r=main ? 18 : 15, w=main ? 21 : 19;
+    const px gold=P(0xffcf86), white=P(0xfffce9);
+    if (dawn)
+    {
+        const px dye=main ? P(0xb93038) : P(0x0e5b70);
+        box(fb,cx-w,y-r,2*w+1,2*r+1,white);
+        for (int i=-w+2;i<w;i+=3)
+        {
+            box(fb,cx+i,y-r,1,1,f->body);
+            box(fb,cx+i,y+r,1,1,f->body);
+        }
+        for (int i=-r+2;i<r;i+=3)
+        {
+            box(fb,cx-w,y+i,1,1,f->body);
+            box(fb,cx+w,y+i,1,1,f->body);
+        }
+        box(fb,cx-w+2,y-r+2,2*w-3,2*r-3,dye);
+        box(fb,cx-w+3,y-r+3,2*w-5,2*r-5,main ? gold : P(0xa9e7db));
+        box(fb,cx-w+4,y-r+4,2*w-7,2*r-7,down ? mix(dye,BLACK,11) : dye);
+        box(fb,cx-4,y+r-6,9,1,main ? gold : P(0x75b5b8));
+        box(fb,cx-4,y-r+6,9,1,white);
+    }
+    else
+    {
+        const px enamel=main ? P(0xa73858) : P(0x293e6b);
+        const px face=down ? mix(enamel,BLACK,12) : enamel;
+        const px bright=main ? P(0xe89583) : P(0x92b6d8);
+        for (int row=-r;row<=r;row++)
+        {
+            int side=(row<0 ? -row : row)-(main ? 8 : 9);
+            int a=w-(side>0 ? side : 0);
+            box(fb,cx-a,y+row,2*a+1,1,BLACK);
+            if (row==-r || row==r) continue;
+            box(fb,cx-a+1,y+row,2*a-1,1,row>0 ? P(0xb07446) : gold);
+            if (row<=1-r || row>=r-1) continue;
+            box(fb,cx-a+2,y+row,2*a-3,1,row<-r+5 ? bright : BLACK);
+            if (row<=3-r || row>=r-3) continue;
+            box(fb,cx-a+4,y+row,2*a-7,1,face);
+        }
+        if (main)
+            for (int d=-1;d<=1;d+=2)
+            {
+                box(fb,cx-2,y+11*d,5,1,gold);
+                box(fb,cx,y+11*d-1,1,3,gold);
+            }
+    }
+}
+#endif
+
 static void transport(px *fb,const ui_snapshot_t *s)
 {
     static const uint16_t edges[]={0,51,103,154,205,256};
@@ -609,6 +691,14 @@ static void transport(px *fb,const ui_snapshot_t *s)
         int y=153+(int)down;
         px face=down || main ? f->focus : f->body;
         px ink=down || main ? on_accent() : f->ink;
+#ifdef MUSIC_NTR
+        if (i<3 && (dawn || snow))
+        {
+            keepsake_key(fb,cx,main,down);
+            ink=P(0xfffbef);
+        }
+        else
+#endif
         if (i<3)
         {
             int radius=main ? 19 : 16;
@@ -755,6 +845,13 @@ void skin_draw(const ui_snapshot_t *s,ui_target_t *t)
     unsigned c=s->changed;
     if (f!=now || (c&UI_CHANGED_PALETTE)) c=UI_CHANGED_ALL;
     f=now;
+#ifdef MUSIC_NTR
+    if (c==UI_CHANGED_ALL)
+    {
+        dawn=!strcmp(theme_title(),"Dawn 2027");
+        snow=!strcmp(theme_title(),"Snowfall 2027");
+    }
+#endif
     if (s->page && s->page->mode==VIEW_FIND)
     {
         if (c&(UI_CHANGED_PAGE|UI_CHANGED_CLOCK|UI_CHANGED_STATE|UI_CHANGED_TRACK))

@@ -34,6 +34,41 @@ internal sealed partial class StudioForm
         }
         else switch (s.Id)
             {
+                case "year2027":
+                {
+                    int sail=Phase==0 ? 59 : (tick/2)%144-8;
+                    for(int i=0;i<9;i++)
+                    {
+                        c.Fill(R(sail-i/3,2+i,1+i/3,1),Skin.Hex("fff8d7"));
+                        if(i>1) c.Fill(R(sail+2,2+i,1+(i-2)/3,1),Skin.Hex("c83a2b"));
+                    }
+                    c.Fill(R(sail,2,1,9),Skin.Hex("14344a"));
+                    c.Fill(R(sail-5,11,12,1),Skin.Hex("14344a"));
+                    c.Fill(R(sail-4,12,9,1),Skin.Hex("14344a"));
+                    c.Fill(R(sail-6,14,10,1),Skin.Hex("fff0af"));
+                    for(int i=0;i<4;i++)
+                        if((tick+i*17)%31<7)
+                            Twinkle(18+29*i,12+i%3,1.35f,Skin.Hex("fff7d9"));
+                    break;
+                }
+                case "year2027n":
+                {
+                    for(int i=0;i<17;i++)
+                        c.Fill(R((i*37+11)%126 + ((tick+7*i)/7)%2, (tick/2+5*i)%13,1,1),Color.White);
+                    int head=tick==0 ? 74 : tick%172-4;
+                    for(int i=0;i<3;i++)
+                    {
+                        int x=head-9-i*11;
+                        if(x>128 || x< -10) continue;
+                        c.Fill(R(x,5,10,1),Color.White);
+                        c.Fill(R(x,6,10,5),Skin.Hex("b72b40"));
+                        c.Fill(R(x,11,10,1),Skin.Hex("100e20"));
+                        for(int j=1;j<10;j+=3) c.Fill(R(x+j,7,2,2),Skin.Hex("ffe387"));
+                    }
+                    c.Fill(R(head-2,3,2,2),Skin.Hex("100e20"));
+                    c.Dot(R(head,8,2.5f,2.5f),Skin.Hex("fff3ac"));
+                    break;
+                }
                 case "folder":
                     for (int i = 0; i < 5; i++)
                         c.Fill(R(2+4*i,15-2*i,3,2+2*i), i < 5 - Math.Abs((tick/2)%8 - 4) ? ink : A(ink, 80));
@@ -130,6 +165,7 @@ internal sealed partial class StudioForm
                     }
                     break;
                 case "ipod":
+                case "wheelblack":
                 case "luna":
                 case "matte":
                     for (int i = 0; i < 4; i++) c.Fill(R(1 + ((tick + i) % 18) * 7, 7, 5, 5), A(ink, 52 + 56 * i));

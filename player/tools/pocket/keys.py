@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from .paint import Sheet, alpha, blend
-from . import era, handset, west
+from . import era, handset, west, firstlight, winternight
 
 
 @dataclass(frozen=True)
@@ -31,11 +31,15 @@ class Style:
 
     @property
     def dark(self):
-        return self.id in ("metro", "ion", "studio", "orbit", "classicamp")
+        return self.id in ("metro", "ion", "studio", "orbit", "classicamp", "wheelblack", "year2027n")
+
+    @property
+    def wheel(self):
+        return self.id in ("ipod", "wheelblack")
 
     @property
     def western(self):
-        return self.id in ("ipod", "classicamp", "itunes", "luna", "diner")
+        return self.wheel or self.id in ("classicamp", "itunes", "luna", "diner")
 
     @property
     def phone(self):
@@ -50,7 +54,10 @@ class Style:
 
     def palette(self):
         scope_bg, scope_bar, scope_peak = {
+            "year2027n": ("131831", "88e2ff", "ffde74"),
+            "year2027": ("113747", "81d5ba", "ffae56"),
             "classicamp": ("080b0b", "32ef4b", "ffb822"),
+            "wheelblack": ("101821", "79c4ff", "effaff"),
             "ipod": ("f2f5fa", "308bdb", "14418a"),
             "itunes": ("e4e8ce", "566447", "243222"),
             "luna": ("00247a", "89e138", "ffffff"),
@@ -80,10 +87,16 @@ class Style:
 
 
 STYLES = {t.id: t for t in (
+    Style("year2027n", "Snowfall 2027", "Snow 27", "141f3a", "171f39", "f1f5ff", "cadaf2", "b39575",
+          "ffcf72", "ffd083", "141c37", "283556", "465a83", "30213a", "ffb470", "fff6d6"),
+    Style("year2027", "Dawn 2027", "Dawn 27", "ecf7ed", "f8faf1", "102f3d", "325464", "598697",
+          "ad3220", "175465", "fffae6", "d8efed", "a2c6c4", "174958", "c73723", "fff2d5"),
     Style("classicamp", "Amp 98", "Amp 98", "252535", "101017", "adff88", "94d5ab", "0a0a14",
           "8bff37", "a9c0cd", "151827", "383851", "454961", "353653", "c6d2d9", "22233a"),
     Style("ipod", "Wheel Classic", "Wheel", "fafafa", "ffffff", "101010", "333d4b", "92969a",
           "145ca8", "2578ce", "ffffff", "f5f5f5", "c7cbd0", "657c94", "56a5e7", "666970"),
+    Style("wheelblack", "Wheel Black", "Black", "10171e", "141c24", "f2f6fa", "c2ceda", "384550",
+          "60b3ff", "1465bb", "ffffff", "2b353e", "3d4d5b", "202c38", "4d9bdd", "f6fafd"),
     Style("itunes", "SilverMix 7", "Mix 7", "d5d5d5", "f9fbff", "222426", "42484f", "838589",
           "245da8", "3975ca", "ffffff", "d5d7da", "c6ced9", "66696e", "edefef", "353535"),
     Style("luna", "Luna XP", "Luna", "ece9d8", "fffef9", "112241", "224473", "1b4993",
@@ -120,6 +133,10 @@ STYLES = {t.id: t for t in (
 
 
 def key(t, w, h, on):
+    if t.id == "year2027n":
+        return winternight.key(t, w, h, on)
+    if t.id == "year2027":
+        return firstlight.key(t, w, h, on)
     if t.western:
         return west.key(t, w, h, on)
     elif t.phone:
@@ -162,6 +179,10 @@ def key(t, w, h, on):
 
 
 def tab(c, t, x, on):
+    if t.id == "year2027n":
+        return winternight.tab(c, x, on)
+    if t.id == "year2027":
+        return firstlight.tab(c, x, on)
     if t.western:
         return west.tab(c, t, x, on)
     elif t.phone:
@@ -200,6 +221,10 @@ def tab(c, t, x, on):
 
 
 def skip(c, t, x, direction, down):
+    if t.id == "year2027n":
+        return winternight.gem(c, x, 106, 56, 45, down, direction)
+    if t.id == "year2027":
+        return firstlight.postage(c, x, 106, 52, 43, down, direction)
     if t.western:
         return west.skip(c, t, x, direction, down)
     elif t.phone:
@@ -254,6 +279,10 @@ def skip(c, t, x, direction, down):
 
 
 def play(c, t, down):
+    if t.id == "year2027n":
+        return winternight.gem(c, 128, 106, 59, 59, down, 0)
+    if t.id == "year2027":
+        return firstlight.postage(c, 128, 106, 51, 56, down, 0)
     if t.western:
         return west.play(c, t, down)
     elif t.phone:

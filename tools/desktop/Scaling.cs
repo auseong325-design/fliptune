@@ -16,7 +16,7 @@ internal sealed partial class StudioForm
     internal int ThemeColumns = 7;
 
     /// <summary>True for the practical library layout. Always false in the mini player.</summary>
-    public bool LibraryLayout => !mini && (skin.Id switch { "itunes" => prefs.TunesLibrary, "ipod" => prefs.PodLibrary, _ => prefs.Library });
+    public bool LibraryLayout => !mini && (skin.Id switch { "itunes" => prefs.TunesLibrary, "ipod" or "wheelblack" => prefs.PodLibrary, _ => prefs.Library });
 
     /// <summary>Saved scale: 0 = Auto, otherwise one of ScaleSteps.</summary>
     public int ScalePercent => prefs.Scale;
@@ -62,7 +62,7 @@ internal sealed partial class StudioForm
     {
         if (mini) Mini();
         if (skin.Id == "itunes") prefs.TunesLibrary = !prefs.TunesLibrary;
-        else if (skin.Id == "ipod") prefs.PodLibrary = !prefs.PodLibrary;
+        else if (skin.Wheel) prefs.PodLibrary = !prefs.PodLibrary;
         else prefs.Library = !prefs.Library;
         Remember();
         focus = null;

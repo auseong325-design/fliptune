@@ -56,6 +56,7 @@ bool player_loading(void);
 bool player_take_load_failure(void);
 void player_cancel_load(void);
 bool player_add_song(const song_t *song, bool next);
+bool player_batch(song_t *const *songs, int count, bool append, int start);
 bool player_remove(int pos);
 bool player_move(int from, int to);
 bool player_queue_song(int pos, song_t *song, char path[512]);

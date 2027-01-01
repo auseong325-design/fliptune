@@ -2,13 +2,16 @@
 #define MUSIC_PC_LINK_H
 #include <stdbool.h>
 #include <stdint.h>
+#include "pinpad.h"
 
 typedef enum {
     PC_READY, PC_STARTING, PC_SEARCH, PC_SELECT, PC_JOIN, PC_DHCP, PC_DISCOVER,
     PC_MANUAL, PC_CALL, PC_TLS, PC_SIGNIN, PC_LIVE, PC_ENDING,
     PC_NO_CARD, PC_NO_RADIO, PC_NO_SAVED, PC_NO_AP, PC_NO_JOIN, PC_NO_IP,
     PC_NO_LAN, PC_NO_SERVER, PC_NO_TCP, PC_NO_TLS, PC_NO_TOKEN, PC_NO_SEED,
-    PC_CLOSED, PC_NO_RAM, PC_IDLE, PC_USB
+    PC_CLOSED, PC_NO_RAM, PC_IDLE, PC_USB,
+    PC_DRAW, PC_METHOD, PC_CAMERA, PC_OFFER, PC_PIN, PC_APPROVE,
+    PC_REGISTERED, PC_KEEP, PC_WRITE, PC_WRONG, PC_EXPIRED
 } pc_phase;
 
 typedef struct {
@@ -18,6 +21,13 @@ typedef struct {
     uint32_t ip, peer, done, size, rate, revision;
     bool transfer, receiving, invalid_ip;
     int result; // -1 before first transfer
+    const uint16_t *preview;
+    uint32_t candidates[6], code;
+    link_pad pad;
+    const uint8_t (*trace)[2];
+    uint16_t moves;
+    uint8_t picked, offered, seconds;
+    bool inner, camera_failed, no_qr, pen, search_target, reconnecting;
 } pc_view;
 
 // The button on the page of a connected PC that opens its remote control.

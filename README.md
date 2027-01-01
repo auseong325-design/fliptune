@@ -2,33 +2,61 @@
 
 ![DSi Fliptune: the music box and the name](docs/DSi-Music/images/opening.gif)
 
-**English** · [한국어](README.ko.md) | [Download 1.1.1](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.1) · [Quick start](distribution/QuickStart.en.md) · [Guide](docs/DSi-Music/Guide.en.md) · [Film on YouTube](https://youtu.be/5ibWKmLX3-8)
+**English** · [한국어](README.ko.md) | [Download 1.1.27](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.27) · [Quick start](distribution/QuickStart.en.md) · [Guide](docs/DSi-Music/Guide.en.md) · [Film on YouTube](https://youtu.be/5ibWKmLX3-8)
 
 Play music from your card on Nintendo DSi or DSi XL. DSi Fliptune recognizes [176 music file extensions](docs/DSi-Music/Formats.md#english), including MP3, FLAC, AAC, Opus, WMA, MIDI, tracker modules and game music. The upper screen shows the cover, synced lyrics or a spectrum while you pick the next song on the lower one.
 
-**DS Fliptune** recognizes [173 music extensions](docs/DSi-Music/DS.md) on DS and DS Lite. MT2, PSF and miniPSF require DSi mode. The **Windows app** shares the 22 themes, plays MP3 and FLAC on your PC and syncs your library with the card.
+**DS Fliptune** recognizes [173 music extensions](docs/DSi-Music/DS.md) on DS and DS Lite. MT2, PSF and miniPSF require DSi mode. The **Windows app** shares the 25 themes, plays MP3 and FLAC on your PC and syncs your library with the card.
+
+**1.1.27 · DS, DSi, Windows x64**  Back up your card. Merge the new `roms/` and `_dsimusic/themes/` folders into the card root, and replace the entire `PC/` folder on Windows. For DS or DS Lite, merge `roms/` and `_dsmusic/` from the DS package. Keep your music, settings, playlists and pairing data.
 
 | Player | Lyrics | Spectrum |
 | :---: | :---: | :---: |
 | ![Now playing in Lagoon CD](docs/DSi-Music/images/en/theme-lagoon.png) | ![Synced lyrics in Berry Charm](docs/DSi-Music/images/en/lyrics.png) | ![Spectrum in Metro FM](docs/DSi-Music/images/en/spectrum.png) |
 
-**[1.1.1 · DSi startup fix](CHANGELOG.md)** · Fixes a white screen before the logo on some DSi and DSi XL systems. If you have 1.1.0, replace only `roms/dsi_music.nds` and launch normally. Your music, settings and pairing files can stay in place.
 
 | DS · Two-screen credits | DSi · Music box on stage |
 | :---: | :---: |
 | ![DS Credits Room](docs/DSi-Music/images/ds-credits.png) | ![DSi Credits Room](docs/DSi-Music/images/dsi-credits.png) |
 
+## DSi Wi-Fi
+
+Use **DSi-Music.exe 1.1.27** on Windows and **DSi Fliptune 1.1.27**. The initial player installation still requires copying the player and themes to your card. Once installed, you can leave the card in the DSi while pairing. Wi-Fi requires DSi mode.
+
+1. Set up a 2.4 GHz WPA2-PSK (AES) router in DSi Advanced Setup slots 4–6. Connect the PC to the same LAN. On Windows, choose **Connect (F5) → Wi-Fi link**, select the private network and click **QR / PIN**.
+2. From Files, press **X → Y** to open PC Link, then **X** once more. Draw freely inside the box until the bar fills. This supplies randomness for the first connection. The drawing is never saved to a file.
+3. Press **A** to scan and **X** to switch between the outer and inner cameras. Press **Y** before or during scanning to use PIN without a camera.
+4. For PIN, select the PC address and press **A**. If it is missing, use **Y** to enter the PC IP address. Enter all six digits from the PC, including leading zeroes. Use touch or the D-pad and **A**, **X** to erase and **OK** or **START** to confirm.
+5. Click **Codes match** on the PC only when the two screens agree and your DSi is waiting for approval. The invitation lasts two minutes, with up to 45 seconds to confirm. Start again after three mistakes or a timeout. Existing files are left intact.
+6. Next time use the same Windows account, click **Start listener** and press **X → Y → A** on the DSi. You can still pair or check the SD card using a reader.
+
+## DS and DSi playlists and cover art
+
+- On DSi press X in a folder or the library and choose Select tracks. Mark songs with A or the stylus. Press X again for playback, queue, Save M3U8 or Add to playlist. The selection survives folder changes.
+- Open Selection, focus a track and choose X → Reorder. Move it with the D-pad. A keeps the move, B undoes it. Save your edits with Save M3U8. Under Music library → Playlists press X to create, edit, rename or move a list to the bin. Editing an imported list creates a new copy.
+- On DS tap the title bar and choose Select tracks. Pick songs with A or the stylus. Open the title menu again or press SELECT to play or save. Use Playlists to append to an existing M3U8. DS automatically numbers lists in /_dsimusic/. Open the same card in the DSi edition to edit the order and name.
+- DSi lets you choose JPG or PNG artwork from X → Cover. When the album tag is missing you can set a folder cover. On DS play a song, highlight an image and use the title menu to pick the song or album cover. Use Reset cover to undo a choice. Both editions remember the picture path in /_dsimusic/sleeves/ and leave the music untouched.
+- FLAC handling now covers multiple pictures, embedded comment art and reduced previews of common progressive JPEG files.
+
+## 2027 Edition
+
+Choose **Dawn 27** or **Snow 27** on the last page of the DSi theme menu. Look for the postcard and snow globe on the covers. A little sailboat and a train travel next to the cover, including when the song has its own artwork. Use the matching executables and theme folders supplied with this edition.
+
+## Wheel Collection
+
+This edition adds Wheel Black and refines Wheel Classic and SilverMix 7. Select a theme in the DSi display settings or with F6 on Windows. Both wheels share four button sounds. On DS the four built-in themes and 21 external skins use the standard controls.
+
 ## Download
 
 | Your console | File | Open this |
 |---|---|---|
-| **DSi, DSi XL** | [DSi-Music-1.1.1-SD.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/DSi-Music-1.1.1-SD.zip) | `roms/dsi_music.nds` in DSi mode |
+| **DSi, DSi XL** | [DSi-Music-1.1.27-SD.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.27/DSi-Music-1.1.27-SD.zip) | `roms/dsi_music.nds` in DSi mode |
 | **3DS family** | the same DSi file | through TWiLight Menu++ |
-| **DS, DS Lite** | [DS-Music-1.1.1-NTR.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/DS-Music-1.1.1-NTR.zip) | `roms/ds_music.nds` |
-| DS and DSi on one card | [**Fliptune-1.1.1-Card.zip**](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/Fliptune-1.1.1-Card.zip) | `roms/ds_music.nds` / `roms/dsi_music.nds` |
-| **DSi with the Windows app** | [DSi-Music-1.1.1.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/DSi-Music-1.1.1.zip) | also `PC/DSi-Music.exe` |
+| **DS, DS Lite** | [DS-Music-1.1.27-NTR.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.27/DS-Music-1.1.27-NTR.zip) | `roms/ds_music.nds` |
+| DS and DSi on one card | [**Fliptune-1.1.27-Card.zip**](https://github.com/auseong325-design/fliptune/releases/download/v1.1.27/Fliptune-1.1.27-Card.zip) | `roms/ds_music.nds` / `roms/dsi_music.nds` |
+| **DSi with the Windows app** | [DSi-Music-1.1.27.zip](https://github.com/auseong325-design/fliptune/releases/download/v1.1.27/DSi-Music-1.1.27.zip) | also `PC/DSi-Music.exe` |
 
-The Windows bundle includes the DS and DSi companion app (1.1.1+ds.dsi). The console has to be able to run homebrew already. Fliptune does not change its firmware.
+The Windows bundle includes the DS and DSi companion app (1.1.27+ds.dsi). The console has to be able to run homebrew already. Fliptune does not change its firmware.
 
 1. Back up your card.
 2. Merge `roms/` and `_dsimusic/` for DSi, or `roms/` and `_dsmusic/` for DS. The shared card ZIP includes all three folders. The Windows bundle keeps the card files inside `SD/`. Update the DS codec modules and `languages.bin` along with the ROM.
@@ -42,9 +70,7 @@ The Windows bundle includes the DS and DSi companion app (1.1.1+ds.dsi). The con
 
 Your music, settings and pairing data stay where they are. The files kept their old names.
 
-- **From 0.54.0-alpha.7 or later:** replace `roms/dsi_music.nds` and `PC/DSi-Music.exe`. On the DS, replace `roms/ds_music.nds` and copy both `_dsmusic/codecs/` and `_dsmusic/languages.bin` from the same ZIP.
-- **From 0.54.0-alpha.2:** also add `ipod`, `itunes`, `classicamp`, `luna` and `diner` to `_dsimusic/themes/`.
-- **From 0.53:** also add `folder`, `soda` and `orbit`.
+- Back up your card. Merge the new `roms/` and `_dsimusic/themes/` folders into the card root, and replace the entire `PC/` folder on Windows. For DS or DS Lite, merge `roms/` and `_dsmusic/` from the DS package. Keep your music, settings, playlists and pairing data.
 
 </details>
 
@@ -61,9 +87,9 @@ Your music, settings and pairing data stay where they are. The files kept their 
 
 The launcher has to start the DSi edition in DSi mode with access to the card. On the 3DS side it was tried with TWiLight Menu++ on a New 3DS XL. DS cartridges need a working DLDI driver. They have not been tried one by one.
 
-## 22 themes
+## 25 themes
 
-Every theme has its own buttons, cover, motion and sounds. Press **START → X → A** to choose one. The [theme page](docs/DSi-Music/Themes.en.md) shows them all, and the [offline gallery](https://github.com/auseong325-design/fliptune/releases/download/v1.1.1/Theme-Gallery.html) lets you hear them in a browser.
+Every theme has its own buttons, cover, motion and sounds. Press **START → X → A** to choose one. The [theme page](docs/DSi-Music/Themes.en.md) shows them all, and the [offline gallery](https://github.com/auseong325-design/fliptune/releases/download/v1.1.27/Theme-Gallery.html) lets you hear them in a browser.
 
 | Wheel Classic | Studio 11 | Luna XP |
 | :---: | :---: | :---: |
@@ -143,7 +169,7 @@ A player for the music on your PC with the look of the console. It also sends fi
 
 ## DS Fliptune
 
-The DS has 4 MB of memory, so this edition is built around playing music. It keeps the 22 themes, synced lyrics, favorites, search and resume, and shares the pages of the drawer with the DSi. [DS guide](docs/DSi-Music/DS.md#getting-started-on-a-ds-or-ds-lite)
+The DS has 4 MB of memory, so this edition is built around playing music. It keeps the 25 themes, synced lyrics, favorites, search and resume, and shares the pages of the drawer with the DSi. [DS guide](docs/DSi-Music/DS.md#getting-started-on-a-ds-or-ds-lite)
 
 | Amp 98 | Tape Deck | Metro FM |
 | :---: | :---: | :---: |

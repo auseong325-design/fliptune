@@ -12,6 +12,7 @@ from build_desktop import digest, ROOT, MUSIC
 # Views besides the themes. Missing files fail the run: each comes from a test.
 VIEWS = [
     "lagoon-sharp.png", "ipod-sharp.png", "classicamp-sharp.png", "luna-sharp.png", "itunes-flow-sharp.png",
+    "wheelblack-deck.png", "wheelblack-menu.png", "wheelblack-songs.png", "wheelblack-library.png", "wheelblack-sharp.png",
     "ipod-menu.png", "ipod-songs.png", "ipod-album.png",
     "classicamp-player-sharp.png", "diner-player-sharp.png", "luna-player-sharp.png",
     "classicamp-player.png", "diner-player.png", "luna-player.png",

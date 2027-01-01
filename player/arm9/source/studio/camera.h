@@ -17,6 +17,7 @@ enum { CAMERA_FINE, CAMERA_NO_DSI, CAMERA_LOCKED,   // no access to its register
 // pump is called meanwhile. The answer is kept, the cameras are off again.
 bool camera_there(void (*pump)(void));
 int camera_known(void);             // 1 yes, 0 no, -1 not tried yet
+bool camera_start_one(int which);   // PC Link only, stop before changing sensors
 bool camera_start(int which);       // 0 the inner one, 1 the outer one; also changes over
 void camera_stop(void);             // gives power and memory back
 int camera_tick(void);              // the state

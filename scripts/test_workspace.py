@@ -110,11 +110,16 @@ class LocalArtifacts(unittest.TestCase):
             names = z.namelist()
             self.assertEqual(len({s.casefold() for s in names}), len(names))
             self.assertTrue({"START.txt", "DS-START.txt", "DSi-START.txt", "CREDITS.md"} <= set(names))
+            for document in ("NOTICE.txt", "CREDITS.md"):
+                self.assertIn(self.version, z.read(document).decode("utf-8-sig").splitlines()[0])
             self.assertFalse(any(p.endswith(("extra.txt", ".cfg", ".exe", "BOOT.NDS")) for p in names))
             self.assertCountEqual([p for p in names if p.endswith(".nds")],
                                   ["roms/dsi_music.nds", "roms/ds_music.nds"])
-            for folder, count in (("_dsimusic/lang",0), ("_dsimusic/toys",0),
-                                  ("_dsimusic/themes",44), ("_dsmusic/codecs",len(check_ds.CODECS))):
+            expected_themes = {"_dsimusic/" + key for key in self.digests if key.startswith("themes/")}
+            self.assertEqual({name for name in names if name.startswith("_dsimusic/themes/")},
+                             expected_themes)
+            for folder, count in (("_dsimusic/lang", 0), ("_dsimusic/toys", 0),
+                                  ("_dsmusic/codecs", len(check_ds.CODECS))):
                 self.assertEqual(sum(s.startswith(folder+"/") for s in names), count)
         ws.check_artifacts(self.root)
         with zipfile.ZipFile(path, "a") as z:
@@ -172,6 +177,8 @@ class LocalArtifacts(unittest.TestCase):
             self.assertEqual([n for n in z.namelist() if n.startswith("PC/") and n.endswith(".exe")], [app.as_posix()])
             self.assertTrue(set(ws.player_documents(self.root)) <= set(z.namelist()))
             self.assertIn("PC/Install-Converter.cmd", z.namelist())
+            self.assertEqual(z.read("licenses/QRCoder-LICENSE.txt"),
+                             (self.build / "PC/QRCoder-LICENSE.txt").read_bytes())
             for guide in ("Desktop.md", "Desktop.en.md"):
                 text = z.read(guide).decode("utf8")
                 for path in re.findall(r"\]\(([^)#\s]+)", text):
@@ -250,6 +257,10 @@ class LocalArtifacts(unittest.TestCase):
             shutil.copytree(self.build / "emulator" / name, emu / name, ignore=shutil.ignore_patterns("*.log"))
         for name in ("summary.txt", "player-files.sha256"):
             shutil.copyfile(self.build / "emulator" / name, emu / name)
+        from unittest.mock import patch
+        with patch.dict(gallery.DESIGNS_EN, {"year2027": ""}):
+            with self.assertRaisesRegex(SystemExit, "Missing gallery notes for year2027"):
+                gallery.render_gallery(self.root, self.version, self.digests)
         gallery.render_gallery(self.root, self.version, self.digests)
         output = self.root / "Theme-Gallery.html"
         body = output.read_text(encoding="utf8")

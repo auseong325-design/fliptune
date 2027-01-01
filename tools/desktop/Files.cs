@@ -100,8 +100,28 @@ internal sealed partial class StudioForm
         fileList.DrawItem += PaintRow;
         fileList.SelectedIndexChanged += (_, _) => { ChosenChanged(); Invalidate(); };
         fileList.DoubleClick += (_, _) => Try(OpenSelected);
+        fileList.MouseDown += (_, e) =>
+        {
+            if (page != Sheet.Music || e.Button != MouseButtons.Right) return;
+            int index = fileList.IndexFromPoint(e.Location);
+            if (index < 0 || fileList.Items[index] is not Row song) return;
+            if (!fileList.GetSelected(index))
+            {
+                fileList.ClearSelected();
+                fileList.SetSelected(index, true);
+            }
+            RecordMenu(song.Path, e.Location);
+        };
         fileList.KeyDown += (_, e) =>
         {
+            if (page == Sheet.Music && (e.KeyData == Keys.Apps || e.KeyData == (Keys.Shift | Keys.F10)) &&
+                fileList.SelectedItem is Row song)
+            {
+                var r = fileList.GetItemRectangle(fileList.SelectedIndex);
+                e.Handled = e.SuppressKeyPress = true;
+                RecordMenu(song.Path, new Point(r.Left+10,r.Bottom));
+                return;
+            }
             if (e.KeyCode == Keys.Enter) { Try(OpenSelected); e.SuppressKeyPress = true; }
             else if (e.KeyCode == Keys.Delete) { RemoveSelected(); e.SuppressKeyPress = true; }
             else if (e.Control && e.KeyCode == Keys.A)
@@ -220,6 +240,7 @@ internal sealed partial class StudioForm
         }
         if(skin.Id=="luna") c.Fill(area,selected?Skin.Hex("316ac5"):Color.White);
         else if(skin.Id=="classicamp") c.Fill(area,selected?Skin.Hex("9ac7f2"):Color.Black);
+        else if(selected && skin.Id=="wheelblack") c.Grad(area,Skin.Hex("327ec8"),Skin.Hex("084888"));
         else if(selected && skin.Id is ("diner" or "ipod" or "itunes")) c.Grad(area,Mix(skin.Accent,Color.White,.18),skin.Accent);
         else if (selected) c.Sprite("row_sel20", area);
         else c.Fill(area, e.Index % 2 == 0 ? skin.Panel : Mix(skin.Panel, skin.Background, .38));
@@ -323,7 +344,14 @@ internal sealed partial class StudioForm
         var first = selected[0];
         switch (page)
         {
-            case Sheet.Music: PlayLocal(first.Path); break;
+            case Sheet.Music:
+                if (selected.Length > 1)
+                {
+                    pickedOrder = selected.Select(row => row.Path).ToArray();
+                    PlayOrdered(first.Path, true);
+                }
+                else PlayLocal(first.Path);
+                break;
             case Sheet.Receive:
                 if (!Idle) return;
                 if (first.Entry?.Directory == true) link.Browse(first.Path);
@@ -345,6 +373,11 @@ internal sealed partial class StudioForm
         // One pass: removing 5000 selected songs one by one takes quadratic time.
         var gone = chosen.Select(r => r.Path).ToHashSet(StringComparer.Ordinal);
         items.RemoveAll(gone.Contains);
+        if (page == Sheet.Music && pickedOrder != null)
+        {
+            pickedOrder = pickedOrder.Where(p => !gone.Contains(p)).ToArray();
+            if (pickedOrder.Length == 0 || (currentSong != null && gone.Contains(currentSong))) pickedOrder = null;
+        }
         foreach (var row in chosen)
         {
             if (page == Sheet.Music && row.Path == currentSong)

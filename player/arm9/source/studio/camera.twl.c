@@ -18,7 +18,7 @@ static uint16_t *memory;            // two frames
 static uint8_t *photo;
 static int state, step, which, wanted, error, part, last, tries, known = -1;
 static unsigned detail;
-static bool powered, fresh, complete;
+static bool powered, fresh, complete, single_sensor;
 static uint32_t clock_at, clock_ms, clock_rest, until;
 
 static uint32_t now_ms(void)
@@ -41,7 +41,7 @@ static void fail(int e, unsigned d)
     power_off();
     error = e;
     detail = d;
-    if (known < 0 && e != CAMERA_NO_MEMORY) known = 0;     // that says nothing about the camera
+    if (!single_sensor && known < 0 && e != CAMERA_NO_MEMORY) known = 0;     // that says nothing about the camera
     state = CAMERA_FAILED;
     step = S_IDLE;
 }
@@ -215,7 +215,7 @@ static int arrived(void *to, bool big)
 
 static uint16_t *frame(int i) { return memory + i * CAMERA_W * CAMERA_H; }
 
-bool camera_start(int cam)
+static bool begin_camera(int cam, bool one)
 {
     wanted = cam & 1;
     fresh = false;
@@ -226,6 +226,7 @@ bool camera_start(int cam)
         return true;
     }
     if (state == CAMERA_SHOOTS) return false;
+    single_sensor = one;
     error = CAMERA_FINE;
     tries = 0;
     clock_at = cpuGetTiming();
@@ -236,9 +237,12 @@ bool camera_start(int cam)
     if (!power_on()) { fail(CAMERA_LOCKED, 1); return false; }
     state = CAMERA_STARTS;
     step = S_OPEN;
-    order(CAM_OPEN, 0, 4000);
+    order(CAM_OPEN, one ? 1 + wanted : 0, 4000);
     return true;
 }
+
+bool camera_start(int cam) { return begin_camera(cam, false); }
+bool camera_start_one(int cam) { return begin_camera(cam, true); }
 
 static void view_next(void)
 {
@@ -256,7 +260,7 @@ int camera_tick(void)
     {
     case S_OPEN: case S_CHIP: case S_SELECT: case S_MODE: case S_TO_PHOTO: case S_TO_VIEW:
         if ((r = answered(&value)) <= 0) break;
-        if (step == S_OPEN) { step = S_CHIP; order(CAM_PEEK, 0, 1000); break; }
+        if (step == S_OPEN) { step = S_CHIP; order(CAM_PEEK, single_sensor ? wanted << 15 : 0, 1000); break; }
         if (step == S_CHIP)
         {
             if (value != CAM_CHIP) { fail(CAMERA_CHIP, value); break; }

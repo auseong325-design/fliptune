@@ -4,6 +4,7 @@
 #include <errno.h>
 #include <netinet/in.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
 #include <time.h>
@@ -13,6 +14,9 @@
 #include <mbedtls/ssl.h>
 #include <mbedtls/platform_util.h>
 #include "link.h"
+#include "enroll.h"
+#include "studio/camera.h"
+#include "../../studio.twl/qr_read.h"
 #include "match_card.h"
 #include "song_link.h"
 #include "heard_now.h"
@@ -40,6 +44,7 @@ static uint32_t io_time, rate_time, last_bytes, last_action;
 static int stream=-1;
 static Wifi_AccessPoint saved[6];
 static uint32_t mask;
+static volatile bool decoding;
 
 static void phase(pc_phase p)
 {
@@ -49,7 +54,7 @@ static void phase(pc_phase p)
 
 const pc_view *pc_status(void) { return &view; }
 bool pc_visible(void) { return panel; }
-bool pc_waiting(void) { return worker || initializing; }
+bool pc_waiting(void) { return worker || initializing || decoding; }
 bool pc_transferring(void) { return view.transfer; }
 
 static bool elapsed(uint32_t start, unsigned seconds)
@@ -327,7 +332,7 @@ static int recv_bytes(void *ctx,unsigned char *data,size_t n)
 static bool wait_io(link_client *c,bool writing)
 {
     (void)c;
-    if (stop_now() || elapsed(io_time,20)) return false;
+    if (stop_now() || elapsed(io_time,view.phase==PC_APPROVE?48:20)) return false;
     struct pollfd p={stream,writing?POLLOUT:POLLIN,0};
     // poll yields to lwIP; an upper bound also makes Stop responsive if
     // the AP disappears without sending a TCP close.
@@ -508,9 +513,17 @@ static int init_task(void *unused)
     return 0;
 }
 
+#include "pc_invite.inc"
+
 static pc_phase connect_and_run(void)
 {
-    if (!link_pair(&session,config_root())) return PC_NO_CARD;
+    if (joining)
+    {
+        if (!link_new_card(&session,config_root())) return PC_KEEP;
+        session.enroll=&invite;
+    }
+    else if (!link_pair(&session,config_root()))
+        return link_new_card(&session,config_root())?PC_NO_CARD:PC_KEEP;
     if (failed_init) return PC_NO_RADIO;
     if (!initialized && !initializing)
     {
@@ -532,7 +545,11 @@ static pc_phase connect_and_run(void)
     for (int i=0;i<12 && !stopping;i++) cothread_yield_irq(IRQ_VBLANK);
     pc_phase result=associate();
     if (result!=PC_DISCOVER) return result;
-    if (!discover()) return PC_NO_SERVER;
+    if (joining)
+    {
+        if (!find_invitation()) return PC_EXPIRED;
+    }
+    else if (!discover()) return PC_NO_SERVER;
     stream=connect_pc(view.peer);
     if (stream<0) return PC_NO_TCP;
     session.io=&stream;
@@ -553,6 +570,35 @@ static pc_phase connect_and_run(void)
     enum link_failure error=link_session(&session,cpuGetTiming(),(uint32_t)time(NULL));
     closesocket(stream);
     stream=-1;
+    if (joining)
+    {
+        session.enroll=NULL;
+        mbedtls_platform_zeroize(&invite,sizeof(invite));
+        if (refused) return PC_WRONG;
+        if (error==LINK_WRITE) return PC_WRITE;
+        if (error==LINK_SAVED) return PC_REGISTERED;
+        if (error==LINK_PAIRED)
+        {
+            if (!link_pair(&session,config_root())) return PC_WRITE;
+            view.reconnecting=true;
+            phase(PC_REGISTERED);
+            // The desktop closes its invitation socket before starting
+            // the standard listener. Use that listener for all transfers.
+            for (unsigned attempt=0; attempt<3 && !stopping; ++attempt)
+            {
+                for (unsigned t=0;t<50 && !stopping;t++) cothread_yield_irq(IRQ_VBLANK);
+                if (stopping) break;
+                stream=connect_pc(view.peer);
+                if (stream<0) continue;
+                joining=false;
+                error=link_session(&session,cpuGetTiming(),(uint32_t)time(NULL));
+                closesocket(stream);
+                stream=-1;
+                break;
+            }
+            if (error==LINK_PAIRED) return PC_REGISTERED;
+        }
+    }
     request(MAIN_SONG_END);
     switch (error)
     {
@@ -578,8 +624,14 @@ static int task(void *unused)
         for (int i=0;i<12;++i) cothread_yield_irq(IRQ_VBLANK);
     }
     refresh|=session.dirty;
+    mbedtls_platform_zeroize(&invite,sizeof(invite));
+    mbedtls_platform_zeroize(&view.pad,sizeof(view.pad));
+    view.code=0;
+    joining=false;
+    expected_code=0;
     mbedtls_platform_zeroize(&session,sizeof(session));
     memset(saved,0,sizeof(saved));
+    view.reconnecting=false;
     phase(stopping?PC_ENDING:result);
     worker=false;
     return 0;
@@ -595,6 +647,8 @@ static void start(void)
     if (cothread_create(task,NULL,48*1024,COTHREAD_DETACHED)<0)
     {
         worker=false;
+        joining=false;
+        mbedtls_platform_zeroize(&invite,sizeof(invite));
         phase(PC_NO_RAM);
     }
 }
@@ -619,6 +673,7 @@ void pc_open(void)
 
 static void close_panel(void)
 {
+    cancel_setup();
     panel=false;
     if (resume_wait) transport(MAIN_RESUME);
     if (refresh) app_wifi_refresh();
@@ -629,6 +684,7 @@ static void close_panel(void)
 void pc_tick(void)
 {
     if (!panel) return;
+    if (!worker && setup_tick()) return;
     song_link_tick();
     // app_do() cancels a pending load for every seek and volume change. A
     // slider from the PC waits for the open track instead (not on shutdown).
@@ -653,6 +709,7 @@ void pc_tick(void)
 void pc_shutdown(void)
 {
     stopping=true;
+    if (!worker) cancel_setup();
     while (worker)
     {
         pc_tick();
@@ -663,6 +720,7 @@ void pc_shutdown(void)
 void pc_input(uint32_t down, uint32_t rep)
 {
     if (!panel || stopping) return;
+    if (setup_input(down,rep)) return;
     // This runs on every frame a key or the stylus is held. The panel is
     // repainted whole on a new revision, so count one only when what it
     // shows has changed: a revision per call redrew the screen for as long
@@ -725,7 +783,8 @@ void pc_input(uint32_t down, uint32_t rep)
             return;
         }
 #endif
-        if (down&KEY_A) start();
+        if (down&KEY_X) begin_setup();
+        else if (down&KEY_A) start();
         return;
     }
     if (view.phase==PC_SELECT)

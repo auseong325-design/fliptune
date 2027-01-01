@@ -69,8 +69,8 @@ def transport(name, add):
             image = rgba(art.bot_play(t, controls=False) if part == "bot_play" else getattr(art, part)(t))
         if part == "bot_play":
             save_hd("tab_off", image.crop((0, 0, *active.size)))
-            # Studio and Pop have DS decorations under the desktop volume labels.
-            if name in ("studio", "pop"):
+            # Keep ornaments out of the volume labels, as in Skin.Read.
+            if name in ("studio", "pop", "year2027"):
                 strip = image.crop((90*4, 140*4, 166*4, 151*4))
                 for x in (-62, 14, 166, 242):
                     image.paste(strip, (x*4, 140*4))

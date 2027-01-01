@@ -74,10 +74,17 @@ internal sealed partial class StudioForm
 
     private bool PeriodTab(Canvas c,RectangleF r,bool on,bool hot)
     {
-        if(skin.Id is not ("ipod" or "itunes" or "classicamp" or "diner")) return false;
+        if(skin.Id is not ("ipod" or "wheelblack" or "itunes" or "classicamp" or "diner")) return false;
         if(skin.Id=="classicamp")
         {
             AmpKey(c,In(r,1),on,hot);
+            return true;
+        }
+        if(skin.Id=="wheelblack")
+        {
+            var top = Skin.Hex(on?"499eea":hot?"4e6379":"485560");
+            Bezel(c,In(r,1),3,top,Skin.Hex(on?"105296":"121a21"));
+            c.Fill(R(r.X+4,r.Y+2,r.Width-8,1),A(Color.White,65));
             return true;
         }
         bool red=skin.Id=="diner";
@@ -113,7 +120,7 @@ internal sealed partial class StudioForm
 
     private void PeriodPanel(Canvas c,RectangleF box)
     {
-        if (skin.Blur && skin.Id is ("ipod" or "itunes" or "diner" or "classicamp" or "luna"))
+        if (skin.Blur && skin.Id is ("ipod" or "wheelblack" or "itunes" or "diner" or "classicamp" or "luna"))
             c.SoftControl(box, 256, 192, PaintPeriodPanel);
         else PaintPeriodPanel(c,box);
     }
@@ -163,18 +170,35 @@ internal sealed partial class StudioForm
             for(float y=area.Y;y<area.Bottom;y+=3)
                 c.Fill(R(area.X,y,area.Width,1),A(Color.White,31));
         }
-        else if(skin.Id=="ipod")
+        else if(skin.Wheel)
         {
-            c.Grad(Low(0,22,256,170),Color.White,Skin.Hex("e1e2e4"));
-            var rim=Low(51,31,154,154);
-            Bezel(c,rim,rim.Width/2,Skin.Hex("bcbec3"),Skin.Hex("e5e6e8"));
-            Bezel(c,Low(100,80,56,56),28*k,Color.White,Skin.Hex("e4e5e7"));
-            Color ink=Skin.Hex("5c6067");
-            c.Mid("MENU",Low(97,39,62,21),ink,11*k,true,"Arial");
-            DrawTransportMark(c,72*k+box.X,box.Y+108*k,8*k,0,false,ink);
-            DrawTransportMark(c,184*k+box.X,box.Y+108*k,8*k,2,false,ink);
-            DrawTransportMark(c,124*k+box.X,box.Y+164*k,6*k,1,false,ink);
-            foreach(int x in new[]{130,134}) c.Fill(Low(x,158,2,12),ink);
+            bool black=skin.Dark;
+            Color Face(string white,string dark)=>Skin.Hex(black?dark:white);
+            var resin=Low(0,22,256,170);
+            c.Grad(resin,Face("f2f3f5","0c1418"), Face("e0e2e4","040a0d"));
+            using(var reflection=new LinearGradientBrush(resin,
+                A(Face("ffffff","dfedf5"),black?84:155),A(Color.White,black?9:110),90))
+            {
+                c.G.FillPolygon(reflection,new PointF[]{
+                    new(resin.X+139*k,resin.Y),new(resin.Right,resin.Y),
+                    new(resin.Right,resin.Bottom),new(resin.X+228*k,resin.Bottom)});
+            }
+            void Disc(float r,Color top,Color bottom)
+            {
+                var circle=Low(128-r,108-r,2*r,2*r);
+                using var light=new LinearGradientBrush(circle,top,bottom,70);
+                c.G.FillEllipse(light,circle);
+            }
+            Disc(77,Face("aeb3bb","010305"),Face("ffffff","414a50"));
+            Disc(76,Face("dedfe2","32393e"),Face("c6c9cc","14191d"));
+            Disc(28,Face("b2b4ba","000203"),Face("ffffff","394147"));
+            Disc(27.25f,Face("ffffff","0c1518"),Face("f6f8f9","04090c"));
+            Color ink=Face("545b61","fafcfe");
+            c.Mid("MENU",Low(97,37,62,20),ink,11*k,true,"Arial");
+            DrawTransportMark(c,67*k+box.X,box.Y+108*k,7.7f*k,0,false,ink);
+            DrawTransportMark(c,189*k+box.X,box.Y+108*k,7.7f*k,2,false,ink);
+            DrawTransportMark(c,121*k+box.X,box.Y+169*k,5.25f*k,1,false,ink);
+            foreach(int x in new[]{130,135}) c.Fill(Low(x,164,2.75f,10),ink);
         }
     }
 
@@ -199,7 +223,7 @@ internal sealed partial class StudioForm
 
     private bool PeriodTransport(Canvas c,RectangleF r,int i,bool running,bool disabled)
     {
-        if(skin.Id is not ("classicamp" or "luna" or "diner" or "itunes" or "ipod")) return false;
+        if(skin.Id is not ("classicamp" or "luna" or "diner" or "itunes" or "ipod" or "wheelblack")) return false;
         if (skin.Blur)
         {
             int w = Math.Min(i==1 ? 62 : 64, (int)Math.Ceiling(r.Width));
@@ -231,17 +255,17 @@ internal sealed partial class StudioForm
             var face=R(cx-size/2,cy-size/2,size,size);
             float border=size*.06f;
             bool green=xp && i==1;
-            var hi=red?Skin.Hex("ff7775"):xp?Skin.Hex(green?"a8eb6c":"79bdff"):Color.White;
-            var lo=red?Skin.Hex("aa0018"):xp?Skin.Hex(green?"21890c":"003fc4"):Skin.Hex("b2b5b9");
+            var hi=skin.Id=="wheelblack"?Skin.Hex("515c66"):red?Skin.Hex("ff7775"):xp?Skin.Hex(green?"a8eb6c":"79bdff"):Color.White;
+            var lo=skin.Id=="wheelblack"?Skin.Hex("121a21"):red?Skin.Hex("aa0018"):xp?Skin.Hex(green?"21890c":"003fc4"):Skin.Hex("b2b5b9");
             c.Dot(R(face.X,face.Y+2,size,size),A(Color.Black,115));
-            Bezel(c,face,size/2,Color.White,Color.Gray);
+            Bezel(c,face,size/2,skin.Id=="wheelblack"?Skin.Hex("202a31"):Color.White,Color.Gray);
             var inner=In(face,border);
             Bezel(c,inner,inner.Width/2,down?lo:hi,down?hi:lo);
-            c.Dot(R(cx-size*.33f,cy-size*.394f,size*.66f,size*.26f),A(Color.White,hot?155:75));
+            c.Dot(R(cx-size*.33f,cy-size*.394f,size*.66f,size*.26f),A(Color.White,hot?155:skin.Id=="wheelblack"?24:75));
             using var shine=new Pen(A(Color.White,154),1.35f);
             c.G.DrawArc(shine,In(inner,2),198,147);
         }
-        Color ink=disabled?Color.Gray:xp||red?Color.White:Skin.Hex("232c40");
+        Color ink=disabled?Color.Gray:xp||red||skin.Id=="wheelblack"?Color.White:Skin.Hex("232c40");
         if(xp||red) DrawTransportMark(c,cx,cy+(down?2:1),size*.176f,i,running,A(Color.Black,130));
         DrawTransportMark(c,cx,cy+(down?1:0),size*.176f,i,running,ink);
     }

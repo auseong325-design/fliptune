@@ -1,4 +1,4 @@
-DS Fliptune 1.1.1  /  DS · DS Lite
+DS Fliptune 1.1.27  /  DS · DS Lite
 Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 RPSL 1.0  /  LICENSE.txt  /  NOTICE.txt
 
@@ -11,7 +11,7 @@ DS mode recognizes 173 music extensions. MT2, PSF and miniPSF require DSi mode.
   2. 압축을 풀고 roms/ds_music.nds 한 파일을 런처에서 실행할 수 있는 위치에 복사하세요.
      ZIP의 _dsmusic 폴더도 카드 최상위에 합치세요. 설정과 즐겨찾기는 그대로 두세요.
      글꼴과 네 가지 테마는 내장되어 있습니다. 음악은 카드의 Music 같은 폴더에 넣으세요.
-     나머지 테마 18개는 _dsmusic/skins에 있습니다.
+     나머지 테마 21개는 _dsmusic/skins에 있습니다.
   3. 카드를 안전하게 제거한 뒤 기기에서 DS Fliptune을 실행하세요.
      홈브루에서 카드 파일을 읽고 쓸 수 있는 DLDI 드라이버가 필요합니다.
      펌웨어 변경은 필요 없습니다.
@@ -58,7 +58,7 @@ Listening on a DS or DS Lite
   1. Back up your card. Extract the ZIP and copy roms/ds_music.nds to a folder your
      launcher can open. Fonts and four themes are built into the .nds file.
      Merge _dsmusic into the card root. Keep your settings and favorites.
-     The skins folder contains 18 more themes.
+     The skins folder contains 21 more themes.
   2. Put your music files in a folder such as Music. See Formats.md for WebA, Musepack, QOA and S98. Eject the card safely.
   3. Start DS Fliptune using a homebrew launcher with a working DLDI storage driver.
      On first launch, choose your language. English is highlighted by default. Updates keep your selection.

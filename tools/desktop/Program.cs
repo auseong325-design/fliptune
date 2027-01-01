@@ -153,6 +153,13 @@ internal static class Program
                 using var bank = new ThemeBank();
                 // 14 original skins in 0.53; the 0.54 packs add more. Each must be unique.
                 if (bank.Skins.Length < 14 || bank.Skins.Select(s => s.Id).Distinct().Count() != bank.Skins.Length) return 7;
+                int silver = Array.FindIndex(bank.Skins, item => item.Id == "ipod");
+                int black = Array.FindIndex(bank.Skins, item => item.Id == "wheelblack");
+                if (silver < 0 || black != silver + 1 || silver / bank.Columns != black / bank.Columns) return 7;
+                bank.Set("ipod");
+                if (bank.Step(1).Id != "wheelblack") return 7;
+                bank.Set("wheelblack");
+                if (bank.Step(-1).Id != "ipod") return 7;
                 foreach (var skin in bank.Skins)
                 {
                     bank.Set(skin.Id);

@@ -177,7 +177,7 @@ int skin_scan(const char *root)
         }
     }
     closedir(d);
-    // Stable order: by folder name.
+    // Keep pack admission and the relative order of unrelated folders stable.
     for (int i = 1; i < nskins; i++)
         for (int j = i; j > 0 && strcmp(skins[j - 1].id, skins[j].id) > 0; j--)
         {
@@ -185,6 +185,22 @@ int skin_scan(const char *root)
             skins[j] = skins[j - 1];
             skins[j - 1] = t;
         }
+    // Settings and the PC link use IDs. Move only the two display entries.
+    // Keep them on one three-cell row even when user packs shift the grid.
+    int silver = skin_find("ipod"), black = skin_find("wheelblack");
+    if (silver >= 0 && black > silver)
+    {
+        skin_entry_t dark = skins[black];
+        for (int j = black; j > silver + 1; --j)
+            skins[j] = skins[j - 1];
+        if (silver % 3 == 2)
+        {
+            skins[silver + 1] = skins[silver - 1];
+            skins[silver - 1] = skins[silver];
+            --silver;
+        }
+        skins[silver + 1] = dark;
+    }
     return nskins;
 }
 

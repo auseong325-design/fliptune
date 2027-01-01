@@ -63,6 +63,7 @@ internal sealed partial class StudioForm
 
     // Next and previous follow the visible order while the current song is in it.
     private IReadOnlyList<string> PlayOrder =>
+        pickedOrder is { Length: > 0 } ? pickedOrder :
         (musicFilter.Length > 0 || prefs.Sort != 0) && currentSong != null &&
         VisibleMusic.Contains(currentSong, StringComparer.OrdinalIgnoreCase) ? VisibleMusic : music;
 
@@ -474,7 +475,11 @@ internal sealed partial class StudioForm
     {
         string full = Path.GetFullPath(file);
         string folder = Path.GetDirectoryName(full)!;
-        var text = new StringBuilder("#EXTM3U\r\n");
+        WriteAtomic(full, PlaylistText(full, folder, songs, true));
+    }
+    private static byte[] PlaylistText(string full, string folder, IEnumerable<string> songs, bool header)
+    {
+        var text = new StringBuilder(header ? "#EXTM3U\r\n" : "");
         foreach (var song in songs)
         {
             string title = Path.GetFileNameWithoutExtension(song);
@@ -486,10 +491,10 @@ internal sealed partial class StudioForm
             text.Append("#EXTINF:-1,").Append(title.Replace('\r', ' ').Replace('\n', ' ')).Append("\r\n")
                 .Append(entry).Append("\r\n");
         }
-        WriteAtomic(full, new UTF8Encoding(false).GetBytes(text.ToString()));
+        return new UTF8Encoding(false).GetBytes(text.ToString());
     }
 
-    private static void WriteAtomic(string path, byte[] bytes)
+    private static void WriteAtomic(string path, byte[] bytes, byte[]? expected = null)
     {
         string pending = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
@@ -499,6 +504,8 @@ internal sealed partial class StudioForm
                 output.Write(bytes);
                 output.Flush(true);
             }
+            if (expected != null && (new FileInfo(path).Length != expected.Length ||
+                !File.ReadAllBytes(path).AsSpan().SequenceEqual(expected))) throw new IOException();
             File.Move(pending, path, true);
         }
         finally { try { File.Delete(pending); } catch (IOException) { } catch (UnauthorizedAccessException) { } }

@@ -1,8 +1,19 @@
 # The Windows app
 
-[Home](https://github.com/auseong325-design/fliptune/blob/v1.1.1/README.md) · [Guide](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/Guide.en.md) · [Themes](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/Themes.en.md) · [Books, photos and video](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/Media.en.md) · [Wi-Fi](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/WiFi.md#english-quick-start) · [USB audio](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/USB.md#english-quick-start) · [한국어](Desktop.md)
+## Pair without removing your card
 
-**Open `PC/DSi-Music.exe` on Windows x64.** It runs by itself, without an installer or an account. Click the language button at the top of the window to search all 58 languages by local name, English name or code. Windows saves its choice separately. You can play the MP3 and FLAC files on your PC and use all 22 themes with no console connected. Put in the card and you can also open its drawer and [sync the music](#sync).
+Use **DSi-Music.exe 1.1.27** on Windows and **DSi Fliptune 1.1.27**. The initial player installation still requires copying the player and themes to your card. Once installed, you can leave the card in the DSi while pairing. Wi-Fi requires DSi mode.
+
+1. Set up a 2.4 GHz WPA2-PSK (AES) router in DSi Advanced Setup slots 4–6. Connect the PC to the same LAN. On Windows, choose **Connect (F5) → Wi-Fi link**, select the private network and click **QR / PIN**.
+2. From Files, press **X → Y** to open PC Link, then **X** once more. Draw freely inside the box until the bar fills. This supplies randomness for the first connection. The drawing is never saved to a file.
+3. Press **A** to scan and **X** to switch between the outer and inner cameras. Press **Y** before or during scanning to use PIN without a camera.
+4. For PIN, select the PC address and press **A**. If it is missing, use **Y** to enter the PC IP address. Enter all six digits from the PC, including leading zeroes. Use touch or the D-pad and **A**, **X** to erase and **OK** or **START** to confirm.
+5. Click **Codes match** on the PC only when the two screens agree and your DSi is waiting for approval. The invitation lasts two minutes, with up to 45 seconds to confirm. Start again after three mistakes or a timeout. Existing files are left intact.
+6. Next time use the same Windows account, click **Start listener** and press **X → Y → A** on the DSi. You can still pair or check the SD card using a reader.
+
+[Home](https://github.com/auseong325-design/fliptune/blob/v1.1.27/README.md) · [Guide](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/Guide.en.md) · [Themes](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/Themes.en.md) · [Books, photos and video](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/Media.en.md) · [Wi-Fi](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/WiFi.md#english-quick-start) · [USB audio](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/USB.md#english-quick-start) · [한국어](Desktop.md)
+
+**Open `PC/DSi-Music.exe` on Windows x64.** It runs by itself, without an installer or an account. Click the language button at the top of the window to search all 58 languages by local name, English name or code. Windows saves its choice separately. You can play the MP3 and FLAC files on your PC and use all 25 themes with no console connected. Put in the card and you can also open its drawer and [sync the music](#sync).
 
 Only the converter for books, photos and video needs a setup. Install Python 3.12 for Windows x64 and run `PC/Install-Converter.cmd` once while online.
 
@@ -14,8 +25,8 @@ Only the converter for books, photos and video needs a setup. Install Python 3.1
 | **F2 · Send** | Drop files, let the app choose the folder or pick one, and send all or some of them. |
 | **F3 · Receive** | Browse the folders of the DSi, download files, and play or queue songs on the console. |
 | **F4 · Convert** | Prepare documents, books, photos, comics, PDF and video. |
-| **F5 · Connect** | Wi-Fi, pairing the card, USB audio, [Now playing](#now-playing) and [Sync](#sync). |
-| **F6 · Skins** | Click one of 22 covers. The choice is saved at once. |
+| **F5 · Connect** | Wi-Fi, pairing by QR, PIN or SD card, USB audio, [Now playing](#now-playing) and [Sync](#sync). |
+| **F6 · Skins** | Click one of 25 covers. The choice is saved at once. |
 | **F7 · Drawer** | See the notes and drawings from the console, edit text and back everything up. |
 
 The pictures on this page were taken on Windows with example music and simulated devices.
@@ -55,7 +66,7 @@ Click the display on the player for bars, waveform, level meters or the picture 
 
 ## Skins
 
-![22 covers on three shelves](images/en/pc-themes.png)
+![Choosing a theme in the Windows app](images/en/pc-themes.png)
 
 - Click a cover or move with the arrow keys. The app changes at once and remembers it. A tick marks the current one.
 - **Apply to DSi** sends the choice to a console connected over Wi-Fi. **Use DSi skin** goes the other way. The two can also stay different. Only the name of the theme is sent, and a theme missing on the card is restored in `_dsimusic/themes/`.
@@ -96,7 +107,7 @@ In a large folder the titles fill in as the files are read. Sorting and search s
 
 Check the output folder first. It is `Music/DSi Media/` in your user folder unless you change it. Start with **Balanced** for video. If the picture is fine and only the sound fails, try **Keep video**. DivX and Xvid play on the console as they are up to 352×288, so convert them only when they stutter.
 
-A file that already exists is skipped. Cancel stops the current item and keeps the finished ones. **Results** shows what happened. Then press **Queue results** and send the files from F2. The [media page](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/Media.en.md#converting-on-the-pc) explains the eight presets.
+A file that already exists is skipped. Cancel stops the current item and keeps the finished ones. **Results** shows what happened. Then press **Queue results** and send the files from F2. The [media page](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/Media.en.md#converting-on-the-pc) explains the eight presets.
 
 ## Drawer
 
@@ -140,7 +151,7 @@ A file that already exists is skipped. Cancel stops the current item and keeps t
 
 Turn on **Send what I'm playing to the DSi** in **Connect (F5) → Now playing**, and the title, cover and lyrics of the song on the PC appear on the DSi. It works with this app and with other music apps and browsers that show up in the media controls of Windows. **It is off at first.** Everything goes only to the DSi, over the USB cable or the paired Wi-Fi link, and never to the internet.
 
-- When the DSi plays the PC's sound over USB, the third row of its USB menu has to say **Remote and song info**, as it does from the start. The [USB guide](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/USB.md#english-quick-start) shows the console side.
+- When the DSi plays the PC's sound over USB, the third row of its USB menu has to say **Remote and song info**, as it does from the start. The [USB guide](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/USB.md#english-quick-start) shows the console side.
 - Over Wi-Fi the song appears in **PC remote** on the DSi. The sound stays on the PC.
 - Lyrics come from the songs in your library, and from a folder of `.lrc` files if you choose one under **Lyric files**.
 - Write something under **Stick a note**, choose a color and press **Stick** or **Ctrl+Enter**. It opens on the DSi and goes into the drawer as a sticky note on that song.
@@ -150,14 +161,14 @@ Turn on **Send what I'm playing to the DSi** in **Connect (F5) → Now playing**
 
 ![The five songs heard most in December](images/en/pc-month.png)
 
-**Sync → Songs of the month** shows the five songs you heard most in a month, with the drawings and words you put in the drawer. ◀ ▶ change the month. **Save picture** makes a PNG of 760×1000 pixels. **Make a mixtape** puts the five songs into the drawer of the card as a tape. To count what you hear on the DSi, turn on **Counting** in the [songs of the month](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/Drawer.md#songs-of-the-month) on the console and press **Merge** here.
+**Sync → Songs of the month** shows the five songs you heard most in a month, with the drawings and words you put in the drawer. ◀ ▶ change the month. **Save picture** makes a PNG of 760×1000 pixels. **Make a mixtape** puts the five songs into the drawer of the card as a tape. To count what you hear on the DSi, turn on **Counting** in the [songs of the month](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/Drawer.md#songs-of-the-month) on the console and press **Merge** here.
 
 ## Wi-Fi
 
 ![The console connected over Wi-Fi](images/en/pc-wifi.png)
 
 1. On the DSi, register a 2.4 GHz network with WPA2 (AES) in advanced connection 4–6, using the WPS button of the router. The PC has to be on the same private network. WEP and open networks are not supported.
-2. Once only, put the FAT32 card in a reader and choose its root under **Connect → Wi-Fi link → Pair / check SD**. Then eject it and put it back in the console.
+2. Choose **QR / PIN** on Windows and **X → Y → X** on the DSi. To use a reader instead, choose the card root under **Connect → Wi-Fi link → Pair / check SD**, eject the card and put it back in the DSi.
 3. Choose the network address and press **Start listener**.
 4. On the DSi press **X → Y → A** in Files or on the player. While it searches, **Y** lets you type the address.
 
@@ -165,7 +176,7 @@ Turn on **Send what I'm playing to the DSi** in **Connect (F5) → Now playing**
 |:---:|:---:|
 | ![The Wi-Fi page on the DSi](images/en/pclink.png) | ![Folders and songs on the DSi](images/en/pc-receive.png) |
 
-The app can reach `music`, `photo`, `video`, `books`, `documents`, `inbox` and `Drawer` on the card. A file has to be smaller than 2 GiB, and a list holds up to 512 files. Music on the DSi pauses during a transfer. Downloads go to `Downloads/DSi Music/`. Finish with **B** on the DSi and **Stop listener** on the PC. More in the [Wi-Fi guide](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/WiFi.md#english-quick-start).
+The app can reach `music`, `photo`, `video`, `books`, `documents`, `inbox` and `Drawer` on the card. A file has to be smaller than 2 GiB, and a list holds up to 512 files. Music on the DSi pauses during a transfer. Downloads go to `Downloads/DSi Music/`. Finish with **B** on the DSi and **Stop listener** on the PC. More in the [Wi-Fi guide](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/WiFi.md#english-quick-start).
 
 ## USB audio
 
@@ -187,4 +198,4 @@ The app keeps its settings in `%LOCALAPPDATA%\DSiMusic\Desktop\settings.json`. I
 
 Pairing data is in `%LOCALAPPDATA%\DSiMusic\WiFi\identity.bin` and in `_dsimusic/wifi/` on the card. It is private. Do not put it in a ZIP you share or on someone else's card.
 
-To update from 0.54 or later, replace `roms/dsi_music.nds` and the `PC` folder. From older versions also copy the new folders in `_dsimusic/themes/`: `folder`, `soda`, `orbit`, `ipod`, `itunes`, `classicamp`, `luna` and `diner`.
+Back up your card. Merge the new `roms/` and `_dsimusic/themes/` folders into the card root, and replace the entire `PC/` folder on Windows. For DS or DS Lite, merge `roms/` and `_dsmusic/` from the DS package. Keep your music, settings, playlists and pairing data.

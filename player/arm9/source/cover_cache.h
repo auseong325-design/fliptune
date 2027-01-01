@@ -4,6 +4,7 @@
 #ifndef MUSIC_COVER_CACHE_H
 #define MUSIC_COVER_CACHE_H
 #include <string.h>
+#include <strings.h>
 #include "art.h"
 #define COVER_BOX 96
 bool cover_render(const art_src_t *source, uint16_t *out, int box, uint16_t background);
@@ -20,7 +21,7 @@ static inline unsigned cover_dir_bytes(const char *name)
 // art_load with cover_render, but the cover file next to the track comes
 // from one bounded pass over its folder (see art_find for the names and
 // their order). The last folder's result is kept until cover_forget.
-// First of all a cover drawn by hand, when the drawer has one: it writes the
+// Assigned song/album art comes first, then a cover drawn in the drawer. It writes the
 // path of the picture to out. NULL until the drawer sets it.
 extern bool (*cover_drawn)(const char *path, const track_info_t *info, char *out, size_t size);
 bool cover_load(const char *path, const track_info_t *info, uint16_t *out, int box, uint16_t background);
@@ -31,6 +32,14 @@ bool cover_load(const char *path, const track_info_t *info, uint16_t *out, int b
 typedef enum { COVER_NONE, COVER_READY, COVER_LATER } cover_result_t;
 cover_result_t cover_fetch(const char *path, const track_info_t *info, uint16_t *out, int box, uint16_t background,
                           bool (*enough)(void));
+// Decode only the file under the photo cursor. Never substitute adjacent artwork.
+cover_result_t cover_photo(const char *path, uint16_t *out, int box, uint16_t background, bool (*enough)(void));
+static inline bool jpg_or_png(const char *path)
+{
+    const char *ext=strrchr(path,'.');
+    return ext && (!strcasecmp(ext,".jpg") || !strcasecmp(ext,".jpeg") || !strcasecmp(ext,".png"));
+}
+
 void cover_settle(void);        // when nothing is being looked for: write the last picture down, if the music allows it now
 void cover_drop(void);          // closes everything, before files change
 // The folder contents may have changed (another folder or a new listing).

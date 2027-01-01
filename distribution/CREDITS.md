@@ -1,4 +1,4 @@
-> **1.1.1**
+> **1.1.27**
 > Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 >
 > 본체 소스와 수정 내역은 같은 릴리스의 `Source.zip`에 있습니다.
@@ -6,9 +6,9 @@
 
 # DS Fliptune · DSi Fliptune · 제작에 도움을 준 프로젝트와 사람들
 
-음악을 고르는 두 화면부터 Windows의 미니 플레이어까지, DSi Fliptune은 22개 테마의 그림과 효과음을 두 기기에서 함께 씁니다. 그 작업의 바탕이 된 홈브루 도구, 코덱, 글꼴과 장치 연구를 나눠 주신 분들께 감사드립니다.
+음악을 고르는 두 화면부터 Windows의 미니 플레이어까지, DSi Fliptune은 25개 테마의 그림과 효과음을 두 기기에서 함께 씁니다. 그 작업의 바탕이 된 홈브루 도구, 코덱, 글꼴과 장치 연구를 나눠 주신 분들께 감사드립니다.
 
-DSi Fliptune uses the same original artwork and sound cues for its 22 skins on the handheld and the Windows companion. Thanks to the authors and maintainers who made the homebrew tools, decoders, typefaces and hardware documentation available.
+DSi Fliptune uses the same original artwork and sound cues for its 25 skins on the handheld and the Windows companion. Thanks to the authors and maintainers who made the homebrew tools, decoders, typefaces and hardware documentation available.
 
 DS·DS Lite와 DSi의 소리 크레딧을 함께 싣습니다. DS판은 필요한 디코더와 서랍 모듈을 메모리에 교대로 올립니다. MT2와 PSF·miniPSF 재생은 DSi 전용입니다. 기종과 형식별 제한은 `Formats.md`에서 확인하세요.
 

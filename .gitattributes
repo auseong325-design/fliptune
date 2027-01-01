@@ -18,3 +18,4 @@
 /player/ntr/arm9/src_tables_ntr.c linguist-generated
 /player/arm9/source/*.inc linguist-language=C
 /player/tests/*.inc linguist-language=C
+/tools/desktop/QRCoder-LICENSE.txt -text whitespace=cr-at-eol

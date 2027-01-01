@@ -23,7 +23,7 @@ ENGINE := engine/decoder.c engine/dec_mp3.c engine/dec_flac.c engine/drflac_impl
           engine/resampler.c engine/cp949_table.c
 # In the program for every format. The other decoders are files, see below.
 COMMON := $(addprefix formats.twl/,common/tags.c common/sjis.c pcm/pcm.c)
-SRC9_C := $(sort $(filter-out ntr/arm9/retro.c ntr/arm9/wav.c,$(wildcard ntr/arm9/*.c))) ntr/skin.c \
+SRC9_C := $(sort $(filter-out ntr/arm9/retro.c ntr/arm9/wav.c,$(wildcard ntr/arm9/*.c))) ntr/skin.c arm9/source/storage.c arm9/source/sleeves.c engine/art.c \
           codecs/kjmp2/mp2.c codecs/plmpeg/mpeg1.c arm9/source/typing.c arm9/source/picture.c arm9/source/view_stream.c arm9/source/movie_dpg.c arm9/source/movie_avc.c arm9/source/lyrics.c codecs/tjpgd/tjpgd.c $(ENGINE) \
           $(sort $(wildcard codecs/helix/*.c))
 SRC9_S := ntr/entry.s ntr/skins.s engine/memory_arm.s engine/src_dot16_arm.s codecs/helix_arm/asmpoly_gcc.s
@@ -84,6 +84,7 @@ $(CARD7): $(B)/arm7/%.o: $(BLOCKSDS)/libs/libnds/lib/libnds7.a
 	@test -s $@.tmp && mv $@.tmp $@
 
 $(B)/arm9/arm9/source/picture.c.o: CFLAGS9 += -Os -mthumb
+$(B)/arm9/engine/art.c.o $(B)/arm9/arm9/source/sleeves.c.o $(B)/arm9/arm9/source/storage.c.o $(B)/arm9/ntr/arm9/lists.c.o $(B)/arm9/ntr/arm9/thumbnail.c.o: CFLAGS9 += -Os -mthumb
 $(B)/arm9/ntr/arm9/notes.c.o: CFLAGS9 += -Os -mthumb -Iarm9/source
 $(B)/arm9/ntr/arm9/drawer.c.o: CFLAGS9 += -Os -mthumb
 -include $(wildcard formats.twl/*/flags.mk)

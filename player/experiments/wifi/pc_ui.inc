@@ -765,6 +765,8 @@ USB_CODE static void draw_usb(const app_model_t *m,const usb_view_t *u)
 }
 #endif
 
+#include "pc_new_ui.inc"
+
 static void draw_pc(const app_model_t *m)
 {
     static const label_t states[] = {
@@ -826,6 +828,7 @@ static void draw_pc(const app_model_t *m)
 #ifdef MUSIC_USB
     if (p==PC_USB) { draw_usb(m,usb); return; }
 #endif
+    if (p>=PC_DRAW) { draw_invitation(v); return; }
     const char *headline=local_label(states[p]);
     const char *a=NULL,*y=NULL,*line1="",*line2="",*line3="",*tip="";
     char here[40],there[40],progress[72],choice[42];
@@ -840,11 +843,18 @@ static void draw_pc(const app_model_t *m)
         if (usb_offered) y="Y USB";
 #endif
         a=p==PC_READY?TX("A 연결","A Connect"):TX("A 재시도","A Retry");
-        line1=TX("본체 설정에서 WPS 버튼 등록","Register WPS in System Settings");
+        line1=p==PC_NO_SAVED?TX("본체 설정에서 WPS 버튼 등록","Register WPS in System Settings"):
+            TX("PC와 같은 사설망에 연결하세요","Join the same private LAN");
         line2=TX("고급 설정 4~6 · WPA2-AES","Advanced 4-6   /   WPA2-AES");
         line3=TX("PC에서 연결 대기를 켜세요","Start listening on the PC");
         tip=TX("같은 공유기 · 2.4 GHz","Same router   /   2.4 GHz");
-        if (p==PC_NO_CARD || p==PC_NO_TLS || p==PC_NO_TOKEN || p==PC_NO_SEED)
+        if (p==PC_NO_CARD)
+        {
+            line1="DSi-Music.exe";
+            line2="Wi-Fi    /    QR · PIN";
+            line3=TX("연결 탭에서 SD 카드 등록","Pair the SD in Connection");
+        }
+        else if (p==PC_NO_TLS || p==PC_NO_TOKEN || p==PC_NO_SEED)
         {
             line1=TX("카드를 PC에서 확인해 주세요","Check the card on the PC");
             line2="DSi-Music.exe";
@@ -941,7 +951,8 @@ static void draw_pc(const app_model_t *m)
     if (song && v->result<0 && !m->locked) pref_button(PC_REMOTE_X,PC_REMOTE_Y,PC_REMOTE_W,true,TX("X PC 리모컨","X PC remote"));
     else
 #endif
-    text_center(BOT,FONT_12,5,134,246,m->locked?TX("버튼 잠금","Keys locked"):tip,T->sub);
+    if (!m->locked && (p==PC_READY || p>=PC_NO_CARD)) pref_button(55,129,146,true,"X   QR / PIN");
+    else text_center(BOT,FONT_12,5,134,246,m->locked?TX("버튼 잠금","Keys locked"):tip,T->sub);
     pref_button(5,164,76,false,TX("B 닫기","B Close"));
     if (y) pref_button(89,164,76,false,y);
     if (a) pref_button(173,164,78,true,p==PC_LIVE && !v->transfer && m->np.state==PS_PLAYING?

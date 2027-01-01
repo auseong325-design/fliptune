@@ -1,8 +1,8 @@
-DSi Fliptune 1.1.1
+DSi Fliptune 1.1.27
 Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 RPSL 1.0  /  Source.zip  /  LICENSE.txt  /  NOTICE.txt
 
-DSi Fliptune 1.1.1  /  SD
+DSi Fliptune 1.1.27  /  SD
 
 음악 확장자 176개를 인식합니다. 코덱별 재생 조건은 Formats.md를 참고하세요.
 DSi mode recognizes 176 music extensions. See Formats.md for codec support.
@@ -19,7 +19,7 @@ If launching from the console SD stalls, hold L during startup. Release L when l
 
 처음 설치하는 분
   1. PC에 카드 내용을 백업합니다.
-  2. roms와 _dsimusic 두 폴더를 기존 FAT32 카드 루트에 합칩니다. 테마 폴더는 22개입니다.
+  2. roms와 _dsimusic 두 폴더를 기존 FAT32 카드 루트에 합칩니다. 테마 폴더는 25개입니다.
      이 두 폴더 외의 안내문과 고지는 PC에 두세요. RPI-RP2에는 복사하지 마세요.
   3. MP3, FLAC 등 음악 파일을 넣고 카드를 안전하게 제거합니다. 지원 형식은 Formats.md에 있습니다.
   4. DSpico나 TWiLight Menu++ 등에서 DSi(TWL) 모드로 roms/dsi_music.nds를 실행합니다.
@@ -50,7 +50,7 @@ PC 연결
 
 English
 
-Back up the card first. Merge roms and _dsimusic (22 theme folders) into the root of a FAT32 card.
+Back up the card first. Merge roms and _dsimusic (25 theme folders) into the root of a FAT32 card.
 Keep the documentation on the PC. Do not write anything to RPI-RP2.
 Copy your own music files (see Formats.md), eject the card and launch roms/dsi_music.nds in DSi mode
 from a DSpico or a launcher such as TWiLight Menu++. For DS, DS Lite and DS mode use the separate DS Fliptune download (ds_music.nds).
@@ -74,3 +74,23 @@ with Up/Down, press A, then attach the USB data cable when prompted. Press B and
 While the DSi plays PC sound, L, R and START control the PC. With F5, Now playing in the Windows app,
 the DSi also shows title, cover and lyrics.
 See QuickStart.en.md for setup and controls and CREDITS.md for acknowledgments.
+
+Wi-Fi · QR / PIN
+
+Windows용 DSi-Music.exe와 DSi 본체판 1.1.27을 사용합니다. 플레이어와 테마를 처음 설치할 때는 여전히 카드에 파일을 복사해야 합니다. 무선 등록에는 카드를 PC에 꽂을 필요가 없습니다. DS 모드에서는 Wi-Fi를 쓸 수 없습니다.
+
+1. DSi 본체 인터넷 고급 설정 4~6에 2.4 GHz WPA2-PSK(AES) 공유기를 등록합니다. 같은 공유기의 PC에서 연결(F5) → Wi-Fi 연결을 열고 개인 네트워크를 고른 뒤 QR / PIN을 누릅니다.
+2. DSi 파일 목록에서 X → Y로 PC Link를 열고 X를 한 번 더 누릅니다. 첫 등록에 쓸 난수 자료를 모으기 위해 막대가 찰 때까지 화면의 칸 안에 자유롭게 선을 그립니다. 그린 내용은 파일로 저장하지 않습니다.
+3. A로 QR을 읽고 X로 바깥쪽과 안쪽 카메라를 전환합니다. 카메라 없이 시작하거나 인식에 실패하면 Y로 PIN을 고릅니다.
+4. PIN을 고른 경우 PC 주소를 선택하고 A를 누릅니다. 목록에 없으면 Y로 PC의 IP 주소를 입력합니다. PC의 여섯 자리를 앞자리 0까지 입력하고 OK 또는 START로 확인합니다. 터치, 방향키와 A를 쓸 수 있으며 X로 한 자리를 지웁니다.
+5. 두 화면의 번호를 확인하고 본체가 승인을 기다릴 때만 PC에서 번호가 같아요를 누릅니다. 초대는 2분, 확인은 최대 45초입니다. 세 번 틀리거나 시간이 지나면 다시 시작합니다. 기존 등록 파일을 덮어쓰지 않습니다.
+6. 다음에는 같은 Windows 계정에서 대기 시작, DSi에서 X → Y → A로 연결합니다. 기존 SD 등록과 확인도 지원합니다.
+
+Use DSi-Music.exe 1.1.27 on Windows and DSi Fliptune 1.1.27. The initial player installation still requires copying the player and themes to your card. Once installed, you can leave the card in the DSi while pairing. Wi-Fi requires DSi mode.
+
+1. Set up a 2.4 GHz WPA2-PSK (AES) router in DSi Advanced Setup slots 4–6. Connect the PC to the same LAN. On Windows, choose Connect (F5) → Wi-Fi link, select the private network and click QR / PIN.
+2. From Files, press X → Y to open PC Link, then X once more. Draw freely inside the box until the bar fills. This supplies randomness for the first connection. The drawing is never saved to a file.
+3. Press A to scan and X to switch between the outer and inner cameras. Press Y before or during scanning to use PIN without a camera.
+4. For PIN, select the PC address and press A. If it is missing, use Y to enter the PC IP address. Enter all six digits from the PC, including leading zeroes. Use touch or the D-pad and A, X to erase and OK or START to confirm.
+5. Click Codes match on the PC only when the two screens agree and your DSi is waiting for approval. The invitation lasts two minutes, with up to 45 seconds to confirm. Start again after three mistakes or a timeout. Existing files are left intact.
+6. Next time use the same Windows account, click Start listener and press X → Y → A on the DSi. You can still pair or check the SD card using a reader.

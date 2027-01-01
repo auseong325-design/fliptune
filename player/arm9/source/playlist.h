@@ -29,6 +29,8 @@ bool song_finish(song_list_t *list, music_queue_t *out);
 void song_at(const music_queue_t *q, int index, song_t *song, char path[512]);
 bool playlist_load(const char *path, music_queue_t *out, void (*pump)(void));
 bool playlist_parse(const char *base, const void *data, size_t size, int format, music_queue_t *out);
+bool playlist_update(const char *path, song_t *const *items, int count, int mode, uint32_t previous, void (*pump)(void));
+bool playlist_stamp(const char *path, uint32_t *crc, bool *ours, void (*pump)(void));
 bool playlist_export(const char *path, const music_queue_t *q);
 bool playlist_save_songs(const char *path, song_t *const *songs, int count);
 #endif

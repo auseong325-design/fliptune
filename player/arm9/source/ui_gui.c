@@ -100,6 +100,10 @@ static const theme_t *T = &bright;
 static bool use_skin;               // T == &skinned and the skin images are there
 static int cur_theme = -1;
 static bool click_wheel, wheel_seek;
+static bool is_wheel_skin(const char *id)
+{
+    return !strcmp(id,"ipod") || !strcmp(id,"wheelblack");
+}
 static struct { int button, angle, carry, seconds; bool turned; } wheel;
 
 
@@ -690,6 +694,7 @@ static void draw_top_preview(const app_model_t *m)
     const char *ext = loaded ? strrchr(e->name, '.') : NULL;
     const bool hangul = ext && (!strcasecmp(ext, ".hwp") || !strcasecmp(ext, ".hwt"));
     uint32_t key = hi(hi(hi(hs(7, e->name), loaded), e->dir), m->vol_db);
+    key=hi(key,m->selection_revision);
     if (changed(TOP, 3, hi(hi(hi(key, br->cursor), br->count), m->list_flow)))
     {
         fill(TOP, 0, 124, 256, 30, T->bg);
@@ -701,6 +706,17 @@ static void draw_top_preview(const app_model_t *m)
             fmt_time(a, sizeof(a), (uint32_t)(media_pv_info.total_frames * 1000 / media_pv_info.rate));
             snprintf(b, sizeof(b), TX("길이 %s","Time %s"), a);
             hint = b;
+        }
+        char pick_hint[96];
+        if (m->selection && !e->dir && decoder_supported(e->name)) {
+            bool picked=pick_index(m->selection,&(song_t){.path=browser_path(br,br->cursor)})>=0;
+            snprintf(pick_hint,sizeof(pick_hint),"A %s    X %s",
+                picked ? TX("선택 해제","Remove") : TX("선택","Select"), TX("메뉴","Menu"));
+            hint=pick_hint;
+        }
+        if (m->cover_picker && !e->dir) {
+            snprintf(pick_hint,sizeof(pick_hint),"A %s",TX("선택","Select"));
+            hint=jpg_or_png(e->name) ? pick_hint : "JPG / PNG";
         }
         // Keep the published HWP attribution together in its original wording.
         if (hangul) hint = language_en ? "This product was developed with" : "본 제품은 한글과컴퓨터의 한글 문서 파일";
@@ -885,12 +901,21 @@ static void draw_pod_list(const app_model_t *m)
         title=*m->br->cwd ? m->br->cwd : TX("저장장치","Storage");
         cursor=m->br->cursor; count=m->br->count;
     }
+    char pick_title[88];
+    if (m->selection && !m->pod_home) {
+        const char *action=m->choosing_list ? TX("목록에 추가","Add to playlist") :
+                           m->moving_song ? TX("이동","Move") : TX("선택한 곡","Selection");
+        snprintf(pick_title,sizeof(pick_title),"%s  %u   ·   X %s",action,m->selection->n,TX("메뉴","Menu"));
+        title=pick_title;
+        key=hi(key,m->selection_revision);
+    }
+    if (m->cover_picker && !m->pod_home) title=TX("사진 선택","Pick photo");
     if (!m->pod_home) key = playing_row_key(key, &m->np);
     if (m->mode==MODE_BROWSER) key=hi(key,m->br->revision);
     if (!changed(TOP,1,hi(hi(hs(key,title),cursor),count))) return;
-    rect(TOP,0,16,256,176,RGB(255,255,255));
-    rect(TOP,0,16,256,16,RGB(225,232,239));
-    rect(TOP,0,31,256,1,RGB(151,163,178));
+    rect(TOP,0,16,256,176,T->panel);
+    rect(TOP,0,16,256,16,T->button);
+    rect(TOP,0,31,256,1,T->line);
     list_label(TOP,7,17,181,title,T->text,NULL);
     char pos[32];
     snprintf(pos,sizeof(pos),"%d / %d",count ? cursor+1 : 0,count);
@@ -923,9 +948,25 @@ static void draw_pod_list(const app_model_t *m)
             now=!arrow && m->np.valid && !strcasecmp(browser_path(m->br,index),m->np.path);
         }
         if (selected)
-            for (int j=0;j<20;j++) rect(TOP,0,y+j,251,1,RGB(87-j*4,174-j*3,248-j*2));
+            for (int j=0;j<20;j++) rect(TOP,0,y+j,251,1,RGB(66-j*3,148-j*4,233-j*4));
         uint16_t ink=selected ? RGB(255,255,255) : T->text;
-        list_label(TOP,8,y+4,arrow || now ? 228 : 245,name ? name : "",ink,now ? &m->np : NULL);
+        int start=8;
+        if (m->selection && !arrow && !m->pod_home) {
+            song_t item={0};
+            static char qpath[512];
+            if (m->mode==MODE_QUEUE) (void)player_queue_song(index,&item,qpath);
+            else if (m->mode==MODE_LIBRARY) (void)library_song(index,&item);
+            else if (decoder_supported(name)) item.path=browser_path(m->br,index);
+            if (item.path) {
+                int picked=m->mode==MODE_LIBRARY && m->library->page==LIB_MIX ?
+                    index : pick_index(m->selection,&item);
+                start=m->selection->n>999 ? 40 : m->selection->n>99 ? 34 : 26;
+                char ordinal[12]="+";
+                if (picked>=0) snprintf(ordinal,sizeof(ordinal),"%u",1u+(unsigned)picked);
+                text_right(TOP,FONT_12,3,y+4,start-7,ordinal,selected ? ink : picked>=0 ? T->accent : T->sub);
+            }
+        }
+        list_label(TOP,start,y+4,arrow || now ? 228 : 245,name ? name : "",ink,now ? &m->np : NULL);
         if (now) lcd_mark(TOP,234,y+4,playback_mark(&m->np),ink);
         else if (arrow) text(TOP,FONT_12,234,y+4,15,">",ink);
     }
@@ -933,8 +974,8 @@ static void draw_pod_list(const app_model_t *m)
     {
         int h=1280/count;
         if (h<9) h=9;
-        rect(TOP,251,32,5,160,RGB(230,234,242));
-        rect(TOP,251,32+(160-h)*first/(count-8),5,h,RGB(97,138,185));
+        rect(TOP,251,32,5,160,T->line);
+        rect(TOP,251,32+(160-h)*first/(count-8),5,h,T->scroll);
     }
 }
 
@@ -1098,7 +1139,7 @@ static void draw_wheel(const app_model_t *m)
     text_center(BOT,FONT_12,103,102,50,value,active==5 || wheel_seek ? T->accent : T->sub);
     if (active>0 && active<5)
     {
-        static const int x[]={0,72,128,184,128}, y[]={0,119,175,119,61};
+        static const int x[]={0,67,128,189,128}, y[]={0,118,179,118,56};
         rect(BOT,x[active]-5,y[active],10,2,T->accent);
     }
 }
@@ -1267,11 +1308,16 @@ static void draw_row_sel(int y)
 static void draw_list_header(const app_model_t *m)
 {
     browser_t *br = m->br;
-    if (!changed(BOT, 1, hi(hs(14, br->cwd), m->list_flow)))
+    if (!changed(BOT, 1, hi(hi(hs(14, br->cwd), m->list_flow),m->selection_revision)))
         return;
     fill(BOT, 0, TAB_H, 256, LIST_Y - TAB_H, T->bg);
     button(BOT, "pill46", 2, 24, 46, 14, false, TX("▲ 상위","▲ Up"));
-    button(BOT, "pill48", 206, 24, 48, 14, false, m->list_flow ? TX("≡ 목록","≡ List") : TX("▣ 커버","▣ Art"));
+    if (m->cover_picker) button(BOT,"pill48",206,24,48,14,false,TX("취소","Cancel"));
+    else if (m->selection) {
+        char n[24];
+        snprintf(n,sizeof(n),"%u  ▶",m->selection->n);
+        button(BOT,"pill48",206,24,48,14,true,n);
+    } else button(BOT, "pill48", 206, 24, 48, 14, false, m->list_flow ? TX("≡ 목록","≡ List") : TX("▣ 커버","▣ Art"));
     const char *cwd = br->cwd[0] ? br->cwd : TX("저장장치","Storage");
     if (utext_width(cwd) > 94)
     {
@@ -1300,7 +1346,7 @@ static void draw_list(const app_model_t *m)
     draw_list_header(m);
 
     uint32_t key = hi(hi(hi(hi(hs(15, br->cwd), br->top), br->cursor), br->count), list_h);
-    key = playing_row_key(hi(key, br->revision), &m->np);
+    key = playing_row_key(hi(hi(key, br->revision),m->selection_revision), &m->np);
     if (!changed(BOT, 2, key))
         return;
     fill(BOT, 0, LIST_Y, 256, 192 - LIST_Y, T->panel);
@@ -1339,6 +1385,15 @@ static void draw_list(const app_model_t *m)
                      kind == FILE_BOOK || kind == FILE_COMIC ? IC_BOOK :
                      kind == FILE_AVI || kind == FILE_VIDEO || kind == FILE_MOVIE ? IC_VIDEO :
                      kind ? IC_PAGE : IC_SONG;
+            if (m->selection && !kind && decoder_supported(e->name)) {
+                int picked=pick_index(m->selection,&(song_t){.path=browser_path(br,idx)});
+                char num[12]="+";
+                if (picked>=0) snprintf(num,sizeof(num),"%d",picked+1);
+                int x=m->selection->n>999 ? 39 : m->selection->n>99 ? 33 : 25;
+                text_right(BOT,FONT_12,2,y+ty,x-5,num,picked>=0 ? mark : (sel ? c : T->sub));
+                list_label(BOT,x,y+ty,end,e->name,c,NULL);
+                continue;
+            }
             lcd_icon(7, y + ty, id, now || sel ? mark : T->sub);
         }
         list_label(BOT, 23, y + ty, end, e->name, c, now ? &m->np : NULL);
@@ -1578,6 +1633,26 @@ static int menu_icon(const menu_item_t *item)
     case ACT_FAVORITE: return IC_STAR;
     case ACT_LOG_WRITE: case ACT_QUEUE_EXPORT: return IC_SAVE;
     case ACT_QUEUE_ADD: return item->arg ? IC_NEXT : IC_PLUS;
+    case ACT_COVER_PICK:
+        switch (item->arg) {
+        case JACKET_SONG: return IC_SONG;
+        case JACKET_GROUP: return IC_DISC;
+        case JACKET_RESET: return IC_REWIND;
+        case JACKET_BACK: return IC_REMOVE;
+        default: return IC_PICTURE;
+        }
+    case ACT_MIX:
+        switch (item->arg) {
+        case MX_PLAY: return IC_PLAY;
+        case MX_QUEUE: case MX_ADD: case MX_APPEND: return IC_PLUS;
+        case MX_SAVE: case MX_COPY: return IC_SAVE;
+        case MX_MOVE: return IC_MOVE;
+        case MX_REMOVE: case MX_END: return IC_REMOVE;
+        case MX_RENAME: case MX_EDIT: return IC_WRITE;
+        case MX_TRASH: case MX_CONFIRM: return IC_BIN;
+        case MX_BACK: return IC_REWIND;
+        default: return IC_LIST;
+        }
     case ACT_QUEUE_EDIT: return IC_MOVE;
     case ACT_QUEUE_NEXT: return IC_NEXT;
     case ACT_QUEUE_REMOVE: case ACT_LOOP_CLEAR: return IC_REMOVE;
@@ -1782,7 +1857,7 @@ static void apply_theme(int i)
         T = &skinned;
         use_skin = true;
     }
-    click_wheel = use_skin && !strcmp(skin_id(i),"ipod");
+    click_wheel = use_skin && is_wheel_skin(skin_id(i));
     wheel_seek = false;
     wheel.button=wheel.seconds=0;
     set_motif(use_skin ? skin_id(i) : i ? "matte" : "crystal");
@@ -1930,12 +2005,18 @@ void ui_draw(const app_model_t *m)
         if (usb_waits()) return;
         if (pico_usb_speaker()) pico_usb_pump();
         use_chrome(BOT,usb_chrome(m));
-        media_update(m,true);
-        usb_top(m);
+        if (!pc_viewfinder())
+        {
+            media_update(m,true);
+            usb_top(m);
+        }
 #else
         use_chrome(BOT,"bot_settings");
-        media_update(m,true);
-        draw_top(m);
+        if (!pc_viewfinder())
+        {
+            media_update(m,true);
+            draw_top(m);
+        }
 #endif
 #ifdef MUSIC_USB
         if (pico_usb_speaker()) pico_usb_pump();
@@ -2151,7 +2232,8 @@ static bool touch_list_header(const app_model_t *m, int px, int py, app_action_t
     if (px < 60)
         *out = act(ACT_LIST_UP, 0);
     else if (px >= 204)
-        *out = act(ACT_LIST_VIEW, !m->list_flow);
+        *out = m->cover_picker ? act(ACT_COVER_PICK,JACKET_BACK) :
+            m->selection ? act(ACT_MIX,MX_CHECK) : act(ACT_LIST_VIEW, !m->list_flow);
     else if (px >= 148)
         *out = act(ACT_MENU, 1);
     else
@@ -2262,7 +2344,8 @@ static app_action_t touch_list(const app_model_t *m, uint32_t down, uint32_t hel
         list_touch = false;
         if (list_drag || touch_idx >= br->count)
             return act(ACT_NONE, 0);
-        return touch_idx == br->cursor ? act(ACT_LIST_OPEN, touch_idx) : act(ACT_LIST_SELECT, touch_idx);
+        bool mark=m->selection && touch_idx>=0 && !br->entries[touch_idx].dir && decoder_supported(br->entries[touch_idx].name);
+        return mark || touch_idx == br->cursor ? act(ACT_LIST_OPEN, touch_idx) : act(ACT_LIST_SELECT, touch_idx);
     }
     if (held & KEY_TOUCH)
     {

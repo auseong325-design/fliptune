@@ -1,10 +1,10 @@
 # DSi Fliptune 사용법
 
-**1.1.1**에서 DSi 모드는 [음악 확장자 176개](Formats.md#한국어), DS·DS Lite용은 173개를 인식합니다. MT2·PSF·miniPSF는 DSi 모드에서만 엽니다.
+**1.1.27**에서 DSi 모드는 [음악 확장자 176개](Formats.md#한국어), DS·DS Lite용은 173개를 인식합니다. MT2·PSF·miniPSF는 DSi 모드에서만 엽니다.
 
 [홈](../../README.ko.md) · [Wi-Fi로 PC 연결](WiFi.md) · [DSpico USB 연결](USB.md) · [사진·독서·영상](Media.md) · [서랍](Drawer.md) · [장난감](Toys.md) · [English](Guide.en.md) · [테마 둘러보기](Themes.md) · [설계도](../../BUILD.md#구성--components) · [빌드와 검증](../../BUILD.md)
 
-[통합 PC 도구](Desktop.md)는 `PC/DSi-Music.exe` 하나로 음악을 듣고 테마를 적용하며 변환·송수신과 두 연결 방식을 관리한다. [Wi-Fi](WiFi.md)를 처음 쓴다면 DSi 고급 설정에서 WPS 버튼으로 공유기를 등록하고 PC에서 SD를 등록한다. PC의 **연결 → Wi-Fi 연결 → 대기 시작**을 누르고 본체의 파일 목록이나 재생 화면에서 **X → Y → A**로 연결한다.
+[통합 PC 도구](Desktop.md)는 `PC/DSi-Music.exe` 하나로 음악을 듣고 테마를 적용하며 변환·송수신과 두 연결 방식을 관리한다. [Wi-Fi](WiFi.md)를 처음 쓴다면 DSi 고급 설정에서 공유기를 등록하고 PC도 같은 네트워크에 연결한다. Windows의 **연결(F5) → Wi-Fi 연결 → QR / PIN**과 DSi 파일 목록의 **X → Y → X**를 연다. **A**로 QR을 읽거나 **Y**로 여섯 자리 번호를 입력하고 두 화면의 번호가 같을 때 PC에서 승인한다. SD 카드 리더로 등록할 수도 있다. PC의 **연결 → Wi-Fi 연결 → 대기 시작**을 누르고 본체의 파일 목록이나 재생 화면에서 **X → Y → A**로 연결한다.
 
 [DSpico USB](USB.md)는 별도 부팅 화면 없이 **X → Y → Y**로 연다. DSpico가 인식돼야 마지막 **Y USB**가 보인다. ↑↓로 방향을 고르고 A를 누른 뒤 연결 안내가 뜨면 USB 데이터 케이블을 꽂는다. **DSi 소리를 PC로 보내기**는 먼저 음악을 열어 둔다. 카트리지의 곡은 메모리에 한 곡을 읽어 반복한다(남은 메모리에 따라 약 7.5 MiB까지). 이어폰은 PC에 꽂는다. **PC 소리를 DSi로 듣기**를 고르면 듣는 동안 DSi가 [PC의 리모컨](USB.md#pc-리모컨과-음량)이 되고, PC 앱에서 켜 두면 [노래 제목과 표지, 가사](USB.md#pc의-노래를-dsi에서-보기)도 나온다. 끝낼 때는 **B**를 눌러 해제 완료를 확인한 뒤 케이블을 뽑는다.
 
@@ -26,9 +26,9 @@ X 메뉴는 두 쪽이다. 오른쪽 칸에서 **→**를 누르거나 맨 위 �
 
 ## 처음 켜기
 
-**1.1.1**에는 DSi 모드(TWL)와 저장 장치 접근이 필요하다. TWiLight Menu++ 같은 런처에서 실행해도 된다. 3DS 계열은 New 3DS XL에서 이 방법으로 실행했다. DSpico 없이 실행하면 USB가 숨겨진다. DS 모드와 DS·DS Lite에서는 별도 [DS Fliptune](DS.md)을 사용한다. 설치 전 원본 카드를 백업한다. 기존 DSpico의 펌웨어를 바꿀 필요가 없다. 실제 런처별 호환성은 확인이 필요하다.
+**1.1.27**에는 DSi 모드(TWL)와 저장 장치 접근이 필요하다. TWiLight Menu++ 같은 런처에서 실행해도 된다. 3DS 계열은 New 3DS XL에서 이 방법으로 실행했다. DSpico 없이 실행하면 USB가 숨겨진다. DS 모드와 DS·DS Lite에서는 별도 [DS Fliptune](DS.md)을 사용한다. 설치 전 원본 카드를 백업한다. 기존 DSpico의 펌웨어를 바꿀 필요가 없다. 실제 런처별 호환성은 확인이 필요하다.
 
-1. 통합본 `DSi-Music-1.1.1.zip`을 풀고 `SD/` **안의 내용**을 카드 루트에 합친다. `PC/` 폴더는 Windows에 둔다. 카드 전용 `DSi-Music-1.1.1-SD.zip`에서는 최상위 `roms/`와 `_dsimusic/` 두 폴더만 합친다. 설명과 고지문은 PC에 둔다. [설치 도구](../../scripts/deploy_sd.ps1)는 교체할 원본을 PC에 먼저 보관한다.
+1. 통합본 `DSi-Music-1.1.27.zip`을 풀고 `SD/` **안의 내용**을 카드 루트에 합친다. `PC/` 폴더는 Windows에 둔다. 카드 전용 `DSi-Music-1.1.27-SD.zip`에서는 최상위 `roms/`와 `_dsimusic/` 두 폴더만 합친다. 설명과 고지문은 PC에 둔다. [설치 도구](../../scripts/deploy_sd.ps1)는 교체할 원본을 PC에 먼저 보관한다.
 2. MP3, FLAC 등 [지원하는 음악 파일](Formats.md)을 원하는 폴더에 넣는다. 아래의 `Music`은 예시다. 설치 ZIP에는 음악, 사용자 설정, 재생 기록, 실험판이 없다.
 3. `roms/dsi_music.nds`를 TWL 모드로 실행한다. 폴더와 곡을 방향키로 고르고 A를 누른다. 이전 기록이 복원되면 일시정지 상태에서 A로 이어 듣는다.
 
@@ -41,7 +41,7 @@ X 메뉴는 두 쪽이다. 오른쪽 칸에서 **→**를 누르거나 맨 위 �
 │     ├─ lagoon/
 │     │  ├─ theme.ini
 │     │  └─ theme.pak
-│     └─ 나머지 21개 테마 폴더
+│     └─ 나머지 24개 테마 폴더
 ├─ Pictures/여행.jpg
 ├─ Books/막배.epub
 ├─ Books/안내.md

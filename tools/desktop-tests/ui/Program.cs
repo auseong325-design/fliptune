@@ -88,6 +88,15 @@ internal static partial class Program
                 Check(common.Width < .1f || common.Height < .1f,
                       $"Slider {slider.Key} {slider.Area} overlaps {other.Key} {other.Area} in {name}");
             }
+        if (name is "itunes" or "itunes-en")
+        {
+            var deck = Read<RectangleF>("deck");
+            var music = Hits.Single(h => h.Key == "nav.Music").Area;
+            Color At(float x, float y) => bmp.GetPixel((int)(x*z), (int)(y*z));
+            // Probe empty margins away from text and the hover state.
+            Check(At(deck.X+159,deck.Y+18).GetBrightness() > .65f, "Silver LCD behind the current title");
+            Check(At(music.X+4,music.Y+6).GetBrightness() > .65f, "Silver source panel behind dark labels");
+        }
         if (name != null) bmp.Save(Path.Combine(output, name + ".png"), ImageFormat.Png);
         if(name is "matrix-76" or "folder-76")
         {
@@ -118,12 +127,76 @@ internal static partial class Program
         return form;
     }
 
+    private static void CheckVolumeLabels(Skin skin)
+    {
+        if (skin.Id is not ("year2027" or "year2027n")) return;
+        // On the handheld these labels are centred. On the PC they straddle
+        // the slider. Neither caption should have a printed rule behind it.
+        var panel = skin.Surface("bot_play");
+        int scale = panel.Width / 256;
+        Check(scale == (skin.Blur ? 1 : 2), "Player backdrop scale");
+        for (int y = 141 * scale; y < 151 * scale; ++y)
+        {
+            var ink = panel.GetPixel(128 * scale, y);
+            for (int x = 9 * scale; x < 247 * scale; ++x)
+            {
+                if (x >= 56 * scale && x < 200 * scale) continue;
+                var pixel = panel.GetPixel(x, y);
+                int delta = Math.Max(Math.Abs(ink.R - pixel.R),
+                    Math.Max(Math.Abs(ink.G - pixel.G), Math.Abs(ink.B - pixel.B)));
+                Check(delta <= 9, $"Volume caption {skin.Id} {scale}x at {x},{y} (delta {delta})");
+            }
+        }
+    }
+
+    private static void WheelPair(TestLink link)
+    {
+        var silver = Hits.Single(h => h.Key == "skin.ipod").Area;
+        var black = Hits.Single(h => h.Key == "skin.wheelblack").Area;
+        Check(silver.Right <= black.Left && Math.Abs(black.Y - silver.Y) < 5,
+              "Both wheel finishes on the same shelf");
+        var dawn = Hits.Single(h => h.Key == "skin.year2027").Area;
+        var night = Hits.Single(h => h.Key == "skin.year2027n").Area;
+        Check(dawn.Right <= night.Left && Math.Abs(dawn.Y - night.Y) < 5, "Both 2027 covers share one shelf");
+        Click("skin.year2027");
+        Key(Keys.Right);
+        Check(Id == "year2027n" && Preferences.Read(settings).Theme == Id, "Snowfall follows Dawn");
+        Key(Keys.Left);
+        Check(Id == "year2027" && Preferences.Read(settings).Theme == Id, "Back to Dawn");
+        Click("skin.ipod");
+        Key(Keys.Right);
+        Check(Id == "wheelblack" && Preferences.Read(settings).Theme == Id, "Wheel Black after Classic");
+        Check(Read<string>("status").EndsWith(Read<ThemeBank>("bank").Current.Name, StringComparison.Ordinal),
+              "Click notice follows the current skin after an arrow");
+        using (var reopened = new StudioForm(link, settings, true))
+        {
+            var field = typeof(StudioForm).GetField("bank", Private)!;
+            Check(((ThemeBank)field.GetValue(reopened)!).Current.Id == Id, "Restart keeps Wheel Black");
+        }
+        Render("wheel-pair");
+        Key(Keys.Left);
+        Check(Id == "ipod" && Preferences.Read(settings).Theme == Id, "Back to Wheel Classic");
+        link.Connect("wheelblack");
+        Render();
+        Click("read.skin");
+        Check(Id == "wheelblack", "Read Wheel Black by ID");
+        link.Last = "";
+        Click("skin.ipod");
+        Check(link.Last == "", "No automatic write back");
+        Click("write.skin");
+        Check(link.Last == "ipod", "Send Wheel Classic by ID");
+        link.Stop();
+        Render();
+        Console.WriteLine("PASS wheel shelf, both arrows, restart, read and explicit write");
+    }
+
     private static void Gallery(TestLink link)
     {
         using var ui = Open(link);
         Check(Id == "crystal" && Prefs.LastPage == Sheet.Themes, "First launch");
         CheckLanguages();
         Check(!Active("read.skin") && !Active("write.skin"), "No peer");
+        WheelPair(link);
         Click("skin.lagoon");
         Check(Id == "lagoon" && Prefs.Theme == "lagoon" && Preferences.Read(settings).Theme == "lagoon", "One click applies and saves");
         Key(Keys.Escape);
@@ -137,6 +210,7 @@ internal static partial class Program
         {
             Click("skin." + id);
             Check(Id == id && Preferences.Read(settings).Theme == id, "Apply " + id);
+            CheckVolumeLabels(Read<ThemeBank>("bank").Current);
             // Capture the actual idle window after the notification and hover have cleared.
             typeof(StudioForm).GetField("messageUntil", Private)!.SetValue(ui, 0L);
             SendMessage(ui.Handle, 0x2a3, 0, 0);
@@ -158,10 +232,11 @@ internal static partial class Program
         foreach (string id in skins)
         {
             Click("skin." + id);
+            CheckVolumeLabels(themes.Current);
             Check(!themes.Current.Blur && themes.Current.Surface("top_now").Width == (id=="arcade" ? 256 : 512),
                   "Sharp backdrop " + id);
             Check(themes.Current.TransportFace(1,false).Width == (id=="arcade" ? 62 : 248), "Sharp play key " + id);
-            if (id is "lagoon" or "luna" or "classicamp" or "ipod")
+            if (id is "lagoon" or "luna" or "classicamp" or "ipod" or "wheelblack" or "year2027" or "year2027n")
             {
                 typeof(StudioForm).GetField("messageUntil", Private)!.SetValue(ui, 0L);
                 SendMessage(ui.Handle, 0x2a3, 0, 0);
@@ -532,6 +607,23 @@ internal static partial class Program
 
             string list = Path.Combine(temp, "목록", "여름.m3u8");
             Directory.CreateDirectory(Path.GetDirectoryName(list)!);
+            var mix = Path.Combine(temp, "목록", "추가.m3u8");
+            File.WriteAllText(mix, "\ufeff#EXTM3U\n#Keep this comment\nold.ogg\nold.ogg");
+            var original = File.ReadAllBytes(mix);
+            var busy = mix + ".fliptune.lock";
+            File.WriteAllText(busy, "in use");
+            try { StudioForm.AppendTracks(mix, [found[2]]); throw new Exception("Accepted concurrent append"); }
+            catch (IOException) { }
+            Check(File.ReadAllBytes(mix).SequenceEqual(original) && File.ReadAllText(busy) == "in use", "Concurrent append does not write");
+            File.Delete(busy);
+            StudioForm.AppendTracks(mix, [found[2], found[1]]);
+            Check(!File.Exists(busy), "Release playlist lock after saving");
+            Check(File.ReadAllBytes(mix).AsSpan(0, original.Length).SequenceEqual(original), "Appending keeps the file prefix");
+            Check(StudioForm.ReadPlaylist(mix).Songs.SequenceEqual(new[]{found[2],found[1]}), "Selected order after append");
+            File.WriteAllBytes(mix, [0xff, 0xfe, 0, 0]);
+            try { StudioForm.AppendTracks(mix, [found[1]]); throw new Exception("Accepted invalid M3U8 text"); }
+            catch (System.Text.DecoderFallbackException) { }
+            Check(File.ReadAllBytes(mix).Length == 4, "Appending to malformed text leaves it alone");
             StudioForm.WritePlaylist(list, found.Take(3));
             string text = File.ReadAllText(list);
             Check(text.StartsWith("#EXTM3U") && text.Contains(@"..\라이브러리\여름 앨범\1 Intro.MP3") && !text.Contains(root), "Relative M3U8");
@@ -1220,7 +1312,23 @@ internal static partial class Program
             Call("SeekLocal",.42);
             WaitFor(()=>Read<object?>("coverRequest")==null,"Restore third cover");
         }
-        foreach(string skinId in new[]{"classicamp","diner","luna"})
+        Switch("wheelblack");
+        Check(!ui.LibraryLayout && Active("wheel.center"),"Wheel Black uses the ring");
+        Render("wheelblack-deck");
+        Click("go.list");
+        Render("wheelblack-menu");
+        Click("wheel.center");
+        TurnWheel();
+        Render("wheelblack-songs");
+        Check(Read<int>("podRow")==2 && ui.Browsing,"Wheel Black scroll");
+        Click("go.list");
+        Click("go.list");
+        Check(!ui.Browsing,"Wheel Black returns to Now Playing");
+        Click("layout");
+        Check(ui.LibraryLayout, "Wheel Black library view");
+        Render("wheelblack-library");
+        Click("layout");
+        foreach(string skinId in new[]{"classicamp","diner","luna","year2027","year2027n"})
         {
             Switch(skinId);
             if(ui.LibraryLayout) Click("layout");
@@ -1254,6 +1362,10 @@ internal static partial class Program
         }
         Click("album.1.1");
         Check(Files.SelectedIndex==1,"Album navigation");
+        Click("albums.prev");
+        Check(Files.SelectedIndex==0 && !Active("albums.prev"),"Album back and start limit");
+        Click("albums.next");
+        Check(Files.SelectedIndex==1,"Album forward");
         Idle();
         Render("itunes-flow");
         English("itunes-flow-en");
@@ -1646,6 +1758,20 @@ internal static partial class Program
                 Console.WriteLine("PASS unified and legacy card recognition, bad registration isolation");
             }
             using (var bank = new ThemeBank()) skins = bank.Skins.Select(s => s.Id).ToArray();
+            if (Environment.GetEnvironmentVariable("DSI_PAIR") == "1")
+            {
+                using var idle = new TestLink(Path.Combine(tmp, "Inbox"));
+                using var ui = Open(idle);
+                PairViews(tmp);
+                return 0;
+            }
+            if (Environment.GetEnvironmentVariable("DSI_WHEEL") == "1")
+            {
+                using var idle = new TestLink(Path.Combine(tmp, "Inbox"));
+                using var ui = Open(idle);
+                WheelPair(idle);
+                return 0;
+            }
             // The drawer page alone, with the notes the player wrote.
             if (Environment.GetEnvironmentVariable("DSI_DRAWER") is { Length: > 0 } samples)
             {

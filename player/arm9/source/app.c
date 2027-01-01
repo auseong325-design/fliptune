@@ -1,4 +1,5 @@
 #include <math.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -37,6 +38,8 @@
 #include "studio/desk.h"
 #include "studio/wall.h"
 #include "media.h"
+#include "flow.h"
+#include "sleeves.h"
 #include "../../studio.twl/notes.h"
 
 static browser_t br;
@@ -767,10 +770,22 @@ static void menu_add(const char *text, action_t action, int arg)
     if (menu_count < 2 * MENU_PAGE) menu_items[menu_count++] = (menu_item_t){text, action, arg};
 }
 
+#define DRAWER_CODE __attribute__((section(".twl.text.drawer"), noinline))
+DRAWER_CODE static bool drawer_ready(void);
+#include "mix.inc"
+static bool focused_song(song_t *song);
+#include "sleeve_picker.inc"
+
 static void menu_first(void)
 {
     menu_count = menu_cursor = 0;
     notice_time = 0;
+    if (jacket.open) {
+        menu_add(TX("취소","Cancel"),ACT_COVER_PICK,JACKET_BACK);
+        menu_add(TX("저장 장치 선택","Choose drive"),ACT_DRIVES,0);
+        return;
+    }
+    if (mix_menu()) return;
     if (mode == MODE_LIBRARY)
     {
         menu_add(TX("재생 화면","Now playing"), ACT_SHOW_PLAYER, 0);
@@ -779,8 +794,12 @@ static void menu_first(void)
         menu_add(TX("다음 곡으로","Play next"), ACT_QUEUE_ADD, 1);
         menu_add(TX("즐겨찾기 전환","Favorite +/-"), ACT_FAVORITE, 0);
         menu_add(TX("초성 검색","Search tracks"), ACT_SEARCH, 0);
-        menu_add(library_scanning() ? TX("찾기 중단","Stop scan") : TX("현재 폴더 찾기","Scan folder"), ACT_SCAN, 1);
-        menu_add(library_scanning() ? TX("찾기 중단","Stop scan") : TX("전체 다시 찾기","Rescan all"), ACT_SCAN, 0);
+        song_t cursor_song;
+        if (library_song(library_view()->cursor,&cursor_song))
+            menu_add(TX("표지","Cover"),ACT_COVER_PICK,JACKET_MENU);
+        else
+            menu_add(library_scanning() ? TX("찾기 중단","Stop scan") : TX("전체 다시 찾기","Rescan all"), ACT_SCAN, 0);
+        menu_add(TX("여러 곡 선택","Select tracks"), ACT_MIX, MX_BEGIN);
         return;
     }
     if (mode == MODE_BROWSER)
@@ -791,6 +810,8 @@ static void menu_first(void)
         {
             menu_add(TX("파일 열기","Open file"), ACT_LIST_OPEN, -1);
             unsigned k=music_view_kind(br.entries[br.cursor].name);
+            if (jpg_or_png(br.entries[br.cursor].name))
+                menu_add(TX("표지로 사용","Use as cover"),ACT_COVER_PICK,JACKET_MENU);
             if (k==FILE_AVI || k==FILE_MOVIE || k==FILE_VIDEO)
             {
                 menu_add(TX("강제 재생","Force play"), ACT_MOVIE_FORCE, MOVIE_FORCE);
@@ -801,8 +822,12 @@ static void menu_first(void)
         }
         menu_add(TX("대기열에 추가","Add to queue"), ACT_QUEUE_ADD, 0);
         menu_add(TX("다음 곡으로","Play next"), ACT_QUEUE_ADD, 1);
-        menu_add(TX("저장 장치 선택","Choose drive"), ACT_DRIVES, 0);
-        menu_add(TX("읽기 검사","Read test"), ACT_READ_CHECK, 0);
+        // Reserve the last row for Library and Favorite in every audio menu.
+        menu_add(TX("여러 곡 선택","Select tracks"), ACT_MIX, MX_BEGIN);
+        if (br.count && !br.entries[br.cursor].dir && decoder_supported(br.entries[br.cursor].name))
+            menu_add(TX("표지","Cover"),ACT_COVER_PICK,JACKET_MENU);
+        else
+            menu_add(TX("저장 장치 선택","Choose drive"), ACT_DRIVES, 0);
     }
     else if (mode == MODE_PLAYER)
     {
@@ -844,7 +869,6 @@ static void menu_first(void)
 
 // Everything about the drawer that needs the state of this file. DSi-only
 // area: the main one has little room left.
-#define DRAWER_CODE __attribute__((section(".twl.text.drawer"), noinline))
 
 // The speed of the card the music comes from, with the music going on.
 static const char *tested;
@@ -934,8 +958,21 @@ DRAWER_CODE static void menu_open(void)
 {
     static char path[512];
     menu_first();
+    if (jacket.open || (mix.active && (mode==MODE_BROWSER || mode==MODE_LIBRARY || mode==MODE_QUEUE))) return;
     while (menu_count < MENU_PAGE) menu_add(NULL, ACT_NONE, 0);
     menu_add(TX("서랍","Drawer"), ACT_STUDIO, STUDIO_HOME);
+    if (mode==MODE_QUEUE || mode==MODE_PLAYER)
+        menu_add(TX("표지","Cover"),ACT_COVER_PICK,JACKET_MENU);
+    if (mode==MODE_BROWSER && menu_items[2].act==ACT_QUEUE_ADD) {
+        menu_add(TX("읽기 검사","Read test"), ACT_READ_CHECK, 0);
+        if (menu_items[5].act==ACT_COVER_PICK)
+            menu_add(TX("저장 장치 선택","Choose drive"), ACT_DRIVES, 0);
+    }
+    if (mode==MODE_LIBRARY && library_view()->page!=LIB_LISTS) {
+        menu_add(library_scanning() ? TX("찾기 중단","Stop scan") : TX("현재 폴더 찾기","Scan folder"),ACT_SCAN,1);
+        if (!library_scanning() && menu_items[6].act==ACT_COVER_PICK)
+            menu_add(TX("전체 다시 찾기","Rescan all"),ACT_SCAN,0);
+    }
     if (mode == MODE_BROWSER && cursor_file(path, sizeof(path)))
     {
         menu_add(TX("스티커 메모","Sticky note"), ACT_STUDIO_FILE, STUDIO_STICKY);
@@ -945,7 +982,10 @@ DRAWER_CODE static void menu_open(void)
         if (!strncmp(path, config_root(), strlen(config_root()))) menu_add(TX("휴지통으로","Into the bin"), ACT_TRASH, 0);
     }
     else menu_add(TX("스티커 메모","Sticky note"), ACT_STUDIO, STUDIO_STICKY);
-    menu_add(TX("메모장","Notes"), ACT_STUDIO, STUDIO_MEMO);
+    // The last two slots always belong to Desk and Screenshot. Notes
+    // remains available through Drawer on file menus with both extra tools.
+    if (menu_count < 2 * MENU_PAGE - 2)
+        menu_add(TX("메모장","Notes"), ACT_STUDIO, STUDIO_MEMO);
     if (mode == MODE_PLAYER && wall_on()) menu_add(TX("배경 떼기","Remove backdrop"), ACT_WALL_OFF, 0);
     else if (menu_count < 2 * MENU_PAGE - 2) menu_add(TX("그림판","Paint"), ACT_STUDIO, STUDIO_PAINT);
     if (menu_count < 2 * MENU_PAGE - 3) menu_add(TX("믹스테이프","Mixtape"), ACT_STUDIO, STUDIO_TAPE);
@@ -1112,6 +1152,7 @@ DRAWER_CODE void app_tap(void) { effects_action(ACT_LIST_MOVE, 0, prefs.effects,
 
 DRAWER_CODE void app_files_changed(void)
 {
+    sleeve_rescan();
     if (!*br.cwd) return;
     static char cwd[sizeof(br.cwd)];
     int cursor = br.cursor;
@@ -1179,6 +1220,7 @@ DRAWER_CODE void app_drawn(const app_model_t *m)
 // the keyboard to be corrected; nothing existing is replaced.
 __attribute__((noinline)) static void save_named(void)
 {
+    if (mix_named()) return;
     char name[112], note[160];
     export_result_t r = session_export_as(library_view()->query, name, sizeof(name));
     if (r != EXPORT_SAVED)
@@ -1377,24 +1419,58 @@ void app_do(action_t act, int32_t arg)
         library_sync();
         library_home();
         break;
+    case ACT_MIX: mix_command(arg,-1); break;
+    case ACT_COVER_PICK: jacket_command(arg); break;
     case ACT_LIBRARY_BACK:
     {
         bool naming = library_view()->naming;
+        if (naming && mix.naming) {
+            library_name_end();
+            if (mix.naming==MX_RENAME) mix.path[0]=0;
+            else if (mix.active && library_view()->page!=LIB_MIX) mode=mix.origin;
+            mix.naming=0;
+            break;
+        }
+        if (mix_choosing()) { mix_review(0); break; }
+        if (mix_editing()) {
+            if (mix.moving) { mix_position(mix.anchor); mix.moving=false; mix.revision++; notice_time=0; }
+            else mix_return();
+            break;
+        }
         if (library_back()) mode = naming ? MODE_QUEUE : MODE_BROWSER;
         break;
     }
     case ACT_LIBRARY_X:
+        if (mix_editing() && mix.moving) { mix_position(library_view()->cursor+arg*8); break; }
         library_move(arg, 0);
         break;
     case ACT_LIBRARY_Y:
+        if (mix_editing() && mix.moving) { mix_position(library_view()->cursor+arg); break; }
         library_move(0, arg);
         break;
     case ACT_LIBRARY_TOP:
         library_scroll(arg);
+        if (mix_editing() && mix.moving) mix_position(library_view()->cursor);
         break;
     case ACT_LIBRARY_SELECT:
     case ACT_LIBRARY_KEY:
     {
+        if (act==ACT_LIBRARY_SELECT && !library_view()->naming && library_view()->page!=LIB_KEYBOARD) {
+            int at=arg<0 ? library_view()->cursor : arg;
+            if (mix_choosing()) { mix_command(MX_APPEND,at); break; }
+            if (mix_editing()) {
+                if (mix.moving) { mix_position(at); mix.moving=false; mix.revision++; notice_time=0; }
+                else if (at>=0 && at<(int)mix.songs.n) {
+                    library_move(0,at-library_view()->cursor);
+                    mix.anchor=mix.dragging=at;
+                    mix.moving=true;
+                    mix.revision++;
+                    notice(TX("이동할 위치 선택 · A 완료","Pick a position. A to finish."));
+                }
+                break;
+            }
+            if (mix_toggle(at)) break;
+        }
         library_result_t result = act == ACT_LIBRARY_KEY ? library_type(arg) : library_select(arg);
         if (result == LIB_PLAY) mode = MODE_PLAYER;
         if (result == LIB_SCAN) app_do(ACT_SCAN, 0);
@@ -1783,6 +1859,8 @@ void app_do(action_t act, int32_t arg)
         break;
     }
     case ACT_LIST_OPEN:
+        if (jacket.open) { jacket_select(arg); break; }
+        if (mix_toggle(arg<0 ? br.cursor : arg)) break;
         open_entry(arg,MOVIE_NORMAL);
         break;
     case ACT_MOVIE_FORCE:
@@ -1792,6 +1870,7 @@ void app_do(action_t act, int32_t arg)
         browser_open(&br, config_root());
         break;
     case ACT_LIST_UP:
+        if (jacket.open && (!*br.cwd || !strcmp(config_root(),br.cwd))) { jacket_close(true); break; }
         browser_up(&br);
         break;
     case ACT_LOG_DETAIL:
@@ -1882,6 +1961,7 @@ void app_do(action_t act, int32_t arg)
         }
         break;
     case ACT_QUEUE_PLAY:
+        if (mix_toggle(arg<0 ? queue_cursor : arg)) break;
         if (queue_edit)
         {
             if (arg >= 0 && player_move(queue_cursor, arg)) queue_cursor = arg;
@@ -1935,6 +2015,7 @@ void app_do(action_t act, int32_t arg)
         theme_cursor = -1;
         break;
     case ACT_LIST_VIEW:
+        if (jacket.open || mix.active) break;
         settings_dirty = true;
         list_flow = arg != 0;
         break;
@@ -1959,6 +2040,7 @@ void app_do(action_t act, int32_t arg)
             set_volume(unmuted_db);
         break;
     case ACT_EXIT:
+        mix_end();
         credits_resume = false;
         if (mode == MODE_STUDIO && !drawer_close()) break;
         if (mode == MODE_READER || mode == MODE_MOVIE) app_do(ACT_VIEW_CLOSE,0);
@@ -2110,7 +2192,24 @@ void app_model(app_model_t *m, bool with_status)
 {
     if (mode != MODE_QUEUE) queue_edit = false;
     // Anything that left the keyboard (a panel, an error) drops the name.
-    if (mode != MODE_LIBRARY && library_view()->naming) library_name_end();
+    if (mode != MODE_LIBRARY && library_view()->naming) { library_name_end(); mix.naming=0; }
+    if (!library_view()->naming && !mix_choosing()) mix.append=false;
+    if (jacket.open && mode!=MODE_BROWSER) jacket_close(false);
+    m->cover_picker=jacket.open;
+    m->cover_scope=NULL;
+    m->cover_target=NULL;
+    if (jacket.open) {
+        m->cover_scope=!jacket.group ? TX("곡 표지","Song cover") : *jacket.album ?
+            TX("앨범 표지","Cover of the album") : TX("폴더 표지","Folder cover");
+        m->cover_target=jacket.group ? jacket.album : jacket.title;
+    }
+    m->selection=mix.active && !jacket.open ? &mix.songs : NULL;
+    m->selection_revision=mix.revision;
+    m->choosing_list=mix_choosing();
+    m->moving_song=mix.moving && mix_editing();
+    m->naming_mix=mix.naming!=0;
+    const char *name=mix.naming==MX_RENAME ? strrchr(mix.path,'/') : NULL;
+    m->rename_from=name ? name+1 : NULL;
     m->queue_edit = queue_edit;
     m->library = library_view();
     m->menu = menu_items;
@@ -2189,7 +2288,7 @@ void app_model(app_model_t *m, bool with_status)
     m->shuffle = player_get_shuffle();
     m->theme = theme;
     m->theme_cursor = mode == MODE_SETTINGS && settings_page == PAGE_DISPLAY ? theme_cursor : -1;
-    m->list_flow = list_flow;
+    m->list_flow = list_flow && !mix.active && !jacket.open;
     m->sleep_min = sleep_min;
     m->sleep_left_s = sleep_deadline ? (int)(sleep_deadline - time(NULL)) : 0;
     if (m->sleep_left_s < 0)

@@ -927,22 +927,9 @@ static void clear_queue(void)
     queue_revision++;
 }
 
-// Append/remove using a new compact allocation. The current stream and
-// selection remain valid even when the card is full or an allocation fails.
-static bool edit_queue(const song_t *addition, int remove, bool next)
+static bool install_edit(music_queue_t candidate, int remove, bool addition, int insert)
 {
-    if (!addition && (remove < 0 || remove >= queue.count)) return false;
-    if (!addition && queue.count == 1)
-    {
-        clear_queue();
-        return true;
-    }
-    music_queue_t candidate = {0};
     int current_pos = player_queue_pos();
-    int insert = next && current_pos >= 0 ? current_pos + 1 : queue.count;
-    if (!playlist_edit(&queue, &candidate, addition, addition ? insert : remove, shuffle, feed_audio))
-        return false;
-    current_pos = player_queue_pos();
     if (current_pos < 0 || current_pos == remove)
     {
         int at = current_pos >= 0 && current_pos < candidate.count ? current_pos : 0;
@@ -976,6 +963,61 @@ static bool edit_queue(const song_t *addition, int remove, bool next)
         if (dec) dec_index = index;
     }
     return true;
+}
+
+// Append/remove using a new compact allocation. The current stream and
+// selection remain valid even when the card is full or an allocation fails.
+static bool edit_queue(const song_t *addition, int remove, bool next)
+{
+    if (!addition && (remove < 0 || remove >= queue.count)) return false;
+    if (!addition && queue.count == 1)
+    {
+        clear_queue();
+        return true;
+    }
+    music_queue_t candidate = {0};
+    int current_pos = player_queue_pos();
+    int insert = next && current_pos >= 0 ? current_pos + 1 : queue.count;
+    if (!playlist_edit(&queue, &candidate, addition, addition ? insert : remove, shuffle, feed_audio))
+        return false;
+    return install_edit(candidate, remove, addition != NULL, insert);
+}
+
+typedef struct { song_t *const *songs; int keep; } batch_source_t;
+static bool batch_song(const void *context, uint32_t i, song_t *song)
+{
+    const batch_source_t *src=context;
+    static char path[512];
+    if (i<(uint32_t)src->keep) song_at(&queue,(int)i,song,path);
+    else *song=*src->songs[i-src->keep];
+    return true;
+}
+
+// Build just once, and publish only after both passes succeed. Keep existing shuffled
+// positions; entries selected later are appended in selection order.
+bool player_batch(song_t *const *songs, int count, bool append, int start)
+{
+    if (!songs || count<=0 || start<0 || start>=count) return false;
+    int keep=append ? queue.count : 0;
+    if (count>UINT16_MAX-keep) return false;
+    music_queue_t next={0};
+    batch_source_t src={songs,keep};
+    if (!playlist_collect(&next,&src,keep+count,batch_song,feed_audio)) return false;
+    if (keep)
+    {
+        for (int i=0;i<keep;i++) {
+            next.slots[i].order=queue.slots[i].order;
+            next.slots[i].pos=queue.slots[i].pos;
+        }
+        return install_edit(next,-1,true,keep);
+    }
+    bool ok=player_open_queue(&next,start,0,false,true);
+    if (ok) {
+        shuffle=false;
+        if (player_get_repeat()==REPEAT_ONE) player_set_repeat(REPEAT_OFF);
+    }
+    free(next.slots);
+    return ok;
 }
 
 bool player_add_song(const song_t *song, bool next) { return song && edit_queue(song, -1, next); }

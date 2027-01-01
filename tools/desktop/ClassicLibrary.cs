@@ -6,6 +6,9 @@ namespace DsiMusic.Desktop;
 
 internal sealed partial class StudioForm
 {
+    private static readonly Color SilverLcdTop = Skin.Hex("c8caae");
+    private static readonly Color SilverLcdBottom = Skin.Hex("f5f6de");
+    private static readonly Color SilverSource = Skin.Hex("dce4ee");
     private bool Classic => LibraryLayout && skin.Id == "itunes" && page == Sheet.Music;
     private bool flow = true;
     private float ShelfHeight => flow ? Math.Clamp(work.Height * .53f, 214, 370) : 0;
@@ -71,7 +74,7 @@ internal sealed partial class StudioForm
         c.Mid(level,R(166,61,84,17),skin.Subtle,10);
         var lcd=R(292,27,width-575,50);
         Bezel(c,In(lcd,-1),7,Skin.Hex("80877c"),Skin.Hex("ffffff"));
-        Bezel(c,lcd,6,Skin.Hex("c8caae"),Skin.Hex("f5f6de"));
+        Bezel(c,lcd,6,SilverLcdTop,SilverLcdBottom);
         c.Line(lcd.X+6,lcd.Y+2,lcd.Right-6,lcd.Y+2,A(Color.Black,27));
         var lcdInk=Skin.Hex("303528");
         if(ShowWords) Words(c,R(lcd.X+6,27,lcd.Width-12,33),time);
@@ -206,7 +209,7 @@ internal sealed partial class StudioForm
     private void DrawSources(Canvas c)
     {
         float y=work.Top, w=work.X-1;
-        c.Fill(R(1,y,w,work.Height),Skin.Hex("dce4ee"));
+        c.Fill(R(1,y,w,work.Height),SilverSource);
         float row=Math.Clamp((work.Height-159)/12,19,25);
         void Group(string name)
         {

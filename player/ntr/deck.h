@@ -112,11 +112,33 @@ static void title_panel(px *fb,const ui_snapshot_t *s)
     }
 }
 
+#ifdef MUSIC_NTR
+static bool dawn, snow;
+#define DAWN_TARGET px *
+#define DAWN_SPAN(x,y,w,c) box(target,(x),(y),(w),1,(c))
+#include "../common/dawn_2027.h"
+#endif
+
 static void tiny_meter(px *fb,const ui_snapshot_t *s)
 {
     // Preserve the cover at the left.
 #ifdef MUSIC_NTR
     for (int y=100;y<117;y++) memcpy(fb+y*256+114,VRAM_B+y*256+114,132*2);
+    if (dawn || snow)
+    {
+        if (s->state==UI_STATE_PLAYING || s->state==UI_STATE_PAUSED)
+        {
+            if (snow) snow_village(fb,s->elapsed_ms/100);
+            else dawn_harbour(fb,s->elapsed_ms/100);
+        }
+        for (int k=0;k<16;k++)
+        {
+            unsigned level=s->levels[k];
+            if (!level) level=(k<8 ? s->meter_l : s->meter_r)/3;
+            if (level) box(fb,117+k*8,115,level<6 ? (int)level : 6,1,level>10 ? f->hot : f->mid);
+        }
+        return;
+    }
 #else
     box(fb,114,100,132,17,f->paper);
 #endif
@@ -214,7 +236,11 @@ static void upper_deck(const ui_snapshot_t *s,ui_target_t *t,unsigned c)
         }
         return;
     }
-    if (c&(UI_CHANGED_TRACK|UI_CHANGED_LEVEL))
+    unsigned meter_changes=UI_CHANGED_TRACK|UI_CHANGED_LEVEL;
+#ifdef MUSIC_NTR
+    if (dawn || snow) meter_changes|=UI_CHANGED_TIME|UI_CHANGED_STATE;
+#endif
+    if (c&meter_changes)
     {
         tiny_meter(fb,s);
         mark(&t->top_dirty,100,117);

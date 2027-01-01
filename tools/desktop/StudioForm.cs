@@ -21,6 +21,7 @@ internal sealed partial class StudioForm : Form
     private List<Hotspot> hits = [];
     private long lastPaint, lastProgress, messageUntil;
     private string status = "";
+    private bool skinNotice;
     private bool closing, mini, returnMaximized;
     private Rectangle normalBounds;
     private LinkView remote;
@@ -162,6 +163,7 @@ internal sealed partial class StudioForm : Form
         if (next != Sheet.Drawer) { CloseVoice(); noteLarge = false; }
         if (mini) Mini();
         if (next != Sheet.Themes && Preview) bank.Set(prefs.Theme);
+        if (invite != null && next != Sheet.Devices) CancelInvite();
         page = prefs.LastPage = next;
         focus = hover = null;
         if (next == Sheet.Devices && !testing) { RefreshInterfaces(); RefreshUsb(); }
@@ -210,6 +212,7 @@ internal sealed partial class StudioForm : Form
 
     private void Notify(string message, int duration = 6000)
     {
+        skinNotice = false;
         status = prefs.English ? LinkMessages.English(message, prefs.Ui.Translate) : message;
         messageUntil = clock.ElapsedMilliseconds + duration;
         Invalidate();
@@ -230,8 +233,14 @@ internal sealed partial class StudioForm : Form
         prefs.Theme = skin.Id;
         if (changed)
         {
+            // While a click notice is visible, arrows and the mouse wheel must
+            // follow the new skin too. Keep other messages and save errors intact.
+            if (save || (skinNotice && messageUntil > clock.ElapsedMilliseconds))
+            {
+                Notify(T("PC 테마  ·  ", "PC skin  ·  ") + skin.Name, 2500);
+                skinNotice = true;
+            }
             Remember();
-            if (save) Notify(T("PC 테마  ·  ", "PC skin  ·  ") + skin.Name, 2500);
         }
         Cue(save ? "apply" : "move");
         RecolorList();
@@ -282,6 +291,7 @@ internal sealed partial class StudioForm : Form
     private void Tick()
     {
         if(closing) return;
+        InviteTick();
         long now=clock.ElapsedMilliseconds;
         bool moving=Moving;
         int interval=moving || NotesMove || bubble?.Visible==true || deskLine?.Visible==true ? 40 : 100;
@@ -335,7 +345,7 @@ internal sealed partial class StudioForm : Form
         // The animation only touches a small rectangle above the progress bar.
         if(hits.Count>0 && !panelBox.IsEmpty && Rect(panelBox).Contains(e.ClipRectangle))
         {
-            if((!ready || prefs.Panel==3) && LibraryLayout) c.Sprite("bot_flow",R(deck.X+156,deck.Y+7,deck.Width-377,74),R(4,60,248,48));
+            if((!ready || prefs.Panel==3) && LibraryLayout) LibraryBackdrop(c, R(deck.X+156,deck.Y+7,deck.Width-377,74), lcd: true);
             else if(!ready || prefs.Panel==3) c.Sprite("top_now",R(deck.X,deck.Y,deck.Width,deck.Width*192/256));
             Display(c,panelBox);
             return;
@@ -389,6 +399,7 @@ internal sealed partial class StudioForm : Form
         noteWork?.Cancel();
         EndSong();
         closing = true;
+        CancelInvite();
         CloseVoice();
         FinishSlide();
         SaveLibrary();

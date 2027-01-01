@@ -7,10 +7,12 @@ internal sealed partial class StudioForm
 {
     private string ThemeLine() => skin.Id switch
     {
-        "ipod" => T("MENU로 곡 선택 · 휠로 음량과 탐색", "MENU to browse, turn to scroll or seek"),
+        "ipod" or "wheelblack" => T("MENU로 곡 선택 · 휠로 음량과 탐색", "MENU to browse, turn to scroll or seek"),
         "itunes" => T("은색 재생기와 반사되는 앨범 표지", "Silver controls and a shelf of mirrored albums"),
         "classicamp" => T("90년대 PC의 초록색 분석기와 금빛 번개", "Green analyzer and a bolt of gold"),
         "luna" => T("파란 하늘 아래 펼쳐진 초록 언덕", "The rolling green hills of a desktop sky"),
+        "year2027" => T("새해 아침, 등대에서 온 연하장", "A New Year postcard from the lighthouse"),
+        "year2027n" => T("눈 내리는 마을을 달리는 작은 기차", "A toy train under the falling snow"),
         "diner" => T("체크무늬 바닥과 불이 켜진 주크박스", "Checkerboard tiles and a glowing jukebox"),
         "lagoon" => T("물방울이 맺힌 투명 CD 플레이어", "Clear shell, rainbow disc and bubbles"),
         "matrix" => T("헤드폰과 녹색 미니디스크 액정", "Pocket MiniDisc with a green LCD"),
@@ -46,7 +48,7 @@ internal sealed partial class StudioForm
         var b = Body;
         float l = b.X + 14, r = b.Right - 14, w = r - l;
         float header = 48, baseHeight = 86;
-        int cols = Math.Max(1, (bank.Skins.Length+2)/3);
+        int cols = bank.Columns;
         int rows = (bank.Skins.Length+cols-1)/cols;
         ThemeColumns = cols;
         // Let the PC shelves own their geometry. The DS flow sprite contains a
@@ -80,9 +82,13 @@ internal sealed partial class StudioForm
                 var item = bank.Skins[row * cols + col];
                 string id = "skin." + item.Id;
                 bool on = item == s;
-                float x = l + pitch * (col + (cols-count)*.5f);
+                // Rounded shared boundaries keep neighbouring covers' hit regions disjoint,
+                // including a centred short row when the width is not divisible by nine.
+                float left = (cols-count)*.5f + col;
+                float x = MathF.Round(l + pitch * left);
+                float cellWidth = MathF.Round(l + pitch * (left+1)) - x;
                 float offset = on ? -4 : c.Over(id) ? -2 : 0;
-                var sleeve = R(x + (pitch - side) / 2, rack - side + offset, side, side);
+                var sleeve = R(x + (cellWidth - side) / 2, rack - side + offset, side, side);
                 if (on || c.Over(id))
                 {
                     var glow = In(sleeve, -6);
@@ -108,10 +114,10 @@ internal sealed partial class StudioForm
                     c.Line(check.Left + 4, check.Top + 8, check.Left + 8, check.Top + 12, Color.White, 2);
                     c.Line(check.Left + 8, check.Top + 12, check.Right - 3, check.Top + 5, Color.White, 2);
                 }
-                var label = R(x, rack + 10, pitch, 22);
+                var label = R(x, rack + 10, cellWidth, 22);
                 if (on) c.Sprite("row_sel20", In(label, 1));
                 c.Mid(item.Name, label, on ? s.Select : s.Ink, Math.Min(12.6f, (pitch - 4) / 6.75f), true, "Tahoma");
-                c.Hit(id, item.Name + T("   ·   바로 적용", "   ·   Apply now"), R(x, y, pitch, rowH),
+                c.Hit(id, item.Name + T("   ·   바로 적용", "   ·   Apply now"), R(x, y, cellWidth, rowH),
                     () => SelectSkin(item, true));
             }
         }

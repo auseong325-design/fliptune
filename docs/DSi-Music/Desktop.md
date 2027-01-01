@@ -1,10 +1,21 @@
 # DSi Fliptune · Windows에서 사용하기
 
+## 카드를 꺼내지 않고 등록하기
+
+**Windows용 DSi-Music.exe와 DSi 본체판 1.1.27**을 사용합니다. 플레이어와 테마를 처음 설치할 때는 여전히 카드에 파일을 복사해야 합니다. 무선 등록에는 카드를 PC에 꽂을 필요가 없습니다. DS 모드에서는 Wi-Fi를 쓸 수 없습니다.
+
+1. DSi 본체 인터넷 고급 설정 4~6에 2.4 GHz WPA2-PSK(AES) 공유기를 등록합니다. 같은 공유기의 PC에서 **연결(F5) → Wi-Fi 연결**을 열고 개인 네트워크를 고른 뒤 **QR / PIN**을 누릅니다.
+2. DSi 파일 목록에서 **X → Y**로 PC Link를 열고 **X**를 한 번 더 누릅니다. 첫 등록에 쓸 난수 자료를 모으기 위해 막대가 찰 때까지 화면의 칸 안에 자유롭게 선을 그립니다. 그린 내용은 파일로 저장하지 않습니다.
+3. **A**로 QR을 읽고 **X**로 바깥쪽과 안쪽 카메라를 전환합니다. 카메라 없이 시작하거나 인식에 실패하면 **Y**로 PIN을 고릅니다.
+4. PIN을 고른 경우 PC 주소를 선택하고 **A**를 누릅니다. 목록에 없으면 **Y**로 PC의 IP 주소를 입력합니다. PC의 여섯 자리를 앞자리 0까지 입력하고 **OK** 또는 **START**로 확인합니다. 터치, 방향키와 **A**를 쓸 수 있으며 **X**로 한 자리를 지웁니다.
+5. 두 화면의 번호를 확인하고 본체가 승인을 기다릴 때만 PC에서 **번호가 같아요**를 누릅니다. 초대는 2분, 확인은 최대 45초입니다. 세 번 틀리거나 시간이 지나면 다시 시작합니다. 기존 등록 파일을 덮어쓰지 않습니다.
+6. 다음에는 같은 Windows 계정에서 **대기 시작**, DSi에서 **X → Y → A**로 연결합니다. 기존 SD 등록과 확인도 지원합니다.
+
 **[English guide with pictures](Desktop.en.md)**
 
-**Windows x64에서 `PC/DSi-Music.exe`를 연다.** 단독으로 실행되며 로그인은 없다. 연결하지 않아도 PC에 있는 MP3·FLAC을 듣고 22개 테마를 모두 쓸 수 있다. 카드를 꽂으면 본체의 서랍도 열고 음악을 [맞춘다](#맞추기). 사진·문서·영상 변환은 선택 기능이다. 처음 한 번 Windows x64용 Python 3.12를 설치하고 `PC/Install-Converter.cmd`를 실행해야 하며, 이때 인터넷 연결이 필요하다.
+**Windows x64에서 `PC/DSi-Music.exe`를 연다.** 단독으로 실행되며 로그인은 없다. 연결하지 않아도 PC에 있는 MP3·FLAC을 듣고 25개 테마를 모두 쓸 수 있다. 카드를 꽂으면 본체의 서랍도 열고 음악을 [맞춘다](#맞추기). 사진·문서·영상 변환은 선택 기능이다. 처음 한 번 Windows x64용 Python 3.12를 설치하고 `PC/Install-Converter.cmd`를 실행해야 하며, 이때 인터넷 연결이 필요하다.
 
-**F6 → 흐림**은 PC 테마 22개에 공통으로 적용된다. 처음에는 **ON**으로 본체의 비트맵 글꼴과 96픽셀 표지를 사용한다. **OFF**로 바꾸면 Windows 글꼴과 원화에서 다시 그린 384픽셀 표지, 고해상도 버튼과 배경을 사용한다. 도트 그림은 픽셀 모양을 유지한다. 테마를 바꾸거나 앱을 다시 열어도 선택이 유지된다. DSi에 테마를 보내도 이 설정은 PC에만 남는다.
+**F6 → 흐림**은 PC 테마 25개에 공통으로 적용된다. 처음에는 **ON**으로 본체의 비트맵 글꼴과 96픽셀 표지를 사용한다. **OFF**로 바꾸면 Windows 글꼴과 원화에서 다시 그린 384픽셀 표지, 고해상도 버튼과 배경을 사용한다. 도트 그림은 픽셀 모양을 유지한다. 테마를 바꾸거나 앱을 다시 열어도 선택이 유지된다. DSi에 테마를 보내도 이 설정은 PC에만 남는다.
 
 단추와 타일, 대화 상자는 테마마다 모양과 재질이 다르다. 화면은 Windows에서 시험용 음악과 가상 기기로 캡처했다. 연결 표시는 조작을 설명하기 위한 예시다.
 
@@ -41,7 +52,7 @@ Amp 98은 숫자 시계와 좌우 레벨 미터를 표시한다. Diner 45는 재
 | F3 · 받기 | DSi의 폴더를 열고 파일을 받는다. 곡을 선택해 본체에서 재생하거나 대기열에 넣는다. |
 | F4 · 변환 | 문서·전자책, 사진·만화, PDF와 영상을 준비한다. 결과 파일을 보내기 목록으로 넘긴다. |
 | F5 · 연결 | Wi-Fi 주소·SD 등록과 대기, DSpico USB 입력과 PC 출력, 좌우 신호와 음량, 연결되면 바로 듣기를 관리한다. [맞추기](#맞추기)와 [지금 듣는 곡](#지금-듣는-곡)도 여기에 있다. |
-| F6 · 테마 | 표지 22개 중 하나를 누르면 PC에 바로 저장된다. 본체와 주고받을 수도 있다. |
+| F6 · 테마 | 표지 25개 중 하나를 누르면 PC에 바로 저장된다. 본체와 주고받을 수도 있다. |
 | F7 · 서랍 | 본체에서 쓴 메모와 그림을 보고, 글을 고치고, 전체를 백업한다. |
 
 ## DS형과 실용형 전환
@@ -109,7 +120,7 @@ Amp 98은 숫자 시계와 좌우 레벨 미터를 표시한다. Diner 45는 재
 - **도장 넣기**는 PNG 그림을 본체의 도장으로 만든다.
 - 믹스테이프의 곡은 **내 음악에 추가**로 PC 보관함에 담는다.
 
-Wi-Fi로 옮길 때의 차이는 [무선 설명서](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/WiFi.md)에, 본체의 서랍은 [서랍 설명서](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/Drawer.md)에 있다.
+Wi-Fi로 옮길 때의 차이는 [무선 설명서](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/WiFi.md)에, 본체의 서랍은 [서랍 설명서](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/Drawer.md)에 있다.
 
 ## 맞추기
 
@@ -138,7 +149,7 @@ Wi-Fi로 옮길 때의 차이는 [무선 설명서](https://github.com/auseong32
 
 **연결(F5) → 지금 듣는 곡**에서 **지금 듣는 곡을 DSi에 보내기**를 켜면 PC에서 듣는 노래의 제목, 표지와 가사가 DSi 화면에 나온다. 이 앱뿐 아니라 Windows의 미디어 조작에 나오는 다른 음악 앱과 브라우저의 노래도 보낸다. **처음에는 꺼져 있다.** USB 케이블이나 등록한 Wi-Fi로 DSi에만 가고 인터넷에는 보내지 않는다.
 
-- USB로 PC 소리를 DSi에서 들을 때는 본체의 USB 메뉴 셋째 줄이 **리모컨과 곡 정보**여야 한다. 처음부터 그렇게 되어 있다. [USB 설명서](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/USB.md)에 본체 화면이 있다.
+- USB로 PC 소리를 DSi에서 들을 때는 본체의 USB 메뉴 셋째 줄이 **리모컨과 곡 정보**여야 한다. 처음부터 그렇게 되어 있다. [USB 설명서](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/USB.md)에 본체 화면이 있다.
 - Wi-Fi로 연결했으면 본체의 **PC 리모컨**에 나온다. 소리는 PC에서 난다.
 - 가사는 보관함의 노래에서 찾고, **가사 파일**에 `.lrc`를 모아 둔 폴더를 고르면 거기서도 찾는다.
 - **쪽지 붙이기**에 글을 쓰고 색을 고른 뒤 **붙이기**나 **Ctrl+Enter**를 누르면 본체 화면에 나오고, 그 노래의 스티커 메모로 서랍에 들어간다.
@@ -148,7 +159,7 @@ Wi-Fi로 옮길 때의 차이는 [무선 설명서](https://github.com/auseong32
 
 ![한 달 동안 들은 노래와 서랍의 그림](images/pc-month.png)
 
-**맞추기 → 이달의 노래**에는 그 달에 가장 많이 들은 다섯 곡과 서랍에 넣은 그림, 글이 한 장에 나온다. ◀ ▶로 달을 넘긴다. **그림으로 저장**은 760×1000 PNG를 만든다. **믹스테이프로**는 다섯 곡을 카드의 서랍에 테이프로 넣는다. DSi에서 들은 횟수를 보려면 본체의 [이달의 노래](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/Drawer.md#이달의-노래)에서 **노래 세기**를 켜고, 여기서 **기록 합치기**를 누른다.
+**맞추기 → 이달의 노래**에는 그 달에 가장 많이 들은 다섯 곡과 서랍에 넣은 그림, 글이 한 장에 나온다. ◀ ▶로 달을 넘긴다. **그림으로 저장**은 760×1000 PNG를 만든다. **믹스테이프로**는 다섯 곡을 카드의 서랍에 테이프로 넣는다. DSi에서 들은 횟수를 보려면 본체의 [이달의 노래](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/Drawer.md#이달의-노래)에서 **노래 세기**를 켜고, 여기서 **기록 합치기**를 누른다.
 
 ## 음악과 파일
 
@@ -173,7 +184,7 @@ PC 곡의 표지는 본체처럼 내장 JPEG·PNG를 우선하고, 없으면 곡
 ![Windows 연결 화면](images/pc-link.png)
 
 1. 본체 고급 설정 4~6에서 WPS 버튼으로 2.4 GHz WPA2-PSK AES 망을 등록한다. PC도 같은 사설망에 연결한다. WEP와 개방망은 사용하지 않는다.
-2. 처음 한 번만 카드 리더에 FAT32 카드를 넣는다. **연결 → Wi-Fi 연결 → SD 등록 · 확인**에서 카드 루트를 고른다. 이미 같은 PC 계정으로 등록했다면 이 과정을 건너뛴다. 안전하게 제거한 카드를 본체에 넣는다.
+2. PC의 **QR / PIN**과 DSi의 **X → Y → X**로 무선 등록한다. SD 카드로 등록하려면 **연결 → Wi-Fi 연결 → SD 등록 · 확인**에서 플레이어 카드의 루트를 선택한다.
 3. PC에서 네트워크 주소를 고르고 **대기 시작**을 누른다. TWL 모드로 `roms/dsi_music.nds`를 연다.
 4. 파일 목록이나 재생 화면에서 **X → Y → A**를 누른다. 자동 검색 중 Y를 누르면 주소를 직접 입력할 수 있다. 연결되면 PC에서 **받기**를 열어 폴더를 둘러본다.
 
@@ -204,7 +215,7 @@ PC 곡의 표지는 본체처럼 내장 JPEG·PNG를 우선하고, 없으면 곡
 
 PC의 화면 배치, 배율, 정렬, 테마, 언어, 음량, 효과음, 움직임, 마지막 탭과 서랍 등의 폴더 설정은 `%LOCALAPPDATA%\DSiMusic\Desktop\settings.json`에 저장된다. 같은 폴더의 `library.m3u8`은 PC 보관함에 담긴 파일 경로를 보존한다. `sync/`에는 맞추기의 목록과 장부, `songs/`에는 PC에서 들은 곡의 기록이 있다. 목록을 바꾸면 약 2초 뒤와 종료할 때 저장한다. 외장 드라이브를 분리한 동안에도 곡은 목록에 남고 크기는 `—`로 표시된다. 다시 연결하면 해당 곡을 열 수 있다. 기존 목록을 읽지 못하면 `library.m3u8.unread`로 백업한다. 이전 PC 등록은 같은 계정의 `%LOCALAPPDATA%\DSiMusic\WiFi\identity.bin`을 계속 사용한다. 이 파일과 카드의 `_dsimusic/wifi/`는 개인 등록 정보다. 공유용 ZIP이나 다른 사람의 카드에 복사하지 않는다.
 
-0.54 이후에서 갱신할 때는 `roms/dsi_music.nds`와 PC 앱만 바꾼다. 더 이전 버전에서 갱신할 때는 `roms/dsi_music.nds`와 `_dsimusic/themes/`의 새 폴더(`folder`, `soda`, `orbit`, `ipod`, `itunes`, `classicamp`, `luna`, `diner`)를 함께 복사한다. 변경한 테마와 기존 설정을 먼저 백업한다. 이전 전용 ROM과 설정을 남겨도 된다. PC용 실행 파일과 펌웨어는 카드에 복사하지 않는다.
+카드를 백업한 뒤 새 `roms/`와 `_dsimusic/themes/`를 카드 최상위에 합치고 Windows에서는 `PC/` 폴더 전체를 갱신하세요. DS·DS Lite는 DS용 ZIP의 `roms/`와 `_dsmusic/`를 합치세요. 기존 음악, 설정, 재생목록과 등록 정보는 그대로 두세요.
 
 ---
 
@@ -235,7 +246,7 @@ The whole app is described in the [English guide](Desktop.en.md).
 
 Turn on **Send what I'm playing to the DSi** in **Connect (F5) → Now playing**, and the title, cover and lyrics of the song on the PC appear on the DSi. It works with this app and with other music apps and browsers that show up in the media controls of Windows. **It is off at first.** Everything goes only to the DSi, over the USB cable or the paired Wi-Fi link, and never to the internet.
 
-- When the DSi plays the PC's sound over USB, the third row of its USB menu has to say **Remote and song info**, as it does from the start. The [USB guide](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/USB.md#english-quick-start) shows the console side.
+- When the DSi plays the PC's sound over USB, the third row of its USB menu has to say **Remote and song info**, as it does from the start. The [USB guide](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/USB.md#english-quick-start) shows the console side.
 - Over Wi-Fi the song appears in **PC remote** on the DSi. The sound stays on the PC.
 - Lyrics come from the songs in your library, and from a folder of `.lrc` files if you choose one under **Lyric files**.
 - Write something under **Stick a note**, choose a colour and press **Stick** or **Ctrl+Enter**. It opens on the DSi and goes into the drawer as a sticky note on that song.
@@ -243,4 +254,4 @@ Turn on **Send what I'm playing to the DSi** in **Connect (F5) → Now playing**
 
 ### Songs of the month
 
-**Sync → Songs of the month** shows the five songs you heard most in a month, with the drawings and words you put in the drawer. ◀ ▶ change the month. **Save picture** makes a PNG of 760×1000 pixels. **Make a mixtape** puts the five songs into the drawer of the card as a tape. To count what you hear on the DSi, turn on **Counting** in the [songs of the month](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/Drawer.md#songs-of-the-month) on the console and press **Merge** here.
+**Sync → Songs of the month** shows the five songs you heard most in a month, with the drawings and words you put in the drawer. ◀ ▶ change the month. **Save picture** makes a PNG of 760×1000 pixels. **Make a mixtape** puts the five songs into the drawer of the card as a tape. To count what you hear on the DSi, turn on **Counting** in the [songs of the month](https://github.com/auseong325-design/fliptune/blob/v1.1.27/docs/DSi-Music/Drawer.md#songs-of-the-month) on the console and press **Merge** here.

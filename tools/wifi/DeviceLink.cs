@@ -55,6 +55,7 @@ internal sealed class DeviceLink : IDeviceLink
     }
 
     public event Action<LinkView>? Changed;
+    internal string Store => keyPath;
     public LinkView View { get { lock (gate) return view; } }
     private volatile ILinkGuest? guest;
     public ILinkGuest? Guest { get => guest; set => guest = value; }
@@ -106,7 +107,7 @@ internal sealed class DeviceLink : IDeviceLink
             catch { listener.Stop(); identity.Dispose(); throw; }
             var cancel = source = new CancellationTokenSource();
             long id = ++generation;
-            Publish(view with { Listening=true, State="DSi 연결 대기", LastResult="" });
+            Publish(view with { Paired=true, Listening=true, State="DSi 연결 대기", LastResult="" });
             service = Task.Run(async () => {
                 using (identity)
                 using (listener)

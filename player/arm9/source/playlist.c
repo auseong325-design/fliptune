@@ -417,10 +417,8 @@ static bool line(store_stream_t *stream, const char *label, const char *value)
            store_append(stream, value, strlen(value)) && store_append(stream, "\n", 1);
 }
 
-static bool emit_m3u(store_stream_t *stream, const void *context)
+static bool emit_tracks(store_stream_t *stream, const export_t *list, const char *file)
 {
-    const export_t *list = context;
-    if (!store_append(stream, "#EXTM3U\n", 8)) return false;
     for (int i = 0; i < list->count; i++)
     {
         // The storage pump may refill the decoder. It never re-enters
@@ -446,9 +444,85 @@ static bool emit_m3u(store_stream_t *stream, const void *context)
             snprintf(range, sizeof(range), "%lu,%lu", (unsigned long)s.first, (unsigned long)s.end);
             if (!line(stream, "#DSI-CUE:", range)) return false;
         }
-        if (!line(stream, "", s.path)) return false;
+        // A real SD card is sd:/ under TWL and fat:/ under NTR. For public
+        // playlists keep same-volume paths rooted, and keep other drives explicit.
+        const char *song=s.path;
+        if (file) {
+            const char *root=strchr(file,'/');
+            if (root && root!=file && root[-1]==':' && !strncasecmp(song,file,(size_t)(root-file+1)))
+                song+=root-file;
+        }
+        if (!line(stream, "", song)) return false;
     }
     return true;
+}
+
+static bool emit_m3u(store_stream_t *stream, const void *context)
+{
+    return store_append(stream, "#EXTM3U\n", 8) && emit_tracks(stream, context, NULL);
+}
+
+// User playlists are plain UTF-8, never wrapped in the private state header. Only
+// our own files can be rewritten. Append copies even unknown comments verbatim.
+#define MIX_HEADER "#EXTM3U\n#FLIPTUNE-LIST-1\n"
+typedef struct { export_t list; const char *file, *append; void (*pump)(void); } user_mix_t;
+static bool copy_list(const char *path, store_stream_t *sink, uint32_t *stamp, bool *ours, void (*pump)(void))
+{
+    static unsigned char data[2048] __attribute__((aligned(32)));
+    int fd=open(path,O_RDONLY);
+    if (fd<0) return false;
+    size_t total=0;
+    unsigned char last=0;
+    uint32_t crc=0;
+    bool ok=true;
+    for (;;)
+    {
+        ssize_t got=read(fd,data,sizeof(data));
+        if (got<0) { ok=false; break; }
+        if (!got) break;
+        if (total==0 && ours) *ours=got>=(int)sizeof(MIX_HEADER)-1 && !memcmp(data,MIX_HEADER,sizeof(MIX_HEADER)-1);
+        if ((size_t)got>MAX_BYTES-total || memchr(data,0,got) ||
+            (sink && !store_append(sink,data,got))) { ok=false; break; }
+        total+=got;
+        if (stamp) crc=store_crc(crc,data,got);
+        last=data[got-1];
+        if (pump) pump();
+    }
+    if (close(fd)) ok=false;
+    if (!ok || !total) return false;
+    if (stamp) *stamp=crc;
+    return !sink || last=='\n' || store_append(sink,"\n",1);
+}
+
+bool playlist_stamp(const char *path, uint32_t *crc, bool *ours, void (*pump)(void))
+{
+    *ours=false;
+    return copy_list(path,NULL,crc,ours,pump);
+}
+
+static bool emit_user_mix(store_stream_t *stream,const void *context)
+{
+    const user_mix_t *u=context;
+    if (u->append) {
+        if (!copy_list(u->append,stream,NULL,NULL,u->pump)) return false;
+    } else if (!store_append(stream,MIX_HEADER,sizeof(MIX_HEADER)-1)) return false;
+    return emit_tracks(stream,&u->list,u->file);
+}
+
+// 0 creates a new file, 1 updates an editable list, 2 appends without parsing or truncating its old rows.
+bool playlist_update(const char *path,song_t *const *items,int count,int mode,uint32_t previous,void (*pump)(void))
+{
+    if (!items || count<1 || mode<0 || mode>2) return false;
+    const char *ext=strrchr(path,'.');
+    if (!ext || strcasecmp(ext,".m3u8")) return false;
+    user_mix_t mix={{NULL,items,count},path,mode==2 ? path : NULL,pump};
+    if (!mode) return store_create_generated(path,emit_user_mix,&mix);
+    if (mode==1) {
+        bool ours=false;
+        uint32_t crc;
+        if (!playlist_stamp(path,&crc,&ours,pump) || !ours || previous!=crc) return false;
+    }
+    return store_replace_generated(path,emit_user_mix,&mix);
 }
 
 bool playlist_export(const char *path, const music_queue_t *q)

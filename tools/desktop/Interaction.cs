@@ -181,8 +181,7 @@ internal sealed partial class StudioForm
     }
     private void Cycle(int amount)
     {
-        int index = Array.IndexOf(bank.Skins, skin);
-        SelectSkin(bank.Skins[(index + bank.Skins.Length + amount) % bank.Skins.Length], false);
+        SelectSkin(bank.Step(amount), false);
     }
     protected override bool ProcessCmdKey(ref Message msg, Keys key)
     {
@@ -210,7 +209,8 @@ internal sealed partial class StudioForm
         if (key is >= Keys.F1 and <= Keys.F7) { Go((Sheet)(key - Keys.F1)); return true; }
         if (key == Keys.Escape)
         {
-            if (mini) Mini();
+            if (invite != null) CancelInvite();
+            else if (mini) Mini();
             else if (page == Sheet.Music && musicFilter.Length > 0) ClearSearch();
             else if (Preview) { bank.Set(prefs.Theme); Cue("back"); RecolorList(); Notify(T("미리보기 취소", "Preview closed")); }
             else { focus = null; Focus(); Invalidate(); }

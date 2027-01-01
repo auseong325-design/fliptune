@@ -195,7 +195,9 @@ static bool memo_preview(const char *path)
 
 static void preview_cover(const char *path)
 {
-    const cover_result_t got = cover_fetch(path, &media_pv_info, media_pv_art, art_box, art_bg, media_enough);
+    const cover_result_t got = jpg_or_png(path) ?
+        cover_photo(path,media_pv_art,art_box,art_bg,media_enough) :
+        cover_fetch(path, &media_pv_info, media_pv_art, art_box, art_bg, media_enough);
     pv_open = got == COVER_LATER;
     media_pv_ok = got == COVER_READY;
 }
@@ -229,6 +231,14 @@ static bool update_preview(const app_model_t *m, bool hold)
     snprintf(pv_key,sizeof(pv_key),"%s",browser_path(br, media_pv_index));
     const char *path=pv_key;
     unsigned view = music_view_kind(path);
+    if (m->cover_picker && view==FILE_PICTURE && jpg_or_png(path))
+    {
+        memset(&media_pv_info,0,sizeof(media_pv_info));
+        snprintf(media_pv_info.tags.artist,sizeof(media_pv_info.tags.artist),"%s",m->cover_scope);
+        snprintf(media_pv_info.tags.album,sizeof(media_pv_info.tags.album),"%s",m->cover_target);
+        preview_cover(path);
+        return pv_open;
+    }
     if (view == FILE_PICTURE && memo_preview(path)) return false;
     if (view)
     {

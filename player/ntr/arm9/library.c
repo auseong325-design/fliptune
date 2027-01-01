@@ -10,6 +10,7 @@
 #include "formats.h"
 #include "lang.h"
 #include "library.h"
+#include "lists.h"
 #include "pocket.h"
 #include "settings.h"
 #include "util.h"
@@ -298,6 +299,10 @@ bool lib_open_folder(const char *path, const char *select)
             if (!dir && !S_ISREG(st.st_mode))
                 continue;
         }
+        // The shared playlist shelf must never expose the settings, artwork
+        // or theme data in the same directory as playable folders.
+        if (!strcasecmp(next.cwd,MUSIC_LISTS) && (dir || file_kind(e->d_name)!=UI_ROW_LIST))
+            continue;
         if (!dir && file_kind(e->d_name)==UI_ROW_INFO)
             continue;
         add_t r = add(&next, &cap, &bytes, e->d_name, dir);
@@ -403,6 +408,7 @@ void lib_up(void)
         lib_open_settings();
         return;
     }
+    if (lib.kind==LIST_FOLDER && !strcasecmp(lib.cwd,MUSIC_LISTS)) { lib_open_folder(LIB_ROOT,NULL); return; }
     if (lib.kind==LIST_PLAYLIST)
     {
         static char dir[512];

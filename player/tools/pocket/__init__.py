@@ -1,12 +1,16 @@
 """2000s pocket-player pack. This module runs at build time only."""
 
-from . import era, handset, west
+from . import era, handset, west, firstlight, winternight
 from .covers import STAR, bubble, cover
 from .keys import STYLES, glyph, key, play, skip, tab
 from .paint import alpha, blend, pixels
 
 
 def wallpaper(c, t, player):
+    if t.id == "year2027n":
+        return winternight.backdrop(c, player)
+    if t.id == "year2027":
+        return firstlight.backdrop(c, player)
     if t.western:
         return west.wallpaper(c, t, player)
     elif t.phone:
@@ -126,6 +130,10 @@ def groove(c, t, x, y, w, h):
 
 
 def chrome_canvas(t, part, down=False, controls=True):
+    if t.id == "year2027n":
+        return winternight.chrome(t, part, down, controls)
+    if t.id == "year2027":
+        return firstlight.chrome(t, part, down, controls)
     c = t.sheet(256, 192, t.bg)
     wallpaper(c, t, part == "bot_play")
     if part.startswith("top"):
@@ -173,7 +181,7 @@ def chrome_canvas(t, part, down=False, controls=True):
     for x in range(0, 256, 64):
         tab(c, t, x, False)
     if part == "bot_play":
-        if t.id == "ipod":
+        if t.wheel:
             return c
         if t.id == "matrix":
             panel(c, t, 3, 22, 250, 51)
@@ -190,8 +198,12 @@ def chrome_canvas(t, part, down=False, controls=True):
             c.box(0, 40, 246, 152, t.panel)
             groove(c, t, 247, 42, 8, 148)
         else:
-            c.box(0, 40, 256, 74, [t.edge, t.panel, t.line])
-            c.box(0, 114, 256, 78, [t.panel, t.bg])
+            if t.id == "itunes":
+                c.box(0, 40, 256, 152, "050507")
+                c.box(0, 115, 256, 30, ["27272b", "040406"])
+            else:
+                c.box(0, 40, 256, 74, [t.edge, t.panel, t.line])
+                c.box(0, 114, 256, 78, [t.panel, t.bg])
             c.box(8, 114, 240, 1, t.edge)
             panel(c, t, 14, 145, 228, 43)
     else:
@@ -215,6 +227,10 @@ def chrome(t, part, down=False):
 
 
 def sleeve(t, kind, side):
+    if t.id == "year2027n":
+        return winternight.sleeve(side, kind == "folder")
+    if t.id == "year2027":
+        return firstlight.sleeve(side, kind == "folder")
     return (west.cover(t, kind == "folder", side) if t.western else
             handset.cover(t, kind == "folder", side) if t.phone else
             era.cover(t, kind == "folder", side) if t.early else
@@ -244,7 +260,11 @@ def pack(t, pak, buttons, save_chrome):
         add(name, glyph(t, name == "icon_pause"), 116, 94)
     for name, w, h in (("prog_fill", 240, 6), ("seek_fill", 232, 8)):
         c = t.sheet(w, h)
-        if t.western:
+        if t.id == "year2027n":
+            c.box(0, 0, w, h, ["fff3c0", "ffb969", "e66858"])
+        elif t.id == "year2027":
+            firstlight.trim(c, 0, 0, w, h)
+        elif t.western:
             west.progress(c, t, w, h)
         elif t.phone:
             handset.progress(c, t, w, h)
@@ -260,7 +280,15 @@ def pack(t, pak, buttons, save_chrome):
         add(name, c)
     c = t.sheet(13, 18)
     handle = "ff6f14" if t.id == "matrix" else t.play
-    if t.western:
+    if t.id == "year2027n":
+        c.poly([(6.5, 0), (13, 9), (6.5, 18), (0, 9)], "fffbc8")
+        c.poly([(6.5, 2), (11, 9), (6.5, 16), (2, 9)], "be3851")
+        c.poly([(6.5, 3), (10, 9), (6.5, 9)], "fe9487")
+    elif t.id == "year2027":
+        c.box(1, 0, 11, 18, "543923", 2)
+        c.box(2, 1, 9, 15.5, ["fff2c7", "e8bc74"], 1.3)
+        c.box(5.4, 2, 2.2, 12, firstlight.RED)
+    elif t.western:
         west.handle(c, t)
     elif t.phone:
         handset.handle(c, t)

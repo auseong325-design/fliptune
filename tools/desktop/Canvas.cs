@@ -156,9 +156,12 @@ internal sealed class Canvas
 
     public void Header(RectangleF r)
     {
-        if(Skin.Id=="luna") Grad(r,Color.White,Desktop.Skin.Hex("ece9d8"));
+        if(Skin.Id=="year2027") Grad(r,Desktop.Skin.Hex("fafef4"),Desktop.Skin.Hex("c8ebe6"));
+        else if(Skin.Id=="year2027n") Grad(r,Desktop.Skin.Hex("354970"),Desktop.Skin.Hex("202441"));
+        else if(Skin.Id=="luna") Grad(r,Color.White,Desktop.Skin.Hex("ece9d8"));
         else if(Skin.Id=="diner") Grad(r,Color.Ivory,Desktop.Skin.Hex("efce94"));
         else if(Skin.Id=="classicamp") Grad(r,Desktop.Skin.Hex("505170"),Desktop.Skin.Hex("1b1c2e"));
+        else if(Skin.Id=="wheelblack") Grad(r,Desktop.Skin.Hex("394652"),Desktop.Skin.Hex("18222c"));
         else if(Skin.Id is "ipod" or "itunes") Grad(r,Color.White,Color.LightGray);
         else Sprite("bot_play",r,R(1,0,61,22));
         Fill(R(r.X,r.Bottom-1,r.Width,1),Skin.Edge);

@@ -157,7 +157,7 @@ internal sealed partial class StudioForm
             float w=cover.Width*scale,h=cover.Height*scale;
             c.Image(cover,R((96-w)/2,(96-h)/2,w,h));
         }
-        if(skin.Id is "ipod" or "itunes")
+        if(skin.Wheel || skin.Id is "itunes" or "year2027" or "year2027n")
             Print();
         else if(skin.Id=="diner")
         {

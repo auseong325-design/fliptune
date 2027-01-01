@@ -28,7 +28,12 @@ internal sealed class Identity : IDisposable
         if (!File.Exists(path)) return null;
         if (new FileInfo(path).Length is < 64 or > 32768)
             throw new InvalidDataException("PC 등록 파일의 크기가 맞지 않습니다.");
-        var plain = ProtectedData.Unprotect(File.ReadAllBytes(path), "DSi Music Wi-Fi v1"u8.ToArray(),
+        return Decode(File.ReadAllBytes(path));
+    }
+
+    private static Identity Decode(byte[] wrapped)
+    {
+        var plain = ProtectedData.Unprotect(wrapped, "DSi Music Wi-Fi v1"u8.ToArray(),
             DataProtectionScope.CurrentUser);
         try
         {
@@ -72,6 +77,23 @@ internal sealed class Identity : IDisposable
 
     private static void Create(string path)
     {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        AtomicCreate(path, NewKey());
+    }
+
+    // Discovery only needs the public certificate. Keep a new key in memory
+    // until the owner explicitly approves this one TLS connection.
+    internal static Identity Prepare(string path, out byte[]? pending)
+    {
+        pending = null;
+        var known = Load(path);
+        if (known != null) return known;
+        pending = NewKey();
+        return Decode(pending);
+    }
+
+    private static byte[] NewKey()
+    {
         using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
         var request = new CertificateRequest("CN=dsi-music.local", key, HashAlgorithmName.SHA256);
         var san = new SubjectAlternativeNameBuilder();
@@ -90,9 +112,7 @@ internal sealed class Identity : IDisposable
             "DMK1"u8.CopyTo(plain);
             RandomNumberGenerator.Fill(plain.AsSpan(4,32));
             pfx.CopyTo(plain,36);
-            var blob = ProtectedData.Protect(plain, "DSi Music Wi-Fi v1"u8.ToArray(), DataProtectionScope.CurrentUser);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            AtomicCreate(path, blob);
+            return ProtectedData.Protect(plain, "DSi Music Wi-Fi v1"u8.ToArray(), DataProtectionScope.CurrentUser);
         }
         finally
         {

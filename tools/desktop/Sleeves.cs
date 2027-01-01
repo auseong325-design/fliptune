@@ -44,7 +44,7 @@ internal sealed partial class StudioForm
                 {
                     string title="", artist="", album="";
                     var part=FileTags.Read(path,ref title,ref artist,ref album);
-                    return AlbumCover.Load(path,part,job.Token,sharp);
+                    return AlbumCover.Load(path,part,job.Token,sharp,JacketRoot,album);
                 },job.Token);
                 if(closing || IsDisposed || job!=sleeveJob) { thumb?.Dispose(); return; }
                 sleeves[path]=thumb;
@@ -161,7 +161,21 @@ internal sealed partial class StudioForm
         }
         c.G.Restore(state);
         c.Mid(line,R(box.X+12,box.Bottom-50,box.Width-24,23),Color.White,13,true);
-        float l=box.X+box.Width*.1f, wbar=box.Width*.8f;
+        // Usable at the smallest desk width. Keep arrow hit targets clear of the drag area.
+        float wbar=Math.Min(box.Width*.78f,box.Width-88), l=cx-wbar/2;
+        for(int dir=-1;dir<=1;dir+=2)
+        {
+            int target=current+dir;
+            bool enabled=target>=0 && target<albums.Count;
+            float ax=dir<0?l-18:l+wbar+18, ay=box.Bottom-14.5f;
+            var key=R(ax-9,ay-9,18,18);
+            Bezel(c,key,9,Skin.Hex("454545"),Skin.Hex("101010"));
+            using var pen=new Pen(enabled?Color.White:Color.DimGray,1.65f) {LineJoin=LineJoin.Round};
+            c.G.DrawLines(pen,new PointF[]{new(ax-1.6f*dir,ay-4),new(ax+2*dir,ay),new(ax-1.6f*dir,ay+4)});
+            if(enabled) c.Hit(dir<0?"albums.prev":"albums.next",
+                dir<0?T("이전 앨범","Previous album"):T("다음 앨범","Next album"),
+                In(key,-3),()=>SelectAlbum(target),focusInk:Color.White);
+        }
         var track=R(l,box.Bottom-20,wbar,11);
         Bezel(c,track,5,Skin.Hex("161616"),Skin.Hex("383838"));
         float thumb=Math.Clamp(wbar/Math.Max(1,albums.Count),32,wbar*.26f);

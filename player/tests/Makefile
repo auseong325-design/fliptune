@@ -255,7 +255,7 @@ subs: $(BUILD)/test_subtitle $(BUILD)/test_lists $(BUILD)/test_memo_ppm
 VPX_DIRS := . vp8 vp8/common vp8/common/generic vp8/decoder vpx/src vpx_dsp vpx_mem vpx_scale vpx_scale/generic
 VPX := $(foreach d,$(VPX_DIRS),$(wildcard ../codecs/vpx/$(d)/*.c))
 OPUS := $(foreach d,. celt silk silk/fixed src,$(wildcard ../codecs/opus/$(d)/*.c))
-UI := $(BOOK) $(VPX) $(OPUS) $(addprefix ../formats.twl/common/,imdct.c trig.c sjis.c) $(wildcard ../codecs/tremor/*.c) $(APP)/shelf.c $(MPEG) $(AAC) $(AVC) cover_gl.c $(APP)/flow.c ../engine/analyzer.c ../engine/reason.twl.c $(addprefix $(APP)/,ui_gui.c app.c controls.c reader.c movie.c movie_annex.c movie_vp8.c movie_avc.c movie_iso.c heard.twl.c heard_now.twl.c movie_dpg.c memo_ppm.twl.c movie_m4v.twl.c movie_m4v_dsp.twl.c movie_m4v_show.twl.c movie_div3.twl.c film_text.twl.c subtitle.twl.c view_stream.c effects.c diagnostics.c skin.c gfx.c media.c cover_cache.c utext.c readcheck.c cardtest.twl.c)
+UI := $(BOOK) $(VPX) $(OPUS) $(addprefix ../formats.twl/common/,imdct.c trig.c sjis.c) $(wildcard ../codecs/tremor/*.c) $(APP)/shelf.c $(MPEG) $(AAC) $(AVC) cover_gl.c $(APP)/flow.c ../engine/analyzer.c ../engine/reason.twl.c $(addprefix $(APP)/,ui_gui.c app.c controls.c reader.c movie.c movie_annex.c movie_vp8.c movie_avc.c movie_iso.c heard.twl.c heard_now.twl.c movie_dpg.c memo_ppm.twl.c movie_m4v.twl.c movie_m4v_dsp.twl.c movie_m4v_show.twl.c movie_div3.twl.c film_text.twl.c subtitle.twl.c view_stream.c effects.c diagnostics.c skin.c gfx.c media.c cover_cache.c sleeves.c utext.c readcheck.c cardtest.twl.c)
 $(BUILD)/chimes.h: ../tools/chimes.py ../tools/themes.txt | $(BUILD)
 	python3 $< $@
 
@@ -346,7 +346,7 @@ $(BUILD)/test_art: test_art.c ../engine/art.c ../codecs/tjpgd/tjpgd.c $(QUEUE) |
 art: $(BUILD)/test_art
 	python3 test_art.py
 
-$(BUILD)/test_cover_cache: test_cover_cache.c $(APP)/cover_cache.c $(APP)/config.c $(APP)/storage.c ../engine/art.c ../codecs/tjpgd/tjpgd.c $(QUEUE) | $(BUILD)
+$(BUILD)/test_cover_cache: test_cover_cache.c $(APP)/cover_cache.c $(APP)/sleeves.c $(APP)/config.c $(APP)/storage.c ../engine/art.c ../codecs/tjpgd/tjpgd.c $(QUEUE) | $(BUILD)
 	$(CC) $(CFLAGS) -I$(APP) -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
 	    -ffunction-sections -Wl,--gc-sections,--wrap=write -o $@ $^
 

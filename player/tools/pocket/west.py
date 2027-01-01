@@ -1,4 +1,4 @@
-"""Five small-screen adaptations. Draw each sprite in its native coordinate system."""
+"""Small-screen adaptations. Draw each sprite in its native coordinate system."""
 import math
 from .paint import alpha, blend
 
@@ -46,26 +46,32 @@ def bars(c, x, y, n, step):
 
 def cover(t, folder, side):
     c = t.sheet(96,96)
-    if t.id == "ipod":
-        c.box(0,0,96,96,["dedede","f8f8f8","c7c7c7"])
-        c.box(18,5,60,89,"646464",8)
-        c.box(19,5,58,87,["ffffff","f7f7f7","e3e3e3"],7)
-        c.box(24,10,48,36,"303334",2)
-        c.box(25,11,46,34,"ffffff")
-        c.box(25,11,46,5,STEEL)
-        c.box(63,12,6,3,"71c038")
-        c.box(25,17,46,6,BLUE)
+    if t.wheel:
+        black = t.id == "wheelblack"
+        c.box(0,0,96,96,["485767","202b36","080e14"] if black else ["e9e9ea","fafafb","c8cacc"])
+        c.box(20,3,56,91,"151c22",6)
+        c.box(20.5,3.5,55,89,["f0f5f9","848a90"],6)
+        c.box(21,4,54,88,"060d11" if black else "f4f5f7",5)
+        c.poly([(30,4.5),(71,4.5),(74.5,8),(74.5,87)],alpha("eaf5fb",85 if black else 200))
+        c.box(24,8,48,36,"798288" if black else "303334",2)
+        c.box(25,9,46,34,t.panel,1)
+        c.box(25,9,46,5,["46515d","21292f"] if black else STEEL)
+        c.box(63,10,6,3,"71c038")
+        c.box(25,15,46,6,BLUE)
         for j in range(5):
-            c.box(27,19+j*5,24-3*j,1.5,"ffffff" if not j else "5d6062")
-        c.circle(48,69,20,"c1c1c1")
-        c.circle(48,69,19.5,["e5e6e8","d6d7d9"])
-        c.circle(48,69,7,"a1a1a1")
-        c.circle(48,69,6.5,["ffffff","eeeeee"])
-        c.box(44,54,8,1.5,"848688")
-        for x,k in ((34,-1),(62,1),(48,1)):
-            y=83 if x==48 else 69
-            for i in (-1,1):
-                c.poly([(x+i-1*k,y-1.5),(x+i+1*k,y),(x+i-1*k,y+1.5)],"73767a")
+            c.box(27,17+j*5,24-3*j,1.5,"ffffff" if not j else t.sub)
+        c.circle(48,68,18,"030609" if black else "c6c8ca")
+        c.circle(48,68,17.5,["30373d","15191e"] if black else ["e2e3e5","cfd2d5"])
+        c.circle(48,68,6.5,"070c0f" if black else "fdfdfe")
+        ink = "ffffff" if black else "74777d"
+        c.box(44.5,53,7,1.4,ink)
+        for x,k in ((34,-1),(62,1)):
+            for i in (-1.2,1.2):
+                c.poly([(x+i-k,66.5),(x+i+k,68),(x+i-k,69.5)],ink)
+            c.box(x+2.7*k-.5,66.5,1,3,ink)
+        c.poly([(45,80.5),(47.5,82),(45,83.5)],ink)
+        for x in (48.5,50.5):
+            c.box(x,80.5,1,3,ink)
     elif t.id == "itunes":
         c.box(0,0,96,96,["f7fbff","b9cfe7","e6ecf3"])
         c.oval(46,88,40,5,"99abc1")
@@ -136,28 +142,35 @@ def cover(t, folder, side):
 
 
 def wallpaper(c,t,player):
-    if t.id == "ipod":
-        c.box(0,0,256,192,["eeeeee","ffffff","f8f8f8","eeeeee"] if player else "ffffff")
+    if t.wheel:
+        black = t.id == "wheelblack"
+        c.box(0,0,256,192,["19242e","0c131b"] if black else ["f6f9fb","ffffff"])
         if player:
-            c.circle(128,108,77,["b9bbbd","ffffff"])
-            c.circle(128,108,76,["dbdcdf","d2d3d6","cbcccf"])
-            c.circle(128,108,29,["aaacb0","ffffff"])
-            c.circle(128,108,28,["ffffff","f0f0f0"])
-            ink="6e7074"
+            # A single reflected window in the resin stops at the matte touch ring.
+            c.box(0,22,256,170,["0c1418","040a0d"] if black else ["f2f3f5","e0e2e4"])
+            for y in range(22,192):
+                x = 127 + y*.525
+                c.box(x,y,256-x,1,alpha("dfedf5" if black else "ffffff",
+                      int(84-(y-22)*.43) if black else 150))
+            c.circle(128,108,77,["010305","414a50"] if black else ["aeb3bb","ffffff"])
+            c.circle(128,108,76,["32393e","242a2f","14191d"] if black else ["dedfe2","d3d6d9","c6c9cc"])
+            c.circle(128,108,28,["000203","394147"] if black else ["b2b4ba","ffffff"])
+            c.circle(128,108,27.25,["0c1518","04090c"] if black else ["ffffff","f6f8f9"])
+            ink="fafcfe" if black else "545b61"
             for k in (-1,1):
-                x=128+56*k
+                x=128+61*k
                 for i in (-4,4):
                     c.poly([(x+i-4*k,103),(x+i+4*k,108),(x+i-4*k,113)],ink)
                 c.box(x+9*k-1,103,2,10,ink)
-            c.poly([(119,159),(127,164),(119,169)],ink)
-            for x in (129,134):
-                c.box(x,159,3,10,ink)
+            c.poly([(117,164),(126,169),(117,174)],ink)
+            for x in (130,135):
+                c.box(x,164,2.75,10,ink)
             letters = ["10001 11111 10001 10001", "11011 10000 11001 10001",
                        "10101 11110 10101 10001", "10001 10000 10011 10001",
                        "10001 11111 10001 01110"]
             for j,line in enumerate(letters):
                 for i,bit in enumerate(line):
-                    if bit=="1": c.box(111+i*1.5,47+j*2,1.5,2,ink)
+                    if bit=="1": c.box(111+i*1.5,42+j*2,1.5,2,ink)
     elif t.id == "itunes":
         c.box(0,0,256,192,["f6f6f6","cecece","aaaaaa","dedede"])
         for y in range(22,192,2):
@@ -189,11 +202,11 @@ def wallpaper(c,t,player):
 
 
 def panel(c,t,x,y,w,h,art):
-    if t.id=="ipod" and not art:
+    if t.wheel and not art:
         return
     r = 1 if art or t.id=="classicamp" else 5
-    c.box(x,y,w,h,CHROME if t.id=="diner" else [t.edge,"ffffff"],r)
-    fill = ["bdc2a6","f2f5db","e4e8cf"] if t.id=="itunes" and not art and h in (45,100,32) else t.panel
+    c.box(x,y,w,h,CHROME if t.id=="diner" else [t.edge,"10171e" if t.id == "wheelblack" else "ffffff"],r)
+    fill = ["b2b79d","dce0be","ebefd2","e7ebcd"] if t.id=="itunes" and not art and h in (45,100,32) else t.panel
     c.box(x+1,y+1,w-2,h-2,fill,r-1)
 
 
@@ -202,7 +215,7 @@ def trim(c,t):
         # The real hillside is dark directly below the position bar.
         c.box(4,135,54,17,alpha("ffffff",225),4)
         c.box(198,135,54,17,alpha("ffffff",225),4)
-    if t.id=="ipod":
+    if t.wheel:
         return
     if t.id=="itunes":
         c.box(119,108,124,2,"899075",1)
@@ -221,7 +234,9 @@ def groove(c,t,x,y,w,h):
 
 
 def progress(c,t,w,h):
-    if t.id=="classicamp":
+    if t.wheel:
+        c.box(0,0,w,h,["b7e6ff","4197e8","0e5ac0","2779c7"],3)
+    elif t.id=="classicamp":
         for x in range(0,w,6):
             c.box(x,1,5,h-2,"94ee29")
     else:
@@ -239,13 +254,13 @@ def handle(c,t):
 
 
 def face(c,t,x,y,w,h,on):
-    r = min(h/2, {"ipod":3,"classicamp":1,"luna":4,"itunes":6,"diner":11}[t.id])
+    r = min(h/2, {"ipod":3,"wheelblack":3,"classicamp":1,"luna":4,"itunes":6,"diner":11}[t.id])
     c.box(x,y,w,h,t.edge,r)
-    fills = {"ipod":["ffffff","f3f3f3","dcdcdc"],"itunes":STEEL,"luna":["ffffff","f4f3ef","dedbd0"],
+    fills = {"wheelblack":["46525f","29333e","161e25"],"ipod":["ffffff","f3f3f3","dcdcdc"],"itunes":STEEL,"luna":["ffffff","f4f3ef","dedbd0"],
              "classicamp":["5b5a78","373751","26263c"],"diner":["fffdfa","ffebb6","f6d589"]}
     col = [blend(t.active,"ffffff",.23),t.active,blend(t.active,t.edge,.24)] if on else fills[t.id]
     c.box(x+1,y+1,w-2,h-2,col,max(0,r-1))
-    c.box(x+r,y+1,w-2*r,1,alpha("ffffff",140))
+    c.box(x+r,y+1,w-2*r,1,alpha("ffffff",48 if t.id=="wheelblack" else 140))
     if t.id=="classicamp":
         c.box(x+1,y+1,1,h-2,"9392a6")
     if t.id=="luna" and on:

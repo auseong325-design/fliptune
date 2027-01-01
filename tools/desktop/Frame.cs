@@ -42,6 +42,17 @@ internal sealed partial class StudioForm
             c.Fill(R(1, bar, width - 2, 1), A(Color.Black, 110));
             DrawBrand(c, bar, A(Color.Black, 120), s.Bar);
         }
+        if(s.Id=="year2027")
+        {
+            // Airmail selvedge under the caption. Leave both windows' commands untouched.
+            for(int i=3;i<width-9;i+=10)
+                c.Line(i,bar-2,i+6,bar-2,Skin.Hex(i%20==3?"ff7667":"b5ebe2"),2);
+        }
+        if(s.Id=="year2027n")
+        {
+            c.Fill(R(1,bar-2,width-2,1),Skin.Hex("d1a06c"));
+            c.Fill(R(1,bar-1,width-2,1),Skin.Hex("483049"));
+        }
         if(s.Id=="classicamp") AmpRails(c,bar);
         if(s.Id=="diner") DinerFrame(c,bar);
         if (!mini && width >= 976)
@@ -136,7 +147,7 @@ internal sealed partial class StudioForm
         }
         else
         {
-            c.Right(remote.Paired ? T("SD 등록됨", "SD paired") : T("SD 미등록", "Pair SD"),
+            c.Right(remote.Paired ? T("등록됨", "Paired") : T("미등록", "Not paired"),
                     R(width - 217, y + 1, 100, 25), s.Ink, 12, true);
             c.Hit("go.pair", T("연결 설정", "Connection setup"), R(width - 217, y + 1, 100, 25), () => DevicePage(false));
         }

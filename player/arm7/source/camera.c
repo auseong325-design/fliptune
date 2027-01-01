@@ -209,7 +209,7 @@ static void begin(uint32_t what)
     if (!isDSiMode()) { answer(CAM_LOCKED, 0); return; }
     const uint32_t ext = REG_SCFG_EXT;
     if ((ext && !(ext & SCFG_EXT_I2C)) ||
-        (!ext && (what >> 16 & 255) == CAM_OPEN && !get(0, I2CREG_APT_RESET_MISC_CNT, &v)))
+        (!ext && (what >> 16 & 255) == CAM_OPEN && !get(value == 2, I2CREG_APT_RESET_MISC_CNT, &v)))
     {
         answer(CAM_LOCKED, ext >> 16);
         return;
@@ -217,7 +217,12 @@ static void begin(uint32_t what)
     switch (what >> 16 & 255)
     {
     case CAM_OPEN:
-        add(setup, 0); add(setup, 1); add(rest, 0); add(rest, 1);
+        // QR scanning never takes a photo and powers down before switching.
+        // A disconnected second camera must not block the selected one.
+        if (value != 2) add(setup, 0);
+        if (value != 1) add(setup, 1);
+        if (value != 2) add(rest, 0);
+        if (value != 1) add(rest, 1);
         selected = 2;
         return;
     case CAM_SELECT:

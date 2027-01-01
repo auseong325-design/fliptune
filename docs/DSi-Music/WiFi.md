@@ -2,14 +2,23 @@
 
 [홈](../../README.ko.md) · [음악과 설정](Guide.md) · [Windows](Desktop.md) · [English](#english-quick-start)
 
-카드를 처음 한 번 PC에 등록하면, 다음부터는 DSi에서 Wi-Fi를 열어 파일을 주고받거나 PC에서 재생을 조작할 수 있습니다. PC 도구는 Windows x64용이며 필요한 .NET 실행 환경이 포함되어 있습니다. Wi-Fi 연결과 파일 송수신에는 별도 설치가 필요 없습니다.
+DSi를 Windows x64 앱에 등록하면 파일을 주고받고 재생을 조작할 수 있습니다. Wi-Fi 연결과 송수신에 필요한 실행 환경은 앱에 들어 있습니다.
 
-**설치와 카드 등록을 마쳤다면 2번부터 시작하세요.** DSi의 공유기 등록과 PC의 카드 등록은 각각 한 번씩 합니다. 카트리지 펌웨어를 바꿀 필요가 없습니다.
+## 카드를 꺼내지 않고 등록하기
+
+**Windows용 DSi-Music.exe와 DSi 본체판 1.1.27**을 사용합니다. 플레이어와 테마를 처음 설치할 때는 여전히 카드에 파일을 복사해야 합니다. 무선 등록에는 카드를 PC에 꽂을 필요가 없습니다. DS 모드에서는 Wi-Fi를 쓸 수 없습니다.
+
+1. DSi 본체 인터넷 고급 설정 4~6에 2.4 GHz WPA2-PSK(AES) 공유기를 등록합니다. 같은 공유기의 PC에서 **연결(F5) → Wi-Fi 연결**을 열고 개인 네트워크를 고른 뒤 **QR / PIN**을 누릅니다.
+2. DSi 파일 목록에서 **X → Y**로 PC Link를 열고 **X**를 한 번 더 누릅니다. 첫 등록에 쓸 난수 자료를 모으기 위해 막대가 찰 때까지 화면의 칸 안에 자유롭게 선을 그립니다. 그린 내용은 파일로 저장하지 않습니다.
+3. **A**로 QR을 읽고 **X**로 바깥쪽과 안쪽 카메라를 전환합니다. 카메라 없이 시작하거나 인식에 실패하면 **Y**로 PIN을 고릅니다.
+4. PIN을 고른 경우 PC 주소를 선택하고 **A**를 누릅니다. 목록에 없으면 **Y**로 PC의 IP 주소를 입력합니다. PC의 여섯 자리를 앞자리 0까지 입력하고 **OK** 또는 **START**로 확인합니다. 터치, 방향키와 **A**를 쓸 수 있으며 **X**로 한 자리를 지웁니다.
+5. 두 화면의 번호를 확인하고 본체가 승인을 기다릴 때만 PC에서 **번호가 같아요**를 누릅니다. 초대는 2분, 확인은 최대 45초입니다. 세 번 틀리거나 시간이 지나면 다시 시작합니다. 기존 등록 파일을 덮어쓰지 않습니다.
+6. 다음에는 같은 Windows 계정에서 **대기 시작**, DSi에서 **X → Y → A**로 연결합니다. 기존 SD 등록과 확인도 지원합니다.
 
 ## 1. 처음 설치할 때
 
-1. 통합본 `DSi-Music-1.1.1.zip`의 `SD/` 안에 있는 `roms/`와 `_dsimusic/`를 카드 루트에 합칩니다. 카드 전용 `DSi-Music-1.1.1-SD.zip`을 받았다면 같은 두 폴더를 합칩니다. 0.53에서 갱신한다면 `roms/dsi_music.nds`를 바꾸고 새 테마 폴더 `folder`, `soda`, `orbit`, `ipod`, `itunes`, `classicamp`, `luna`, `diner`를 추가합니다. 이전 판에서 등록한 카드와 PC는 같은 계정에서 그대로 연결합니다.
-2. 처음 등록하는 PC에서는 `PC/DSi-Music.exe`를 열고 **연결(F5) → Wi-Fi 연결 → SD 등록 · 확인**에서 플레이어를 설치한 FAT32 이동식 카드의 루트를 선택합니다. DSpico라면 microSD를 리더에 꽂습니다. `RPI-RP2`는 DSpico의 부트로더 드라이브이므로 선택하거나 파일을 복사하지 않습니다.
+1. 통합본 `DSi-Music-1.1.27.zip`의 `SD/` 안에 있는 `roms/`와 `_dsimusic/`를 카드 루트에 합칩니다. 카드 전용 `DSi-Music-1.1.27-SD.zip`의 두 폴더를 사용해도 됩니다.
+2. 카드로 등록하려면 `PC/DSi-Music.exe`를 열고 **연결(F5) → Wi-Fi 연결 → SD 등록 · 확인**에서 플레이어를 설치한 FAT32 이동식 카드의 루트를 선택합니다. DSpico라면 microSD를 리더에 꽂습니다. `RPI-RP2`는 DSpico의 부트로더 드라이브이므로 선택하거나 파일을 복사하지 않습니다.
 3. 등록 완료 후 안전하게 제거하고 DSi에 넣습니다. 플레이어는 자신을 실행한 저장 장치에서 설정과 테마를 읽습니다. 본체 SD의 홈브루 메뉴에서 실행하면 본체 SD(`sd:/`)를, 카트리지에서 실행하면 카트리지(`fat:/`)를 먼저 쓰고, 열 수 없을 때만 다른 쪽을 씁니다. 두 카드가 모두 있다면 플레이어를 실행하는 카드에 등록해야 합니다.
 
 PC 앱과 본체는 함께 갱신하는 것을 권장합니다. 새 PC 앱은 0.53 본체와도 연결되지만, 재생바와 음량을 끌면 10초 이동과 한 단계 음량 조절을 반복해 따라갑니다. 본체가 0.54 이후이면 원하는 위치와 음량으로 바로 옮깁니다. 서랍을 주고받거나 [PC와 맞추기](#pc와-맞추기)와 [PC 리모컨](#pc-리모컨)을 쓰려면 양쪽 모두 1.0 이상이어야 합니다. 0.52 Wi-Fi 전용판과 연결하면 테마 동기화는 꺼집니다.
@@ -124,7 +133,20 @@ Wi-Fi와 [DSpico USB 오디오](USB.md)는 함께 쓰지 않습니다. USB를 �
 |:---:|:---:|
 | ![The Wi-Fi page of the DSi](images/en/pclink.png) | ![Folders and songs on the DSi](images/en/pc-receive.png) |
 
-1. Extract `DSi-Music-1.1.1.zip` and copy the contents of `SD/` to the player's card, or use the card-only `DSi-Music-1.1.1-SD.zip`. When updating from 0.53, replace the ROM and add the `folder`, `soda`, `orbit`, `ipod`, `itunes`, `classicamp`, `luna` and `diner` theme folders. Open `PC/DSi-Music.exe` on Windows x64. Use **Connect → Wi-Fi link → Pair / check SD** with the FAT32 card root once. Never pick `RPI-RP2`, the DSpico bootloader. Keep your previous pairing if upgrading on the same Windows account. Eject the card safely and insert it in the console. Settings and pairing are read from the drive the player was launched from.
+### Pair without removing the card
+
+Use **DSi-Music.exe 1.1.27** on Windows and **DSi Fliptune 1.1.27**. The initial player installation still requires copying the player and themes to your card. Once installed, you can leave the card in the DSi while pairing. Wi-Fi requires DSi mode.
+
+1. Set up a 2.4 GHz WPA2-PSK (AES) router in DSi Advanced Setup slots 4–6. Connect the PC to the same LAN. On Windows, choose **Connect (F5) → Wi-Fi link**, select the private network and click **QR / PIN**.
+2. From Files, press **X → Y** to open PC Link, then **X** once more. Draw freely inside the box until the bar fills. This supplies randomness for the first connection. The drawing is never saved to a file.
+3. Press **A** to scan and **X** to switch between the outer and inner cameras. Press **Y** before or during scanning to use PIN without a camera.
+4. For PIN, select the PC address and press **A**. If it is missing, use **Y** to enter the PC IP address. Enter all six digits from the PC, including leading zeroes. Use touch or the D-pad and **A**, **X** to erase and **OK** or **START** to confirm.
+5. Click **Codes match** on the PC only when the two screens agree and your DSi is waiting for approval. The invitation lasts two minutes, with up to 45 seconds to confirm. Start again after three mistakes or a timeout. Existing files are left intact.
+6. Next time use the same Windows account, click **Start listener** and press **X → Y → A** on the DSi. You can still pair or check the SD card using a reader.
+
+### Installation and optional SD pairing
+
+1. Extract `DSi-Music-1.1.27.zip` and merge the contents of `SD/` into the card root. To pair by card, choose its root under **Connect → Wi-Fi link → Pair / check SD**. Safely eject the card and insert it in the console.
 2. In DSi System Settings, use Internet → Connection Settings → Advanced Setup → an empty connection 4–6 → WPS push button. Use a 2.4 GHz WPA2-Personal AES network with DHCP. Connect the PC to the same private LAN.
 3. Choose the PC address and **Start listener**. Launch `roms/dsi_music.nds` in DSi (TWL) mode from a DSpico or a launcher such as TWiLight Menu++, then press **X → Y → A** in Files. During discovery, Y lets you enter the PC address manually. B disconnects.
 4. Use **Send** to upload and **Receive** to browse the six media folders and the drawer (1.0 or later on both ends). Select MP3 or FLAC to play or queue it on the DSi. Choose **Wi-Fi** as the **Playback source** to control playback. With a player from 0.54 on, the seek bar and volume jump straight to the chosen value. A 0.53 player follows in 10-second and single volume steps. Transfers pause music and preserve existing files. Keep each file under 2 GiB. A or X cancels a transfer. Use **Skins** to apply the selected look independently on either device. Finish with **Stop listener**.

@@ -27,6 +27,12 @@ gcc -std=gnu11 -O1 -g $san -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare
     "$player/engine/resampler.c" "$player/engine/src_design.twl.c" "$player/ntr/arm9/src_tables_ntr.c" "$out/font12_bin.c" \
     -lm -o "$out/host_ntr"
 "$out/host_ntr"
+gcc -std=gnu11 -O1 -g $san -DMUSIC_NTR -Wall -Wextra -I"$player/ntr" -I"$player/ntr/arm9" \
+    "$here/host_lists.c" "$player/ntr/arm9/lists.c" "$player/arm9/source/storage.c" "$player/arm9/source/sleeves.c" -o "$out/host_lists"
+( bin=$(realpath "$out/host_lists"); cd "$(mktemp -d -p "$out" listsXXXXXX)" && "$bin" )
+gcc -std=gnu11 -O1 -g $san -DMUSIC_NTR -Wall -Wextra -Werror -I"$player/engine" -I"$player/ntr/arm9" \
+    "$here/host_thumb.c" "$player/ntr/arm9/thumbnail.c" "$player/arm9/source/storage.c" -o "$out/host_thumb"
+( bin=$(realpath "$out/host_thumb"); cd "$(mktemp -d -p "$out" thumbXXXXXX)" && "$bin" )
 # Run against real pack bytes in disposable NitroFS and FAT trees.
 gcc -std=gnu11 -O1 -g $san -Wall -Wextra -Werror -Wno-unused-parameter -Wno-sign-compare \
     -I"$out" -I"$player/ntr" -I"$player/ntr/arm9" \
@@ -51,6 +57,20 @@ gcc -std=gnu11 -O1 -g $san -Wall -Wextra -Werror -Wno-unused-parameter \
     "$player/ntr/arm9/util.c" "$player/ntr/arm9/lang.c" "$player/ntr/arm9/resource.c" \
     -Wl,--wrap=rename,--wrap=remove,--wrap=malloc -o "$out/host_core"
 "$out/host_core"
+# Exercise the real DS skin loader and two-slot settings file. Only VRAM is mocked.
+gcc -std=gnu11 -O1 -g $san -Wall -Wextra -Werror -Wno-unused-parameter \
+    -I"$here/theme-host" -I"$player/ntr" -I"$player/ntr/arm9" -I"$player/engine" \
+    -ffunction-sections -Wl,--gc-sections "$here/host_themes.c" "$player/ntr/arm9/themes.c" \
+    "$player/ntr/arm9/settings.c" "$player/ntr/arm9/util.c" -o "$out/host_themes"
+(
+    exe="$(realpath "$out/host_themes")"
+    work=$(mktemp -d)
+    trap 'rm -rf -- "$work"' EXIT
+    cd "$work"
+    mkdir -p fat:/_dsmusic/skins
+    cp "$player"/ntr/skins/*.dsk fat:/_dsmusic/skins/
+    "$exe"
+)
 # Compare the visible dirty bands with a full refresh on every test frame.
 visual=(-DMUSIC_LANGUAGES -DNTR_HOST "$here/skin_probe.c" "$player/ntr/arm9/order.c" "$player/ntr/arm9/lang.c" "$player/ntr/arm9/resource.c" "$player/ntr/arm9/text.c" "$out/font12_bin.c" -I"$out" -I"$player/ntr")
 gcc -std=gnu11 -O2 $san -Wall -Wextra -Werror "${visual[@]}" -o "$out/lcd-host"

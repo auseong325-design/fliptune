@@ -31,6 +31,10 @@ OUTPUT = HERE / "results"
 OUTPUT.mkdir(exist_ok=True)
 ROM = HERE / "dsi_music.nds"
 THEMES = sorted((Path(__file__).resolve().parents[2] / "tools/themes.txt").read_text().splitlines())
+THEMES.remove("wheelblack")
+wheel_slot = THEMES.index("ipod")
+assert wheel_slot % 3 < 2  # The stock set fits the pair on a shared shelf.
+THEMES.insert(wheel_slot + 1, "wheelblack")
 STRESS_SECONDS = 112
 
 
@@ -430,7 +434,8 @@ def restart(mode):
     card = Card(mode, "restart")
     s = Sequence(980)
     # Use the X menu's read check, export, play and pause to save a resume point.
-    for f, key in [(100, X), (128, DOWN), (154, DOWN), (180, RIGHT), (206, A),
+    # Left at the first column wraps to the Read test on page two.
+    for f, key in [(100, X), (128, LEFT), (206, A),
                    (480, X), (560, A), (805, A)]:
         s.press(f, key)
     card.run("first", s, {390: "read", 740: "player", 930: "paused"})
@@ -1460,8 +1465,13 @@ def viewers(device):
 
 
 def click_wheel(mode):
-    card = Card(mode, "wheel", song="stress.flac")
-    cfg = b"theme_id=ipod\nvolume=-8\nidle=0\neffects=0\n"
+    for theme in ("ipod", "wheelblack"):
+        check_wheel(mode, theme)
+
+
+def check_wheel(mode, theme):
+    card = Card(mode, "wheel" if theme == "ipod" else theme, song="stress.flac")
+    cfg = f"english=0\ntheme_id={theme}\nvolume=-8\nidle=0\neffects=0\n".encode("ascii")
     (card.root / "_dsimusic.cfg").write_bytes(f"#DSM1 {len(cfg):08X} {zlib.crc32(cfg):08X}\n".encode()+cfg)
     s = Sequence(950)
     s.press(100, Y)
@@ -1492,8 +1502,65 @@ def click_wheel(mode):
     card.silence(430,470)
     card.signal(501,570,[601,1103])
     saved=card.config()
-    assert saved["theme_id"]=="ipod" and -5 <= int(saved["volume"]) <= -2 and int(saved["pos_ms"])>11000, saved
-    print(f"{mode} wheel PASS: volume {saved['volume']} dB, seek {saved['pos_ms']} ms, pause and resume")
+    assert saved["theme_id"]==theme and -5 <= int(saved["volume"]) <= -2 and int(saved["pos_ms"])>11000, saved
+    print(f"{mode} {theme} wheel PASS: volume {saved['volume']} dB, seek {saved['pos_ms']} ms, pause and resume")
+
+def art_pick(mode):
+    once("photo.flac",lambda:make_song("photo.flac",44100,20,"0.15*sin(2*PI*997*t)","0.10*sin(2*PI*1499*t)","Test"))
+    card=Card(mode,"jackets",song="photo.flac")
+    Image.new("RGB",(256,256),(210,18,22)).save(card.root/"Red.jpg")
+    before = (card.root/"A.flac").read_bytes()
+    original = (card.root/"Red.jpg").read_bytes()
+    s=Sequence(766)
+    for f,key in [(115,X),(190,A),(248,A),(369,A),(489,B),(532,X),(643,DOWN),(695,A)]:
+        s.press(f,key)
+    s.touch(155,186,129)
+    s.touch(592,186,129)
+    card.run("art",s,{145:"files",181:"art",239:"pick",332:"chosen",476:"play",580:"list",620:"reset",735:"done"})
+
+    def red(page):
+        with Image.open(card.out / (page+".png")) as image:
+            r,g,b = image.getpixel((55,73))
+        return r>170 and g<70 and b<70
+
+    assert [red(i) for i in ("files","pick","chosen","play","reset","done")] == [False,True,True,True,True,False]
+    assert (card.root/"A.flac").read_bytes() == before
+    assert (card.root/"Red.jpg").read_bytes() == original
+    assert len(list(card.data.rglob("*.cvr"))) == 1
+    card.signal(431,743,[997,1499])
+    print(f"{mode} photo PASS: preview, assign, play, reset, unchanged song and photo")
+
+
+def records(mode):
+    card = Card(mode,"records",song="B.flac")
+    for i, title in enumerate(("Amber","Blue","Copper")):
+        hz = (631,997,1231)[i]
+        make_song(card.root/f"{'ABC'[i]}.flac",44100,10,
+                  f"0.15*sin(2*PI*{hz}*t)","0.10*sin(2*PI*1499*t)",title)
+    # Mark B,A,C, move the first song down and save as A,B,C. Reopen the
+    # list, move the first down, save, rename with the keyboard, and play.
+    Image.new("RGB",(256,256),(210,18,22)).save(card.root/"Red.jpg")
+    s=Sequence(1585)
+    for f,key in [(120,X),(193,DOWN),(224,A),(255,UP),(282,A),(310,DOWN),(339,DOWN),(371,A),
+                  (420,X),(456,A),(510,A),(546,DOWN),(587,A),(626,X),(777,START),
+                  (864,X),(942,A),(983,DOWN),(1021,A),(1060,X),(1165,X),(1392,A)]:
+        s.press(f,key)
+    s.touch(155,60,129)
+    s.touch(660,177,129)
+    s.touch(903,177,49)
+    s.touch(1106,189,129)
+    s.touch(1200,61,91)
+    s.touch(1318,15,64)
+    s.touch(1355,222,173)
+    card.run("chosen",s,{149:"files",410:"marks",442:"tools",487:"review",575:"drag",651:"options",742:"name",841:"saved",892:"list",965:"edit",1137:"updated",1259:"rename",1461:"final"})
+
+    lists = list(card.data.glob("*.m3u8"))
+    assert [p.name for p in lists] == ["1.m3u8"], lists
+    assert lists[0].read_text("utf-8-sig").splitlines() == [
+        "#EXTM3U","#FLIPTUNE-LIST-1","/B.flac","/A.flac","/C.flac"]
+    card.signal(1460,1577,[997,1499])
+    print(f"{mode} records PASS: B,A,C selection, move, create, edit, rename, play B")
+
 
 def theme_tour(device):
     themes(device)
@@ -1516,7 +1583,10 @@ if __name__ == "__main__":
     # Every case has a virtual card and a console of its own. The longest come first.
     cases = [("lid_and_display", "sd"), ("lid_and_display", "slot")]
     if TEST_MODE == "spu":
-        make_song("loud.flac", 96000, 60, "0.999*sin(2*PI*997*t)", "0.999*sin(2*PI*1499*t)", "Sine pair")
+        # Keep playback running past the last theme's burst and resume.
+        # A fixed 60 s clip ends during the 24th theme on the 25-theme ROM.
+        seconds = (425 + 144 * len(THEMES) + 530) // 59 + 2
+        make_song("loud.flac", 96000, seconds, "0.999*sin(2*PI*997*t)", "0.999*sin(2*PI*1499*t)", "Sine pair")
         cases += [("viewers", "sd"), ("viewers", "slot"), ("mix_test", "sd"), ("mix_test", "slot"),
                   ("theme_tour", "sd"), ("theme_tour", "slot"), ("preferences", "sd", False)]
     else:
@@ -1525,7 +1595,7 @@ if __name__ == "__main__":
         cases += [("preferences", device), ("sound_test", device),
                   ("transport", device), ("restart", device)]
         if TEST_MODE == "spu":
-            cases += [("click_wheel", device), ("first_library", device), ("m4a_music", device), ("saver_styles", device), ("idle_saver", device), ("playlist_names", device), ("context_menus", device),
+            cases += [("art_pick", device), ("records", device), ("click_wheel", device), ("first_library", device), ("m4a_music", device), ("saver_styles", device), ("idle_saver", device), ("playlist_names", device), ("context_menus", device),
                       ("codec_songs", device), ("long_seek", device), ("empty_songs", device)]
     if sys.argv[3:]:                        # names of cases: only these
         cases = [case for case in cases if case[0] in sys.argv[3:]]

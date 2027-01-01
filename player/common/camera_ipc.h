@@ -8,7 +8,7 @@
 
 #define CAMERA_FIFO_CHANNEL FIFO_USER_06    // value32 both ways: number << 24 | what << 16 | value
 
-enum { CAM_OPEN = 1,        // sets both up and lets them sleep
+enum { CAM_OPEN = 1,        // 0 both (Studio), 1 only inner, 2 only outer (PC Link)
        CAM_SELECT,          // value: 0 inner, 1 outer, 2 none
        CAM_MODE,            // value: 1 = 256 x 192, 2 = 640 x 480
        CAM_PEEK };          // value: camera << 15 | register; answered with what it holds

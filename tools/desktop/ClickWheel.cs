@@ -5,7 +5,7 @@ namespace DsiMusic.Desktop;
 
 internal sealed partial class StudioForm
 {
-    private bool PodLayout => skin.Id=="ipod" && !LibraryLayout;
+    private bool PodLayout => skin.Wheel && !LibraryLayout;
     private bool podSeek, podDrag, podTurned;
     private double podAngle, podTravel, podStart;
     private PointF PodPoint(Point p)
@@ -68,14 +68,14 @@ internal sealed partial class StudioForm
                 c.Line(r.X+r.Width*.36f,r.Bottom-5*k,r.Right-r.Width*.36f,r.Bottom-5*k,skin.Accent,2*k);
             c.Hit(id,label,r,go);
         }
-        Key("go.list",T("목록","List"),Low(95,33,66,41),PodMenu);
+        Key("go.list",T("목록","List"),Low(95,30,66,44),PodMenu);
         if(!usb)
         {
-            Key("transport.0",T("이전 곡","Previous"),Low(52,78,47,60),()=>TransportKey(Transport.Previous));
-            Key("transport.2",T("다음 곡","Next"),Low(157,78,47,60),()=>TransportKey(Transport.Next));
+            Key("transport.0",T("이전 곡","Previous"),Low(50,78,49,60),()=>TransportKey(Transport.Previous));
+            Key("transport.2",T("다음 곡","Next"),Low(157,78,49,60),()=>TransportKey(Transport.Next));
         }
         Key("transport.1",usb?T("음소거","Mute"):T("재생 · 일시 정지","Play / Pause"),
-            Low(95,142,66,41),()=>TransportKey(Transport.Toggle));
+            Low(95,142,66,44),()=>TransportKey(Transport.Toggle));
         var middle=Low(101,81,54,54);
         c.Mid(Browsing ? T("선택","Select") : podSeek && !usb ? $"{DisplayProgress*100:0}%" : level,middle,podSeek?skin.Accent:skin.Subtle,10.5f*k,true);
         Key("wheel.center",T("음량 · 곡 탐색","Volume / Seek"),middle,PodSelect);

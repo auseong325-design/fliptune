@@ -11,6 +11,10 @@
 #include "pocket.h"
 #include "../../arm9/source/lyrics.h"
 #include "tjpgd.h"
+#include "art.h"
+#include "../../arm9/source/sleeves.h"
+#include "thumbnail.h"
+#include "drawer.h"
 #include "../../arm9/source/picture.h"
 extern bool ntr_picture(picture_t *,view_stream_t *,bool);
 static picture_t image;
@@ -213,7 +217,7 @@ static bool jpeg(stream_t *s)
     return ok;
 }
 
-static unsigned u32(const uint8_t *p)
+static unsigned bmp_word(const uint8_t *p)
 {
     return p[0] | p[1]<<8 | p[2]<<16 | (unsigned)p[3]<<24;
 }
@@ -221,9 +225,9 @@ static unsigned u32(const uint8_t *p)
 static bool bmp(stream_t *s)
 {
     uint8_t header[54];
-    if (take(s,header,54)!=54 || memcmp(header,"BM",2) || u32(header+14)<40 ||
-        u32(header+30) || header[26]!=1 || header[27] || header[29]) return false;
-    unsigned bits=header[28], start=u32(header+10), w=u32(header+18), h=u32(header+22);
+    if (take(s,header,54)!=54 || memcmp(header,"BM",2) || bmp_word(header+14)<40 ||
+        bmp_word(header+30) || header[26]!=1 || header[27] || header[29]) return false;
+    unsigned bits=header[28], start=bmp_word(header+10), w=bmp_word(header+18), h=bmp_word(header+22);
     bool top=h>>31;
     if (top) h=0u-h;
     if ((bits!=24 && bits!=32) || !w || !h || w>1024 || h>1024 ||
@@ -249,10 +253,13 @@ static bool bmp(stream_t *s)
 }
 
 // Decode only once per audible track and only with a healthy ring.
-// TJpgDec writes directly to the 96px sleeve, never through a full photo.
+// The card reader and both decoders yield between small stripes.
 // Last 32 KiB of bank D follows the 256 x 192 lyric backdrop.
 #define sleeve ((uint16_t *)0x06878000u)
 static bool art_valid, attempted;
+static art_job_t *job;
+static unsigned where;
+static uint32_t began;
 static uint32_t art_serial;
 
 const uint16_t *pages_art(uint32_t serial)
@@ -260,44 +267,69 @@ const uint16_t *pages_art(uint32_t serial)
     return art_valid && art_serial==serial ? sleeve : NULL;
 }
 
-static bool cover_jpeg(const char *path,unsigned offset,unsigned size)
+void pages_drop_art(void)
 {
-    if (!size || size>512*1024 || offset>0x7fffffff-size) return false;
-    int fd=open(path,O_RDONLY);
-    if (fd<0) return false;
-    bool ok=false;
-    stream_t *s=aligned_alloc(32,sizeof(*s));
-    if (s && lseek(fd,offset&~511u,SEEK_SET)>=0)
-    {
-        memset(s,0,sizeof(*s));
-        s->fd=fd;
-        s->width=s->height=96;
-        s->pixels=sleeve;
-        unsigned skip=offset&511;
-        s->remaining=size+skip;
-        if (take(s,NULL,skip)==skip) ok=jpeg(s);
-    }
-    free(s);
-    close(fd);
-    return ok;
+    art_end(job);
+    job=NULL;
+    art_valid=attempted=false;
+    thumb_cancel();
+    where=0;
 }
 
-bool pages_cover(const pl_now_t *now)
+const char *pages_photo_path(void)
 {
-    if (!now->loaded || !now->info || (attempted && art_serial==now->serial)) return false;
-    attempted=true;
-    art_serial=now->serial;
-    art_valid=false;
-    if (!spare(32768)) return false;
-    static char path[512];
-    strcpy(path,now->path);
-    art_valid=cover_jpeg(path,now->info->art_offset,now->info->art_size);
-    char *base=strrchr(path,'/');
-    if (!art_valid && base && (size_t)(base+1-path)+sizeof("cover.jpg")<=sizeof(path))
-    {
-        strcpy(base+1,"cover.jpg");
-        art_valid=cover_jpeg(path,0,512*1024);
+    return page.mode==VIEW_PHOTO ? filename : NULL;
+}
+
+static bool enough_art(void)
+{
+    // drawer_clock advances only at VBlank (about 16.7 ms).
+    return drawer_clock()!=began;
+}
+
+bool pages_cover(const pl_now_t *now, bool can_save)
+{
+    if (!now->loaded || !now->info) {
+        if (attempted || job || where) pages_drop_art();
+        return false;
     }
+    if (art_serial!=now->serial) {
+        pages_drop_art();
+        art_serial=now->serial;
+    }
+    if (attempted) {
+        if (can_save && art_valid) thumb_finish(sleeve);
+        return false;
+    }
+    began=drawer_clock();
+    if (!job) {
+        if (!spare(64*1024)) return false;
+        static art_src_t src;
+        bool found=false;
+        if (!where && !sleeve_ready(now->path)) where=2;
+        if (where<2) {
+            src=(art_src_t){0};
+            found=sleeve_get(now->path,now->info->tags.album,where==1,src.path);
+        } else if (where==2) {
+            found=now->info->art_size && art_find(now->path,now->info,&src);
+        } else if (where==3) {
+            found=art_find(now->path,NULL,&src);
+        } else { attempted=true; return false; }
+        ++where;
+        if (!found) return false;
+        if (thumb_begin(&src,sleeve)) return art_valid=attempted=true;
+        job=art_begin(&src,sleeve,96,0x8000,enough_art);
+        if (job && !spare(LIB_HEAP_RESERVE/8)) {
+            art_end(job);
+            job=NULL;
+        }
+        return false;
+    }
+    int result=art_more(job);
+    if (result<0) return false;
+    art_end(job);
+    job=NULL;
+    art_valid=attempted=result>0;
     return art_valid;
 }
 
@@ -353,6 +385,7 @@ bool pages_animate(uint32_t t)
 bool pages_open(const char *path,int kind)
 {
     pages_close();
+    pages_drop_art();
     codecs_trim();
     service();
     const char *ext=strrchr(path,'.');

@@ -7,6 +7,7 @@
 #include <string.h>
 #include <nds.h>
 #include "app.h"
+#include "sleeves.h"
 #include "analyzer.h"
 #include "diagnostics.h"
 #include <unistd.h>
@@ -590,7 +591,7 @@ static void layout_pixels(const char *id)
     same_after_repaint(&view);
     if (capture) save_bitmap("layout-status");
     view.locked=false;
-    if (strcmp(id,"ipod"))
+    if (strcmp(id,"ipod") && strcmp(id,"wheelblack"))
     {
         const struct { int x,y; action_t action; } targets[]={
             {32,10,ACT_SHOW_PLAYER},{96,10,ACT_SHOW_LIST},{160,10,ACT_SHOW_QUEUE},{224,10,ACT_SHOW_SETTINGS},
@@ -1385,7 +1386,9 @@ void pc_input(uint32_t down, uint32_t repeat)
 static void panel_tour(void)
 {
     static const pc_phase phases[]={PC_READY,PC_STARTING,PC_SEARCH,PC_SELECT,PC_JOIN,PC_DHCP,PC_DISCOVER,PC_MANUAL,
-                                    PC_CALL,PC_TLS,PC_SIGNIN,PC_LIVE,PC_NO_AP,PC_NO_SERVER,PC_CLOSED,PC_IDLE};
+                                    PC_CALL,PC_TLS,PC_SIGNIN,PC_LIVE,PC_NO_AP,PC_NO_SERVER,PC_CLOSED,PC_IDLE,
+                                    PC_DRAW,PC_METHOD,PC_CAMERA,PC_OFFER,PC_PIN,PC_APPROVE,
+                                    PC_REGISTERED,PC_KEEP,PC_WRITE,PC_WRONG,PC_EXPIRED};
     assert((frame_log=fopen("frames.txt","w")));
     press(KEY_Y);
     app_do(ACT_WIFI,0);
@@ -1395,9 +1398,25 @@ static void panel_tour(void)
     link_view.choices=3;
     link_view.ip=0xC0A80017;
     link_view.peer=0xC0A80002;
+    static uint8_t trace[168][2];
+    for (int j=0;j<168;j++)
+    {
+        trace[j][0]=(uint8_t)(32+j*8/7);
+        trace[j][1]=(uint8_t)(71+abs(j%60-30)*3/2);
+    }
+    link_view.trace=trace;
     for (unsigned i=0;i<sizeof(phases)/sizeof(*phases);i++)
     {
         link_view.phase=phases[i];
+        link_view.offered=2;
+        link_view.candidates[0]=0xc0a80002;
+        link_view.candidates[1]=0xc0a800ab;
+        link_view.moves=168;
+        link_view.code=4702;
+        link_view.pad.n=3;
+        link_view.pad.digit[2]=4;
+        link_view.pad.selected=10;
+        link_view.seconds=32;
         link_view.revision++;
         frame();
         assert(direct_mode || frame_presents==1);
@@ -1775,6 +1794,132 @@ static void languages(void)
     puts("Languages PASS: all entries, four settings pages, library, files, queue, player, menus, six savers, keys, stylus, config, low memory, bad CRC and missing data");
 }
 
+static void mix_action(int op)
+{
+    press(KEY_X);
+    int i=0;
+    while (i<m.menu_count && (m.menu[i].act!=ACT_MIX || m.menu[i].arg!=op)) i++;
+    if (i==m.menu_count) fprintf(stderr,"missing mix action %d in %d / %d\n",op,m.mode,m.library->page);
+    assert(i<m.menu_count);
+    app_do(ACT_MENU_GO,i);
+    frame();
+}
+
+static void test_mixes(void)
+{
+    app_do(ACT_LIST_ROOT,0);
+    frame();
+    int a=-1,b=-1;
+    for (int i=0;i<m.br->count;i++) {
+        if (!strcmp(m.br->entries[i].name,"01.mp3")) a=i;
+        if (!strcmp(m.br->entries[i].name,"02.flac")) b=i;
+    }
+    assert(a>=0 && b>=0);
+    app_do(ACT_LIST_MOVE,a-m.br->cursor);
+    frame();
+    press(KEY_X);
+    int art=find_menu(ACT_COVER_PICK);
+    assert(find_menu(ACT_MIX)==4 && art==5);
+    assert(find_menu(ACT_LIBRARY)==6 && find_menu(ACT_FAVORITE)==7);
+    assert(find_menu(ACT_READ_CHECK)==9 && find_menu(ACT_DRIVES)==10);
+    assert(m.menu_count<=16 && find_menu(ACT_SCREENSHOT)==m.menu_count-1);
+    app_do(ACT_MENU_GO,art);
+    frame();
+    assert(m.menu_count==3 && m.menu[0].arg==JACKET_SONG && m.menu[1].arg==JACKET_GROUP);
+    app_do(ACT_MENU_GO,0);
+    frame();
+    assert(m.cover_picker && !m.list_flow);
+    assert(m.cover_scope && *m.cover_scope && m.cover_target && *m.cover_target);
+    assert(strlen(m.cover_target)<TAG_LEN);
+    assert(!strcmp(m.br->entries[m.br->cursor].name,"chosen.jpg"));
+    press(KEY_A);
+    char photo[512];
+    assert(!m.cover_picker && sleeve_get("fat:/01.mp3","",false,photo));
+    assert(!strcmp(photo,"fat:/chosen.jpg") && m.br->cursor==a);
+    app_do(ACT_COVER_PICK,JACKET_MENU);
+    frame();
+    assert(m.menu_count==4 && m.menu[2].arg==JACKET_RESET);
+    app_do(ACT_MENU_GO,2);
+    frame();
+    assert(!sleeve_get("fat:/01.mp3","",false,photo));
+    app_do(ACT_COVER_PICK,JACKET_MENU);
+    app_do(ACT_MENU_GO,1);
+    frame();
+    assert(m.cover_picker);
+    press(KEY_B);
+    assert(!m.cover_picker && m.br->cursor==a);
+    puts("Jacket PASS: choose photo, restore row, reset, cancel album assignment");
+    mix_action(MX_BEGIN);
+    assert(m.selection && !m.selection->n && !m.list_flow);
+    app_do(ACT_LIST_OPEN,b);
+    app_do(ACT_LIST_OPEN,a);
+    app_do(ACT_LIST_OPEN,b);
+    app_do(ACT_LIST_OPEN,b);
+    frame();
+    assert(m.selection->n==2 && !strcmp(m.selection->items[0]->path,"fat:/01.mp3"));
+    snapshot("mix-selected");
+    mix_action(MX_CHECK);
+    assert(m.library->page==LIB_MIX && m.library->count==2);
+    press(KEY_A); press(KEY_DOWN);
+    assert(m.moving_song && !strcmp(m.selection->items[0]->path,"fat:/02.flac"));
+    press(KEY_B);
+    assert(!m.moving_song && !strcmp(m.selection->items[0]->path,"fat:/01.mp3"));
+    mix_action(MX_MOVE); press(KEY_DOWN); press(KEY_A);
+    assert(!m.moving_song && !strcmp(m.selection->items[0]->path,"fat:/02.flac"));
+    snapshot("mix-review");
+    mix_action(MX_SAVE);
+    assert(m.naming_mix);
+    press(KEY_B);
+    assert(m.selection->n==2 && !m.naming_mix && m.library->page==LIB_MIX);
+    mix_action(MX_SAVE);
+    press(KEY_START);
+    assert(!m.selection && m.library->page==LIB_LISTS && m.library->count==1);
+    const char *file="fat:/_dsimusic/DSi-0001.m3u8";
+    assert(!access(file,F_OK));
+    mix_action(MX_RENAME);
+    assert(m.naming_mix && m.rename_from && !strcmp(m.rename_from,"DSi-0001.m3u8"));
+    snapshot("mix-rename");
+    press(KEY_B);
+    assert(!m.rename_from && !m.naming_mix && !access(file,F_OK));
+    mix_action(MX_EDIT);
+    assert(m.selection->n==2 && !strcmp(m.selection->items[0]->path,"fat:/02.flac"));
+    mix_action(MX_REMOVE);
+    assert(m.selection->n==1);
+    mix_action(MX_SAVE);
+    assert(!m.selection && m.library->page==LIB_LISTS);
+    mix_action(MX_BEGIN);
+    assert(m.mode==MODE_BROWSER && m.selection && !m.selection->n);
+    mix_action(MX_MARK_ALL);
+    assert(m.selection->n==2);
+    mix_action(MX_APPEND);
+    assert(m.choosing_list && m.library->count==1);
+    press(KEY_A);
+    assert(!m.selection && m.library->page==LIB_LISTS);
+    mix_action(MX_EDIT);
+    assert(m.selection->n==3 && !strcmp(m.selection->items[0]->path,"fat:/01.mp3"));
+    assert(!strcmp(m.selection->items[1]->path,"fat:/01.mp3"));
+    assert(!strcmp(m.selection->items[2]->path,"fat:/02.flac"));
+    FILE *ext=fopen(file,"ab");
+    assert(ext && fputs("#edited\n",ext)>=0 && !fclose(ext));
+    mix_action(MX_SAVE);
+    assert(m.selection && m.selection->n==3);
+    mix_action(MX_COPY);
+    press(KEY_START);
+    assert(!m.selection && m.library->count==2);
+    mix_action(MX_EDIT);
+    mix_action(MX_PLAY);
+    assert(!m.selection && m.mode==MODE_QUEUE && player_queue_len()==3);
+    app_do(ACT_SHOW_LIST,0);
+    app_do(ACT_LIST_ROOT,0);
+    app_do(ACT_LIST_MOVE,a-m.br->cursor);
+    frame();
+    mix_action(MX_BEGIN);
+    mix_action(MX_MARK_ALL);
+    mix_action(MX_QUEUE);
+    assert(!m.selection && player_queue_len()==5);
+    puts("Mix PASS: tap order, move and undo, new M3U8, edit, append, conflict, save as, play, queue");
+}
+
 int main(int argc, char **argv)
 {
     if (argc > 1 && !strcmp(argv[argc-1], "direct")) { direct_mode = deny_buffer = true; argc--; }
@@ -1806,6 +1951,7 @@ int main(int argc, char **argv)
         press(KEY_A);
         assert(!m.first_language && m.mode == MODE_BROWSER && language_id == LANG_EN);
     }
+    if (argc > 1 && !strcmp(argv[1], "mixes")) { test_mixes(); return 0; }
     if (argc > 1 && !strcmp(argv[1], "languages")) { languages(); return 0; }
     if (argc > 1 && !strcmp(argv[1], "drawer")) { script_run(); return 0; }
     if (argc > 1 && !strcmp(argv[1], "compose")) { compose_tour(); return 0; }
@@ -1820,23 +1966,33 @@ int main(int argc, char **argv)
         // Every standard pack (tools/themes.txt), a user pack and a corrupt
         // one that sorts last. The expected cells follow from the count, so
         // a longer theme list needs no new numbers here.
-        int n = skin_count(), tape = skin_find("tape"), bad = skin_find("zzbad");
+        int n = skin_count(), saved = argc > 3 ? skin_find(argv[3]) : skin_find("wheelblack"), bad = skin_find("zzbad");
         int pages = (n + 8) / 9;
         assert(n > 9 && n <= 32 && bad == n - 1 && skin_find("extra1") >= 0);
+        int silver = skin_find("ipod"), black = skin_find("wheelblack");
+        assert(silver >= 0 && black == silver + 1 && silver / 3 == black / 3);
         if (argc > 2) assert(n == atoi(argv[2]));
-        assert(tape >= 0 && m.theme == tape && skin_current() == tape);
+        assert(saved >= 0 && m.theme == saved && skin_current() == saved);
         press(KEY_START);
         press(KEY_X);
         press(KEY_A);
-        assert(m.theme_cursor == tape);
+        assert(m.theme_cursor == saved);
+        for (int i = 0; i < n && m.theme_cursor != silver; ++i) press(KEY_RIGHT);
+        assert(m.theme_cursor == silver);
+        press(KEY_RIGHT);
+        assert(m.theme_cursor == black && skin_current() == saved);
+        press(KEY_LEFT);
+        assert(m.theme_cursor == silver);
+        for (int i = 0; i < n && m.theme_cursor != saved; ++i) press(KEY_RIGHT);
+        assert(m.theme_cursor == saved);
         for (int i = 0; i < 10; i++) frame();
         snapshot("themes-many");
-        int column = tape % 3, rows = (n + 2 - column) / 3;
+        int column = saved % 3, rows = (n + 2 - column) / 3;
         press(KEY_DOWN);
-        assert(m.theme_cursor == column + (tape / 3 + 1) % rows * 3);
+        assert(m.theme_cursor == column + (saved / 3 + 1) % rows * 3);
         press(KEY_UP);
-        assert(m.theme_cursor == tape);
-        int back = (tape / 9 + pages - 1) % pages * 9 + tape % 9;
+        assert(m.theme_cursor == saved);
+        int back = (saved / 9 + pages - 1) % pages * 9 + saved % 9;
         if (back >= n) back = n - 1;
         tap(200, 175);
         assert(m.theme_cursor == back);
@@ -1860,7 +2016,7 @@ int main(int argc, char **argv)
             assert(m.theme_cursor == bad);
         }
         press(KEY_A);
-        assert(m.theme_cursor == bad && skin_current() == tape && m.theme == tape && m.notice);
+        assert(m.theme_cursor == bad && skin_current() == saved && m.theme == saved && m.notice);
         press(KEY_RIGHT);
         press(KEY_A);
         assert(skin_current() == 0 && m.theme_cursor == -1);
@@ -2141,6 +2297,8 @@ int main(int argc, char **argv)
     for (int i=0; i<14; i++) frame();
     assert(m.theme_cursor == original);
     snapshot("themes");
+    int classic = skin_find("ipod"), dark = skin_find("wheelblack");
+    assert(classic >= 0 && dark == classic + 1 && classic / 3 == dark / 3);
     // Every preview must follow the highlighted cell without applying the
     // new theme. Include both pages and moves back to an already loaded tile.
     for (int i = 0; i < skin_count(); ++i)
@@ -2218,7 +2376,7 @@ int main(int argc, char **argv)
         app_do(ACT_THEME,i);
         snapshot(skin_id(i));
         assert(skin_current()==i);
-        if (!strcmp(skin_id(i),"ipod"))
+        if (!strcmp(skin_id(i),"ipod") || !strcmp(skin_id(i),"wheelblack"))
         {
             int old_db=m.vol_db;
             app_do(ACT_VOLUME_SET,-20);
@@ -2325,18 +2483,25 @@ int main(int argc, char **argv)
         snprintf(queue_shot,sizeof(queue_shot),"queue-%s",skin_id(i));
         snapshot(queue_shot);
         assert(m.queue_cursor==player_queue_pos() && player_queue_len()>0);
-        int height=m.list_big ? 20 : 14, first=m.queue_top;
-        if (first>player_queue_len()-152/height) first=player_queue_len()-152/height;
+        // Wheel queues show the selected row on the upper LCD, and its
+        // transport glyph is to the right of the text. Check actual ink on
+        // that LCD rather than a coincidentally white spot on the dial.
+        bool wheel = !strcmp(skin_id(i),"ipod") || !strcmp(skin_id(i),"wheelblack");
+        int height = wheel || m.list_big ? 20 : 14;
+        int visible = wheel ? 8 : 152/height;
+        int first = wheel ? m.queue_cursor-4 : m.queue_top;
+        if (first>player_queue_len()-visible) first=player_queue_len()-visible;
         if (first<0) first=0;
-        int row=40+height*(m.queue_cursor-first);
-        assert(row>=40 && row+height<=192);
+        int top = wheel ? 32 : 40, row=top+height*(m.queue_cursor-first);
+        assert(row>=top && row+height<=192);
         int title_ink=0, marker_ink=0;
+        uint16_t ink = wheel ? 0xffff : skin_colors()->sel_text;
         for (int y=row+1;y<row+height-1;y++)
-            for (int x=5;x<230;x++)
-                if (bitmap[1][y*256+x]==skin_colors()->sel_text)
+            for (int x=5;x<(wheel ? 250 : 230);x++)
+                if (bitmap[wheel ? 0 : 1][y*256+x]==ink)
                 {
-                    if (x>=26) title_ink++;
-                    else if (x<22) marker_ink++;
+                    if (wheel ? (x>=8 && x<230) : x>=26) title_ink++;
+                    else if (wheel ? x>=234 : x<22) marker_ink++;
                 }
         assert(marker_ink>=3 && title_ink>=10);
         app_do(ACT_QUEUE_EXPORT,0);

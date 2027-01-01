@@ -43,10 +43,11 @@ internal sealed partial class StudioForm
         ClearCover();
         coverPart = picture;
         bool sharp = !prefs.Blur;
+        string album = jacketAlbum;
         using var request = coverRequest = new CancellationTokenSource();
         try
         {
-            var art = await Task.Run(() => AlbumCover.Load(path, picture, request.Token, sharp), request.Token);
+            var art = await Task.Run(() => AlbumCover.Load(path, picture, request.Token, sharp, JacketRoot, album), request.Token);
             if (request != coverRequest || closing || IsDisposed || currentSong != path) { art?.Dispose(); return; }
             albumArt = art;
             if (Classic) Invalidate();
@@ -73,8 +74,12 @@ internal sealed partial class StudioForm
         finally { if (request == lyricRequest) lyricRequest = null; }
     }
 
-    private void PlayLocal(string path)
+    private string[]? pickedOrder;
+    private void PlayLocal(string path) => PlayOrdered(path, false);
+
+    private void PlayOrdered(string path, bool keepOrder)
     {
+        if (!keepOrder) pickedOrder = null;
         if (USB) { Notify(T("USB 모니터를 먼저 정지하세요.", "Stop USB monitoring first.")); return; }
         if (!File.Exists(path) || !TransferPaths.Audio(path))
             throw new IOException(T("MP3 또는 FLAC 파일을 확인해 주세요.", "Check the MP3 or FLAC file."));
@@ -89,7 +94,10 @@ internal sealed partial class StudioForm
         localAlbum = Path.GetExtension(path)[1..].ToUpperInvariant();
         loading = true;
         playing = false;
-        LoadCover(path, FileTags.Read(path, ref localTitle, ref localArtist, ref localAlbum));
+        jacketAlbum = "";
+        var picture = FileTags.Read(path, ref localTitle, ref localArtist, ref jacketAlbum);
+        if (jacketAlbum.Length > 0) localAlbum = jacketAlbum;
+        LoadCover(path, picture);
         LoadLyrics(path);
         songMeter?.Dispose();
         songMeter = new SongSpectrum(path);
@@ -164,7 +172,7 @@ internal sealed partial class StudioForm
             if (ended && repeat == 0 && (next >= order.Count || next < 0)) { player?.Stop(); playing = false; return; }
             i = (next + order.Count) % order.Count;
         }
-        PlayLocal(order[i]);
+        PlayOrdered(order[i], true);
         if (page == Sheet.Music) { fileList.ClearSelected(); SelectPath(order[i]); }
     }
 

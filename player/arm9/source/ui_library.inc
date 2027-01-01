@@ -132,7 +132,8 @@ static void collection_page(const library_view_t *v)
     int w=v->count ? (240*(v->cursor+1)+v->count-1)/v->count : 0;
     if (w && !put_bar(TOP,"prog_fill",8,128,w)) rect(TOP,8,128,w,6,T->accent);
     str(TOP,FONT_12,8,138,240,library_heading(),T->text,CENTER,true);
-    if (scanning || s->unread || s->skipped || s->phase==CAT_ERROR ||
+    if (v->page==LIB_MIX) foot=TX("A 이동 · X 메뉴","A Move   X Menu");
+    else if (scanning || s->unread || s->skipped || s->phase==CAT_ERROR ||
         s->phase==CAT_CANCELLED || s->phase==CAT_VOLATILE)
     {
         snprintf(summary,sizeof(summary),TX("%s  %u곡  제외 %u  오류 %u","%s  %u  Skip %u  Errors %u"),
@@ -214,11 +215,17 @@ static void draw_library(const app_model_t *m)
     bool categories=v->page==LIB_HOME || v->page==LIB_GROUPS || v->page==LIB_LISTS;
     uint32_t key = hi(hi(hi(hi(31,v->revision),s->phase),s->quiet),filling);
     if (!v->count && filling && indexed) key = hi(key,s->found);
+    key=hi(key,m->selection_revision);
     if (!categories) key = playing_row_key(hi(key,collection_revision()), &m->np);
     if (!changed(BOT, 1, key)) return;
     fill(BOT,0,22,256,170,T->bg);
     button(BOT,"pill46",2,25,46,14,false,TX("◀ 뒤로","◀ Back"));
-    text(BOT,FONT_12,54,26,94,library_heading(),T->text);
+    if (m->selection) {
+        char what[72];
+        const char *verb=m->choosing_list ? TX("추가","Add") : m->moving_song ? TX("이동","Move") : TX("선택","Select");
+        snprintf(what,sizeof(what),"%s %u",verb,m->selection->n);
+        text(BOT,FONT_12,54,26,94,what,T->text);
+    } else text(BOT,FONT_12,54,26,94,library_heading(),T->text);
     button(BOT,"pill48",152,25,48,14,false,TX("검색 Y","Find Y"));
     button(BOT,"pill48",205,25,48,14,false,TX("메뉴 X","Menu X"));
     if (!v->count)
@@ -261,7 +268,15 @@ static void draw_library(const app_model_t *m)
         else if (diner || motif==REELS) rect(BOT,5,y+17,235,1,T->line);
         else if (!striped && pos+1<v->count) rect(BOT,6,y+17,234,1,blend(T->panel,T->line,135));
         int x=25;
-        if (now)
+        song_t item;
+        if (m->selection && library_song(pos,&item)) {
+            int picked=v->page==LIB_MIX ? pos : pick_index(m->selection,&item);
+            char num[12]="+";
+            if (picked>=0) snprintf(num,sizeof(num),"%d",picked+1);
+            x=m->selection->n>999 ? 39 : m->selection->n>99 ? 33 : 25;
+            text_right(BOT,FONT_12,2,y+3,x-5,num,picked<0 && !sel ? T->sub : color);
+        }
+        else if (now)
             lcd_icon(8,y+3,playback_mark(&m->np),sel ? ink : blend(T->accent,T->text,96));
         else if (numbered && pos<99)
         {

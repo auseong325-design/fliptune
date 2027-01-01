@@ -30,14 +30,17 @@ static void theme_mark(int screen, int x, int y, uint16_t c, const char *id, mot
         [SIGNAL_BARS] ={0x0003,0x0003,0x0003,0x001b,0x001b,0x001b,0x00db,0x00db,0x00db,0x06db,0x06db},
         [BEACH_WAVE]  ={0x0000,0x00c0,0x00c0,0x0700,0x0886,0x0886,0x0700,0x0000,0x0e38,0x11c7,0x0000},
         [ORBIT_DIAL]  ={0x01f0,0x020a,0x0406,0x080a,0x0812,0x0832,0x0862,0x0882,0x0504,0x0608,0x09f0},
+        [DAWN]           ={0x0040,0x0404,0x02e8,0x0110,0x1209,0x0208,0x1fff,0x00e0,0x0c06,0x01f0,0x0040},
+        [SNOW_VILLAGE]   ={0x00e0,0x0318,0x0444,0x04e4,0x0554,0x04e4,0x0444,0x03f8,0x0110,0x07fc,0x07fc},
     };
+    _Static_assert(sizeof(stamp)/sizeof(*stamp) == SNOW_VILLAGE+1, "theme mark table");
     // The five later skins share key shapes but have their own emblems.
     static const uint16_t wheel[]={0x01f0,0x060c,0x0802,0x11f1,0x1111,0x1b1b,0x1111,0x11f1,0x0802,0x060c,0x01f0};
     static const uint16_t disc_mark[]={496,1548,2066,4241,4369,4545,4225,4225,2050,1548,496};
     static const uint16_t panes[]={0,0xffe,0x842,0x842,0x842,0xffe,0x842,0x842,0x842,0xffe,0};
     static const uint16_t jukebox[]={496,1548,2290,1290,1170,1170,1170,2046,1290,1290,2046};
     static const uint16_t bolt[]={124,248,496,992,2044,504,240,224,192,128,256};
-    const uint16_t *mark=!strcmp(id,"ipod") ? wheel : !strcmp(id,"itunes") ? disc_mark :
+    const uint16_t *mark=is_wheel_skin(id) ? wheel : !strcmp(id,"itunes") ? disc_mark :
         !strcmp(id,"luna") ? panes : !strcmp(id,"diner") ? jukebox :
         !strcmp(id,"classicamp") ? bolt : stamp[shape];
     for (int r=0;r<11;r++)
@@ -126,6 +129,16 @@ static uint16_t type_cap(int id, int x, int y, int w, int h, bool mark, bool foc
     // Keep the centre clear for a full 16 px Hangul syllable.
     switch (motif)
     {
+    case DAWN:
+        rect(BOT,x+1,y+1,w-2,1,light);
+        for (int k=3;k+2<w;k+=4)
+            rect(BOT,x+k,y+h-2,2,1,shade);
+        break;
+    case SNOW_VILLAGE:
+        rect(BOT,x+2,y+1,w-4,1,blend(cap,light,128));
+        rect(BOT,x+2,y+h-3,w-4,2,shade);
+        if (control) rect(BOT,x+2,y+2,2,2,T->accent);
+        break;
     case GLASS:
         rect(BOT,x+1,y+2,w-2,h/2-2,blend(cap,light,145));
         rect(BOT,x+3,y+1,w-6,1,light);
@@ -522,32 +535,41 @@ static void type_top(const app_model_t *m)
     if (!v->naming) { search_preview(v); return; }
     char buf[sizeof(v->query)+16];
     // Show the actual queue in export order, with no file opens on a keypress.
-    int count=player_queue_len();
-    bool full=changed(TOP,2,hi(587,player_queue_revision()));
+    const song_pick_t *sel=m->naming_mix ? m->selection : NULL;
+    int count=sel ? (int)sel->n : m->naming_mix ? 0 : player_queue_len();
+    const char *prior=m->rename_from;
+    bool full=changed(TOP,2,hs(hi(hi(587,player_queue_revision()),m->selection_revision),prior ? prior : ""));
     if (full)
     {
         fill(TOP,0,16,256,176,T->bg);
         if (!gfx_chrome(TOP)) rrect(TOP,6,40,244,148,T->panel);
         uint16_t ink=gfx_chrome(TOP) ? type_ink(gfx_chrome(TOP)[26*256+15]) : T->text;
         skin_stamp(TOP,10,21,ink);
-        stext(TOP,FONT_12,29,20,136,TX("재생목록 저장","Save playlist"),ink);
-        snprintf(buf,sizeof(buf),language_id > LANG_EN ? "♪ %d" :
-                 TX("%d곡",count==1 ? "%d song" : "%d songs"),count);
-        text_right(TOP,FONT_12,168,20,78,buf,ink);
+        if (prior) {
+            stext(TOP,FONT_12,29,20,216,TX("이름 바꾸기","Rename"),ink);
+            stext(TOP,FONT_12,18,92,220,TX("재생목록","Playlists"),T->accent);
+            stext(TOP,FONT_16,18,111,220,prior,T->text);
+            stext(TOP,FONT_12,18,134,220,"_dsimusic/",T->sub);
+        } else {
+            stext(TOP,FONT_12,29,20,136,TX("재생목록 저장","Save playlist"),ink);
+            snprintf(buf,sizeof(buf),language_id > LANG_EN ? "♪ %d" :
+                     TX("%d곡",count==1 ? "%d song" : "%d songs"),count);
+            text_right(TOP,FONT_12,168,20,78,buf,ink);
+        }
         rect(TOP,15,84,226,1,blend(T->panel,T->text,65));
         for (int i=0;i<count && i<4;i++)
         {
             char number[]={'0',(char)('1'+i),0};
             stext(TOP,FONT_12,17,89+i*17,18,number,T->accent);
-            stext(TOP,FONT_12,40,89+i*17,199,player_queue_name(i),T->text);
+            stext(TOP,FONT_12,40,89+i*17,199,sel ? library_mix_label(sel->items[i]) : player_queue_name(i),T->text);
         }
         rect(TOP,15,159,226,1,blend(T->panel,T->text,65));
         search_shortcuts(true);
     }
     // Preview the normalized name, including a user-typed extension.
     if (!changed(TOP,4,hs(192,v->query)) && !full) return;
-    bool valid=!v->query[0] || session_name(v->query,buf,sizeof(buf));
-    if (!v->query[0]) strcpy(buf,"DSi-####.m3u8");
+    bool valid=v->query[0] ? session_name(v->query,buf,sizeof(buf)) : !prior;
+    if (!v->query[0]) strcpy(buf,prior ? "____.m3u8" : "DSi-####.m3u8");
     else if (!valid) strcpy(buf,v->query);
     if (valid && utext_width_font(FONT_16,buf)>216)
     {
@@ -559,6 +581,7 @@ static void type_top(const app_model_t *m)
     type_line(18,47,220,FONT_16,ordered ? ordered->text : buf,T->text,T->panel,
               ordered && ordered->rtl ? RIGHT : LEFT,true);
     if (changed(TOP,5,hi(valid,!!v->query[0])) || full)
-        type_line(18,65,220,FONT_12,!valid ? TX("파일 이름 확인","Check file name") :
+        type_line(18,65,220,FONT_12,prior && !*v->query ? TX("재생목록 이름","Playlist name") :
+            !valid ? TX("파일 이름 확인","Check file name") :
             *v->query ? "_dsimusic/" : TX("자동 번호","Auto number"),T->sub,T->panel,LEFT,true);
 }

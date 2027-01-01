@@ -14,6 +14,8 @@ import sys
 RATE = 33513982 / (2 * 704)
 EVENTS = ("move", "open", "back", "apply")
 # Fundamental, colour, interval for the answering note, duration scale.
+# Identical switches use identical clips. Only 112 bytes remain in the 64 KiB bank.
+SHARED = {"wheelblack": "ipod", "year2027": "metro", "year2027n": "luna"}
 VOICES = {
     "ipod": (783.99, "key", 1.5, .32),
     "classicamp": (311.13, "bit", 1.5, .37),
@@ -201,20 +203,23 @@ def decode(data):
 @lru_cache(maxsize=1)
 def bank():
     ids = Path(__file__).with_name("themes.txt").read_text(encoding="ascii").splitlines()
-    if sorted(VOICES) != sorted(ids):
-        raise ValueError("Every theme needs its own sound")
-    return {name: {event: encode(synth(name, event)) for event in EVENTS} for name in ids}
+    if sorted([*VOICES, *SHARED]) != sorted(ids) or not set(SHARED.values()) <= VOICES.keys():
+        raise ValueError("Every theme needs a valid sound profile")
+    profiles = {name: {event: encode(synth(name, event)) for event in EVENTS} for name in VOICES}
+    return {name: profiles[SHARED.get(name, name)] for name in ids}
 
 
 def emit(path):
-    rows, raw = [], bytearray()
+    rows, raw, positions = [], bytearray(), {}
     for name, events in bank().items():
         sounds = []
         for data in events.values():
             if len(data) % 4 or len(data) > 2048:
                 raise ValueError("SPU sound length out of range")
-            sounds.append("{%d,%d}" % (len(raw)//4,len(data)//4))
-            raw.extend(data)
+            if data not in positions:
+                positions[data] = len(raw)//4
+                raw.extend(data)
+            sounds.append("{%d,%d}" % (positions[data],len(data)//4))
         rows.append('    {"%s",{%s}},' % (name,','.join(sounds)))
     if len(raw) > 64*1024:
         raise ValueError("Sound bank exceeds 64 KiB")
@@ -225,13 +230,16 @@ def emit(path):
     lines += ["};", "static const voice_t voices[] = {", *rows, "};", ""]
     path.parent.mkdir(exist_ok=True,parents=True)
     path.write_text("\n".join(lines),encoding="ascii",newline="\n")
-    print(f"SPU effects: {len(rows)} voices, {len(rows)*4} clips, {len(raw)} bytes")
+    print(f"SPU effects: {len(rows)} voices, {len(positions)} unique clips, {len(raw)} bytes")
 
 
 def verify():
     seen = set()
     scores = []
     for name, events in bank().items():
+        if name in SHARED:
+            assert events is bank()[SHARED[name]]
+            continue
         for event, data in events.items():
             assert data not in seen, (name,event)
             seen.add(data)

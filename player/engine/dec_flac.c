@@ -10,31 +10,37 @@
 
 typedef struct {
     drflac *flac;
+    decoder_t *input;
+    long base; // absolute offset of fLaC, even for ID3-prefixed files
     uint32_t mask;
     uint8_t scan[2048];
 } flac_priv_t;
 
 static size_t on_read(void *user, void *buf, size_t bytes)
 {
-    decoder_t *d = user;
-    return dio_read(d, buf, bytes);
+    flac_priv_t *p=user;
+    return dio_read(p->input,buf,bytes);
 }
 
 static drflac_bool32 on_seek(void *user, int offset, drflac_seek_origin origin)
 {
-    decoder_t *d = user;
-    int whence = origin == DRFLAC_SEEK_SET ? SEEK_SET
-               : origin == DRFLAC_SEEK_END ? SEEK_END : SEEK_CUR;
-    return dio_seek(d, offset, whence) == 0;
+    // dr_flac interprets metadata offsets relative to the native header.
+    // Present exactly that window, including for file-size probes.
+    flac_priv_t *p=user;
+    decoder_t *d=p->input;
+    int64_t from=origin==DRFLAC_SEEK_SET ? p->base :
+                 origin==DRFLAC_SEEK_END ? d->file_size : dio_tell(d);
+    int64_t pos=from+offset;
+    return from>=p->base && pos>=p->base && pos<=d->file_size && dio_seek(d,(long)pos,SEEK_SET)==0;
 }
 
 static drflac_bool32 on_tell(void *user, drflac_int64 *cursor)
 {
-    decoder_t *d = user;
-    long pos = dio_tell(d);
-    if (pos < 0)
+    flac_priv_t *p=user;
+    long pos=dio_tell(p->input);
+    if (pos < p->base)
         return DRFLAC_FALSE;
-    *cursor = pos;
+    *cursor=pos-p->base;
     return DRFLAC_TRUE;
 }
 
@@ -53,11 +59,50 @@ static uint32_t le32(const uint8_t *p)
     return p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
 }
 
+static bool picture_magic(const uint8_t *p,size_t n)
+{
+    return n>=8 && ((p[0]==0xff && p[1]==0xd8 && p[2]==0xff) || !memcmp(p,"\x89PNG\r\n\x1a\n",8));
+}
+
+// Keep the first valid front cover. Icons, artist photos and unverified
+// comments never displace a recognized native image of the same type.
+static int cover_rank(uint32_t kind)
+{
+    return kind==3 ? 12 : kind==0 ? 8 : kind==4 ? 6 : kind==1 || kind==2 ? 2 : 4;
+}
+
+// Decode only the prefix for selection. The artwork itself is decoded
+// on demand by the streaming reader, with no tag-sized allocation.
+static int comment_image(uint8_t *raw,unsigned n,bool bare)
+{
+    unsigned bytes=0,bits=0,acc=0;
+    for (unsigned i=0;i<n;i++) {
+        unsigned c=raw[i];
+        if (c=='\r' || c=='\n' || c==' ' || c=='\t') continue;
+        if (c=='=') break;
+        unsigned val=c>='A' && c<='Z' ? c-'A' : c>='a' && c<='z' ? c-'a'+26 :
+            c>='0' && c<='9' ? c-'0'+52 : c=='+' ? 62 : c=='/' ? 63 : 64;
+        if (val==64) return 0;
+        acc=(acc<<6)|val;
+        bits+=6;
+        if (bits>=8) { bits-=8; raw[bytes++]=(uint8_t)(acc>>bits); }
+    }
+    if (bare) return picture_magic(raw,bytes) ? cover_rank(0) : 0;
+    if (bytes<12) return 0;
+    unsigned kind=be32(raw), mime=be32(raw+4);
+    if (mime>bytes-12 || (mime==3 && !memcmp(raw+8,"-->",3))) return 0;
+    unsigned desc=be32(raw+8+mime);
+    if (desc>65536) return 0;
+    unsigned at=32+mime+desc;
+    if (at+8>bytes) return 1; // unusually long description, validate when opened
+    return be32(raw+at-4)>=8 && picture_magic(raw+at,bytes-at) ? cover_rank(kind) : 0;
+}
+
 static uint32_t speakers;       // Of the file whose comments were read last
 
 // Walk the length-prefixed comment stream in place. No allocation sized by
 // tags and no unchecked addition of vendor, picture or comment lengths.
-static void comments(decoder_t *d, track_info_t *info, uint32_t left)
+static void comments(decoder_t *d, track_info_t *info, uint32_t left,int *rank)
 {
     uint8_t word[4];
     static uint8_t field[1024];
@@ -81,20 +126,41 @@ static void comments(decoder_t *d, track_info_t *info, uint32_t left)
             for (uint32_t k = sizeof(mask) - 1; k < n && isxdigit(field[k]); k++)
                 speakers = speakers << 4 | (field[k] <= '9' ? field[k] - '0' : (field[k] | 32) - 'a' + 10);
         }
-        decoder_parse_tag(info, "", field, n);
+        bool bare=n>9 && !strncasecmp((char *)field,"COVERART=",9);
+        if (bare || (n>23 && !strncasecmp((char *)field,"METADATA_BLOCK_PICTURE=",23))) {
+            unsigned skip=bare ? 9 : 23;
+            int candidate=comment_image(field+skip,n-skip,bare);
+            long after=dio_tell(d);
+            if (candidate>*rank && after>=(long)n) {
+                *rank=candidate;
+                info->art_coding=bare ? ART_COVER_BASE64 : ART_FLAC_BASE64;
+                info->art_page=0;
+                info->art_offset=(uint32_t)after-n+skip;
+                info->art_size=length-skip;
+            }
+        } else decoder_parse_tag(info, "", field, n);
         if (dio_seek(d, length - n, SEEK_CUR) < 0) return;
         left -= length;
     }
 }
 
-// Reads only the VORBIS_COMMENT block, seeking over everything else. This
-// avoids loading embedded cover art (often megabytes) through the slow SD path.
-void flac_tags(decoder_t *d, track_info_t *info)
+// Index art rather than reading a multi-megabyte picture while opening audio.
+static void read_flac_tags(decoder_t *d,track_info_t *info,long *base)
 {
     uint8_t hdr[4];
     speakers = 0;
-    if (dio_read(d, hdr, 4) != 4 || memcmp(hdr, "fLaC", 4) != 0)
-        return;
+    if (dio_read(d,hdr,4)!=4) return;
+    long prefix=0;
+    for (int tags=0;tags<4 && !memcmp(hdr,"ID3",3);tags++) {
+        if (prefix>0x70000000) return;
+        long size=id3v2_tags(d,info,prefix);
+        if (size<=0 || size>d->file_size-prefix) return;
+        prefix+=size;
+        if (dio_seek(d,prefix,SEEK_SET)!=0 || dio_read(d,hdr,4)!=4) return;
+    }
+    if (memcmp(hdr,"fLaC",4)) return;
+    if (base) *base=prefix;
+    int rank=info->art_size ? 3 : 0;
 
     for (int blocks = 0; blocks < 64; blocks++)
     {
@@ -105,7 +171,7 @@ void flac_tags(decoder_t *d, track_info_t *info)
         uint32_t len = be24(hdr + 1);
 
         long start = dio_tell(d);
-        if (len > (uint32_t)(d->file_size - start)) return;
+        if (start<0 || start>d->file_size || len > (uint32_t)(d->file_size - start)) return;
         if (type == 0 && len == 34)
         {
             uint8_t stream[18];
@@ -120,7 +186,7 @@ void flac_tags(decoder_t *d, track_info_t *info)
                 info->kbps = (uint64_t)d->file_size * 8 * info->rate / info->total_frames / 1000;
         }
         else if (type == 4)
-            comments(d, info, len);
+            comments(d, info, len,&rank);
         else if (type == 6 && len >= 32)
         {
             uint8_t b[8];
@@ -133,10 +199,16 @@ void flac_tags(decoder_t *d, track_info_t *info)
                     dio_read(d, b, 4) == 4)
                 {
                     uint32_t size = be32(b);
-                    if (size && size <= len - 32 - mime - desc && (!info->art_size || ptype == 3))
+                    long at=dio_tell(d);
+                    int quality=cover_rank(ptype)+1;
+                    if (quality>rank && size>=8 && size <= len-32-mime-desc && at>=0 &&
+                        dio_read(d,b,8)==8 && picture_magic(b,8))
                     {
-                        info->art_offset = dio_tell(d);
-                        info->art_size = size;
+                        rank=quality;
+                        info->art_offset=(uint32_t)at;
+                        info->art_size=size;
+                        info->art_page=0;
+                        info->art_coding=ART_PLAIN;
                     }
                 }
             }
@@ -147,17 +219,25 @@ void flac_tags(decoder_t *d, track_info_t *info)
     }
 }
 
+void flac_tags(decoder_t *d,track_info_t *info)
+{
+    read_flac_tags(d,info,NULL);
+}
+
 extern const decoder_ops_t flac_many_ops;
 
 static bool flac_open(decoder_t *d, track_info_t *info)
 {
-    flac_tags(d, info);
-    dio_seek(d, 0, SEEK_SET);
+    long base=0;
+    read_flac_tags(d,info,&base);
+    if (dio_seek(d,base,SEEK_SET)) return false;
 
     flac_priv_t *p = calloc(1, sizeof(*p));
     if (p == NULL)
         return false;
-    p->flac = drflac_open(on_read, on_seek, on_tell, d, NULL);
+    p->input=d;
+    p->base=base;
+    p->flac = drflac_open(on_read, on_seek, on_tell, p, NULL);
     if (p->flac == NULL)
     {
         snprintf(d->error, sizeof(d->error), "Not a valid FLAC file");
@@ -256,7 +336,7 @@ static bool frame_find(decoder_t *d, uint32_t from, uint32_t end, uint64_t above
     flac_priv_t *p = d->priv;
     uint8_t *b = p->scan;
     size_t kept = 0;
-    if (dio_seek(d, from, SEEK_SET) != 0) return false;
+    if (dio_seek(d, p->base+from, SEEK_SET) != 0) return false;
     while (from < end)
     {
         size_t n = dio_read(d, b + kept, sizeof(p->scan) - kept), have = kept + n;
@@ -278,8 +358,9 @@ static bool frame_find(decoder_t *d, uint32_t from, uint32_t end, uint64_t above
 
 static bool frame_seek(decoder_t *d, uint64_t target)
 {
-    drflac *f = ((flac_priv_t *)d->priv)->flac;
-    uint32_t block = f->maxBlockSizeInPCMFrames, end = d->file_size, limit = 0;
+    flac_priv_t *priv=d->priv;
+    drflac *f=priv->flac;
+    uint32_t block = f->maxBlockSizeInPCMFrames, end = d->file_size-priv->base, limit = 0;
     flac_spot_t lo = {0, f->firstFLACFramePosInBytes}, found;
     uint64_t below = f->totalPCMFrameCount ? f->totalPCMFrameCount : UINT64_MAX;
     if (!block || target >= below || end <= lo.pos) return false;
@@ -313,7 +394,7 @@ static bool frame_seek(decoder_t *d, uint64_t target)
         }
         else lo = found;
     }
-    if (dio_seek(d, lo.pos, SEEK_SET) != 0) return false;
+    if (dio_seek(d, priv->base+lo.pos, SEEK_SET) != 0) return false;
     flac_restart(f, lo.at);
     uint64_t skip = target - lo.at;
     if (skip && drflac_read_pcm_frames_s32(f, skip, NULL) != skip) return false;

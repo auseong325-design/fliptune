@@ -193,7 +193,9 @@ def fixtures(folder):
 
 def manifest(root):
     for path in sorted(root.iterdir()):
-        if path.is_file() and path.suffix != ".cfg":
+        # Only the player's own settings rotate during this test. Check all
+        # media, other .cfg/.bak files and even a leftover incomplete save.
+        if path.is_file() and path.name not in {"_dsimusic.cfg", "_dsimusic.cfg.bak"}:
             print(path.name, hashlib.sha256(path.read_bytes()).hexdigest())
 
 

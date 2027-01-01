@@ -2,21 +2,21 @@
 
 [한국어](README.ko.md) · [English](README.md) · [구성 요소와 고지 / Credits](distribution/CREDITS.md)
 
-이미 빌드한 파일은 [릴리스](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.1)에 있습니다. 사용자는 개발 도구를 설치하지 않아도 됩니다. 이 문서는 플레이어와 Windows 앱을 직접 만들 때 사용하세요.
+이미 빌드한 파일은 [릴리스](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.27)에 있습니다. 사용자는 개발 도구를 설치하지 않아도 됩니다. 이 문서는 플레이어와 Windows 앱을 직접 만들 때 사용하세요.
 
-The [release](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.1) contains ready-to-run files. These steps are for building from source. Use a clean checkout in a short path without spaces, such as `C:\src\dsimusic`. Run PowerShell commands from its root.
+The [release](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.27) contains ready-to-run files. These steps are for building from source. Use a clean checkout in a short path without spaces, such as `C:\src\dsimusic`. Run PowerShell commands from its root.
 
 ## 구성 · Components
 
 ```mermaid
 flowchart LR
   R["Rust · queue, state, readers"] --> A["DSi ARM9 · C, assembly and Rust"]
-  R -->|"Queue"| D["DS ARM9 · music, DPG and 22 skins"]
+  R -->|"Queue"| D["DS ARM9 · music, DPG and 25 skins"]
   D --> DS["ds_music.nds · NTR + DLDI"]
   C["Audio and video decoders"] --> A
   A --> S["ARM7 · SPU"]
   A --> N["dsi_music.nds"]
-  T["Twenty-two theme packs"] --> SD["SD package"]
+  T["Twenty-five theme packs"] --> SD["SD package"]
   N --> SD
   T --> P["DSi-Music.exe"]
   E["Python conversion engine"] --> P
@@ -59,7 +59,7 @@ The DSi ROM includes all language and toy packs. The card archive contains one R
 
 With TWiLight Menu++ 27.15.1 on a 32 GB image and a locked ARM7, we reproduced an intermittent ARM9 abort on the menu's “Now Saving…” screen, before the player started. The short launch path worked under the same conditions. The result also depended on the emulated clock and the menu settings file. This is a fallback for affected setups. The normal installer still updates `roms/dsi_music.nds`.
 
-The host UI tests visit all 58 languages in all 22 themes, including text entry and screen savers. In WSL, exercise the additional emulated device cases with the commands below.
+The host UI tests visit all 58 languages in all 25 themes, including text entry and screen savers. In WSL, exercise the additional emulated device cases with the commands below.
 
 ```bash
 bash scripts/test_melonds.sh startup
@@ -94,7 +94,7 @@ FORMAT_JOBS=4 make -C player/tests/formats -j4 check-twl
 NTR_LONG_TESTS=1 bash scripts/test_ds.sh
 ```
 
-`stage-ds` creates `artifacts/music/DS-Music-1.1.1-NTR.zip` with the ROM, its matching `_dsmusic/languages.bin`, decoder files, themes, quick start, illustrated guide and third-party notices. You can run it without the DSi or desktop build. Run `python3 -X utf8 scripts/workspace.py check` to verify the current outputs. No cartridge driver is distributed. The launcher supplies one at boot.
+`stage-ds` creates `artifacts/music/DS-Music-1.1.27-NTR.zip` with the ROM, its matching `_dsmusic/languages.bin`, decoder files, themes, quick start, illustrated guide and third-party notices. You can run it without the DSi or desktop build. Run `python3 -X utf8 scripts/workspace.py check` to verify the current outputs. No cartridge driver is distributed. The launcher supplies one at boot.
 
 The build checks the DS-only unit code, header CRC, six banner titles, memory layout, embedded notices and link map. The host run compares complete and partial screen rendering, with an optional ARMv5TE comparison using QEMU. For the native DS emulator suite, point `MELONDS_SOURCE` at a local Git checkout containing melonDS commit `068ef39083b4983819ee4ee25c748ff4be59f049`. The test uses generated audio and a temporary DLDI card. The full suite boots every language, searches and plays a track, saves multilingual text in the drawer and checks language recovery. Set `NTR_LONG_TESTS=1` for the 15-minute sleep timer and four button timings during codec changes.
 
@@ -213,3 +213,11 @@ For a longer loader run, use `FLIPTUNE_CARD_MATRIX=1 FLIPTUNE_INSTALL=SD bash sc
 실기 확인은 [간편 안내의 점검표](distribution/QuickStart.ko.md)를 따릅니다. 에뮬레이터에서는 실제 무선 접속, 카트리지의 USB 오디오, 배터리 사용 시간이나 실기 음질을 입증할 수 없습니다.
 
 For hardware checks see the [quick start](distribution/QuickStart.en.md). Actual wireless association, USB enumeration, audio quality and battery life need physical devices. Review the [component notices](distribution/CREDITS.md) before redistributing any build.
+
+## DSi wireless pairing tests for 1.1.27
+
+The Windows companion and the loopback tests use QRCoder 1.10.0. Retain the MIT notice in tools/desktop/QRCoder-LICENSE.txt when distributing the single-file executable.
+
+* In a WSL checkout on a Windows drive, run **bash scripts/test_wireless_pair.sh** with the same dependencies as test_wifi.sh. The C client uses ASan/UBSan and the console QR reader. The Windows endpoint uses ephemeral loopback sockets, a temporary DPAPI identity and an isolated card directory. No LAN listener or music library is used.
+* Set **DSI_PAIR=1** and pass a new output directory to **dotnet run --project tools/desktop-tests/ui/DesktopTests.csproj -c Release -- OUTPUT**. The transparent form exercises all 58 languages, both PC window sizes, enablement, cancellation and leading zeroes.
+* For the emulator, use the same disposable stage as scripts/test_melonds.sh wifi. Create **synthetic.pgm** there with **dotnet run --project tools/desktop-tests/wireless/PairTests.csproj -c Release -- --test-pattern OUTPUTFILE** on Windows. Run player/tests/melonds/test_pair.py in place of test_wifi.py. The optional picture contains only synthetic values. The emulator checks both camera slots and the PIN path up to network search without a real access point.

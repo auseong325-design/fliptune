@@ -1,3 +1,40 @@
+# Fliptune 1.1.27 · DS, DS Lite, DSi & Windows
+
+## 1.1.1 이후 달라진 점
+
+- **음악**　DSi·DSi XL은 음악 확장자 176개, DS·DS Lite는 173개를 인식합니다. MT2·PSF·miniPSF는 DSi 모드 전용입니다. [형식별 재생 조건](docs/DSi-Music/Formats.md#한국어)을 확인하세요. Windows에서 직접 재생할 수 있는 음악은 MP3와 FLAC입니다.
+- **테마**　Dawn 27, Snow 27, Wheel Black이 추가되어 25종입니다. DS에는 4종이 내장되어 있고 나머지 21종은 카드에서 읽습니다. 메뉴 언어는 58개입니다.
+- **연결**　설치한 DSi에서 PC 화면의 QR을 읽거나 여섯 자리 번호를 입력할 수 있습니다. 기존 등록과 SD 카드 등록도 지원합니다. DS 모드에는 Wi-Fi 연결이 없습니다.
+
+### 여러 곡 선택과 재생목록
+
+- DSi에서 폴더나 보관함을 열고 X → 여러 곡 선택을 고릅니다. A 또는 터치로 곡을 표시합니다. 폴더를 옮겨도 순서는 유지됩니다. X로 선택 메뉴를 다시 열어 재생, 대기열에 추가, M3U8 저장 또는 기존 목록에 추가를 고릅니다.
+- DSi의 X → 선택한 곡에서 만들 목록을 먼저 살펴봅니다. 곡에 맞춰 X → 순서 바꾸기를 누르고 방향키로 옮긴 뒤 A로 확정합니다. B로 이번 이동을 취소할 수 있습니다. 곡 추가, 목록에서 빼기와 저장도 같은 메뉴에 있습니다.
+- DSi의 음악 보관함 → 재생목록에서 X로 새 목록 만들기, 편집, 이름 바꾸기, 휴지통을 엽니다. 다른 프로그램에서 만든 목록을 편집하면 새 이름으로 저장합니다.
+- DS에서는 제목 표시줄을 눌러 여러 곡 선택을 시작합니다. A 또는 터치로 고른 뒤 제목 표시줄이나 SELECT로 재생·저장을 고릅니다. 재생목록에서 기존 M3U8 파일을 골라 추가할 수도 있습니다. 순서 변경과 이름 편집은 같은 카드의 DSi판에서 합니다.
+- 두 기종의 목록은 카드의 /_dsimusic/에 저장됩니다. DS는 DS-0001.m3u8처럼 번호를 붙입니다. 목록 순서를 바꾸거나 목록에서 빼도 음악 파일은 그 자리에 남습니다.
+
+### 표지 지정
+
+- DSi는 곡 위에서 X → 표지 → 곡 표지 또는 앨범 표지를 고른 뒤 JPG, JPEG, PNG를 엽니다. 앨범 태그가 비어 있으면 폴더를 기준으로 지정합니다. 사진 위에서 X → 표지로 사용을 고르면 재생 중인 곡에 적용합니다.
+- DS는 먼저 음악을 튼 뒤 그림 파일에 커서를 놓고 제목 표시줄 메뉴에서 곡 표지 또는 앨범 표지를 고릅니다. 선택한 곡이 없는 여러 곡 선택 메뉴에서 표지 초기화를 찾을 수 있습니다.
+- 개별 곡 표지를 먼저 사용합니다. 직접 고른 사진을 옮기거나 이름을 바꿨다면 다시 지정하세요. DS와 DSi는 같은 카드의 /_dsimusic/sleeves/에 지정 기록을 공유합니다. 음악 파일과 사진은 변경하지 않습니다.
+- FLAC의 앞표지, 여러 그림, 태그 속 그림과 일부 점진 JPEG를 읽도록 개선했습니다. 점진 JPEG는 기기 메모리에 맞게 축소해서 표시하며 모든 JPEG 변형을 지원하지는 않습니다.
+
+## Changes since 1.1.1
+
+- **Music**　DSi and DSi XL recognize 176 music extensions. DS and DS Lite recognize 173. Use DSi mode for MT2, PSF and miniPSF. See [formats and limits](docs/DSi-Music/Formats.md#english). The Windows player opens MP3 and FLAC.
+- **Themes**　Dawn 27, Snow 27 and Wheel Black bring the total to 25. DS has four built in and reads the other 21 from the card. All editions offer 58 menu languages.
+- **Pairing**　With the DSi player installed, scan the QR code using either camera or enter the six-digit code. Existing registrations and SD pairing still work. Wi-Fi requires DSi mode.
+
+### Playlists and cover art
+
+- On DSi press X in a folder or the library and choose Select tracks. Mark songs with A or the stylus. Press X again for playback, queue, Save M3U8 or Add to playlist. The selection survives folder changes.
+- Open Selection, focus a track and choose X → Reorder. Move it with the D-pad. A keeps the move, B undoes it. Save your edits with Save M3U8. Under Music library → Playlists press X to create, edit, rename or move a list to the bin. Editing an imported list creates a new copy.
+- On DS tap the title bar and choose Select tracks. Pick songs with A or the stylus. Open the title menu again or press SELECT to play or save. Use Playlists to append to an existing M3U8. DS automatically numbers lists in /_dsimusic/. Open the same card in the DSi edition to edit the order and name.
+- DSi lets you choose JPG or PNG artwork from X → Cover. When the album tag is missing you can set a folder cover. On DS play a song, highlight an image and use the title menu to pick the song or album cover. Use Reset cover to undo a choice. Both editions remember the picture path in /_dsimusic/sleeves/ and leave the music untouched.
+- FLAC handling now covers multiple pictures, embedded comment art and reduced previews of common progressive JPEG files.
+
 # Fliptune 1.1.1 · DSi startup fix / DSi 부팅 수정
 
 **Fliptune 1.1.1 fixes a white screen that could leave DSi and DSi XL systems stuck before the logo appeared.** On some launch paths, ARM7 startup code could overwrite itself before the player could display diagnostics or check the L button. The fix moves the Wi-Fi library’s working memory and keeps startup code and data within the available memory.

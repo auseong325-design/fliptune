@@ -78,6 +78,7 @@ src=$((12 * 44100))
 expect=$(python3 -c "print(round($src * 95 / 88))")
 python3 -c "import sys; d=abs($frames-$expect); print(('ok' if d<=48 else 'FAIL')+' output length %d, expected about %d' % ($frames, $expect)); sys.exit(d>48)" || fails=$((fails+1))
 
+python3 test_flac_covers.py
 echo "== embedded cover art location"
 ff -f lavfi -i "testsrc=s=300x300:d=1" -frames:v 1 "$M/cover.jpg"
 ff -i "$M/m128_44k.mp3" -i "$M/cover.jpg" -map 0:a -map 1:v -c copy -id3v2_version 3 \

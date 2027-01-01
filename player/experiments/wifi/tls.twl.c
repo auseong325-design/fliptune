@@ -1,6 +1,8 @@
 // TLS 1.2 client using the same Mbed TLS release on ARM9 and the host.
-// Pairing is offline. No AP secret is handled by the application.
+// Offline and wireless registration share the same on-card format.
 #include "link.h"
+#include "enroll.h"
+#include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -112,10 +114,20 @@ static bool exchange(link_client *c, link_tls *t, uint8_t *p, size_t n, bool wri
     return true;
 }
 
+#include "enroll.inc"
+
 static enum link_failure run(link_client *c, link_tls *t, uint32_t ticks, uint32_t rtc)
 {
     c->phase(c,LINK_HANDSHAKE);
-    if (!seed(c,t,ticks,rtc)) return LINK_RANDOM;
+    if (c->enroll)
+    {
+        if (!link_any(c->enroll->seed,32)) return LINK_RANDOM;
+        int result=mbedtls_hmac_drbg_seed_buf(&t->rng,mbedtls_md_info_from_type(MBEDTLS_MD_SHA256),
+                                              c->enroll->seed,32);
+        mbedtls_platform_zeroize(c->enroll->seed,32);
+        if (result) return LINK_RANDOM;
+    }
+    else if (!seed(c,t,ticks,rtc)) return LINK_RANDOM;
     mbedtls_platform_zeroize(c->data,96);
     if (mbedtls_x509_crt_parse_der(&t->anchor,c->pairing+36,c->der_size) ||
         mbedtls_ssl_config_defaults(&t->config,MBEDTLS_SSL_IS_CLIENT,
@@ -133,6 +145,7 @@ static enum link_failure run(link_client *c, link_tls *t, uint32_t ticks, uint32
         if (!again(c,rc)) return LINK_TLS;
     if (mbedtls_ssl_get_verify_result(&t->socket)!=0) return LINK_TLS;
     c->phase(c,LINK_SIGNIN);
+    if (c->enroll) return register_pc(c,t);
     if (!exchange(c,t,c->pairing,36,true) || !exchange(c,t,c->header,4,false) ||
         memcmp(c->header,"LINK",4)) return LINK_AUTH;
     c->phase(c,LINK_CONNECTED);

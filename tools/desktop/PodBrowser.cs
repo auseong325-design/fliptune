@@ -99,10 +99,11 @@ internal sealed partial class StudioForm
         string[] names=[T("노래","Songs"),T("아티스트","Artists"),T("앨범","Albums"),T("테마","Skins"),T("지금 재생 중","Now Playing")];
         string heading=podPage switch { PodPage.Home=>"Wheel",PodPage.Tracks=>podName,_=>names[(int)podPage-2] };
         string unknown=T("알 수 없음","Unknown");
-        c.Fill(Box(0,0,256,192),Color.White);
-        c.Grad(Box(0,0,256,21),Color.White,Skin.Hex("bac3ce"));
-        c.Fill(Box(0,20,256,1),Skin.Hex("7c8493"));
-        c.Mid(heading==""?unknown:heading,Box(38,0,180,20),Color.Black,12*k,true);
+        c.Grad(Box(0,0,256,192),skin.Panel,skin.Background);
+        c.Grad(Box(0,0,256,21),skin.Dark?Skin.Hex("44505c"):Color.White,
+            Skin.Hex(skin.Dark?"202a35":"bac3ce"));
+        c.Fill(Box(0,20,256,1),skin.Edge);
+        c.Mid(heading==""?unknown:heading,Box(38,0,180,20),skin.Ink,12*k,true);
         if(playing) c.Mid("▶",Box(4,0,24,20),Skin.Hex("2485d6"),11*k);
         c.Right(PodCount==0?"":(podRow+1)+"/"+PodCount,Box(214,0,39,20),skin.Subtle,9*k);
         if(PodCount==0) c.Mid(T("노래가 없습니다","No songs"),Box(0,80,256,23),skin.Subtle,13*k);
@@ -116,17 +117,22 @@ internal sealed partial class StudioForm
                 PodPage.Home=>names[i], PodPage.Songs=>TrackInfo(VisibleMusic[i]).Title,
                 PodPage.Tracks=>TrackInfo(podTracks[i]).Title, _=>podGroups[i]
             };
-            if(selected) c.Grad(Box(0,y,252,21),Skin.Hex("59b9fa"),Skin.Hex("0873cd"));
-            Color ink=selected?Color.White:Color.Black;
+            if(selected) c.Grad(Box(0,y,252,21),Skin.Hex("4396ed"),Skin.Hex("0955a5"));
+            Color ink=selected?Color.White:skin.Ink;
             c.Text(caption==""?unknown:caption,Box(8,y,222,21),ink,12*k,true);
             if(podPage is not (PodPage.Songs or PodPage.Tracks))
-                c.Mid(">",Box(232,y,16,21),ink,14*k,true);
+            {
+                var arrow=Box(238,y+6,4,9);
+                float middle=arrow.Top+arrow.Height/2;
+                c.Line(arrow.X,arrow.Y,arrow.Right,middle,ink,1.7f*k);
+                c.Line(arrow.Right,middle,arrow.X,arrow.Bottom,ink,1.7f*k);
+            }
         }
         if(PodCount>8)
         {
             float thumb=Math.Max(9,168f*8/PodCount);
-            c.Fill(Box(251,22,5,168),Skin.Hex("dce3ea"));
-            c.Fill(Box(251,22+(168-thumb)*first/(PodCount-8),5,thumb),Skin.Hex("7996b9"));
+            c.Fill(Box(251,22,5,168),skin.Line);
+            c.Fill(Box(251,22+(168-thumb)*first/(PodCount-8),5,thumb),skin.Accent);
         }
     }
 }

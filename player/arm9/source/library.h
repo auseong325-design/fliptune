@@ -3,9 +3,10 @@
 
 #include "catalog.h"
 #include "collection.h"
+#include "../../common/song_pick.h"
 
 typedef enum { LIB_HOME, LIB_TITLES, LIB_GROUPS, LIB_ALBUM, LIB_STARS, LIB_RECENT,
-               LIB_KEYBOARD, LIB_RESULTS, LIB_LISTS } library_page_t;
+               LIB_KEYBOARD, LIB_RESULTS, LIB_LISTS, LIB_MIX } library_page_t;
 // LIB_FULL: the typed line cannot take that key. LIB_NAME: a playlist name
 // was accepted and the caller saves the queue as library_view()->query.
 typedef enum { LIB_OK, LIB_PLAY, LIB_SCAN, LIB_ERROR, LIB_FULL, LIB_NAME } library_result_t;
@@ -55,4 +56,7 @@ void library_name_end(void);
 bool library_result_song(int idx, song_t *song);
 void library_refresh(void);
 bool library_lists(void);
+const char *library_list_path(int pos);
+void library_mix(const song_pick_t *selection,int cursor);
+const char *library_mix_label(const song_t *s);
 #endif

@@ -32,7 +32,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#define UI_API_VERSION 4
+#define UI_API_VERSION 5
 
 #define UI_W 256
 #define UI_H 192
@@ -182,12 +182,32 @@ enum { VIEW_DECK, VIEW_WORDS, VIEW_BOOK, VIEW_PHOTO, VIEW_FILM, VIEW_SAVER, VIEW
 
 typedef enum {
     TOOL_SEARCH, TOOL_QUEUE, TOOL_NOW, TOOL_LYRICS, TOOL_LEVELS, TOOL_MUTE, TOOL_SLEEP, TOOL_ROOT,
-    TOOL_PREV, TOOL_NEXT, TOOL_MARK, TOOL_RECALL, TOOL_SLIDES, TOOL_COUNT
+    TOOL_PREV, TOOL_NEXT, TOOL_MARK, TOOL_RECALL, TOOL_SLIDES,
+    TOOL_PICK, TOOL_PICK_ALL, TOOL_PICK_PLAY, TOOL_PICK_SAVE, TOOL_LISTS,
+    TOOL_APPEND, TOOL_CANCEL, TOOL_CLEAR, TOOL_SONG_ART, TOOL_ALBUM_ART, TOOL_RESET_ART, TOOL_COUNT
 } ui_tool_t;
 
+enum { MARK_OFF, MARK_ON, MARK_APPEND, MARK_PICTURE, MARK_RESET };
+
 // Both input paths and the renderer use the same context-dependent order.
-static inline ui_tool_t ui_tool(int slot, int view)
+static inline ui_tool_t ui_tool(int slot, int view, int marks)
 {
+    if (marks==MARK_PICTURE) {
+        if (slot==0) return TOOL_SONG_ART;
+        if (slot==1) return TOOL_ALBUM_ART;
+        if (slot==2) return TOOL_RESET_ART;
+        marks=MARK_OFF;
+    }
+    if (marks) {
+        if (marks==MARK_RESET && slot==6) return TOOL_RESET_ART;
+        static const uint8_t active[UI_TOOLS]={
+            TOOL_PICK_PLAY,TOOL_PICK_ALL,TOOL_PICK_SAVE,TOOL_LISTS,
+            TOOL_SEARCH,TOOL_ROOT,TOOL_CLEAR,TOOL_CANCEL
+        };
+        if (marks==MARK_APPEND && slot<2) return slot ? TOOL_APPEND : TOOL_CANCEL;
+        return (ui_tool_t)active[slot];
+    }
+    if (slot==TOOL_ROOT) return TOOL_PICK;
     if (view == VIEW_BOOK && slot < 4) return (ui_tool_t)(TOOL_PREV + slot);
     if (view == VIEW_PHOTO && slot == TOOL_LYRICS) return TOOL_SLIDES;
     return (ui_tool_t)slot;
@@ -251,6 +271,7 @@ typedef struct {
     uint8_t pressed;        // ui_control_t under the finger, UI_CTL_NONE
     uint8_t tools;          // zero for list, else 1 + selected tool slot
     uint16_t sleep_seconds; // remaining, zero when off
+    uint8_t marks;          // ordered selection / confirm M3U8 append
     bool slides;            // the photo tour is running
 
     // --- System ---

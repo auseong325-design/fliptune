@@ -29,6 +29,7 @@ GUIDE = (
 )
 DESIGNS = {
     "ipod": "MENU → 음악 → 모든 곡에서 휠을 돌려 고르고 가운데를 눌러 재생합니다. 재생 중에는 휠로 음량과 재생 위치를 조절합니다.",
+    "wheelblack": "검은 휠을 따라 손가락을 돌려 음량을 바꿉니다. 가운데 버튼으로 재생 위치 조절과 음량 조절을 전환합니다.",
     "itunes": "은색 재생 단추와 연녹색 액정입니다. PC의 실용형 보기에서 앨범 표지를 넘겨 보세요.",
     "classicamp": "금빛 번개와 초록색 분석기, 각진 금속 키를 조합한 90년대 PC 플레이어입니다.",
     "luna": "파란 하늘과 초록 언덕, 둥근 초록 재생 단추가 있는 2000년대 바탕화면입니다.",
@@ -50,9 +51,12 @@ DESIGNS = {
     "matte": "무광 검정 바탕과 주황색 조작부로 대비를 높였습니다.",
     "pulse": "남색 바탕의 레코드와 민트색 빛이 재생 위치를 강조합니다.",
     "tape": "크림색 카세트테이프와 주황색 줄무늬를 조합했습니다.",
+    "year2027": "해 뜨는 항구를 담은 연하장입니다. 배가 표지 옆을 지나갑니다. 가운데 빨간 우표를 눌러 재생하거나 멈춥니다.",
+    "year2027n": "눈 내리는 마을의 스노글로브와 작은 기차입니다. 가로등 사이의 빨간 단추로 재생과 일시 정지를 전환합니다.",
 }
 DESIGNS_EN = {
     "ipod": "Choose MENU → Music → All tracks. Spin the wheel and press the center to play. During playback, tap the center to switch between volume and seeking.",
+    "wheelblack": "Trace the black wheel to adjust the volume. Tap the center to switch between volume and seeking.",
     "itunes": "Brushed silver and a pale green display. Flip through albums in the PC library view.",
     "classicamp": "A gold bolt, green analyzer and square metal keys from the desktop MP3 era.",
     "luna": "Blue sky, rolling hills and a glossy green play button.",
@@ -74,6 +78,8 @@ DESIGNS_EN = {
     "matte": "A low-glare black panel with high-contrast orange controls.",
     "pulse": "Mint light marks your position on a midnight blue record player.",
     "tape": "A cream cassette player with orange stripes and a pair of turning reels.",
+    "year2027": "A sailboat crosses the harbour on a New Year postcard. Tap the red stamp in the middle to play or pause.",
+    "year2027n": "A miniature train travels past the snow globe. Tap the red button between the lamps to play or pause.",
 }
 GUIDE_EN = {
     "sound-en": ("Sound", "The default Idle setting is silent during music. Select Soft or On for sounds while listening."),
@@ -197,7 +203,10 @@ def render_gallery(outputs, version, digests):
     folder = emu / "themes-sd"
     english = emu / "english-sd"
     installed = [src.split("/")[1] for src in digests if src.endswith("/theme.ini")]
-    order = [i for i in DESIGNS if i in installed] + sorted(set(installed) - DESIGNS.keys())
+    missing = sorted(key for key in installed if not DESIGNS.get(key) or not DESIGNS_EN.get(key))
+    if missing:
+        raise SystemExit("Missing gallery notes for " + ", ".join(missing))
+    order = [i for i in DESIGNS if i in installed]
     desktop = desktop_views(outputs, installed)
     themes = []
     for key in order:
@@ -214,8 +223,8 @@ def render_gallery(outputs, version, digests):
 
         clips = [sound(emu / "chimes-sd" / f"{key}-{k}.wav") for k, _ in EFFECTS]
         themes.append(dict(name=attrs["name"], colors=colors, clips=clips, key=key,
-                           note=DESIGNS.get(key, ""), **screens(folder),
-                           en=dict(note=DESIGNS_EN.get(key, ""), **screens(english))))
+                           note=DESIGNS[key], **screens(folder),
+                           en=dict(note=DESIGNS_EN[key], **screens(english))))
     series = [measurements(emu, mode, version) for mode in REFERENCE]
     guide = []
     for name, label, note in GUIDE:

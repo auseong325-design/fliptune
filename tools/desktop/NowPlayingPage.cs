@@ -51,10 +51,10 @@ internal sealed partial class StudioForm
         historyThere = HistoryFolder is { } folder && SongHistory.Any(folder);
         SongSwitches();
     }
-    private static SongCover.Pixels? OwnCover(string file, CancellationToken stop)
+    private SongCover.Pixels? OwnCover(string file, CancellationToken stop)
     {
         string title = "", artist = "", album = "";
-        using var art = AlbumCover.Load(file, FileTags.Read(file, ref title, ref artist, ref album), stop, true);
+        using var art = AlbumCover.Load(file, FileTags.Read(file, ref title, ref artist, ref album), stop, true, JacketRoot, album);
         return art == null ? null : SongCover.From(art);
     }
 

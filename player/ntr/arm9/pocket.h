@@ -4,6 +4,7 @@
 void themes_init(bool card);
 void theme_select(void (*pump)(void));
 int theme_count(void);
+int theme_next(int index);
 const char *theme_title(void);
 const uint16_t *theme_colors(void);
 void pocket_load(void);

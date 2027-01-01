@@ -16,8 +16,13 @@
 #include "player.h"
 #include "profile.h"
 #include "library.h"
+enum {
+    JACKET_MENU, JACKET_SONG, JACKET_GROUP, JACKET_RESET, JACKET_BACK,
+    MX_BEGIN, MX_MARK_ALL, MX_CHECK, MX_ADD, MX_QUEUE, MX_PLAY, MX_SAVE, MX_APPEND, MX_BACK,
+    MX_END, MX_EDIT, MX_COPY, MX_MOVE, MX_REMOVE, MX_RENAME, MX_TRASH, MX_CONFIRM
+};
 
-#define APP_VERSION "1.1.1"
+#define APP_VERSION "1.1.27"
 
 typedef enum { MODE_BROWSER, MODE_PLAYER, MODE_SETTINGS, MODE_QUEUE, MODE_LIBRARY, MODE_READER, MODE_MOVIE,
                MODE_STUDIO } app_mode_t;
@@ -104,6 +109,7 @@ typedef enum {
     ACT_WALL_OFF,
     ACT_FILM_TEXT,          // 0: next subtitle language or off, else a shift in ms
     ACT_LANGUAGE_PICKER, ACT_LANGUAGE_MOVE,
+    ACT_MIX, ACT_COVER_PICK,
 } action_t;
 
 typedef struct {
@@ -116,6 +122,10 @@ typedef struct {
     const menu_item_t *menu;
     int menu_count, menu_cursor;
     bool pod_home, queue_edit, favorite, diagnostics_detail;
+    const song_pick_t *selection;
+    unsigned selection_revision;
+    bool choosing_list, moving_song, naming_mix, cover_picker;
+    const char *rename_from, *cover_target, *cover_scope;
     const library_view_t *library;
     const char *notice;
     app_mode_t mode;

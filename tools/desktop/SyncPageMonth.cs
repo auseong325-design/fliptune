@@ -26,7 +26,7 @@ internal sealed class MonthSheet : IDisposable
     }
 
     /// <summary>Reads everything the page shows. Runs on a worker.</summary>
-    internal static MonthSheet Read(HeardMonth month, DrawerStore? drawer, Func<HeardMonth.Row, string?> onPc, CancellationToken stop)
+    internal static MonthSheet Read(HeardMonth month, DrawerStore? drawer, Func<HeardMonth.Row, string?> onPc, CancellationToken stop, string? jackets = null)
     {
         var m = new MonthSheet { Year = month.Year, Month = month.Month, Heard = month.Most(int.MaxValue).Count };
         foreach (var t in month.Most(Songs))
@@ -38,7 +38,7 @@ internal sealed class MonthSheet : IDisposable
                 try
                 {
                     string a = "", b = "", d = "";
-                    cover = AlbumCover.Load(file, FileTags.Read(file, ref a, ref b, ref d), stop);
+                    cover = AlbumCover.Load(file, FileTags.Read(file, ref a, ref b, ref d), stop, root: jackets, album: d);
                 }
                 catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or OutOfMemoryException) { }
             m.Top.Add((t, file, cover));
@@ -266,7 +266,7 @@ internal sealed partial class StudioForm
                     string there = Path.Combine(root, s.Path.Replace('/', Path.DirectorySeparatorChar));
                     return File.Exists(there) ? there : null;
                 }
-                sheet = MonthSheet.Read(m, copy.Length > 0 ? new DrawerStore(copy) : null, OnPc, token);
+                sheet = MonthSheet.Read(m, copy.Length > 0 ? new DrawerStore(copy) : null, OnPc, token, JacketRoot);
             }
             catch (OperationCanceledException) { return; }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException) { OnUi(() => Notify(SyncError(e), 9000)); }

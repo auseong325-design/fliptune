@@ -198,6 +198,11 @@ internal sealed partial class StudioForm
     private void DrawDevices(Canvas c)
     {
         var b = Body;
+        if (invite != null)
+        {
+            DrawInvite(c, In(b, 16));
+            return;
+        }
         float x = b.Left + 15, y = b.Top + 14, w = b.Width - 30;
         var tabs = new List<(string Key, string Label, Action Open, bool On)> {
             ("wifi", T("Wi-Fi 연결", "Wi-Fi link"), () => DevicePage(false), !usbPage && !songPage && !syncTab),
@@ -216,7 +221,7 @@ internal sealed partial class StudioForm
         RectangleF Region(float offset, float high) => R(x, y + (52 + offset * h), w, high * h);
         string state = usbPage ? UsbStatus() : remote.Connected ? T("DSi 연결됨", "DSi connected") :
             remote.Listening ? T("DSi 연결 대기 중", "Waiting for DSi") :
-            remote.Paired ? T("PC 등록 완료", "PC registered") : T("SD 카드 등록 필요", "SD pairing required");
+            remote.Paired ? T("PC 등록 완료", "PC registered") : T("DSi 등록", "Pair your DSi");
         string address = usbPage ? BootOnly ? "RPI-RP2" : "48 kHz · 16 bit" : adapter?.Address.ToString() ?? "—";
         string detail = usbPage ? BootOnly ? T("현재 USB 오디오를 사용할 수 없습니다.", "USB audio is unavailable in this mode.") :
             SpeakerPresent && inputs.Count == 0 ? T("PC에서 본체로 소리를 보냅니다.", "Windows audio plays on the handheld.") :
@@ -225,7 +230,7 @@ internal sealed partial class StudioForm
             T("본체에서 먼저 USB 모드를 선택하세요.", "Choose a USB mode on the handheld.") :
             remote.Connected ? T("등록한 본체와 통신 중입니다.", "Connected to your paired console.") : remote.Listening ? T("본체에서 PC에 연결하세요.", "Choose this PC on your DSi.") :
             remote.Paired ? T("대기를 시작한 뒤 본체에서 접속하세요.", "Start the listener, then connect on your DSi.") :
-            T("처음 한 번 카드 등록이 필요합니다.", "Pair your SD card once to get started.");
+            T("QR, 숫자 또는 SD로 등록하세요.", "Pair with QR, PIN or SD.");
         DrawConnectionStrip(c, Region(0, 58), state, detail, address);
         if (usbPage) DrawUsb(c, x, y + 52, w, h);
         else DrawWifi(c, x, y + 52, w, h);
@@ -274,9 +279,12 @@ internal sealed partial class StudioForm
         c.Combo("lan", adapter?.ToString() ?? (remote.Listening ? T("사용 중인 네트워크", "Current network") :
             T("사설 IPv4 주소 없음", "No private IPv4 address")), At(91, 33),
             PickAdapter, interfaces.Count > 0 && !remote.Listening);
-        c.Key("pair", T("SD 등록 · 확인", "Pair / check SD"), R(x, y + 135 * h, 146, 35 * h), PairCard, false, !remote.Listening);
+        float third = (w - 16) / 3;
+        c.Key("wifi.invite", "QR / PIN", R(x, y + 135 * h, third, 35 * h), BeginInvite, !remote.Paired,
+            !remote.Listening && adapter != null);
+        c.Key("pair", T("SD 등록 · 확인", "Pair / check SD"), R(x + third + 8, y + 135 * h, third, 35 * h), PairCard, false, !remote.Listening);
         c.Key("listen", remote.Listening ? T("대기 중지", "Stop listener") : T("대기 시작", "Start listener"),
-            R(x + 154, y + 135 * h, 146, 35 * h),
+            R(x + 2 * (third + 8), y + 135 * h, third, 35 * h),
             () => { if (remote.Listening) link.Stop(); else if (adapter != null) link.Start(adapter); },
             true, remote.Listening || (remote.Paired && adapter != null));
         string info = remote.Connected ? T("DSi 주소  ", "DSi address  ") + remote.Peer + "   ·   TLS 1.2" :
@@ -284,7 +292,7 @@ internal sealed partial class StudioForm
                             "Join the same LAN or hotspot, then refresh.") :
             remote.Paired ? T("본체에서 PC를 찾지 못하면 Y를 눌러 위 주소를 입력하세요.",
                             "Press Y during discovery to enter the PC address above.") :
-            T("카드 리더에 SD를 꽂고 처음 한 번 등록하세요.", "Insert the SD into a reader and pair it once.");
+            T("카드 리더 없이 등록하려면 QR / PIN을 선택하세요.", "Choose QR / PIN to pair without a card reader.");
         c.Text(info, At(173, 28), s.Accent, 12.5f, true);
         c.Line(x, y + 208 * h, x + w, y + 208 * h, s.Edge);
         if (remote.Connected)
@@ -307,10 +315,10 @@ internal sealed partial class StudioForm
             c.Text(T("본체 연결 순서", "Connect the console"), At(214), s.Ink, 15, true);
             ConnectionStep(c, 1, At(245, 26), T("본체 인터넷 고급 설정 4~6에서 2.4GHz WPA2 공유기 등록",
                      "Set up 2.4 GHz WPA2 in advanced connection 4–6."));
-            ConnectionStep(c, 2, At(271, 26), T("PC에서 카드를 등록한 뒤 같은 네트워크에서 대기 시작",
-                     "Pair the card and start listening on the same network."));
-            ConnectionStep(c, 3, At(297, 26), T("본체에서 X → Y → A로 연결하고 B로 종료",
-                     "Press X → Y → A on the DSi. Disconnect with B."));
+            ConnectionStep(c, 2, At(271, 26), T("첫 등록은 PC에서 QR / PIN, 본체 PC Link에서 X",
+                     "First time? Choose QR / PIN here, then X in PC Link."));
+            ConnectionStep(c, 3, At(297, 26), T("다음부터는 PC에서 대기 시작, 본체에서 A로 연결",
+                     "Next time, start the listener here, then press A in PC Link."));
         }
         c.Key("settings.wifi", T("Windows Wi-Fi 설정", "Windows Wi-Fi"), R(x, y + 341 * h, 160, 32 * h),
             () => OpenSettings("ms-settings:network-wifi"));

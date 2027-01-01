@@ -1,4 +1,4 @@
-DSi Fliptune 1.1.1
+DSi Fliptune 1.1.27
 Helix DNA Client technology included. Copyright (c) RealNetworks, Inc., 1995-2002. All rights reserved.
 RPSL 1.0  /  Source.zip  /  LICENSE.txt  /  NOTICE.txt
 

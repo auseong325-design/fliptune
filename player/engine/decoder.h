@@ -28,7 +28,7 @@ typedef struct {
 } music_tags_t;
 _Static_assert(sizeof(music_tags_t) == 408 && offsetof(music_tags_t, rg) == 388, "Rust Tags");
 
-enum { ART_PLAIN, ART_OGG, ART_OGG_BASE64 };
+enum { ART_PLAIN, ART_OGG, ART_OGG_BASE64, ART_FLAC_BASE64, ART_COVER_BASE64 };
 
 typedef struct {
     char codec[8];          // "FLAC" / "MP3"
@@ -44,7 +44,7 @@ typedef struct {
     // the image data, 0 if none. Front covers are preferred.
     uint32_t art_offset, art_size;
     uint32_t art_page;      // ART_OGG*: the page that contains art_offset
-    uint8_t art_coding;     // The offset points at a FLAC picture block then
+    uint8_t art_coding;     // FLAC block or raw artwork, possibly Base64
     uint16_t songs;         // Songs in a container (formats.h F_SONGS), else 0
 } track_info_t;
 

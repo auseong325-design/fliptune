@@ -72,7 +72,7 @@ A playlist name can use up to 96 UTF-8 bytes, enough for 32 Korean syllables or 
 - For Korean titles, enter the initial consonants of the syllables you remember. **X** switches layouts without clearing the line.
 - If a name is already taken, change the final digit and save again. Remove characters such as `/`. An empty name picks the first free number.
 
-## 22개 테마의 자판 · All 22 skins
+## 테마별 자판 예시 · Keyboard examples
 
 자판 위치와 버튼은 같다. 키의 모서리와 음영, 눌린 표시, 위쪽의 작은 그림은 각 테마에 맞췄다. 아래 그림은 테스트 음악을 넣고 melonDS에서 캡처한 위아래 화면이다.
 

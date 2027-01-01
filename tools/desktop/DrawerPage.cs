@@ -594,7 +594,7 @@ internal sealed partial class StudioForm
         var s = skin;
         c.Fill(table, s.Panel);
         c.Frame(table, s.Edge);
-        c.Sprite("bot_flow", In(table, 1), R(4, 60, 248, 48));
+        LibraryBackdrop(c, In(table, 1));
         var row = R(table.X + 3, table.Y + 3, table.Width - 6, 32);
         c.Fill(row, A(s.Panel, 142));
         c.Icon(14, table.X + 12, table.Y + 8, 22);
@@ -611,6 +611,7 @@ internal sealed partial class StudioForm
     {
         if(skin.Id=="luna") c.Fill(area,selected?Skin.Hex("316ac5"):Color.White);
         else if(skin.Id=="classicamp") c.Fill(area,selected?Skin.Hex("9ac7f2"):Color.Black);
+        else if(selected && skin.Id=="wheelblack") c.Grad(area,Skin.Hex("327ec8"),Skin.Hex("084888"));
         else if(selected && skin.Id is ("diner" or "ipod" or "itunes")) c.Grad(area,Mix(skin.Accent,Color.White,.18),skin.Accent);
         else if (selected) c.Sprite("row_sel20", area);
         else c.Fill(area, odd ? Mix(skin.Panel, skin.Background, .38) : skin.Panel);

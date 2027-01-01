@@ -1,4 +1,4 @@
-Fliptune 1.1.1  ·  DS / DSi
+DS Fliptune 1.1.27  ·  DSi Fliptune 1.1.27
 
 한 카드에서 DS판과 DSi판을 실행합니다. ZIP을 풀고 roms, _dsimusic,
 _dsmusic 폴더를 카드의 루트에 합쳐 복사하세요. 기존 BOOT.NDS와 음악,

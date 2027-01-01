@@ -38,8 +38,9 @@ internal static partial class TestLink
         File.Move("sd/roms/dsi_music_wifi.nds","sd/roms/dsi_music.nds");
         var themes=Directory.GetDirectories("themes").Select(Path.GetFileName)
             .OfType<string>().Order(StringComparer.Ordinal).ToArray();
-        Check(themes.Length==22 && themes.Distinct().Count()==22 && themes.Contains("crystal") &&
-              themes.Contains("lagoon"),"expected the 22 themes of themes.txt");
+        Check(themes.Length==23 && themes.Distinct().Count()==23 && themes.Contains("crystal") &&
+              themes.Contains("lagoon") && themes.Contains("wheelblack") && themes.Contains("ipod") &&
+              themes.Contains("itunes"),"expected all 23 Wheel Collection themes");
         Directory.Move("themes","sd/_dsimusic/themes");
         string keys=Path.GetFullPath("key/pc.dat");
         using var key=Identity.Pair(keys,"sd",true);
@@ -53,7 +54,10 @@ internal static partial class TestLink
         {
             for (int i=0;i<4300;i++)
             {
+                // New cards start at the language picker. Confirm English
+                // before the first A meant for the song on the player.
                 int keypress=i switch {
+                    >=90 and <95 => 2,
                     >=120 and <125 or >=275 and <280 => 1,
                     >=170 and <175 => 1024, >=220 and <225 => 2048, _=>0 };
                 if (manual && i>=600)
@@ -153,7 +157,7 @@ internal static partial class TestLink
             await Until(link,v=>v.Track=="PC Selection" && v.Artist=="Link","play from remote browser");
             Console.WriteLine("PASS ARM9 accepted and decoded a PC-selected MP3");
             // Every step must really leave the theme before it: the status poll, not
-            // the request, has to report each of the 17 once.
+            // the request, has to report each of the installed themes once.
             var seen=new List<string>();
             foreach (var id in themes.Where(key=>key!="lagoon").Append("lagoon"))
             {

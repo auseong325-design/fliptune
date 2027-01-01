@@ -7,7 +7,9 @@ bool pages_open(const char *path,int kind);
 void pages_close(void);
 void film_stop(void);
 bool film_frame(const pl_now_t *now,void (*pump)(void));
-bool pages_cover(const pl_now_t *now);
+bool pages_cover(const pl_now_t *now, bool can_save);
+void pages_drop_art(void);
+const char *pages_photo_path(void);
 const uint16_t *pages_art(uint32_t serial);
 bool pages_animate(uint32_t t);
 // A JPEG file fitted into w x h pixels.

@@ -33,8 +33,12 @@ internal sealed class ThemeBank : IDisposable
         using var icon = source.GetManifestResourceStream("DSiMusic.Icon")!;
         Icon = new Icon(icon);
         zip = new ZipArchive(source.GetManifestResourceStream("DSiMusic.Packs")!, ZipArchiveMode.Read);
-        Skins = Encoding.ASCII.GetString(Read("index")).Split('\n')
-            .Select(id => new Skin(this, id)).ToArray();
+        var ids = Encoding.ASCII.GetString(Read("index")).Split('\n').ToList();
+        // A pack index can arrive in file order. Keep the two wheel finishes
+        // together without changing either the saved or the linked theme ID.
+        if (ids.Contains("ipod") && ids.Remove("wheelblack"))
+            ids.Insert(ids.IndexOf("ipod") + 1, "wheelblack");
+        Skins = ids.Select(id => new Skin(this, id)).ToArray();
         Current = Skins[0];
     }
 
@@ -45,6 +49,14 @@ internal sealed class ThemeBank : IDisposable
         using var encoded = resource.Open();
         encoded.ReadExactly(bytes);
         return bytes;
+    }
+
+    internal int Columns => Math.Max(1, (Skins.Length + 2) / 3);
+
+    internal Skin Step(int amount)
+    {
+        int index = Array.IndexOf(Skins, Current);
+        return Skins[(index + Skins.Length + amount) % Skins.Length];
     }
 
     public void Set(string id)
@@ -94,6 +106,7 @@ internal sealed partial class Skin : IDisposable
     public readonly Color Background, Panel, Ink, Accent, Subtle, Button, Pressed, Tab, ActiveTab, Select,
                           Line, Bar, Meter, Peak, MeterBase, Glow, Edge;
     public readonly bool Dark;
+    public bool Wheel => Id is "ipod" or "wheelblack";
     private readonly ThemeBank bank;
     private readonly Dictionary<string, Bitmap> art = new();
     private byte[]? data;
@@ -268,9 +281,9 @@ internal sealed partial class Skin : IDisposable
             if (w > 256 || h > 192) throw new InvalidDataException("Sprite dimensions");
             bool alpha = raw[entry + 32] != 0;
             if(key=="bot_play") bank.Read(Id+".plate").CopyTo(raw,pos+74*w*2);
-            // These two carry an ornament where the PC writes the volume. The
+            // These skins have ornaments behind the PC volume labels. The
             // middle of the same rows is plain: repeat it over both ends.
-            if(key=="bot_play" && Id is ("pop" or "studio"))
+            if(key=="bot_play" && Id is ("pop" or "studio" or "year2027"))
                 for(int y=140;y<151;y++)
                 for(int x=0;x<w;x++)
                     if(x is < 90 or > 165) raw.AsSpan(pos+(y*w+90+x%76)*2,2).CopyTo(raw.AsSpan(pos+(y*w+x)*2));

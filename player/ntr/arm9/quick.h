@@ -7,6 +7,7 @@ static uint32_t queue_revision;
 static void hide_tools(void)
 {
     tool = 0;
+    if (marks==MARK_APPEND) marks=MARK_ON;
     queue_cursor = -1;
     touch_ctl = UI_CTL_NONE;
     select_used = true;
@@ -77,14 +78,39 @@ static void find_here(void)
     force_all=true;
 }
 
+static void offer_append(void)
+{
+    tool=1; // Default to Cancel. No changes until the user chooses Add.
+    touch_ctl=UI_CTL_NONE;
+    force_all=true;
+}
+
 static void run_tool(int slot)
 {
     static uint8_t before_mute = 24;
-    ui_tool_t action = ui_tool(slot,page.mode);
+    bool confirming=marks==MARK_APPEND;
+    if (confirming && slot>=2) return; // Preview rows are not actions.
+    ui_tool_t action = ui_tool(slot,page.mode,menu_context());
     if (action == TOOL_RECALL && !page.bookmark) return;
     hide_tools();
     switch (action)
     {
+    case TOOL_SONG_ART: case TOOL_ALBUM_ART: case TOOL_RESET_ART: set_sleeve(action); break;
+    case TOOL_PICK: close_page(); marks=MARK_ON; pick_notify(); break;
+    case TOOL_LISTS:
+        close_page();
+        if (!ntr_list_folder() || !lib_open_folder(MUSIC_LISTS,NULL)) say(T(T_NO_CARD));
+        else if (!lib.count) say(TX("저장된 목록 없음","No playlists"));
+        else if (picks.n) say(TX("목록에 추가","Add to playlist"));
+        break;
+    case TOOL_PICK_ALL: pick_folder(); break;
+    case TOOL_PICK_PLAY: close_page(); picked_play(); break;
+    case TOOL_PICK_SAVE: picked_save(false); break;
+    case TOOL_APPEND: picked_save(true); break;
+    case TOOL_CLEAR: pick_clear(&picks); pick_notify(); break;
+    case TOOL_CANCEL:
+        if (!confirming) { pick_clear(&picks); marks=MARK_OFF; }
+        break;
     case TOOL_SEARCH: find_here(); break;
     case TOOL_QUEUE: show_queue(); break;
     case TOOL_NOW: close_page(); show_playing(); break;
@@ -139,8 +165,10 @@ static void quick_keys(uint32_t down, uint32_t rep)
     {
         int at = tool-1;
         if (rep & (KEY_LEFT | KEY_RIGHT)) at ^= 1;
-        if (rep & KEY_UP) at = (at + UI_TOOLS - 2) % UI_TOOLS;
-        if (rep & KEY_DOWN) at = (at + 2) % UI_TOOLS;
+        if (marks!=MARK_APPEND) {
+            if (rep & KEY_UP) at = (at + UI_TOOLS - 2) % UI_TOOLS;
+            if (rep & KEY_DOWN) at = (at + 2) % UI_TOOLS;
+        }
         tool = at+1;
         return;
     }

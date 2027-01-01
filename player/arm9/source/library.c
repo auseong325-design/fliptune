@@ -9,6 +9,7 @@
 
 static library_view_t view;
 static browser_t saved_lists;
+static const song_pick_t *draft;
 static music_query_t query;
 static uint16_t *matches;
 static unsigned match_cap;
@@ -46,6 +47,7 @@ void library_refresh(void)
     case LIB_KEYBOARD: view.count = CAP_COUNT; break;
     case LIB_RESULTS: view.count = view.matches; break;
     case LIB_LISTS: view.count = saved_lists.count; break;
+    case LIB_MIX: view.count = draft ? (int)draft->n : 0; break;
     }
     if (view.count < 0) view.count = 0;
     if (view.cursor >= view.count) view.cursor = view.count ? view.count - 1 : 0;
@@ -64,6 +66,27 @@ static void change(library_page_t page, int cursor)
     view.cursor = cursor;
     view.top = 0;
     library_refresh();
+}
+
+const char *library_list_path(int pos)
+{
+    if (view.page!=LIB_LISTS) return NULL;
+    if (pos<0) pos=view.cursor;
+    return pos>=0 && pos<saved_lists.count ? browser_path(&saved_lists,pos) : NULL;
+}
+
+void library_mix(const song_pick_t *selection,int cursor)
+{
+    draft=selection;
+    if (view.page!=LIB_MIX) change(LIB_MIX,cursor);
+    else { view.cursor=cursor; library_refresh(); }
+}
+
+const char *library_mix_label(const song_t *s)
+{
+    if (s->title && *s->title) return s->title;
+    const char *slash=strrchr(s->path,'/');
+    return slash ? slash+1 : s->path;
 }
 
 bool library_lists(void)
@@ -159,6 +182,7 @@ const char *library_heading(void)
     case LIB_STARS: return TX(home[0][4], home[1][4]);
     case LIB_RECENT: return TX(home[0][5], home[1][5]);
     case LIB_LISTS: return TX(home[0][6], home[1][6]);
+    case LIB_MIX: return TX(home[0][6], home[1][6]);
     case LIB_KEYBOARD: return view.naming ? TX("재생목록 이름","Playlist name") : TX("한글 초성 · 영문 검색","Song search");
     case LIB_RESULTS: return *view.query ? view.query : TX("검색 결과","Search results");
     }
@@ -177,6 +201,11 @@ static int index_at(int pos)
 
 bool library_song(int pos, song_t *song)
 {
+    if (view.page==LIB_MIX) {
+        if (!draft || pos<0 || (unsigned)pos>=draft->n) return false;
+        *song=*draft->items[pos];
+        return true;
+    }
     if (view.page == LIB_STARS || view.page == LIB_RECENT)
         return collection_get(view.page == LIB_STARS ? STARS : HISTORY,pos,song);
     return view.page != LIB_GROUPS && catalog_song(index_at(pos),song);
@@ -187,6 +216,7 @@ const char *library_row(int pos, int *count)
     *count = -1;
     if (pos < 0 || pos >= view.count) return "";
     if (view.page == LIB_LISTS) return saved_lists.entries[pos].name;
+    if (view.page == LIB_MIX) return draft && (unsigned)pos<draft->n ? library_mix_label(draft->items[pos]) : "";
     if (view.page == LIB_HOME)
     {
         *count = home_count(pos);

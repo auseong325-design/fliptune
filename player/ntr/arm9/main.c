@@ -432,8 +432,7 @@ static void cycle_repeat(void)
 
 static void next_palette(void)
 {
-    int n = theme_count();
-    settings.palette = n > 0 ? (settings.palette + 1) % n : 0;
+    settings.palette = theme_next(settings.palette);
     theme_select(pump);
     say(theme_title());
     force_all = true;
@@ -625,6 +624,8 @@ static void choose_language(unsigned id)
     force_all = true;
 }
 
+#include "picks.h"
+
 static void activate(int i)
 {
     close_page();
@@ -659,6 +660,7 @@ static void activate(int i)
             say(T(T_NO_CARD));
         return;
     }
+    if (marks && pick_row(i)) return;
     int kind=lib_row_kind(i);
     if (kind==UI_ROW_PHOTO || kind==UI_ROW_TEXT || kind==UI_ROW_LIST)
     {
@@ -772,7 +774,7 @@ static void control(int ctl)
             int total = lib_total();
             if (i >= total)
                 break;
-            if (first_language || i == lib.cursor)
+            if (first_language || i == lib.cursor || (marks && ui_has_menu(lib.kind) && pick_music(i)))
                 activate(i);
             else
                 lib_set_cursor(i);
@@ -958,6 +960,7 @@ static void keys_input(uint32_t down, uint32_t held, uint32_t rep, uint32_t up, 
     {
         select_used=true;
         if (page.mode) close_page();
+        else if (marks && ui_has_menu(lib.kind)) menu_title();
         else song_words();
     }
     if (tool || queue_cursor >= 0)
@@ -1194,6 +1197,7 @@ static void build_snapshot(void)
     snap.no_card = !lib_card_ok;
     snap.first_language = first_language;
     snap.tools = tool;
+    snap.marks = tool ? menu_context() : marks;
     snap.slides = slides;
     snap.sleep_seconds = sleep_choice && (int32_t)(sleep_end-t)>0 ? (sleep_end-t+999)/1000 : 0;
     if (queue_cursor >= 0 && !player_queue_count()) hide_tools();
@@ -1239,6 +1243,11 @@ static void build_snapshot(void)
             snprintf(folder_buf, sizeof(folder_buf), "%s", lib.cwd);
         else
             snprintf(folder_buf, sizeof(folder_buf), "%s", T(lib.kind == LIST_FAVORITES ? T_FAVORITES : lib.kind == LIST_LANGUAGES ? T_SET_LANGUAGE : T_SETTINGS));
+        if (marks && ui_has_menu(lib.kind)) {
+            const char *label=marks==MARK_APPEND ? strrchr(pending_list,'/')+1 :
+                !strcmp(lib.cwd,MUSIC_LISTS) ? TX("재생목록","Playlists") : TX("선택한 곡","Selection");
+            snprintf(folder_buf,sizeof(folder_buf),"%u  ·  %s",picks.n,label);
+        }
         snap.folder = folder_buf;
         int total = lib_total();
         snap.list_count = (uint16_t)total;
@@ -1250,10 +1259,22 @@ static void build_snapshot(void)
                          !strncmp(now.path, LIB_ROOT, sizeof(LIB_ROOT)-1) &&
                          !strcmp(now.path+sizeof(LIB_ROOT)-1, lib.entries[now.index].name);
         snap.row_count = 0;
-        for (int i = 0; i < UI_ROWS && lib.top + i < total; i++)
+        if (tool && marks==MARK_APPEND) {
+            // Show the destination and a short preview, with the same storage
+            // used for browser rows. No reads from the card in the overlay.
+            snap.list_count=picks.n;
+            for (unsigned i=0;i<picks.n && i<3;i++) {
+                const char *path=picks.items[i]->path;
+                const char *slash=strrchr(path,'/');
+                utf8_copy(row_text[i],sizeof(row_text[i]),format_label(slash ? slash+1 : path),SIZE_MAX);
+                snap.rows[i]=(ui_row_t){row_text[i],UI_ROW_MP3,0};
+                snap.row_count++;
+            }
+        } else for (int i = 0; i < UI_ROWS && lib.top + i < total; i++)
         {
             lib_row(lib.top + i, &snap.rows[i], row_text[i],
                     exact_row && lib.top+i != now.index ? NULL : now.path);
+            if (marks && ui_has_menu(lib.kind)) marked_label(lib.top+i,&snap.rows[i],row_text[i]);
             snap.row_count++;
         }
     }
@@ -1298,7 +1319,7 @@ static void build_snapshot(void)
     if (snap.volume != p->volume)
         c |= UI_CHANGED_VOLUME;
     if (lib.serial != prev_list_serial || snap.list_kind != p->list_kind || snap.cursor != p->cursor ||
-        snap.list_top != p->list_top || snap.tools != p->tools ||
+        snap.list_top != p->list_top || snap.tools != p->tools || snap.marks != p->marks ||
         (tool && (snap.sleep_seconds != p->sleep_seconds || snap.slides != p->slides)))
         c |= UI_CHANGED_LIST;
     if (snap.pressed != p->pressed)
@@ -1395,15 +1416,6 @@ static void frame(void)
         pl_now_t now;
         player_now(&now);
         if (pages_sync(&now)) page_dirty=true;
-    }
-    else if (!scan.active && !page.mode && !hold.active && !touch_ctl &&
-             (audio_level()>=LOW_LEVEL || !player_hungry()))
-    {
-        pl_now_t now;
-        player_now(&now);
-        // A demanding song may never fill the buffer further than this.
-        if (now.state==PL_PAUSED || audio_level()>=2*LOW_LEVEL || now.elapsed_ms>=5000)
-            pages_cover(&now);
     }
     build_snapshot();
     if (!snap.changed)
@@ -1736,6 +1748,7 @@ int main(int argc, char **argv)
 
     for (;;)
     {
+        const uint32_t input_frame=vblanks;
         bool fresh = false;
         uint32_t down = 0, rep = 0, up = 0;
         if (pads_next())
@@ -1849,7 +1862,16 @@ int main(int argc, char **argv)
         update_probe();
         ntr_probe.lid = lid;
 
-        if (!player_hungry())
+        // Covers share the idle part of each refresh, independently of the 30 Hz
+        // UI. Stop on the next VBlank and return to input without sleeping a
+        // second frame. A short audio buffer always owns the CPU first.
+        if (vblanks==input_frame && ui_ready && screens_on && !drawer_active() &&
+            !scan.active && !page.mode && !hold.active && !touch_ctl &&
+            (!playing.loaded || playing.state==PL_PAUSED || audio_level()>=2*LOW_LEVEL ||
+             (playing.elapsed_ms>=5000 && (audio_level()>=LOW_LEVEL || !player_hungry()))))
+            pages_cover(&playing,!player_hungry() || audio_level()>=3*LOW_LEVEL);
+
+        if (vblanks==input_frame && !player_hungry())
             swiWaitForVBlank();
     }
 }

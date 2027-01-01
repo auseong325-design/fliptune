@@ -9,6 +9,11 @@ cp build/media/rg-m128_44k.mp3 "$tmp/fat:/01.mp3"
 cp build/media/rg-f16_44k.flac "$tmp/fat:/02.flac"
 cp build/media/f24_48k.flac "$tmp/sd:/Music/03.flac"
 bin="$PWD/build/test_ui"
+mkdir -p "$tmp/mixes/fat:/_dsimusic/themes"
+cp -R "$tmp/fat:/_dsimusic/themes/crystal" "$tmp/mixes/fat:/_dsimusic/themes/"
+cp "$tmp/fat:/01.mp3" "$tmp/fat:/02.flac" "$tmp/mixes/fat:/"
+cp build/media/cover.jpg "$tmp/mixes/fat:/chosen.jpg"
+(cd "$tmp/mixes" && "$bin" mixes)
 while read -r theme; do
     test -n "$theme" || continue
     dir="$tmp/languages/$theme"
@@ -44,7 +49,9 @@ for name in extra1 zzbad; do
 done
 printf DPAK >"$skins/zzbad/theme.pak"
 packs=$(( $(grep -c . ../tools/themes.txt) + 2 ))
-(cd "$tmp" && "$bin" many "$packs")
+# Restore saved the last shelf entry. Wheel Black now follows the silver finish.
+saved=$(grep -Ev '^$|^wheelblack$' ../tools/themes.txt | LC_ALL=C sort | tail -1)
+(cd "$tmp" && "$bin" many "$packs" "$saved")
 mkdir -p "$tmp/flat/fat:/"
 (cd "$tmp/flat" && "$bin" flat)
 # Bottom screen composition. The same scripted input once composed and once
