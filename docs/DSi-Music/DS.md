@@ -150,7 +150,7 @@ The player reserves 32 KiB for a standard DLDI driver. We applied 53 different d
 | Pause or resume | START | Play key |
 | Previous, next, seek | L, R, hold either to seek | Skip keys on either side of play, hold to seek |
 | Volume | X up, Y down | Speaker − and ＋ at bottom right |
-| Locate the track, go to root | SELECT + A, SELECT + B | ≡ → 현재 곡, 메모리 카드 |
+| Locate the track, go to root | SELECT + A, SELECT + B | ≡ → Now playing, Memory card |
 | Favorite the playing song | SELECT + X | Star at top right |
 | Shuffle, repeat | SELECT + L, SELECT + R | Crossed and looping arrows |
 | Change theme | SELECT + Y | Theme in Settings |
