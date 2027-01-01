@@ -4,6 +4,9 @@ RPSL 1.0  /  LICENSE.txt  /  NOTICE.txt
 
 DS와 DS Lite에서 음악 듣기
 
+음악 확장자 173개를 인식합니다. MT2·PSF·miniPSF는 DSi 모드에서만 엽니다.
+DS mode recognizes 173 music extensions. MT2, PSF and miniPSF require DSi mode.
+
   1. 메모리 카드의 파일을 PC에 백업하세요.
   2. 압축을 풀고 roms/ds_music.nds 한 파일을 런처에서 실행할 수 있는 위치에 복사하세요.
      ZIP의 _dsmusic 폴더도 카드 최상위에 합치세요. 설정과 즐겨찾기는 그대로 두세요.

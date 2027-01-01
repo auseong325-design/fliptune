@@ -4,9 +4,9 @@
 
 **English** · [한국어](README.ko.md) | [Download 1.1.1](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.1) · [Quick start](distribution/QuickStart.en.md) · [Guide](docs/DSi-Music/Guide.en.md) · [Film on YouTube](https://youtu.be/5ibWKmLX3-8)
 
-A music player for the Nintendo DSi. It opens [176 file extensions](docs/DSi-Music/Formats.md#english) without conversion, from MP3 and FLAC to AAC, Opus, WMA, MIDI, trackers and console sound chips. The upper screen shows the cover, synced lyrics or a spectrum while you pick the next song on the lower one.
+Play music from your card on Nintendo DSi or DSi XL. DSi Fliptune recognizes [176 music file extensions](docs/DSi-Music/Formats.md#english), including MP3, FLAC, AAC, Opus, WMA, MIDI, tracker modules and game music. The upper screen shows the cover, synced lyrics or a spectrum while you pick the next song on the lower one.
 
-Two more programs come with it. **DS Fliptune** is a smaller edition for the DS and DS Lite. The **Windows app** has the same 22 themes, plays the music on your PC and keeps it in sync with the card.
+**DS Fliptune** recognizes [173 music extensions](docs/DSi-Music/DS.md) on DS and DS Lite. MT2, PSF and miniPSF require DSi mode. The **Windows app** shares the 22 themes, plays MP3 and FLAC on your PC and syncs your library with the card.
 
 | Player | Lyrics | Spectrum |
 | :---: | :---: | :---: |
@@ -50,7 +50,7 @@ Your music, settings and pairing data stay where they are. The files kept their 
 
 ### What works where
 
-| | DSi, DSi XL | 3DS family | DS, DS Lite |
+| | DSi, DSi XL | 3DS family in DSi mode | DS, DS Lite |
 |---|---|---|---|
 | Music | 176 extensions | 176 extensions | 173 extensions |
 | Books, photos and video | Yes | Yes | Text, pictures and DPG video |

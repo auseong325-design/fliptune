@@ -8,7 +8,9 @@ DSi판(`dsi_music.nds`)과 DS판(`ds_music.nds`)이 재생하는 음악 형식�
 
 ### 한눈에 보기
 
-DS는 173개, DSi는 176개 확장자를 인식합니다. 같은 확장자에도 여러 코덱과 버전이 있습니다. 아래의 재생 범위를 확인하세요.
+**1.1.1**에서 DSi·DSi XL은 음악 확장자 **176개**, DS·DS Lite는 **173개**를 인식합니다. `.mt2`, `.psf`, `.minipsf` 세 가지는 DSi 모드에서만 엽니다.
+
+확장자 수와 코덱 수는 다릅니다. 예를 들어 `.ogg`와 `.oga`는 같은 처리 경로를 쓰고, `.m4a`에는 AAC 또는 ALAC가 들어갈 수 있습니다. 이 버전의 `player/engine/formats.h`에서 음악 확장자에 연결된 디코더 항목은 DSi 26개, DS 25개입니다. 각 항목이 여러 코덱을 처리할 수 있습니다. 아래 표는 음악 파일만 세며 재생목록, 영상과 동반 파일은 제외합니다.
 
 | 종류 | 확장자 | DSi | DS |
 |---|---|:---:|:---:|
@@ -137,7 +139,9 @@ These are the music formats that the DSi player (`dsi_music.nds`) and the DS pla
 
 ### Overview
 
-DS recognizes 173 extensions and DSi recognizes 176. The same extension may contain several codecs or versions. Check the supported layouts below.
+In **1.1.1**, DSi and DSi XL recognize **176 music extensions**. DS and DS Lite recognize **173**. The three that require DSi mode are `.mt2`, `.psf` and `.minipsf`.
+
+An extension count differs from a codec count. For example, `.ogg` and `.oga` share a reader, and `.m4a` can contain AAC or ALAC. The music registry in `player/engine/formats.h` routes files to 26 distinct decoder entries on DSi and 25 on DS. One entry can handle multiple codecs. The table counts music files only, excluding playlists, videos and companion files.
 
 | Kind | Extensions | DSi | DS |
 |---|---|:---:|:---:|

@@ -2,6 +2,8 @@
 
 **Fliptune 1.1.1 fixes a white screen that could leave DSi and DSi XL systems stuck before the logo appeared.** On some launch paths, ARM7 startup code could overwrite itself before the player could display diagnostics or check the L button. The fix moves the Wi-Fi library’s working memory and keeps startup code and data within the available memory.
 
+**Music support** · [176 music extensions on DSi and DSi XL, 173 on DS and DS Lite](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/Formats.md#english). MT2, PSF and miniPSF require DSi mode. Support is unchanged from 1.1.0. The Windows player opens MP3 and FLAC. The handhelds and Windows each offer 22 themes in 58 menu languages.
+
 **Updating from 1.1.0** · Replace only `roms/dsi_music.nds` with the copy from the DSi SD download. Launch in DSi mode without holding L. Keep your launcher, `BOOT.NDS`, music, themes, settings and pairing files. If you tried `Fliptune-WRAM.nds`, launch the new `dsi_music.nds` instead.
 
 The [original reporter](https://gbatemp.net/threads/release-dsi-fliptune-1-0-0-a-music-player-for-dsi-ds-and-ds-lite.687917/post-10975449) confirmed that the test build reached language selection and played music through both Memory Pit and Flipnote Lenny without Unlaunch. A short white screen before the logo can be normal. The reporter has not yet tested Wi-Fi sync with the PC app.
@@ -18,6 +20,8 @@ DS, DS Lite and Windows users can keep 1.1.0. The version numbers match across t
 ### 한국어
 
 **일부 DSi·DSi XL에서 로고가 나오기 전에 흰 화면으로 멈추던 문제를 수정했습니다.** 시작할 때 ARM7이 실행 코드를 덮어쓰지 않도록 Wi-Fi 작업 공간을 옮기고 메모리 사용 범위를 제한했습니다.
+
+**음악 지원 범위** · [DSi·DSi XL은 음악 확장자 176개, DS·DS Lite는 173개](https://github.com/auseong325-design/fliptune/blob/v1.1.1/docs/DSi-Music/Formats.md#한국어)를 인식합니다. MT2·PSF·miniPSF는 DSi 모드에서만 엽니다. 지원 범위는 1.1.0과 같습니다. Windows 앱에서 직접 재생하는 음악은 MP3와 FLAC입니다. 본체와 Windows에서 테마 22종, 메뉴 언어 58개를 선택할 수 있습니다.
 
 **1.1.0에서 업데이트** · DSi 카드용 ZIP에서 `roms/dsi_music.nds`만 교체하고 L을 누르지 않은 채 DSi 모드로 실행하세요. 시험본을 사용했다면 `Fliptune-WRAM.nds` 대신 새 `dsi_music.nds`를 실행하세요. 기존 런처, `BOOT.NDS`, 음악, 테마, 설정과 페어링 파일은 그대로 두세요. DS·DS Lite와 Windows 앱은 1.1.0을 계속 사용해도 됩니다.
 

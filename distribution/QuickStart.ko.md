@@ -5,7 +5,7 @@
 
 # DSi Fliptune 1.1.1 빠른 시작
 
-DSi Fliptune은 Nintendo DSi에서 음악을 듣는 플레이어입니다. MP3와 FLAC 외에도 AAC, Opus, WMA, WebA, QOA, Musepack, MIDI, 트래커, S98 같은 게임기·컴퓨터 음원을 변환 없이 재생합니다. 전체 목록은 Formats.md에 있습니다. DSi용 ROM 하나(`roms/dsi_music.nds`)로 일반 재생, Wi-Fi PC 연결, DSpico USB 오디오를 모두 씁니다. PC에서는 Windows x64용 프로그램 하나(`DSi-Music.exe`)로 모든 기능을 다룹니다. 카트리지나 본체의 펌웨어는 바꾸지 않습니다.
+DSi Fliptune은 Nintendo DSi에서 음악을 듣는 플레이어입니다. MP3와 FLAC 외에도 AAC, Opus, WMA, WebA, QOA, Musepack, MIDI, 트래커, S98 같은 게임기·컴퓨터 음원을 변환 없이 재생합니다. DSi 모드는 음악 확장자 176개, DS 모드는 MT2·PSF·miniPSF를 제외한 173개를 인식합니다. 코덱별 지원 범위는 `Formats.md`에서 확인하세요. DSi용 ROM 하나(`roms/dsi_music.nds`)로 일반 재생, Wi-Fi PC 연결, DSpico USB 오디오를 모두 씁니다. PC에서는 Windows x64용 프로그램 하나(`DSi-Music.exe`)로 모든 기능을 다룹니다. 카트리지나 본체의 펌웨어는 바꾸지 않습니다.
 
 > 시작하기 전에 카드를 PC에 백업해 두세요. 기존 음악, 설정, 등록 정보는 지우지 않습니다.
 
@@ -33,7 +33,7 @@ DS·DS Lite는 같은 릴리스의 **DS-Music-1.1.1-NTR.zip**을 받으세요. �
 
 통합판은 `roms/`, `_dsimusic/`, `_dsmusic/`를 카드 루트에 함께 복사합니다. DS·DS Lite와 DS 모드에서는 `roms/ds_music.nds`를 실행합니다. 개인 음악 파일, 설정과 재생 기록은 포함하지 않습니다. 1.0.0에서 업데이트할 때는 ROM과 같은 ZIP의 폴더를 함께 복사하세요. DS판은 특히 `_dsmusic/codecs/`와 `_dsmusic/languages.bin`이 필요합니다.
 
-**DSi**에서는 `roms/dsi_music.nds`를 실행합니다. 56개 추가 언어와 14개 장난감이 ROM에 들어 있습니다. 22개 테마는 `_dsimusic/themes/`에 복사합니다.
+**DSi**에서는 `roms/dsi_music.nds`를 실행합니다. 56개 추가 언어와 13개 장난감이 ROM에 들어 있습니다. 22개 테마는 `_dsimusic/themes/`에 복사합니다.
 
 ## 처음 설치하기
 

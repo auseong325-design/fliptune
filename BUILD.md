@@ -53,7 +53,7 @@ Windows uses `wsl.exe -d Ubuntu`. On Linux, run the same handheld commands with 
 
 ### DSi 언어와 장난감 · Languages and toys
 
-DSi판은 `roms/dsi_music.nds`에 56개 추가 언어와 14개 장난감을 넣습니다. 설치할 때는 ROM과 함께 `_dsimusic/themes/`를 복사합니다.
+DSi판은 `roms/dsi_music.nds`에 추가 언어 56개와 장난감 13종에 필요한 리소스 파일(`.toy`) 14개를 넣습니다. 설치할 때는 ROM과 함께 `_dsimusic/themes/`를 복사합니다.
 
 The DSi ROM includes all language and toy packs. The card archive contains one ROM per mode. Normal builds use the checked-in fonts, keyboard layouts and translations. See [the locale notes](player/lang/README.md) to regenerate or review them.
 

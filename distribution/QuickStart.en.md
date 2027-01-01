@@ -5,7 +5,7 @@ For conversion (F4) only, install Python 3.12 x64 and run `PC/Install-Converter.
 
 # DSi Fliptune 1.1.1 quick start
 
-DSi Fliptune is a music player for Nintendo DSi. Besides MP3 and FLAC it plays AAC, Opus, WMA, WebA, QOA, Musepack, MIDI, trackers and sound chip files such as S98 without conversion. Formats.md has the full list. A single ROM (`roms/dsi_music.nds`) covers normal playback, the Wi-Fi link to a PC and DSpico USB audio. A single Windows x64 program (`DSi-Music.exe`) covers every PC feature. Nothing changes the firmware of your console or cartridge.
+DSi Fliptune is a music player for Nintendo DSi. Besides MP3 and FLAC it plays AAC, Opus, WMA, WebA, QOA, Musepack, MIDI, trackers and sound chip files such as S98 without conversion. DSi mode recognizes 176 music extensions. DS mode recognizes 173 and leaves out MT2, PSF and miniPSF. See `Formats.md` for supported codecs and limits. A single ROM (`roms/dsi_music.nds`) covers normal playback, the Wi-Fi link to a PC and DSpico USB audio. A single Windows x64 program (`DSi-Music.exe`) covers every PC feature. Nothing changes the firmware of your console or cartridge.
 
 > Back up your card to a PC before you start. Keep your existing music, settings and pairing files.
 
@@ -33,7 +33,7 @@ In DS mode `dsi_music.nds` shows `DS / DS Lite or DS mode. Run this in DSi (TWL)
 
 For the combined package, merge `roms/`, `_dsimusic/` and `_dsmusic/` into the card root. Use `roms/ds_music.nds` on DS, DS Lite and in DS mode. The packages contain no personal music files, settings or history. When upgrading from 1.0.0, copy the folders from the same ZIP as the ROM. DS needs both `_dsmusic/codecs/` and `_dsmusic/languages.bin`.
 
-**DSi** runs `roms/dsi_music.nds`. The ROM contains 56 additional languages and 14 toys. Copy the 22 themes to `_dsimusic/themes/`.
+**DSi** runs `roms/dsi_music.nds`. The ROM contains 56 additional languages and 13 toys. Copy the 22 themes to `_dsimusic/themes/`.
 
 ## First-time setup
 

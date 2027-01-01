@@ -7,7 +7,7 @@
 **DS·DS Lite용입니다.** 음악 파일을 폴더에 넣고 아래 화면에서 곡을 선택하면 위 화면에 제목, 가수, 앨범, 재생 시간과 좌우 레벨이 표시됩니다. DS 모드의 4 MiB 메모리를 재생에 우선 배정합니다. 곡 정보에는 비트레이트나 원본 비트 깊이가 나옵니다. DS판은 스페인어를 포함한 58개 언어를 지원합니다.
 
 1. 카드를 백업한 뒤 **DS-Music-1.1.1-NTR.zip**을 풉니다. 압축 안의 `roms/ds_music.nds`를 카드의 실행 가능한 위치에 복사하세요. 글꼴과 테마 네 가지는 내장입니다. ZIP의 `_dsmusic/` 폴더를 카드 최상위에 합치면 나머지 테마 18개와 언어·디코더의 예비 파일이 설치됩니다. 기존 설정과 즐겨찾기는 보존하세요.
-2. 카드의 `Music` 같은 폴더에 직접 준비한 음악 파일을 넣으세요. DSi판이 여는 형식 가운데 PSF·miniPSF와 MT2를 뺀 나머지를 재생합니다. 자세한 목록은 ZIP의 Formats.md에 있습니다. 홈브루를 실행할 때 카드 저장 장치에 접근할 수 있도록 **DLDI** 드라이버를 적용하는 런처가 필요합니다. 카트리지 펌웨어는 바꾸지 않습니다.
+2. 카드의 `Music` 같은 폴더에 직접 준비한 음악 파일을 넣으세요. DS판은 음악 확장자 173개를 인식합니다. DSi판의 176개 중 PSF·miniPSF와 MT2는 DSi 모드에서만 엽니다. 자세한 목록은 ZIP의 Formats.md에 있습니다. 홈브루를 실행할 때 카드 저장 장치에 접근할 수 있도록 **DLDI** 드라이버를 적용하는 런처가 필요합니다. 카트리지 펌웨어는 바꾸지 않습니다.
 3. 런처에서 **DS Fliptune**을 선택하세요. 처음 실행하면 언어 선택 화면이 열립니다. 기본 선택은 영어이며 업데이트하면 저장한 언어를 유지합니다. 카드 최상위에는 **Favorites(즐겨찾기)**, **Settings(설정)**, **Drawer(서랍)**, 폴더와 음악 파일이 보입니다. 음악이 있는 폴더로 들어가 **A**로 한 곡을 열면 현재 폴더의 곡들이 재생 목록이 됩니다.
 
 DS Fliptune은 표준 DLDI 드라이버용으로 32 KiB를 예약합니다. 시험용 ROM 복사본에 서로 다른 드라이버 53개를 적용하고 패치 위치와 주소를 확인했습니다. 실제 부팅·재생은 개별 카트리지 확인이 필요합니다. 1.1.0은 TWiLight Menu++에서 nds-bootstrap이 본체 SD용 DSID를 제공하는 경우도 처리합니다. 런처가 카드 접근을 제공하지 않으면 읽을 수 없습니다. 저장이 되지 않으면 카드의 쓰기 보호와 여유 공간을 확인하세요.
@@ -138,7 +138,7 @@ DS Fliptune은 표준 DLDI 드라이버용으로 32 KiB를 예약합니다. 시�
 **For DS mode.** This small player uses the original DS memory budget. Open a music file from the lower screen. The upper screen shows the song, artist, album, playback time and stereo levels, with the bit rate or the original bit depth.
 
 1. Back up your card. Extract **DS-Music-1.1.1-NTR.zip** and copy `roms/ds_music.nds` to a location your launcher can start. Four themes are built in. Merge `_dsmusic/` at the card root for 18 more themes and backup copies of the language and codec files. Preserve your settings and favorites.
-2. Place your music files in a folder such as `Music`. The player opens the formats of the DSi edition except PSF, miniPSF and MT2. Formats.md in the ZIP has the list. Use a homebrew launcher that supplies a working DLDI storage driver. This program does not modify firmware.
+2. Place your music files in a folder such as `Music`. DS mode recognizes 173 of the 176 music extensions supported in DSi mode. PSF, miniPSF and MT2 require DSi mode. Formats.md in the ZIP has the list. Use a homebrew launcher that supplies a working DLDI storage driver. This program does not modify firmware.
 3. Launch **DS Fliptune**. On first launch, choose your language. English is highlighted by default. Updates keep your selection. Open a folder and press **A** on a song to play the folder.
 
 The player reserves 32 KiB for a standard DLDI driver. We applied 53 different drivers to disposable test ROMs and checked patch boundaries and relocated addresses. Boot and playback still need testing on individual cartridges. Version 1.1.0 also handles the DSID driver supplied by nds-bootstrap for the console SD. If the card cannot be read, check your launcher's homebrew storage support. If settings do not persist, check for write protection and free space.

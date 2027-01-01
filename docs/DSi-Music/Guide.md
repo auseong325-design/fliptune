@@ -1,5 +1,7 @@
 # DSi Fliptune 사용법
 
+**1.1.1**에서 DSi 모드는 [음악 확장자 176개](Formats.md#한국어), DS·DS Lite용은 173개를 인식합니다. MT2·PSF·miniPSF는 DSi 모드에서만 엽니다.
+
 [홈](../../README.ko.md) · [Wi-Fi로 PC 연결](WiFi.md) · [DSpico USB 연결](USB.md) · [사진·독서·영상](Media.md) · [서랍](Drawer.md) · [장난감](Toys.md) · [English](Guide.en.md) · [테마 둘러보기](Themes.md) · [설계도](../../BUILD.md#구성--components) · [빌드와 검증](../../BUILD.md)
 
 [통합 PC 도구](Desktop.md)는 `PC/DSi-Music.exe` 하나로 음악을 듣고 테마를 적용하며 변환·송수신과 두 연결 방식을 관리한다. [Wi-Fi](WiFi.md)를 처음 쓴다면 DSi 고급 설정에서 WPS 버튼으로 공유기를 등록하고 PC에서 SD를 등록한다. PC의 **연결 → Wi-Fi 연결 → 대기 시작**을 누르고 본체의 파일 목록이나 재생 화면에서 **X → Y → A**로 연결한다.

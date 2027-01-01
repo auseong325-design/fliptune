@@ -4,6 +4,9 @@ RPSL 1.0  /  Source.zip  /  LICENSE.txt  /  NOTICE.txt
 
 DSi Fliptune 1.1.1  /  SD
 
+음악 확장자 176개를 인식합니다. 코덱별 재생 조건은 Formats.md를 참고하세요.
+DSi mode recognizes 176 music extensions. See Formats.md for codec support.
+
 처음 실행하면 언어 선택 화면이 열립니다. 기본 선택은 영어이며 업데이트하면 저장한 언어를 유지합니다.
 START → X → X로 조작 설정을 엽니다. 언어 행에서 좌우로 바꾸거나 이름, A 또는 Y로 58개 목록을 여세요.
 언어와 장난감은 DSi ROM에 들어 있습니다. 기존 BOOT.NDS는 그대로 두세요.

@@ -7,6 +7,9 @@ _dsmusic 폴더를 카드의 루트에 합쳐 복사하세요. 기존 BOOT.NDS�
   DSi 모드                roms/dsi_music.nds
   DS / DS Lite / DS 모드  roms/ds_music.nds
 
+음악 확장자는 DSi 176개, DS 173개입니다. MT2·PSF·miniPSF는 DSi 모드에서만 엽니다.
+DSi recognizes 176 music extensions and DS recognizes 173. MT2, PSF and miniPSF require DSi mode.
+
 DSi 모드에서는 언어와 장난감을 ROM에서 직접 읽습니다.
 DS 모드에서는 _dsmusic/codecs와 _dsmusic/languages.bin을
 ROM과 함께 갱신하세요.

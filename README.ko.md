@@ -6,7 +6,9 @@
 
 **한국어**　·　[English](README.md)　·　[다운로드](https://github.com/auseong325-design/fliptune/releases/tag/v1.1.1)　·　[빠른 시작](distribution/QuickStart.ko.md)
 
-위 화면에는 가사나 스펙트럼을 띄우고, 아래 화면에서는 다음 곡을 고르세요. DSi Fliptune은 Nintendo DSi용 음악 플레이어입니다. 알파판에서는 DSi Music이라고 불렀습니다. MP3와 FLAC부터 AAC, Opus, WMA, MIDI, 트래커, 게임기 음원까지 [176가지 확장자](docs/DSi-Music/Formats.md)를 변환 없이 엽니다. 노래를 들으며 메모를 쓰고 그림을 그리면 [서랍](docs/DSi-Music/Drawer.md)에 그 노래와 함께 남고, 서랍 맨 아래 칸에는 [장난감 열세 개](docs/DSi-Music/Toys.md)가 들어 있습니다. Windows 앱과 22가지 테마를 공유하고, 음악을 듣던 기기에서 책과 사진, 짧은 영상도 열 수 있습니다. DS·DS Lite에서는 [DS Fliptune 경량판](docs/DSi-Music/DS.md)으로 같은 음악을 들을 수 있습니다.
+위 화면에는 가사나 스펙트럼을 띄우고, 아래 화면에서는 다음 곡을 고르세요. DSi Fliptune은 Nintendo DSi용 음악 플레이어입니다. 알파판에서는 DSi Music이라고 불렀습니다. MP3와 FLAC부터 AAC, Opus, WMA, MIDI, 트래커, 게임기 음원까지 [음악 확장자 176개](docs/DSi-Music/Formats.md#한국어)를 인식합니다. 노래를 들으며 메모를 쓰고 그림을 그리면 [서랍](docs/DSi-Music/Drawer.md)에 그 노래와 함께 남고, 서랍 맨 아래 칸에는 [장난감 열세 개](docs/DSi-Music/Toys.md)가 들어 있습니다. Windows 앱과 22가지 테마를 공유하고, 음악을 듣던 기기에서 책과 사진, 짧은 영상도 열 수 있습니다.
+
+**DS·DS Lite**에서는 [DS Fliptune](docs/DSi-Music/DS.md)이 음악 확장자 173개를 인식합니다. MT2·PSF·miniPSF는 DSi 모드에서 재생하세요. **Windows 앱**에서 직접 재생할 수 있는 음악은 MP3와 FLAC입니다.
 
 **[1.1.1 · DSi 부팅 수정](CHANGELOG.md)** · 일부 DSi·DSi XL에서 로고가 나오기 전 흰 화면에 멈추던 문제를 고쳤습니다. 1.1.0 사용자는 `roms/dsi_music.nds`만 교체하고 평소처럼 실행하세요. 음악과 설정, 페어링 파일은 그대로 두세요.
 

@@ -4,7 +4,7 @@ DSi Fliptune 1.1.1 includes 58 menu languages. On first launch, choose your lang
 
 [Home](../../README.md) · [Themes](Themes.en.md) · [Drawer](Drawer.md#drawer) · [Toys](Toys.md#toy-box) · [Books, photos and video](Media.en.md) · [Windows app](Desktop.en.md) · [Wi-Fi](WiFi.md#english-quick-start) · [USB audio](USB.md#english-quick-start) · [한국어](Guide.md) · [Validation](../../BUILD.md)
 
-This guide covers **1.1.1**. The same `roms/dsi_music.nds` plays music, connects to the Windows app over Wi-Fi and offers USB audio on a detected DSpico. The Windows x64 app is `PC/DSi-Music.exe`. Neither changes firmware.
+This guide covers **1.1.1**. In DSi mode, the player recognizes [176 music extensions](Formats.md#english). The DS and DS Lite edition recognizes 173. Use DSi mode for MT2, PSF and miniPSF. The same `roms/dsi_music.nds` plays music, connects to the Windows app over Wi-Fi and offers USB audio on a detected DSpico. The Windows x64 app is `PC/DSi-Music.exe`. Neither changes firmware.
 
 **Wi-Fi.** Use a 2.4 GHz WPA2-PSK (AES) network in DSi Advanced Setup slots 4–6. You can use WPS for enrollment. WEP and open networks are unsupported. Pair the card with the PC once. Start listening in the PC app and press **X → Y → A** in the handheld file list or player. The [Wi-Fi guide](WiFi.md#english-quick-start) covers two-way file transfers and remote control. Update both ends for precise volume and seeking.
 
