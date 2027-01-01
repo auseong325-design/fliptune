@@ -73,6 +73,8 @@ void player_tick(void);
 
 void player_now(pl_now_t *now);
 void player_stats(pl_stats_t *st);
+// Cache returned when the decoder filling the ring closes.
+unsigned player_seek_cache(void);
 // The queue in the order of playing. False behind its end.
 bool player_queue_at(int at, char path[512]);
 int player_queue_count(void);

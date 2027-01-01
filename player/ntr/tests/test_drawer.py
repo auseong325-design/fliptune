@@ -7,6 +7,7 @@ drawer_cards.c is built there: it writes a card as the DSi edition does and
 reads with the DSi's code what the DS has written.
   pages   every page twice in a row: no gap, nothing lost, no memory kept
   heavy   the same with the decoders that need the most memory and time
+  cache   save a diary across two automatic track changes, GBS to FLAC to GBS
   other   a card of the DSi edition: seen, edited, still complete
   power   the power goes in the middle of a save, at many moments
   desk    timer and alarm with the drawer closed
@@ -207,6 +208,48 @@ def group_heavy(work, check):
         check(f"drawer over {name}", ok, f'lowest level {min(r["level"] for r in rows)}, underruns {last["underruns"]}, not opened: {sorted(missing) or "-"}')
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(one, HEAVY))
+
+
+def group_cache(work, check):
+    """The next decoder gets the memory of the old one's seek snapshots."""
+    import extras
+    songs = work / "cache-songs"
+    extras.synth_files(songs)
+    sd = work / "cache" / "sd"
+    folder = sd / "M"
+    folder.mkdir(parents=True)
+    for name in ("00.gbs", "02.gbs"):
+        shutil.copy(songs / "05 Pocket.gbs", folder / name)
+    (folder / "00.m3u").write_text("00.gbs::GBS,1,Pocket,10,,0\n", encoding="ascii")
+    tone(folder / "01.flac", 440, 44100, 7, "flac")
+
+    s = Pen()
+    s.play(150)
+    s.mark("on")
+    s.drawer()
+    s.home_tap(*DIARY, 150)
+    s.stroke(ring(100, 80, 40))
+    s.mark("first")
+    s.wait(295)
+    s.mark("second")
+    s.wait(430)
+    s.mark("third")
+    s.press(B)
+    s.wait(300)
+    s.press(B)
+    s.wait(60)
+    b = Boot(work, "cache", "run", s)
+    seen = [b.mark(k) for k in ("first", "second", "third")]
+    paths = [r["path"] for r in seen]
+    last = b.rows[-1]
+    ok = (paths == ["fat:/M/00.gbs", "fat:/M/01.flac", "fat:/M/02.gbs"] and
+          all(r["drawer"] for r in seen) and not last["drawer"] and
+          all(r["state"] == 2 for r in b.between(s.marks["on"], s.frame)) and
+          not any(last[k] for k in ("underruns", "open_failures", "decode_errors", "save_failures")))
+    check("GBS, FLAC, GBS while drawing in the diary", ok, (paths, last["underruns"]))
+    found = cards(work, "check", sd)
+    notes = [(v["kind"], v["song"]) for k, v in found.items() if k != "exit"]
+    check("diary stays with the original song", found["exit"] == 0 and notes == [("diary", "M/00.gbs")], notes)
 
 
 def group_other(work, check):
@@ -628,7 +671,7 @@ def group_photo(work, check):
           "page %.1f s, photo %.1f s; again %.1f s, %.1f s" % tuple(seen))
 
 
-GROUPS = {"pages": group_pages, "heavy": group_heavy, "other": group_other, "power": group_power, "desk": group_desk, "tape": group_tape, "lyrics": group_lyrics,
+GROUPS = {"pages": group_pages, "heavy": group_heavy, "cache": group_cache, "other": group_other, "power": group_power, "desk": group_desk, "tape": group_tape, "lyrics": group_lyrics,
           "keys": group_keys, "draft": group_draft, "photo": group_photo}
 
 

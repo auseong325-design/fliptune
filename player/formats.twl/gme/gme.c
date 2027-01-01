@@ -473,6 +473,10 @@ static bool gme_open(decoder_t *d, track_info_t *info)
     if (!describe(d, e, info)) return false;
     if (d->probing) return true;
     if (!build(e)) return fail(d, "Out of memory");
+#ifdef MUSIC_NTR
+    // build() may have fallen back to a single snapshot.
+    d->seek_cache_bytes = e->snap_count * e->pool_size;
+#endif
     if (e->m.recorded_frames) { keep(e); return true; }
     // Sound starts at once, however long the program takes to begin.
     uint32_t most = LEAD * e->m.rate / MIX_FRAMES * MIX_FRAMES;

@@ -36,7 +36,7 @@ bool drawer_active(void) { return drawer != NULL; }
 bool drawer_spare(void)
 {
     // What the decoder of this song holds comes back before the next one opens.
-    const uint32_t held = codecs_held();
+    const uint32_t held = codecs_held() + player_seek_cache();
     void *volatile p = malloc(held < LIB_HEAP_RESERVE ? LIB_HEAP_RESERVE - held : 1);
     const bool ok = p != NULL;
     free(p);

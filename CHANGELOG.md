@@ -6,6 +6,12 @@
 - **테마**　Dawn 27, Snow 27, Wheel Black이 추가되어 25종입니다. DS에는 4종이 내장되어 있고 나머지 21종은 카드에서 읽습니다. 메뉴 언어는 58개입니다.
 - **연결**　설치한 DSi에서 PC 화면의 QR을 읽거나 여섯 자리 번호를 입력할 수 있습니다. 기존 등록과 SD 카드 등록도 지원합니다. DS 모드에는 Wi-Fi 연결이 없습니다.
 
+### DS·DS Lite에서 고친 문제
+
+- 파일이 많은 폴더에서 표지를 찾느라 음악과 터치가 멈추던 문제를 고쳤습니다. 곡을 바꾸면 이전 폴더의 검색을 중단합니다.
+- GBS를 들으며 그림일기를 열 때 필요한 메모리를 잘못 계산하던 문제를 고쳤습니다. 곡이 바뀌어도 일기는 쓰기 시작한 곡에 연결됩니다.
+- 재생하거나 저장할 곡을 아직 고르지 않았다면 곡을 선택하라는 안내가 나옵니다. 듣고 있던 음악은 계속 재생됩니다.
+
 ### 여러 곡 선택과 재생목록
 
 - DSi에서 폴더나 보관함을 열고 X → 여러 곡 선택을 고릅니다. A 또는 터치로 곡을 표시합니다. 폴더를 옮겨도 순서는 유지됩니다. X로 선택 메뉴를 다시 열어 재생, 대기열에 추가, M3U8 저장 또는 기존 목록에 추가를 고릅니다.
@@ -26,6 +32,12 @@
 - **Music**　DSi and DSi XL recognize 176 music extensions. DS and DS Lite recognize 173. Use DSi mode for MT2, PSF and miniPSF. See [formats and limits](docs/DSi-Music/Formats.md#english). The Windows player opens MP3 and FLAC.
 - **Themes**　Dawn 27, Snow 27 and Wheel Black bring the total to 25. DS has four built in and reads the other 21 from the card. All editions offer 58 menu languages.
 - **Pairing**　With the DSi player installed, scan the QR code using either camera or enter the six-digit code. Existing registrations and SD pairing still work. Wi-Fi requires DSi mode.
+
+### Fixes for DS and DS Lite
+
+- Searching a large folder for cover art could interrupt playback and delay touch input. The player now searches in small steps and stops searching the old folder when you switch tracks.
+- The picture diary could report low memory while playing a GBS file. It now accounts for the memory released between songs. The saved entry stays with the track you started it on.
+- If you try to play or save an empty selection, the player asks you to select tracks and keeps the current song playing.
 
 ### Playlists and cover art
 

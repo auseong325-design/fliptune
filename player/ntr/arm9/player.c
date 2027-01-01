@@ -228,6 +228,12 @@ static decoder_t *open_track(int index, track_info_t *info)
     return d;
 }
 
+unsigned player_seek_cache(void)
+{
+    // advance() releases dec before opening next_dec.
+    return dec ? dec->seek_cache_bytes : next_dec ? next_dec->seek_cache_bytes : 0;
+}
+
 static void close_next(void)
 {
     decoder_close(next_dec);
