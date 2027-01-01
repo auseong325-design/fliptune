@@ -83,6 +83,24 @@ class LocalArtifacts(unittest.TestCase):
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn("Unsafe ARM9i load range", result.stderr)
 
+    def test_dsi_nitrofs(self):
+        data = (self.build / "dsi_music.nds").read_bytes()
+        root = ws.ROOT / "player/assets"
+        files = check_ds.rom_files(data)
+        expected = {p.relative_to(root).as_posix(): p
+                    for pattern in ("lang/*.bin", "toys/*.toy") for p in root.glob(pattern)}
+        self.assertEqual(files.keys(), expected.keys())
+        for name, path in expected.items():
+            with self.subTest(asset=name):
+                self.assertEqual(files[name], path.read_bytes())
+
+        # Swapping the two directory IDs changes the ROM digest even if
+        # all extracted files still match. Check the NitroFS root table.
+        fnt, = struct.unpack_from("<I", data, 0x40)
+        offset, = struct.unpack_from("<I", data, fnt)
+        entries = b"\x84lang\x01\xf0\x84toys\x02\xf0\x00"
+        self.assertEqual(data[fnt + offset:fnt + offset + len(entries)], entries)
+
     def test_embedded_dsi_assets(self):
         # A stale file from an earlier install must never enter the archive.
         old = self.root / "small"

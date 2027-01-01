@@ -25,7 +25,15 @@ endif
 endif
 # DSi-exclusive header (unit code 3). Only the selected language and
 # current toy are read from the file system of the ROM.
-ROM_FILES := $(wildcard assets/toys/*.toy assets/lang/*.bin)
-NDSTOOL_ARGS := -uc 3 -d assets
+# ndstool assigns directory IDs in discovery order. Give it one folder
+# per root so the language and toy IDs never depend on readdir() order.
+NDSTOOL_ARGS := -uc 3 -d build/nitro-lang build/nitro-toys
 include $(BLOCKSDS)/sys/default_makefiles/rom_arm9arm7teak/Makefile
-$(ROM): $(ROM_FILES)
+
+$(ROM): nitro-assets
+.PHONY: nitro-assets
+nitro-assets:
+	$(V)$(RM) build/nitro-lang build/nitro-toys
+	$(V)mkdir -p build/nitro-lang/lang build/nitro-toys/toys
+	$(V)$(CP) assets/lang/*.bin build/nitro-lang/lang/
+	$(V)$(CP) assets/toys/*.toy build/nitro-toys/toys/
