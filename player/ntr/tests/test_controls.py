@@ -8,7 +8,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-from test_ntr import A, B, START, RIGHT, LEFT, UP, DOWN, L, Y, RATE, Boot, Seq, tone
+from test_ntr import A, B, START, RIGHT, LEFT, UP, DOWN, L, R, Y, RATE, Boot, Seq, tone
 from test_languages import settings, save
 from test_drawer import DESK, Pen
 
@@ -366,6 +366,46 @@ def transport(work, evidence, code, state):
     print(f'PASS {code} touch, volume, lid, pause, seek, restart, repeat open/close, original state {state}')
 
 
+def folder_art(work, evidence):
+    """Change albums mid-search, then return to a folder larger than 128 KiB."""
+    sd = work / 'art' / 'sd'
+    for key in ('First', 'Second'):
+        folder = sd / key
+        folder.mkdir(parents=True)
+        shutil.copyfile(work / 'tone.mp3', folder / '00.mp3')
+    for i in range(2000):
+        (sd / 'First' / ('01-' + 'archive-' * 12 + f'{i:04d}.txt')).touch()
+    Image.new('RGB', (128, 128), (211, 16, 19)).save(sd / 'First' / 'Front.PNG')
+    Image.new('RGB', (128, 128), (14, 211, 23)).save(sd / 'Second' / 'CoVeR.JPG')
+    (sd / 'mix.m3u8').write_text('First/00.mp3\nSecond/00.mp3\nFirst/00.mp3\n', encoding='utf8')
+    s = Seq()
+    s.wait(200)
+    s.files()
+    s.press(DOWN)
+    s.press(DOWN)
+    s.press(A)
+    s.wait(48)
+    s.shot('playlist')
+    s.press(A)
+    s.wait(122)
+    s.shot('first')
+    s.press(R)
+    s.wait(180)
+    s.shot('second')
+    s.press(R)
+    s.wait(620)
+    s.shot('again')
+    b = capture(work, evidence, 'art', s)
+    assert b.shot('playlist')['list_count'] == 3
+    assert b.shot('first')['order'] == 1
+    for name, order, channel in [('second', 2, 1), ('again', 3, 0)]:
+        row = b.shot(name)
+        assert row['order'] == order and row['state'] == 2, (name, row['path'], row['order'])
+        rgb = np.frombuffer(screen(b, name), np.uint8).reshape(384, 256, 4)[72, 56, 2::-1]
+        assert rgb[channel] > 175 and rgb[1-channel] < 60, (name, rgb)
+    print('PASS cover search across a playlist, mixed-case names and a large album folder')
+
+
 def large_queue(work, evidence):
     """Browse the largest queue without allocating another copy of its names."""
     sd = work / 'large' / 'sd'
@@ -490,3 +530,4 @@ if __name__ == '__main__':
     timer(work, evidence)
     if os.environ.get('NTR_LONG_TESTS') == '1':
         large_queue(work, evidence)
+        folder_art(work, evidence)

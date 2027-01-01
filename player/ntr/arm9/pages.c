@@ -11,7 +11,8 @@
 #include "pocket.h"
 #include "../../arm9/source/lyrics.h"
 #include "tjpgd.h"
-#include "art.h"
+#include "../../arm9/source/cover_cache.h"
+#include "../../common/cover_search.inc"
 #include "../../arm9/source/sleeves.h"
 #include "thumbnail.h"
 #include "drawer.h"
@@ -269,6 +270,7 @@ const uint16_t *pages_art(uint32_t serial)
 
 void pages_drop_art(void)
 {
+    search_end();
     art_end(job);
     job=NULL;
     art_valid=attempted=false;
@@ -313,7 +315,12 @@ bool pages_cover(const pl_now_t *now, bool can_save)
         } else if (where==2) {
             found=now->info->art_size && art_find(now->path,now->info,&src);
         } else if (where==3) {
-            found=art_find(now->path,NULL,&src);
+            // A stat per missing name can stall the DS for several seconds.
+            // Search the entire folder in slices while the song is audible.
+            src.page=0;
+            int result=cover_find(now->path,&src,enough_art,UINT32_MAX);
+            if (result<0) return false;
+            found=result>0;
         } else { attempted=true; return false; }
         ++where;
         if (!found) return false;
